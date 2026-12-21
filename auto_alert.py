@@ -28,7 +28,7 @@ WEB_HTTP = requests.Session()
 WEB_HTTP.headers.update({"User-Agent": "Mozilla/5.0"})
 
 # ==============================================================================
-# 2. WATCHLISTS (NSE/BSE, INDICES, MCX, INTL, CRYPTO)
+# 2. WATCHLISTS (NSE/BSE, INDICES, MCX, INTL, CRYPTO, LONG-TERM GOLD)
 # ==============================================================================
 NSE_STOCKS = [
     "RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "ICICIBANK.NS", "INFY.NS",
@@ -68,6 +68,8 @@ CRYPTO_MARKETS = {
     "BNB-USDT": "BNB-USD",
     "SOL-USDT": "SOL-USD"
 }
+
+LONG_TERM_GOLD = ["BHARTIARTL.NS", "SBIN.NS", "TITAN.NS", "TCS.NS", "TRENT.NS"]
 
 # ==============================================================================
 # 3. SMART IST MARKET HOURS FILTER
@@ -126,9 +128,10 @@ def batch_download(tickers, period="10d", interval="15m", retries=2):
                 if not df.empty:
                     result[t] = df
             else:
+                lvl0 = raw.columns.get_level_values(0)
                 for t in tickers:
                     try:
-                        if t in raw.columns.get_level_values(0):
+                        if t in lvl0:
                             df = raw[t].dropna()
                             if not df.empty:
                                 result[t] = df
@@ -139,6 +142,27 @@ def batch_download(tickers, period="10d", interval="15m", retries=2):
         except Exception:
             time.sleep(2.5)
     return result
+
+# Approximate MCX INR Base Parity Converter (excludes Indian import duty/GST)
+def mcx_inr_parity(name, usd_price, usdinr_rate):
+    if not usdinr_rate or usdinr_rate <= 0:
+        return ""
+    if name == "MCX_GOLD":
+        inr_10g = (usd_price / 31.1035) * 10.0 * usdinr_rate
+        return f"~₹{inr_10g:,.0f}/10g"
+    if name == "MCX_SILVER":
+        inr_1kg = usd_price * 32.1507 * usdinr_rate
+        return f"~₹{inr_1kg:,.0f}/kg"
+    if name == "MCX_CRUDEOIL":
+        inr_bbl = usd_price * usdinr_rate
+        return f"~₹{inr_bbl:,.0f}/bbl"
+    if name == "MCX_NATGAS":
+        inr_mmbtu = usd_price * usdinr_rate
+        return f"~₹{inr_mmbtu:,.2f}/mmbtu"
+    if name == "MCX_COPPER":
+        inr_kg = (usd_price / 0.4535) * usdinr_rate
+        return f"~₹{inr_kg:,.2f}/kg"
+    return ""
 
 # ==============================================================================
 # 5. TELEGRAM & STATE HELPERS
@@ -192,10 +216,11 @@ def save_positions(pos):
         print(f"[SAVE ERR] {e}")
 
 # ==============================================================================
-# 6. LIVE MACRO RADAR (BATCH + ALTERNATIVE.ME API)
+# 6. LIVE MACRO RADAR & NEWS HEADLINES
 # ==============================================================================
 def get_macro_radar():
     parts = []
+    usdinr_rate = 85.0
     macro_data = batch_download(["^INDIAVIX", "DX-Y.NYB", "INR=X"], period="5d", interval="1d", retries=2)
 
     if "^INDIAVIX" in macro_data and not macro_data["^INDIAVIX"].empty:
@@ -205,9 +230,9 @@ def get_macro_radar():
         parts.append(f"DXY: <b>{float(macro_data['DX-Y.NYB']['Close'].iloc[-1]):.2f}</b>")
 
     if "INR=X" in macro_data and not macro_data["INR=X"].empty:
-        parts.append(f"USD/INR: <b>{float(macro_data['INR=X']['Close'].iloc[-1]):.2f}</b>")
+        usdinr_rate = float(macro_data["INR=X"]["Close"].iloc[-1])
+        parts.append(f"USD/INR: <b>{usdinr_rate:.2f}</b>")
 
-    # Live Crypto Fear & Greed Index
     try:
         fg = WEB_HTTP.get("https://api.alternative.me/fng/?limit=1", timeout=8).json()
         if "data" in fg and len(fg["data"]) > 0:
@@ -217,7 +242,8 @@ def get_macro_radar():
     except Exception:
         pass
 
-    return " | ".join(parts) if parts else "Macro data updating..."
+    text = " | ".join(parts) if parts else "Macro data updating..."
+    return text, usdinr_rate
 
 def get_latest_news_title(ticker):
     try:
@@ -473,11 +499,10 @@ def main():
     now_ist = get_ist_now()
     open_cats = get_open_categories(now_ist)
     positions = load_positions()
-    macro_text = get_macro_radar()
+    macro_text, usdinr_rate = get_macro_radar()
 
     print(f"[{now_ist.strftime('%Y-%m-%d %H:%M IST')}] Open Categories: {open_cats}")
 
-    # Build one combined ticker list for batch downloading
     jobs = []
     if "NSE" in open_cats:
         for t in NSE_STOCKS:
@@ -508,14 +533,32 @@ def main():
         res = analyze_df(name, ticker, df, currency=cur)
         if res:
             res["cat"] = cat
+            if cat == "MCX":
+                res["inr_hint"] = mcx_inr_parity(name, res["price"], usdinr_rate)
+            else:
+                res["inr_hint"] = ""
             all_results.append(res)
+
             if cat == "MCX" and name in ("MCX_GOLD", "MCX_CRUDEOIL", "MCX_NATGAS", "MCX_COPPER"):
-                hb_pulses.append(f"{name.replace('MCX_', '')}: ${res['price']:.2f} (RSI {res['rsi']:.0f})")
+                inr_tag = f" ({res['inr_hint']})" if res["inr_hint"] else ""
+                hb_pulses.append(f"{name.replace('MCX_', '')}: ${res['price']:.2f}{inr_tag}")
             if cat == "CRYPTO" and name in ("BTC-USDT", "ETH-USDT"):
-                hb_pulses.append(f"{name.split('-')[0]}: ${res['price']:,.0f} (RSI {res['rsi']:.0f})")
+                hb_pulses.append(f"{name.split('-')[0]}: ${res['price']:,.0f}")
 
     updates, fresh_signals = update_positions_and_alerts(all_results, positions)
     save_positions(positions)
+
+    # Long-Term Gold List (Daily 1D check — sent once per fresh run window or during NSE hours)
+    gold_lines = []
+    if "NSE" in open_cats or now_ist.minute < 5:
+        gold_map = batch_download(LONG_TERM_GOLD, period="6mo", interval="1d", retries=2)
+        for gt in LONG_TERM_GOLD:
+            gdf = gold_map.get(gt)
+            if gdf is not None and len(gdf) >= 20:
+                gclose = float(gdf["Close"].iloc[-1])
+                ge20 = float(ema(gdf["Close"], 20).iloc[-1])
+                status = "STRONG HOLD" if gclose >= ge20 else "ACCUMULATE"
+                gold_lines.append(f"🏆 {gt.replace('.NS', '')} | ₹{gclose:.2f} | {status}")
 
     time_str = now_ist.strftime("%I:%M %p IST")
     cats_str = " + ".join(open_cats)
@@ -540,14 +583,20 @@ def main():
                 icon = "🟢 BUY" if s["side"] == "BUY" else "🔴 SELL"
                 tag_str = " ".join([f"[{tg}]" for tg in s["tags"]])
                 c = s["currency"]
+                inr_txt = f" ({s['inr_hint']})" if s.get("inr_hint") else ""
                 news_line = get_latest_news_title(s["ticker"])
                 news_txt = f"\n📰 {news_line}" if news_line else ""
                 msg.append(
                     f"\n<b>{icon} [{s['cat']}] {s['name']}</b> | Grade: <b>{s['grade']} ({s['score']}/100)</b> {tag_str}\n"
-                    f"Entry: {c}{s['price']:.2f} | Qty: {s['qty']} | 🛡️ SL: {c}{s['sl']:.2f}\n"
+                    f"Entry: {c}{s['price']:.2f}{inr_txt} | Qty: {s['qty']} | 🛡️ SL: {c}{s['sl']:.2f}\n"
                     f"🎯 T1: {c}{s['t1']:.2f} | T2: {c}{s['t2']:.2f} | T3: {c}{s['t3']:.2f}\n"
                     f"📊 RSI: {s['rsi']:.1f} | ADX: {s['adx']:.1f} | Vol: {s['vol_ratio']:.1f}x{news_txt}"
                 )
+
+        if gold_lines:
+            msg.append("\n🏆 <b>LONG-TERM GOLD LIST (SAFE 1D)</b>")
+            msg.extend(gold_lines)
+
         send_telegram("\n".join(msg))
     else:
         pulse_line = " | ".join(hb_pulses[:5]) if hb_pulses else "All open markets scanned cleanly."
@@ -557,6 +606,8 @@ def main():
             f"🌍 {macro_text}\n"
             f"💹 {pulse_line}"
         )
+        if gold_lines:
+            hb_msg += "\n\n🏆 <b>LONG-TERM GOLD LIST (1D)</b>\n" + "\n".join(gold_lines)
         send_telegram(hb_msg)
 
 if __name__ == "__main__":
