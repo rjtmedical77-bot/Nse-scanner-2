@@ -3,7 +3,7 @@ name: NSE Auto Alert Scanner
 on:
   workflow_dispatch:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '*/10 * * * *'
 
 permissions:
   contents: write
@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install dependencies
-        run: pip install yfinance pandas numpy requests nsetools
+        run: pip install --upgrade yfinance curl_cffi pandas numpy requests nsetools
       - name: Run Auto Scanner
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
