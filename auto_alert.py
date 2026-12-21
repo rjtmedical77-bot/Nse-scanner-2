@@ -10,10 +10,10 @@ TG_CHAT_ID = os.environ.get("TG_CHAT_ID")
 STOCKS = [
     "RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "ICICIBANK.NS", "INFY.NS",
     "SBIN.NS", "BHARTIARTL.NS", "ITC.NS", "LT.NS", "KOTAKBANK.NS",
-    "AXISBANK.NS", "BAJFINANCE.NS", "TATAMOTORS.NS", "TATASTEEL.NS",
-    "SUNPHARMA.NS", "MARUTI.NS", "NTPC.NS", "ONGC.NS", "POWERGRID.NS",
-    "M&M.NS", "HINDALCO.NS", "JSWSTEEL.NS", "COALINDIA.NS", "BEL.NS",
-    "HAL.NS", "TRENT.NS", "ZOMATO.NS", "ZYDUSLIFE.NS"
+    "AXISBANK.NS", "BAJFINANCE.NS", "TATASTEEL.NS", "SUNPHARMA.NS",
+    "MARUTI.NS", "NTPC.NS", "ONGC.NS", "POWERGRID.NS", "M&M.NS",
+    "HINDALCO.NS", "JSWSTEEL.NS", "COALINDIA.NS", "BEL.NS", "HAL.NS",
+    "TRENT.NS", "ZYDUSLIFE.NS", "WIPRO.NS", "HCLTECH.NS"
 ]
 
 def send_tg(msg):
@@ -22,7 +22,8 @@ def send_tg(msg):
         return
     url = f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage"
     try:
-        requests.post(url, data={"chat_id": TG_CHAT_ID, "text": msg, "parse_mode": "Markdown"}, timeout=10)
+        r = requests.post(url, data={"chat_id": TG_CHAT_ID, "text": msg, "parse_mode": "Markdown"}, timeout=10)
+        print("TG Status:", r.status_code)
     except Exception as e:
         print("TG Error:", e)
 
@@ -57,8 +58,7 @@ def run_scan():
             if len(df) < 35:
                 continue
 
-            # Closed candle (-2) for confirmation
-            idx = -2
+            idx = -2  # Full closed candle
             close = df["Close"]
             vol = df["Volume"].fillna(0)
             ema9 = close.ewm(span=9, adjust=False).mean()
@@ -107,7 +107,7 @@ def run_scan():
         send_tg(final_msg)
     else:
         print("No SUPER BUY/SELL signals right now.")
+        send_tg("✅ Auto-Scanner Test OK! Market scan thayu, atyare koi SUPER BUY/SELL signal nathi.")
 
 if __name__ == "__main__":
     run_scan()
-    
