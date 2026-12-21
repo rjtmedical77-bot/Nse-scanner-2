@@ -55,8 +55,8 @@ FIXED_MARKETS = [
 
 # Long-Term Gold List (Quality, Growth & Bluechip Safe Universe - Daily 1D Check)
 GOLD_LIST_STOCKS = [
-    "WAAREEENER.NS", "ACE.NS", "SHILCHAR.NS", "INOXINDIA.NS",
-    "SHARDAMOTR.NS", "FRONTIERSP.NS", "RELIANCE.NS", "TCS.NS",
+    "WAAREEENER.NS", "ACE.NS", "SHILCHAR.BO", "INOXINDIA.NS",
+    "SHARDAMOTR.NS", "FRONTIERSP.BO", "RELIANCE.NS", "TCS.NS",
     "HDFCBANK.NS", "ICICIBANK.NS", "INFY.NS", "SBIN.NS",
     "BHARTIARTL.NS", "LT.NS", "SUNPHARMA.NS", "BEL.NS",
     "HAL.NS", "TITAN.NS", "TRENT.NS", "ITC.NS"
@@ -217,7 +217,7 @@ def check_open_positions(positions, data_15m, meta_map):
         cur_high = float(df["High"].iloc[-1])
         cur_low = float(df["Low"].iloc[-1])
         cur_close = float(df["Close"].iloc[-1])
-        name = pos.get("name", sym.replace(".NS", ""))
+        name = pos.get("name", sym.replace(".NS", "").replace(".BO", ""))
         cur = pos.get("cur", "₹")
         side = pos.get("side")
         entry = float(pos["entry"])
@@ -225,7 +225,7 @@ def check_open_positions(positions, data_15m, meta_map):
         t1, t2, t3 = float(pos["t1"]), float(pos["t2"]), float(pos["t3"])
         stage = int(pos.get("stage", 0))
 
-        # Check SL HIT first (Zero mercy risk rule)
+        # Check SL HIT first
         if side == "BUY" and cur_low <= sl:
             tag = "🛑 *SL HIT / FULL CLOSE*" if stage == 0 else "💰 *TRAILING SL HIT / FULL PROFIT BOOK*"
             exit_alerts.append(f"{tag}: *{name}*\n   Exit: {cur}{sl:.2f} (Entry: {cur}{entry:.2f})")
@@ -283,7 +283,7 @@ def scan_gold_list():
             ltp = float(close.iloc[-1])
             ema50 = float(close.ewm(span=50, adjust=False).mean().iloc[-1])
             ema200 = float(close.ewm(span=200, adjust=False).mean().iloc[-1])
-            name = sym.replace(".NS", "")
+            name = sym.replace(".NS", "").replace(".BO", "")
 
             if ltp > ema200 and ema50 > ema200:
                 dist_50 = ((ltp - ema50) / ema50) * 100
