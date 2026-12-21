@@ -3,6 +3,7 @@ import re
 import threading
 from datetime import datetime, timezone, timedelta
 from flask import Flask, jsonify, request
+import yfinance as yf
 import auto_alert
 
 app = Flask(__name__)
@@ -85,6 +86,17 @@ def _resolve_symbol(text):
     return (sym, f"{sym}.NS", False)
 
 
+def _fetch_single_df(ticker, period="10d", interval="15m"):
+    """Always returns flat single-level OHLCV DataFrame for a single ticker."""
+    try:
+        df = yf.Ticker(ticker).history(period=period, interval=interval, auto_adjust=True)
+        if df is not None and not df.empty:
+            return df.dropna()
+    except Exception as e:
+        print(f"Fetch error ({ticker} {interval}): {e}")
+    return None
+
+
 def _send_reply(chat_id, text):
     if auto_alert.TG_TOKEN and chat_id:
         url = f"https://api.telegram.org/bot{auto_alert.TG_TOKEN}/sendMessage"
@@ -104,11 +116,11 @@ def _handle_deep_query(chat_id, text):
         display_name, ticker, is_mcx = _resolve_symbol(base_query)
         _, _, usdinr_rate, _ = auto_alert.get_macro_data()
 
-        d15 = auto_alert.batch_download([ticker], period="10d", interval="15m", retries=2)
-        d1 = auto_alert.batch_download([ticker], period="6mo", interval="1d", retries=2)
+        df_15m = _fetch_single_df(ticker, period="10d", interval="15m")
+        df_1d = _fetch_single_df(ticker, period="6mo", interval="1d")
 
-        r_15m = auto_alert.analyze_df(display_name, ticker, d15.get(ticker), min_score=65, atr_mult=2.2 if is_mcx else 2.0)
-        r_1d = auto_alert.analyze_df(display_name, ticker, d1.get(ticker), min_score=60, atr_mult=2.5)
+        r_15m = auto_alert.analyze_df(display_name, ticker, df_15m, min_score=65, atr_mult=2.2 if is_mcx else 2.0)
+        r_1d = auto_alert.analyze_df(display_name, ticker, df_1d, min_score=60, atr_mult=2.5)
 
         if not r_15m and not r_1d:
             _send_reply(chat_id, f"❌ <b>{display_name}</b> ({ticker}) no live data na malyo. Naam check kari fari moklo.")
