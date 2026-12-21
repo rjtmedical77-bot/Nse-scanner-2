@@ -9,22 +9,21 @@ import yfinance as yf
 import pandas as pd
 import numpy as np
 
-# 1. TELEGRAM & RISK SETTINGS (MASTER_PRO_V21)
+# 1. TELEGRAM & RISK SETTINGS (MASTER_PRO_V22 - LIVE STATUS + NO SPAM)
 TG_TOKEN = os.environ.get("TG_TOKEN", "").strip()
 TG_CHAT_ID = os.environ.get("TG_CHAT_ID", "").strip()
 
-CAPITAL_INR = 100000.0   # Tamari trading capital (₹)
-CAPITAL_USD = 1000.0     # Reference capital ($) for MCX/Global/Crypto
-RISK_PCT = 1.0           # Van Tharp 1% Risk Rule per trade
-MAX_EXT_PCT = 10.0       # Anti-Chase: Max distance from 50 EMA (%)
+CAPITAL_INR = 100000.0
+CAPITAL_USD = 1000.0
+RISK_PCT = 1.0
+MAX_EXT_PCT = 10.0
 ST_LEN = 25
 ST_MULT = 3.5
 ADX_MIN = 15.0
 TP_STEP_MULT = 1.5
-MAX_PER_CAT = 5          # Dar category mathi TOP 5 signals
+MAX_PER_CAT = 5
 STATE_FILE = "positions.json"
 
-# Fallback NSE dynamic stocks
 FALLBACK_NSE = [
     "RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "ICICIBANK.NS", "INFY.NS",
     "SBIN.NS", "BHARTIARTL.NS", "ITC.NS", "LT.NS", "KOTAKBANK.NS",
@@ -33,7 +32,6 @@ FALLBACK_NSE = [
     "BEL.NS", "HAL.NS", "TRENT.NS", "TITAN.NS", "ETERNAL.NS"
 ]
 
-# Fixed Multi-Market Watchlist: (Ticker, Display Name, Category, Currency, MCX_Conv_Factor)
 FIXED_MARKETS = [
     # --- INDIAN FUTURES PROXY (INDICES) ---
     ("^NSEI", "NIFTY 50", "FUT", "₹", None),
@@ -56,7 +54,6 @@ FIXED_MARKETS = [
     ("BNB-USD", "BNB", "INTL", "$", None),
 ]
 
-# Long-Term Gold List (Verified NSE/BSE Tickers - Daily 1D Check)
 GOLD_LIST_STOCKS = [
     "WAAREEENER.NS", "ACE.NS", "SHILCTECH.NS", "INOXINDIA.NS",
     "SHARDAMOTR.NS", "FRONTSP.NS", "RELIANCE.NS", "TCS.NS",
@@ -207,6 +204,7 @@ def calc_supertrend(df, period=25, mult=3.5):
 
 def check_open_positions(positions, data_15m):
     exit_alerts = []
+    live_summary = []
     updated = dict(positions)
     for sym, pos in list(positions.items()):
         if sym not in data_15m:
@@ -227,6 +225,7 @@ def check_open_positions(positions, data_15m):
         t1, t2, t3 = float(pos["t1"]), float(pos["t2"]), float(pos["t3"])
         stage = int(pos.get("stage", 0))
 
+        # Check SL HIT
         if side == "BUY" and cur_low <= sl:
             tag = "🛑 *SL HIT / FULL CLOSE*" if stage == 0 else "💰 *TRAIL SL HIT / FULL PROFIT*"
             exit_alerts.append(f"{tag}: *{name}*\n   Exit: {cur}{sl:.2f} (Entry: {cur}{entry:.2f})")
@@ -238,31 +237,47 @@ def check_open_positions(positions, data_15m):
             del updated[sym]
             continue
 
+        # Check Targets
+        hit_event = False
         if side == "BUY":
             if stage < 1 and cur_high >= t1:
                 updated[sym]["stage"] = 1
                 updated[sym]["sl"] = entry
                 exit_alerts.append(f"✅ *T1 HIT (BOOK 50%): {name}*\n   Price: {cur}{cur_close:.2f} | 🛡 SL → Entry ({cur}{entry:.2f})")
+                hit_event = True
             elif stage < 2 and cur_high >= t2:
                 updated[sym]["stage"] = 2
                 updated[sym]["sl"] = t1
                 exit_alerts.append(f"🎯 *T2 HIT: {name}*\n   Price: {cur}{cur_close:.2f} | 🛡 SL → T1 ({cur}{t1:.2f})")
+                hit_event = True
             elif stage < 3 and cur_high >= t3:
                 exit_alerts.append(f"🚀 *T3 HIT / FULL CLOSE: {name}*\n   Price: {cur}{cur_close:.2f} (Entry: {cur}{entry:.2f})")
                 del updated[sym]
+                hit_event = True
         elif side == "SELL":
             if stage < 1 and cur_low <= t1:
                 updated[sym]["stage"] = 1
                 updated[sym]["sl"] = entry
                 exit_alerts.append(f"✅ *T1 HIT (BOOK 50%): {name}*\n   Price: {cur}{cur_close:.2f} | 🛡 SL → Entry ({cur}{entry:.2f})")
+                hit_event = True
             elif stage < 2 and cur_low <= t2:
                 updated[sym]["stage"] = 2
                 updated[sym]["sl"] = t1
                 exit_alerts.append(f"🎯 *T2 HIT: {name}*\n   Price: {cur}{cur_close:.2f} | 🛡 SL → T1 ({cur}{t1:.2f})")
+                hit_event = True
             elif stage < 3 and cur_low <= t3:
                 exit_alerts.append(f"🚀 *T3 HIT / FULL CLOSE: {name}*\n   Price: {cur}{cur_close:.2f} (Entry: {cur}{entry:.2f})")
                 del updated[sym]
-    return updated, exit_alerts
+                hit_event = True
+
+        # Build live P&L heartbeat line for open trades
+        if not hit_event and sym in updated:
+            pnl_pct = ((cur_close - entry) / entry * 100.0) if side == "BUY" else ((entry - cur_close) / entry * 100.0)
+            p_icon = "🟢" if pnl_pct >= 0 else "🔴"
+            s_icon = "📈" if side == "BUY" else "📉"
+            live_summary.append(f"{s_icon} *{name}* ({side}) | {cur}{cur_close:.2f} | {p_icon} `{pnl_pct:+.2f}%` | SL: {cur}{sl:.2f}")
+
+    return updated, exit_alerts, live_summary
 
 def scan_gold_list():
     data_1d = yf.download(GOLD_LIST_STOCKS, period="1y", interval="1d", group_by="ticker", progress=False, threads=False)
@@ -289,6 +304,28 @@ def scan_gold_list():
             continue
     picks.sort(key=lambda x: x[0])
     return [p[1] for p in picks[:5]]
+
+def get_mcx_pulse(data_15m, usdinr):
+    """Compact live snapshot for MCX / International commodities."""
+    lines = []
+    for sym, name, cat, cur, factor in FIXED_MARKETS:
+        if cat != "MCX" or sym not in data_15m:
+            continue
+        try:
+            df = data_15m[sym].dropna(subset=["Close"]).copy()
+            if isinstance(df.columns, pd.MultiIndex):
+                df.columns = df.columns.get_level_values(0)
+            if len(df) < 2:
+                continue
+            ltp = float(df["Close"].iloc[-1])
+            prev = float(df["Close"].iloc[-2])
+            chg = ((ltp - prev) / prev) * 100 if prev > 0 else 0.0
+            ico = "🟢" if chg >= 0 else "🔴"
+            inr = ltp * usdinr * factor
+            lines.append(f"{ico} *{name}*: ${ltp:.2f} (₹{inr:,.0f}) `{chg:+.2f}%`")
+        except Exception:
+            continue
+    return lines
 
 def analyze_symbol(sym, meta, df_15m, df_60m, usdinr, positions):
     if df_15m is None or len(df_15m) < 60:
@@ -340,7 +377,6 @@ def analyze_symbol(sym, meta, df_15m, df_60m, usdinr, positions):
     flip_dn = (c_trend == -1 and p_trend == 1)
     lt_bull = sig_c > c_e200 and c_e50 > c_e200
     lt_bear = sig_c < c_e200 and c_e50 < c_e200
-
     prev_side = positions.get(sym, {}).get("side")
 
     cont_buy = (not flip_up) and c_trend == 1 and lt_bull and htf_bull and c_adx >= 22.0 and prev_side != "BUY"
@@ -399,7 +435,7 @@ def run_scan():
     time.sleep(1)
     data_60m = yf.download(tickers, period="30d", interval="60m", group_by="ticker", progress=False, threads=False)
 
-    positions, exit_alerts = check_open_positions(positions, data_15m)
+    positions, exit_alerts, live_summary = check_open_positions(positions, data_15m)
 
     buckets = {"NSE": [], "FUT": [], "MCX": [], "INTL": []}
     for sym in tickers:
@@ -442,15 +478,24 @@ def run_scan():
                 top_blocks.append(core_text + get_news_effect(name))
             sections.append(f"{title}\n" + "\n\n".join(top_blocks))
 
-    gold_picks = scan_gold_list()
-    if gold_picks and (exit_alerts or len(sections) > 0):
-        sections.append("🏆 *LONG-TERM GOLD LIST (SAFE 1D)*\n" + "\n".join(gold_picks))
-
     if sections:
-        final_msg = "🌐 *MASTER PRO V21 • ALL-MARKET TOP PACK*\n\n" + "\n\n━━━━━━━━━━━━━━\n".join(sections)
+        gold_picks = scan_gold_list()
+        if gold_picks:
+            sections.append("🏆 *LONG-TERM GOLD LIST (SAFE 1D)*\n" + "\n".join(gold_picks))
+        final_msg = "🌐 *MASTER PRO V22 • ALL-MARKET TOP PACK*\n\n" + "\n\n━━━━━━━━━━━━━━\n".join(sections)
         send_tg(final_msg)
     else:
-        print("No new V21 signals or SL/TP events right now.")
+        # Koi fresh signal na hoy to pan Live Heartbeat (MCX + Open Trades P&L) moklo!
+        hb_parts = []
+        if live_summary:
+            hb_parts.append("📊 *LIVE OPEN TRADES (P&L)*\n" + "\n".join(live_summary[:10]))
+        mcx_lines = get_mcx_pulse(data_15m, usdinr)
+        if mcx_lines:
+            hb_parts.append("🛢 *MCX / INTL LIVE PULSE*\n" + "\n".join(mcx_lines))
+        if hb_parts:
+            send_tg("⏱ *V22 LIVE STATUS (No New Flip)*\n\n" + "\n\n".join(hb_parts))
+        else:
+            print("No signals and no open trades right now.")
 
 if __name__ == "__main__":
     run_scan()
