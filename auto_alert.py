@@ -2,6 +2,8 @@ import os
 import json
 import time
 import warnings
+import xml.etree.ElementTree as ET
+from urllib.parse import quote
 from datetime import datetime, timezone, timedelta
 
 import requests
@@ -26,14 +28,14 @@ AUTO_DELETE_HOURS = 46
 # Cooldown after SL hit (seconds) to avoid whipsaw re-entries
 SL_COOLDOWN_SEC = 1800  # 30 minutes
 
-# HTTP Session ONLY for Telegram & Fear/Greed API (DO NOT pass to yfinance!)
+# HTTP Session ONLY for Telegram, Google News RSS & Fear/Greed API (DO NOT pass to yfinance!)
 WEB_HTTP = requests.Session()
 WEB_HTTP.headers.update({"User-Agent": "Mozilla/5.0"})
 
 DIVIDER = "┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈"
 
 # ==============================================================================
-# 2. WATCHLISTS (SEPARATED: INDIAN ₹ vs GLOBAL $)
+# 2. WATCHLISTS (SEPARATED: INDIAN ₹ vs GLOBAL $, NO DUPLICATES)
 # ==============================================================================
 NSE_STOCKS = [
     "RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "ICICIBANK.NS", "INFY.NS",
@@ -49,6 +51,7 @@ INDIAN_INDICES = {
     "SENSEX": "^BSESN"
 }
 
+# Gold/Silver/Crude/NatGas/Copper are scanned ONCE and shown in both ₹ (MCX) and $ (Global)
 MCX_COMMODITIES = {
     "GOLD": "GC=F",
     "SILVER": "SI=F",
@@ -58,8 +61,6 @@ MCX_COMMODITIES = {
 }
 
 INTL_MARKETS = {
-    "XAUUSD": "GC=F",
-    "XAGUSD": "SI=F",
     "EURUSD": "EURUSD=X",
     "GBPUSD": "GBPUSD=X",
     "USDJPY": "USDJPY=X",
@@ -183,7 +184,7 @@ def get_setup_note(side, rsi_val):
     return "High-probability short — T1: book 50% | T2: lock T1 profit."
 
 # ==============================================================================
-# 6. TELEGRAM + REPLY-TAG + AUTO-DELETE ENGINE
+# 6. TELEGRAM + COMBINED UPDATES + AUTO-DELETE ENGINE
 # ==============================================================================
 def load_json(path, default):
     if os.path.exists(path):
@@ -226,7 +227,6 @@ def cleanup_old_messages(msg_log):
     return kept
 
 def send_telegram(text, msg_log=None, permanent=False, reply_to_msg_id=None):
-    """Sends a Telegram message (optionally replying to an earlier call) and returns last message_id."""
     if not TG_TOKEN or not TG_CHAT_ID:
         print(text)
         return None
@@ -259,7 +259,7 @@ def send_telegram(text, msg_log=None, permanent=False, reply_to_msg_id=None):
     return last_mid
 
 # ==============================================================================
-# 7. LIVE MACRO & NEWS
+# 7. LIVE MACRO & DUAL NEWS ENGINE (yfinance + Google News RSS)
 # ==============================================================================
 def get_macro_data():
     vix_val, dxy_val, usdinr_rate, fg_txt = "-", "-", 92.36, "-"
@@ -279,14 +279,35 @@ def get_macro_data():
         pass
     return vix_val, dxy_val, usdinr_rate, fg_txt
 
-def get_latest_news_title(ticker):
+def get_latest_news_title(ticker, display_name=""):
+    # 1. Primary: yfinance news (supports both flat and nested 'content' format)
     try:
         news = yf.Ticker(ticker).news
         if news and isinstance(news, list):
             item = news[0]
-            title = item.get("title") or (item.get("content", {}) or {}).get("title")
+            content = item.get("content") or {}
+            title = item.get("title") or content.get("title")
             if title:
-                return title[:90] + ("..." if len(title) > 90 else "")
+                return title[:95] + ("..." if len(title) > 95 else "")
+    except Exception:
+        pass
+
+    # 2. Fallback: Google News RSS (Free & Live past 24h)
+    try:
+        q_name = display_name or ticker.replace(".NS", "").replace("=F", "").replace("=X", "")
+        query = f"{q_name} when:1d"
+        is_indian = ticker.endswith(".NS") or ticker in ("^NSEI", "^NSEBANK", "^BSESN")
+        hl, gl, ceid = ("en-IN", "IN", "IN:en") if is_indian else ("en-US", "US", "US:en")
+        url = f"https://news.google.com/rss/search?q={quote(query, safe='')}&hl={hl}&gl={gl}&ceid={ceid}"
+        r = WEB_HTTP.get(url, timeout=8)
+        if r.status_code == 200:
+            root = ET.fromstring(r.content)
+            item = root.find(".//item")
+            if item is not None:
+                title = item.findtext("title", "")
+                if title:
+                    title = title.split(" - ")[0].strip()
+                    return title[:95] + ("..." if len(title) > 95 else "")
     except Exception:
         pass
     return ""
@@ -401,7 +422,7 @@ def build_signal_card(s, cat_label, fmt_fn):
     tag = get_pro_tag(s["side"], s["score"])
     setup = " • ".join(s["tags"]) if s["tags"] else "TREND"
     note = get_setup_note(s["side"], s["rsi"])
-    news_line = get_latest_news_title(s["ticker"])
+    news_line = get_latest_news_title(s["ticker"], s["name"])
     news_txt = f"\n📰 {news_line}" if news_line else ""
     return (
         f"<blockquote>"
@@ -490,9 +511,11 @@ def check_pos_updates(key, sym, price, fmt_fn, positions, new_side, r):
     return updates, is_fresh
 
 def dispatch_reply_updates(updates, msg_log, permanent=False):
-    for u in updates:
-        send_telegram(u["text"], msg_log=msg_log, permanent=permanent, reply_to_msg_id=u.get("reply_to"))
-        time.sleep(0.3)
+    if not updates:
+        return
+    combined = f"⚡ <b>TRADE UPDATES ({len(updates)})</b>\n\n" + "\n\n".join(u["text"] for u in updates)
+    reply_id = updates[0].get("reply_to") if len(updates) == 1 else None
+    send_telegram(combined, msg_log=msg_log, permanent=permanent, reply_to_msg_id=reply_id)
 
 # ==============================================================================
 # 9. MAIN EXECUTION
