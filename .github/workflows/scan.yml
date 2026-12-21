@@ -2,8 +2,6 @@ name: NSE Auto Alert Scanner
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '*/10 * * * *'
 
 permissions:
   contents: write
@@ -12,23 +10,29 @@ jobs:
   scan:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
+
       - name: Install dependencies
-        run: pip install --upgrade yfinance curl_cffi pandas numpy requests nsetools
+        run: |
+          pip install --upgrade pip
+          pip install yfinance pandas numpy requests
+
       - name: Run Auto Scanner
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
         run: python auto_alert.py
-      - name: Save positions state
+
+      - name: Save positions and message log state
         run: |
-          if [ -f positions.json ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add positions.json
-            git diff --cached --quiet || git commit -m "Update positions.json"
-            git push
-          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          touch positions.json message_log.json
+          git add positions.json message_log.json
+          git diff --cached --quiet || (git commit -m "chore: update scanner state [skip ci]" && git push)
