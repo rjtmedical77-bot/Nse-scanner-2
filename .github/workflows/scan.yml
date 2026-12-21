@@ -1,29 +1,22 @@
 name: NSE Auto Alert Scanner
 
 on:
+  workflow_dispatch:
   schedule:
-    # Mon-Fri 9:15 AM to 3:30 PM IST (03:45 to 10:00 UTC), every 15 mins
-    - cron: '*/15 4-9 * * 1-5'
-  workflow_dispatch: # Manual test button
+    - cron: '*/5 * * * *'
 
 jobs:
   scan:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
       - name: Install dependencies
         run: pip install yfinance pandas numpy requests
-
       - name: Run Auto Scanner
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
         run: python auto_alert.py
-        
