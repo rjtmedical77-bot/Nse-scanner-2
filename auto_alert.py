@@ -27,6 +27,8 @@ AUTO_DELETE_HOURS = 46
 WEB_HTTP = requests.Session()
 WEB_HTTP.headers.update({"User-Agent": "Mozilla/5.0"})
 
+DIVIDER = "┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈"
+
 # ==============================================================================
 # 2. WATCHLISTS (SEPARATED: INDIAN ₹ vs GLOBAL $)
 # ==============================================================================
@@ -137,22 +139,27 @@ def batch_download(tickers, period="10d", interval="15m", retries=2):
     return result
 
 def mcx_inr_factor(name, usdinr_rate):
-    if name == "GOLD": return (usdinr_rate / 31.1035) * 10.0, "/10g", 0
-    if name == "SILVER": return 32.1507 * usdinr_rate, "/kg", 0
-    if name == "CRUDEOIL": return usdinr_rate, "/bbl", 0
-    if name == "NATGAS": return usdinr_rate, "/mmbtu", 2
-    if name == "COPPER": return (usdinr_rate / 0.4535), "/kg", 2
-    return 0.0, "", 2
+    if name == "GOLD": return (usdinr_rate / 31.1035) * 10.0, 0
+    if name == "SILVER": return 32.1507 * usdinr_rate, 0
+    if name == "CRUDEOIL": return usdinr_rate, 0
+    if name == "NATGAS": return usdinr_rate, 2
+    if name == "COPPER": return (usdinr_rate / 0.4535), 2
+    return 0.0, 2
 
 def fmt_inr_only(name, usd_val, usdinr_rate):
-    fac, unit, dec = mcx_inr_factor(name, usdinr_rate)
+    fac, dec = mcx_inr_factor(name, usdinr_rate)
     if fac <= 0:
         return f"₹{usd_val:.2f}"
     inr = usd_val * fac
-    return f"₹{inr:,.0f}{unit}" if dec == 0 else f"₹{inr:,.2f}{unit}"
+    return f"₹{inr:,.0f}" if dec == 0 else f"₹{inr:,.2f}"
+
+def fmt_global(sym, val):
+    if sym in ("EURUSD", "GBPUSD", "USDJPY", "DXY"):
+        return f"{val:,.4f}" if sym in ("EURUSD", "GBPUSD") else f"{val:,.2f}"
+    return f"${val:,.2f}"
 
 # ==============================================================================
-# 5. PRO SIGNAL TAGS (CLEAN TRADINGVIEW STYLE)
+# 5. PRO SIGNAL TAGS & CLEAN AI NOTE
 # ==============================================================================
 def get_pro_tag(side, score):
     if side == "BUY":
@@ -166,10 +173,10 @@ def get_setup_note(side, rsi_val):
         return "Sideways / Low edge — Avoid entry."
     if side == "BUY":
         if rsi_val >= 72:
-            return "Strong momentum, extended RSI — book 50% at T1."
+            return "Strong momentum, extended move — book 50% at T1."
         return "Bullish alignment — book 50% at T1, trail SL to Entry."
     if rsi_val <= 28:
-        return "Strong drop, oversold RSI — book 50% at T1."
+        return "Strong drop, oversold move — book 50% at T1."
     return "Bearish alignment — book 50% at T1, trail SL to Entry."
 
 # ==============================================================================
@@ -274,7 +281,7 @@ def get_latest_news_title(ticker):
     return ""
 
 # ==============================================================================
-# 8. TECHNICAL INDICATORS & SCORING
+# 8. TECHNICAL ENGINE (RUNS IN BACKGROUND — HIDDEN FROM MESSAGE)
 # ==============================================================================
 def ema(s, n): return s.ewm(span=n, adjust=False).mean()
 
@@ -379,18 +386,19 @@ def build_signal_card(s, cat_label, fmt_fn):
     news_line = get_latest_news_title(s["ticker"])
     news_txt = f"\n📰 {news_line}" if news_line else ""
     return (
-        f"\n{tag} — <b>[{cat_label}] {s['name']}</b> ({s['score']}/100 | {setup})\n"
-        f"📍 Entry: {fmt_fn(s['price'])} | 🛡️ SL: {fmt_fn(s['sl'])}\n"
+        f"<blockquote>"
+        f"{tag} — <b>[{cat_label}] {s['name']}</b> ({s['score']}/100 | {setup})\n"
+        f"📍 Entry: <b>{fmt_fn(s['price'])}</b> | 🛡️ SL: <b>{fmt_fn(s['sl'])}</b>\n"
         f"🎯 T1: {fmt_fn(s['t1'])} | T2: {fmt_fn(s['t2'])} | T3: {fmt_fn(s['t3'])}\n"
-        f"📊 RSI {s['rsi']:.0f} • ADX {s['adx']:.0f} • Vol {s['vol_ratio']:.1f}x\n"
         f"💡 {note}{news_txt}"
+        f"</blockquote>"
     )
 
 def format_board_line(sym, r, ffn):
     tag = get_pro_tag(r["side"], r["score"])
     if r["side"] in ("BUY", "SELL"):
-        return f"• <b>{sym}:</b> {ffn(r['price'])} → {tag} ({r['score']}/100)\n  🛡️ SL: {ffn(r['sl'])} | 🎯 T1: {ffn(r['t1'])}"
-    return f"• <b>{sym}:</b> {ffn(r['price'])} → {tag} ({r['score']}/100)"
+        return f"<b>{sym}</b>  {ffn(r['price'])} → {tag} ({r['score']}/100)\n🛡️ SL: {ffn(r['sl'])} | 🎯 T1: {ffn(r['t1'])}"
+    return f"<b>{sym}</b>  {ffn(r['price'])} → {tag} ({r['score']}/100)"
 
 def check_pos_updates(key, sym, price, fmt_fn, positions, new_side, r):
     updates, is_fresh = [], False
@@ -481,32 +489,29 @@ def main():
             ind_board.append(format_board_line(sym, r, ffn))
             up, fr = check_pos_updates(f"IN_MCX_{sym}", f"MCX {sym}", r["price"], ffn, positions, r["side"], r)
             ind_updates.extend(up)
-            if fr: ind_cards.append(build_signal_card(r, "MCX INR", ffn))
+            if fr: ind_cards.append(build_signal_card(r, "MCX", ffn))
 
     ind_msg = [
         f"🇮🇳 <b>INDIAN MARKET (₹)</b> • {time_str}",
         f"VIX: <b>{vix_val}</b> | USD/INR: <b>₹{usdinr_rate:.2f}</b>"
     ]
     if ind_board:
-        ind_msg.append("\n<b>MCX LIVE (₹)</b>")
-        ind_msg.extend(ind_board)
+        ind_msg.append(f"\n<b>MCX LIVE (₹)</b>\n" + f"\n{DIVIDER}\n".join(ind_board))
     if ind_updates:
-        ind_msg.append("\n<b>UPDATES</b>")
-        ind_msg.extend(ind_updates)
+        ind_msg.append("\n<b>UPDATES</b>\n" + "\n".join(ind_updates))
     if ind_cards:
-        ind_msg.append("\n<b>FRESH SIGNALS</b>")
-        ind_msg.extend(ind_cards[:6])
+        ind_msg.append("\n<b>FRESH SIGNALS</b>\n" + "\n".join(ind_cards[:6]))
     send_telegram("\n".join(ind_msg), msg_log=msg_log, permanent=False)
 
     time.sleep(1.0)
 
-    # MESSAGE 2: GLOBAL & CRYPTO (ONLY $ USD)
+    # MESSAGE 2: GLOBAL & CRYPTO ($)
     intl_board, intl_updates, intl_cards = [], [], []
     if "MCX" in open_cats:
         for sym, t in MCX_COMMODITIES.items():
             r = analyze_df(sym, t, data_map.get(t), min_score=60)
             if not r: continue
-            ffn = lambda v: f"${v:,.2f}"
+            ffn = lambda v, s=sym: fmt_global(s, v)
             intl_board.append(format_board_line(sym, r, ffn))
             up, fr = check_pos_updates(f"GL_COM_{sym}", f"COMEX {sym}", r["price"], ffn, positions, r["side"], r)
             intl_updates.extend(up)
@@ -516,7 +521,7 @@ def main():
         for sym, t in INTL_MARKETS.items():
             r = analyze_df(sym, t, data_map.get(t), min_score=65)
             if not r: continue
-            ffn = lambda v: f"${v:,.2f}"
+            ffn = lambda v, s=sym: fmt_global(s, v)
             up, fr = check_pos_updates(f"GL_FX_{sym}", sym, r["price"], ffn, positions, r["side"], r)
             intl_updates.extend(up)
             if fr: intl_cards.append(build_signal_card(r, "INTL", ffn))
@@ -525,7 +530,7 @@ def main():
         for sym, t in CRYPTO_MARKETS.items():
             r = analyze_df(sym, t, data_map.get(t), min_score=65)
             if not r: continue
-            ffn = lambda v: f"${v:,.2f}"
+            ffn = lambda v, s=sym: fmt_global(s, v)
             intl_board.append(format_board_line(sym.split("-")[0], r, ffn))
             up, fr = check_pos_updates(f"GL_CR_{sym}", sym, r["price"], ffn, positions, r["side"], r)
             intl_updates.extend(up)
@@ -536,14 +541,11 @@ def main():
         f"DXY: <b>{dxy_val}</b> | Crypto F&G: <b>{fg_txt}</b>"
     ]
     if intl_board:
-        intl_msg.append("\n<b>COMMODITIES & CRYPTO ($)</b>")
-        intl_msg.extend(intl_board)
+        intl_msg.append(f"\n<b>COMMODITIES & CRYPTO</b>\n" + f"\n{DIVIDER}\n".join(intl_board))
     if intl_updates:
-        intl_msg.append("\n<b>UPDATES</b>")
-        intl_msg.extend(intl_updates)
+        intl_msg.append("\n<b>UPDATES</b>\n" + "\n".join(intl_updates))
     if intl_cards:
-        intl_msg.append("\n<b>FRESH SIGNALS</b>")
-        intl_msg.extend(intl_cards[:6])
+        intl_msg.append("\n<b>FRESH SIGNALS</b>\n" + "\n".join(intl_cards[:6]))
     send_telegram("\n".join(intl_msg), msg_log=msg_log, permanent=False)
 
     # MESSAGE 3: LONG-TERM GOLD LIST (PERMANENT — NEVER AUTO-DELETED)
@@ -557,12 +559,12 @@ def main():
                 gclose = float(gdf["Close"].iloc[-1])
                 ge20 = float(ema(gdf["Close"], 20).iloc[-1])
                 status = "🟢 <b>STRONG HOLD</b>" if gclose >= ge20 else "🟡 <b>ACCUMULATE</b>"
-                lt_lines.append(f"• <b>{gt.replace('.NS', '')}:</b> ₹{gclose:,.2f} → {status}")
+                lt_lines.append(f"<b>{gt.replace('.NS', '')}</b>  ₹{gclose:,.2f} → {status}")
         if lt_lines:
             lt_msg = [
                 f"👑 <b>LONG-TERM GOLD LIST (1D • ₹)</b> • {now_ist.strftime('%d %b %Y')}",
-                ""
-            ] + lt_lines
+                f"\n{DIVIDER}\n".join(lt_lines)
+            ]
             send_telegram("\n".join(lt_msg), msg_log=msg_log, permanent=True)
             positions["_LT_LAST_DATE"] = today_key
 
