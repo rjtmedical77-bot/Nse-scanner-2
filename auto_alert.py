@@ -1,66 +1,51 @@
 import os
+import json
 import math
+import time
+import urllib.parse
+import xml.etree.ElementTree as ET
 import requests
 import yfinance as yf
 import pandas as pd
 import numpy as np
 
-# 1. TELEGRAM & RISK SETTINGS (MASTER_PRO_V20 RULES)
+# 1. TELEGRAM & RISK SETTINGS (MASTER_PRO_V20)
 TG_TOKEN = os.environ.get("TG_TOKEN", "").strip()
 TG_CHAT_ID = os.environ.get("TG_CHAT_ID", "").strip()
 
-CAPITAL_INR = 100000.0   # Tamari capital (₹) for NSE/BSE/FUT
-CAPITAL_USD = 1000.0     # Reference capital ($) for MCX/Global/Crypto
-RISK_PCT = 1.0           # Van Tharp 1% Risk Rule per trade
-MAX_EXT_PCT = 10.0       # Anti-Chase: Max distance from 50 EMA (%)
+CAPITAL_INR = 100000.0
+CAPITAL_USD = 1000.0
+RISK_PCT = 1.0
+MAX_EXT_PCT = 10.0
 ST_LEN = 25
 ST_MULT = 3.5
-ADX_MIN = 20.0           # Skip sideways market
-TP_STEP_MULT = 1.5       # 1.5R step for T1, T2, T3, T4+ AUTO
-MAX_PER_CAT = 5          # Dar category mathi TOP 5 signals
+ADX_MIN = 15.0
+TP_STEP_MULT = 1.5
+MAX_PER_CAT = 4
+STATE_FILE = "positions.json"
 
-# Format: (Ticker, Display Name, Category, Currency, MCX_Conv_Factor)
-MARKETS = [
-    # --- FUTURES PROXY (INDICES) ---
+# Fallback NSE dynamic stocks
+FALLBACK_NSE = [
+    "RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "ICICIBANK.NS", "INFY.NS",
+    "SBIN.NS", "BHARTIARTL.NS", "ITC.NS", "LT.NS", "KOTAKBANK.NS",
+    "AXISBANK.NS", "BAJFINANCE.NS", "TATASTEEL.NS", "SUNPHARMA.NS",
+    "MARUTI.NS", "NTPC.NS", "M&M.NS", "HINDALCO.NS", "JSWSTEEL.NS",
+    "BEL.NS", "HAL.NS", "TRENT.NS", "TITAN.NS", "ETERNAL.NS"
+]
+
+# Fixed Intraday/Swing Markets: FUT Proxy, MCX (Indian ₹ Approx + Intl $), Global/Crypto
+FIXED_MARKETS = [
     ("^NSEI", "NIFTY 50", "FUT", "₹", None),
     ("^NSEBANK", "BANKNIFTY", "FUT", "₹", None),
     ("^BSESN", "SENSEX", "FUT", "₹", None),
     ("^CNXFIN", "FINNIFTY", "FUT", "₹", None),
 
-    # --- NSE & BSE TOP STOCKS ---
-    ("RELIANCE.NS", "RELIANCE", "NSE", "₹", None),
-    ("TCS.NS", "TCS", "NSE", "₹", None),
-    ("HDFCBANK.NS", "HDFCBANK", "NSE", "₹", None),
-    ("ICICIBANK.NS", "ICICIBANK", "NSE", "₹", None),
-    ("INFY.NS", "INFY", "NSE", "₹", None),
-    ("SBIN.NS", "SBIN", "NSE", "₹", None),
-    ("BHARTIARTL.NS", "BHARTIARTL", "NSE", "₹", None),
-    ("ITC.NS", "ITC", "NSE", "₹", None),
-    ("LT.NS", "LT", "NSE", "₹", None),
-    ("KOTAKBANK.NS", "KOTAKBANK", "NSE", "₹", None),
-    ("AXISBANK.NS", "AXISBANK", "NSE", "₹", None),
-    ("BAJFINANCE.NS", "BAJFINANCE", "NSE", "₹", None),
-    ("TATASTEEL.NS", "TATASTEEL", "NSE", "₹", None),
-    ("SUNPHARMA.NS", "SUNPHARMA", "NSE", "₹", None),
-    ("MARUTI.NS", "MARUTI", "NSE", "₹", None),
-    ("NTPC.NS", "NTPC", "NSE", "₹", None),
-    ("M&M.NS", "M&M", "NSE", "₹", None),
-    ("HINDALCO.NS", "HINDALCO", "NSE", "₹", None),
-    ("JSWSTEEL.NS", "JSWSTEEL", "NSE", "₹", None),
-    ("BEL.NS", "BEL", "NSE", "₹", None),
-    ("HAL.NS", "HAL", "NSE", "₹", None),
-    ("TRENT.NS", "TRENT", "NSE", "₹", None),
-    ("TITAN.NS", "TITAN", "NSE", "₹", None),
-    ("ETERNAL.NS", "ETERNAL", "NSE", "₹", None),
-
-    # --- MCX (INDIAN ₹ APPROX + INTL $) ---
     ("CL=F", "CRUDE OIL", "MCX", "$", 1.0),
     ("NG=F", "NATURAL GAS", "MCX", "$", 1.0),
     ("GC=F", "GOLD (10g)", "MCX", "$", 10.0 / 31.1035),
     ("SI=F", "SILVER (1kg)", "MCX", "$", 1000.0 / 31.1035),
     ("HG=F", "COPPER (1kg)", "MCX", "$", 2.20462),
 
-    # --- INTERNATIONAL INDICES & CRYPTO ---
     ("^GSPC", "S&P 500", "INTL", "$", None),
     ("^IXIC", "NASDAQ", "INTL", "$", None),
     ("BTC-USD", "BITCOIN", "INTL", "$", None),
@@ -68,8 +53,75 @@ MARKETS = [
     ("BNB-USD", "BNB", "INTL", "$", None),
 ]
 
-TICKERS = [m[0] for m in MARKETS]
-META = {m[0]: (m[1], m[2], m[3], m[4]) for m in MARKETS}
+# Long-Term Gold List (Quality, Growth & Bluechip Safe Universe - Daily 1D Check)
+GOLD_LIST_STOCKS = [
+    "WAAREEENER.NS", "ACE.NS", "SHILCHAR.NS", "INOXINDIA.NS",
+    "SHARDAMOTR.NS", "FRONTIERSP.NS", "RELIANCE.NS", "TCS.NS",
+    "HDFCBANK.NS", "ICICIBANK.NS", "INFY.NS", "SBIN.NS",
+    "BHARTIARTL.NS", "LT.NS", "SUNPHARMA.NS", "BEL.NS",
+    "HAL.NS", "TITAN.NS", "TRENT.NS", "ITC.NS"
+]
+
+def load_positions():
+    if os.path.exists(STATE_FILE):
+        try:
+            with open(STATE_FILE, "r") as f:
+                return json.load(f)
+        except Exception:
+            return {}
+    return {}
+
+def save_positions(pos_dict):
+    try:
+        with open(STATE_FILE, "w") as f:
+            json.dump(pos_dict, f, indent=2)
+    except Exception as e:
+        print("Error saving positions:", e)
+
+def get_dynamic_nse_stocks():
+    dynamic = []
+    try:
+        from nsetools import Nse
+        nse = Nse()
+        for fn in (lambda: nse.get_top_gainers(index="NIFTY"),
+                   lambda: nse.get_top_losers(index="NIFTY"),
+                   lambda: nse.get_top_gainers(index="FNO")):
+            rows = fn() or []
+            for row in rows[:8]:
+                sym = row.get("symbol") or row.get("SYMBOL")
+                if sym:
+                    tkr = f"{sym.strip().upper()}.NS"
+                    if tkr not in dynamic:
+                        dynamic.append(tkr)
+    except Exception as e:
+        print("Dynamic NSE fetch fallback:", e)
+    return list(dict.fromkeys(dynamic + FALLBACK_NSE))[:28]
+
+def get_news_effect(query_name):
+    q = urllib.parse.quote_plus(f"{query_name} stock market price India")
+    url = f"https://news.google.com/rss/search?q={q}&hl=en-IN&gl=IN&ceid=IN:en"
+    try:
+        r = requests.get(url, timeout=6, headers={"User-Agent": "Mozilla/5.0"})
+        if r.status_code != 200:
+            return ""
+        root = ET.fromstring(r.content)
+        item = root.find("./channel/item")
+        if item is None:
+            return ""
+        title = (item.findtext("title") or "").strip()
+        if " - " in title:
+            title = title.rsplit(" - ", 1)[0].strip()
+        if len(title) > 70:
+            title = title[:67] + "..."
+        tl = title.lower()
+        bull_w = ["surge", "jump", "gain", "rally", "profit", "beat", "buy", "high", "boom", "upgrade", "order", "win", "rise"]
+        bear_w = ["fall", "drop", "slump", "loss", "crash", "sell", "cut", "downgrade", "low", "decline", "dip", "risk", "miss"]
+        b_score = sum(1 for w in bull_w if w in tl)
+        s_score = sum(1 for w in bear_w if w in tl)
+        tag = "🟢Bull" if b_score > s_score else "🔴Bear" if s_score > b_score else "⚪Neut"
+        return f"\n   📰 [{tag}] {title}"
+    except Exception:
+        return ""
 
 def get_usdinr():
     try:
@@ -127,21 +179,17 @@ def calc_supertrend(df, period=25, mult=3.5):
     up_band = (hl2 - mult * atr).to_numpy()
     dn_band = (hl2 + mult * atr).to_numpy()
     close = df["Close"].to_numpy()
-
     n = len(df)
     final_up = np.copy(up_band)
     final_dn = np.copy(dn_band)
     trend = np.ones(n, dtype=int)
-
     for i in range(1, n):
         if np.isnan(final_up[i - 1]):
             final_up[i - 1] = up_band[i]
         if np.isnan(final_dn[i - 1]):
             final_dn[i - 1] = dn_band[i]
-
         final_up[i] = up_band[i] if (up_band[i] > final_up[i - 1] or close[i - 1] < final_up[i - 1]) else final_up[i - 1]
         final_dn[i] = dn_band[i] if (dn_band[i] < final_dn[i - 1] or close[i - 1] > final_dn[i - 1]) else final_dn[i - 1]
-
         prev_t = trend[i - 1]
         if prev_t == 1 and close[i] < final_up[i]:
             trend[i] = -1
@@ -149,18 +197,112 @@ def calc_supertrend(df, period=25, mult=3.5):
             trend[i] = 1
         else:
             trend[i] = prev_t
-
     st_line = np.where(trend == 1, final_up, final_dn)
     return pd.Series(trend, index=df.index), pd.Series(st_line, index=df.index)
 
-def analyze_symbol(sym, df_5m, df_60m, usdinr):
-    if df_5m is None or len(df_5m) < 60:
-        return None
-    df = df_5m.dropna(subset=["Open", "High", "Low", "Close"]).copy()
-    if len(df) < 60:
-        return None
+def check_open_positions(positions, data_15m, meta_map):
+    """Check SL HIT, Target HIT, and FULL CLOSE using live candle High/Low/Close."""
+    exit_alerts = []
+    updated = dict(positions)
 
-    name, cat, cur, mcx_factor = META[sym]
+    for sym, pos in list(positions.items()):
+        if sym not in data_15m:
+            continue
+        df = data_15m[sym].dropna(subset=["High", "Low", "Close"]).copy()
+        if isinstance(df.columns, pd.MultiIndex):
+            df.columns = df.columns.get_level_values(0)
+        if len(df) < 2:
+            continue
+
+        cur_high = float(df["High"].iloc[-1])
+        cur_low = float(df["Low"].iloc[-1])
+        cur_close = float(df["Close"].iloc[-1])
+        name = pos.get("name", sym.replace(".NS", ""))
+        cur = pos.get("cur", "₹")
+        side = pos.get("side")
+        entry = float(pos["entry"])
+        sl = float(pos["sl"])
+        t1, t2, t3 = float(pos["t1"]), float(pos["t2"]), float(pos["t3"])
+        stage = int(pos.get("stage", 0))
+
+        # Check SL HIT first (Zero mercy risk rule)
+        if side == "BUY" and cur_low <= sl:
+            tag = "🛑 *SL HIT / FULL CLOSE*" if stage == 0 else "💰 *TRAILING SL HIT / FULL PROFIT BOOK*"
+            exit_alerts.append(f"{tag}: *{name}*\n   Exit: {cur}{sl:.2f} (Entry: {cur}{entry:.2f})")
+            del updated[sym]
+            continue
+        if side == "SELL" and cur_high >= sl:
+            tag = "🛑 *SL HIT / FULL CLOSE*" if stage == 0 else "💰 *TRAILING SL HIT / FULL PROFIT BOOK*"
+            exit_alerts.append(f"{tag}: *{name}*\n   Exit: {cur}{sl:.2f} (Entry: {cur}{entry:.2f})")
+            del updated[sym]
+            continue
+
+        # Check Target Hits & Auto Trail SL
+        if side == "BUY":
+            if stage < 1 and cur_high >= t1:
+                updated[sym]["stage"] = 1
+                updated[sym]["sl"] = entry
+                exit_alerts.append(f"✅ *T1 HIT (BOOK 50%): {name}*\n   Price: {cur}{cur_close:.2f} | SL → Entry ({cur}{entry:.2f})")
+            elif stage < 2 and cur_high >= t2:
+                updated[sym]["stage"] = 2
+                updated[sym]["sl"] = t1
+                exit_alerts.append(f"🎯 *T2 HIT: {name}*\n   Price: {cur}{cur_close:.2f} | SL → T1 ({cur}{t1:.2f})")
+            elif stage < 3 and cur_high >= t3:
+                exit_alerts.append(f"🚀 *T3 HIT / FULL CLOSE: {name}*\n   Price: {cur}{cur_close:.2f} (Entry: {cur}{entry:.2f})")
+                del updated[sym]
+        elif side == "SELL":
+            if stage < 1 and cur_low <= t1:
+                updated[sym]["stage"] = 1
+                updated[sym]["sl"] = entry
+                exit_alerts.append(f"✅ *T1 HIT (BOOK 50%): {name}*\n   Price: {cur}{cur_close:.2f} | SL → Entry ({cur}{entry:.2f})")
+            elif stage < 2 and cur_low <= t2:
+                updated[sym]["stage"] = 2
+                updated[sym]["sl"] = t1
+                exit_alerts.append(f"🎯 *T2 HIT: {name}*\n   Price: {cur}{cur_close:.2f} | SL → T1 ({cur}{t1:.2f})")
+            elif stage < 3 and cur_low <= t3:
+                exit_alerts.append(f"🚀 *T3 HIT / FULL CLOSE: {name}*\n   Price: {cur}{cur_close:.2f} (Entry: {cur}{entry:.2f})")
+                del updated[sym]
+
+    return updated, exit_alerts
+
+def scan_gold_list():
+    """Daily timeframe Long-Term Gold List scanner (Safe Stage-2 Uptrend)."""
+    data_1d = yf.download(GOLD_LIST_STOCKS, period="1y", interval="1d", group_by="ticker", progress=False, threads=False)
+    picks = []
+    for sym in GOLD_LIST_STOCKS:
+        try:
+            df = data_1d[sym].dropna(subset=["Close"]).copy() if sym in data_1d else None
+            if df is None:
+                continue
+            if isinstance(df.columns, pd.MultiIndex):
+                df.columns = df.columns.get_level_values(0)
+            if len(df) < 200:
+                continue
+
+            close = df["Close"]
+            ltp = float(close.iloc[-1])
+            ema50 = float(close.ewm(span=50, adjust=False).mean().iloc[-1])
+            ema200 = float(close.ewm(span=200, adjust=False).mean().iloc[-1])
+            name = sym.replace(".NS", "")
+
+            if ltp > ema200 and ema50 > ema200:
+                dist_50 = ((ltp - ema50) / ema50) * 100
+                status = "💎 *STRONG HOLD*" if dist_50 <= 12 else "⚠️ *HOLD (EXTENDED)*"
+                picks.append((dist_50, f"🏆 *{name}* | ₹{ltp:.2f} | {status}"))
+        except Exception:
+            continue
+
+    picks.sort(key=lambda x: x[0])
+    return [p[1] for p in picks[:5]]
+
+def analyze_symbol(sym, meta, df_15m, df_60m, usdinr, positions):
+    if df_15m is None or len(df_15m) < 60:
+        return None, None
+    df = df_15m.dropna(subset=["Open", "High", "Low", "Close"]).copy()
+    if len(df) < 60:
+        return None, None
+
+    name, cat, cur, mcx_factor = meta
     close = df["Close"]
     vol = df["Volume"].fillna(0)
     ema50 = close.ewm(span=50, adjust=False).mean()
@@ -170,7 +312,7 @@ def analyze_symbol(sym, df_5m, df_60m, usdinr):
     vol_sma = vol.rolling(20).mean()
     trend, st_line = calc_supertrend(df, ST_LEN, ST_MULT)
 
-    idx = -2  # Last fully closed 5m candle
+    idx = -2
     ltp = float(close.iloc[-1])
     sig_c = float(close.iloc[idx])
     c_e50 = float(ema50.iloc[idx])
@@ -193,7 +335,7 @@ def analyze_symbol(sym, df_5m, df_60m, usdinr):
 
     dist_50_pct = abs(sig_c - c_e50) / c_e50 * 100.0 if c_e50 > 0 else 0.0
     if dist_50_pct > MAX_EXT_PCT or c_adx < ADX_MIN:
-        return None
+        return None, None
 
     vcp_tight = float(atr14.iloc[idx - 1]) < float(atr14.iloc[idx - 10]) * 0.90
     vcp_dry = float(vol_sma.iloc[idx - 1]) < float(vol_sma.iloc[idx - 10]) * 0.90
@@ -201,91 +343,115 @@ def analyze_symbol(sym, df_5m, df_60m, usdinr):
 
     flip_up = (c_trend == 1 and p_trend == -1)
     flip_dn = (c_trend == -1 and p_trend == 1)
-
     lt_bull = sig_c > c_e200 and c_e50 > c_e200
     lt_bear = sig_c < c_e200 and c_e50 < c_e200
-    step_risk = c_atr * TP_STEP_MULT
 
+    step_risk = c_atr * TP_STEP_MULT
     cap = CAPITAL_INR if cur == "₹" else CAPITAL_USD
     risk_per_share = max(abs(ltp - c_st), 0.0001)
     safe_qty = max(1, math.floor((cap * (RISK_PCT / 100.0)) / risk_per_share))
+    mcx_line = f" (₹{ltp * usdinr * mcx_factor:,.0f})" if mcx_factor is not None else ""
 
-    mcx_line = ""
-    if mcx_factor is not None:
-        inr_px = ltp * usdinr * mcx_factor
-        mcx_line = f" (₹{inr_px:,.0f})"
+    prev_side = positions.get(sym, {}).get("side")
 
     if flip_up:
         is_super = lt_bull and htf_bull and vol_strong
+        rev_tag = "FULL SELL → " if prev_side == "SELL" else ""
         icon = "🔥★" if is_super else "🟢"
-        label = "SUPER BUY" if is_super else "BUY"
+        label = rev_tag + ("SUPER BUY" if is_super else "BUY")
         t1, t2, t3 = ltp + step_risk, ltp + step_risk * 2, ltp + step_risk * 3
-        msg = (
+        msg_core = (
             f"{icon} *{label}: {name}{vcp_tag}*\n"
             f"   Entry: {cur}{ltp:.2f}{mcx_line} | Qty: *{safe_qty}* | SL: {cur}{c_st:.2f}\n"
-            f"   T1: {cur}{t1:.2f} | T2: {cur}{t2:.2f} | T3: {cur}{t3:.2f} | T4+: AUTO"
+            f"   T1: {cur}{t1:.2f} | T2: {cur}{t2:.2f} | T3: {cur}{t3:.2f}"
         )
-        return (cat, c_adx + (20 if is_super else 0), msg)
+        new_pos = {"name": name, "cur": cur, "side": "BUY", "entry": ltp, "sl": c_st, "t1": t1, "t2": t2, "t3": t3, "stage": 0}
+        return (cat, c_adx + (30 if is_super else 0), name, msg_core), new_pos
 
     if flip_dn:
         is_super = lt_bear and htf_bear and vol_strong
+        rev_tag = "FULL BUY → " if prev_side == "BUY" else ""
         icon = "🔻★" if is_super else "🔴"
-        label = "SUPER SELL" if is_super else "SELL"
+        label = rev_tag + ("SUPER SELL" if is_super else "SELL")
         t1, t2, t3 = ltp - step_risk, ltp - step_risk * 2, ltp - step_risk * 3
-        msg = (
+        msg_core = (
             f"{icon} *{label}: {name}{vcp_tag}*\n"
             f"   Entry: {cur}{ltp:.2f}{mcx_line} | Qty: *{safe_qty}* | SL: {cur}{c_st:.2f}\n"
-            f"   T1: {cur}{t1:.2f} | T2: {cur}{t2:.2f} | T3: {cur}{t3:.2f} | T4+: AUTO"
+            f"   T1: {cur}{t1:.2f} | T2: {cur}{t2:.2f} | T3: {cur}{t3:.2f}"
         )
-        return (cat, c_adx + (20 if is_super else 0), msg)
+        new_pos = {"name": name, "cur": cur, "side": "SELL", "entry": ltp, "sl": c_st, "t1": t1, "t2": t2, "t3": t3, "stage": 0}
+        return (cat, c_adx + (30 if is_super else 0), name, msg_core), new_pos
 
-    return None
+    return None, None
 
 def run_scan():
+    positions = load_positions()
+    nse_dynamic = get_dynamic_nse_stocks()
+    markets = [(t, t.replace(".NS", ""), "NSE", "₹", None) for t in nse_dynamic] + FIXED_MARKETS
+    tickers = [m[0] for m in markets]
+    meta_map = {m[0]: (m[1], m[2], m[3], m[4]) for m in markets}
+
     usdinr = get_usdinr()
-    data_5m = yf.download(TICKERS, period="5d", interval="5m", group_by="ticker", progress=False, threads=False)
-    data_60m = yf.download(TICKERS, period="30d", interval="60m", group_by="ticker", progress=False, threads=False)
+    time.sleep(1)
+    data_15m = yf.download(tickers, period="10d", interval="15m", group_by="ticker", progress=False, threads=False)
+    time.sleep(1)
+    data_60m = yf.download(tickers, period="30d", interval="60m", group_by="ticker", progress=False, threads=False)
 
+    # 1. Check Open Positions (SL HIT, T1/T2/T3 HIT, FULL CLOSE)
+    positions, exit_alerts = check_open_positions(positions, data_15m, meta_map)
+
+    # 2. Scan New Signals
     buckets = {"NSE": [], "FUT": [], "MCX": [], "INTL": []}
-
-    for sym in TICKERS:
+    for sym in tickers:
         try:
-            df5 = data_5m[sym].copy() if sym in data_5m else None
+            df15 = data_15m[sym].copy() if sym in data_15m else None
             df60 = data_60m[sym].copy() if sym in data_60m else None
-            if df5 is not None and isinstance(df5.columns, pd.MultiIndex):
-                df5.columns = df5.columns.get_level_values(0)
+            if df15 is not None and isinstance(df15.columns, pd.MultiIndex):
+                df15.columns = df15.columns.get_level_values(0)
             if df60 is not None and isinstance(df60.columns, pd.MultiIndex):
                 df60.columns = df60.columns.get_level_values(0)
 
-            res = analyze_symbol(sym, df5, df60, usdinr)
+            res, new_pos = analyze_symbol(sym, meta_map[sym], df15, df60, usdinr, positions)
             if res:
-                cat, score, text = res
-                buckets[cat].append((score, text))
+                cat, score, name, text = res
+                buckets[cat].append((score, name, text))
+            if new_pos:
+                positions[sym] = new_pos
         except Exception as e:
             print(f"Skip {sym}: {e}")
             continue
 
+    save_positions(positions)
+
     sections = []
+    if exit_alerts:
+        sections.append("⚡ *OPEN TRADE UPDATES (SL / TP / CLOSE)*\n" + "\n\n".join(exit_alerts))
+
     titles = [
-        ("NSE", "🇮🇳 *NSE / BSE TOP*"),
-        ("FUT", "📈 *FUTURES PROXY (INDICES)*"),
-        ("MCX", "🛢 *MCX + INTL COMMODITIES*"),
+        ("NSE", "🇮🇳 *NSE / BSE DYNAMIC TOP*"),
+        ("FUT", "📈 *INDIAN FUTURES PROXY*"),
+        ("MCX", "🛢 *MCX INDIAN + INTL*"),
         ("INTL", "🌍 *GLOBAL & CRYPTO*"),
     ]
-
     for key, title in titles:
         items = buckets[key]
         if items:
-            # Sort by strongest trend (ADX + Super bonus) and pick TOP 5
             items.sort(key=lambda x: x[0], reverse=True)
-            top_items = [x[1] for x in items[:MAX_PER_CAT]]
-            sections.append(f"{title}\n" + "\n\n".join(top_items))
+            top_blocks = []
+            for _, name, core_text in items[:MAX_PER_CAT]:
+                top_blocks.append(core_text + get_news_effect(name))
+            sections.append(f"{title}\n" + "\n\n".join(top_blocks))
+
+    # 3. Long-Term Gold List (Daily 1D Check)
+    gold_picks = scan_gold_list()
+    if gold_picks and (exit_alerts or len(sections) > 0):
+        sections.append("🏆 *LONG-TERM GOLD LIST (SAFE 1D)*\n" + "\n".join(gold_picks))
 
     if sections:
-        final_msg = "🌐 *MASTER PRO V20 • 5m TOP PACK*\n\n" + "\n\n━━━━━━━━━━━━━━\n".join(sections)
+        final_msg = "🌐 *MASTER PRO V20 • ULTIMATE ALERT*\n\n" + "\n\n━━━━━━━━━━━━━━\n".join(sections)
         send_tg(final_msg)
     else:
-        print("No fresh 5m V20 signals in any category right now.")
+        print("No new signals or SL/TP events right now.")
 
 if __name__ == "__main__":
     run_scan()
