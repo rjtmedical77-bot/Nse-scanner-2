@@ -12,6 +12,20 @@ _smart_api = None
 _login_date = None
 _scrip_df = None
 
+MCX_NAME_MAP = {
+    "CRUDE": "CRUDEOIL",
+    "CRUDEOIL": "CRUDEOIL",
+    "NATGAS": "NATURALGAS",
+    "NATURALGAS": "NATURALGAS",
+    "NATURAL": "NATURALGAS",
+    "GOLD": "GOLD",
+    "SILVER": "SILVER",
+    "COPPER": "COPPER",
+    "ZINC": "ZINC",
+    "LEAD": "LEAD",
+    "ALUMINIUM": "ALUMINIUM",
+}
+
 
 def has_angel_creds():
     return all(os.getenv(k, "").strip() for k in (
@@ -93,10 +107,12 @@ def find_contract(query_text):
     nums = [p for p in parts if p.replace(".", "").isdigit()]
     strike = nums[0] if nums else None
 
+    # 1) OPTIONS: NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, STOCK OPTIONS, MCX OPTIONS
     if opt_type and strike:
         base = parts[0]
         if base == "BANK" and len(parts) > 1 and parts[1] == "NIFTY":
             base = "BANKNIFTY"
+        base = MCX_NAME_MAP.get(base, base)
         sub = df[
             (df["exch_seg"].isin(["NFO", "MCX", "BFO"])) &
             (df["name"] == base) &
@@ -112,16 +128,37 @@ def find_contract(query_text):
                     "symbol": row["symbol"],
                     "token": str(row["token"]),
                     "exch_seg": row["exch_seg"],
-                    "name": row["symbol"]
+                    "name": f"{row['exch_seg']} {row['symbol']}"
                 }
 
-    if "MCX" in parts or parts[0] in ("GOLD", "SILVER", "CRUDEOIL", "CRUDE", "NATURALGAS", "NATGAS", "COPPER"):
-        name_map = {"CRUDE": "CRUDEOIL", "NATGAS": "NATURALGAS"}
-        base = next((name_map.get(p, p) for p in parts if p not in ("MCX", "INDIAN", "FUT")), parts[0])
+    # 2) MCX COMMODITY FUTURES
+    if "MCX" in parts or any(p in MCX_NAME_MAP for p in parts):
+        base = next((MCX_NAME_MAP[p] for p in parts if p in MCX_NAME_MAP), None)
+        if base:
+            sub = df[
+                (df["exch_seg"] == "MCX") &
+                (df["name"] == base) &
+                (df["instrumenttype"] == "FUTCOM")
+            ].copy()
+            if not sub.empty:
+                sub["exp_dt"] = pd.to_datetime(sub["expiry"], format="%d%b%Y", errors="coerce")
+                sub = sub[sub["exp_dt"] >= pd.Timestamp.now().normalize()].sort_values("exp_dt")
+                if not sub.empty:
+                    row = sub.iloc[0]
+                    return {
+                        "symbol": row["symbol"],
+                        "token": str(row["token"]),
+                        "exch_seg": "MCX",
+                        "name": f"MCX {row['symbol']}"
+                    }
+
+    # 3) INDEX / STOCK FUTURES ("nifty fut", "reliance fut")
+    if "FUT" in parts or "FUTURE" in parts or "FUTURES" in parts:
+        base = next((p for p in parts if p not in ("FUT", "FUTURE", "FUTURES", "NSE", "NFO")), parts[0])
         sub = df[
-            (df["exch_seg"] == "MCX") &
+            (df["exch_seg"] == "NFO") &
             (df["name"] == base) &
-            (df["instrumenttype"] == "FUTCOM")
+            (df["instrumenttype"].isin(["FUTIDX", "FUTSTK"]))
         ].copy()
         if not sub.empty:
             sub["exp_dt"] = pd.to_datetime(sub["expiry"], format="%d%b%Y", errors="coerce")
@@ -131,10 +168,11 @@ def find_contract(query_text):
                 return {
                     "symbol": row["symbol"],
                     "token": str(row["token"]),
-                    "exch_seg": "MCX",
-                    "name": f"MCX {row['symbol']}"
+                    "exch_seg": "NFO",
+                    "name": f"FUT {row['symbol']}"
                 }
 
+    # 4) NSE CASH EQUITY
     sym = parts[0]
     eq = df[(df["exch_seg"] == "NSE") & (df["symbol"] == f"{sym}-EQ")]
     if not eq.empty:
@@ -143,12 +181,12 @@ def find_contract(query_text):
             "symbol": row["symbol"],
             "token": str(row["token"]),
             "exch_seg": "NSE",
-            "name": row["symbol"]
+            "name": f"NSE {row['symbol']}"
         }
     return None
 
 
-def get_candles(exch_seg, token, interval="FIFTEEN_MINUTE", days=10):
+def get_candles(exch_seg, token, interval="FIFTEEN_MINUTE", days=15):
     api = get_client()
     if api is None:
         return None
