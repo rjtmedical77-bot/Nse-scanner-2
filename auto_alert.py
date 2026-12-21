@@ -4,8 +4,8 @@ import yfinance as yf
 import pandas as pd
 import numpy as np
 
-TG_TOKEN = os.environ.get("TG_TOKEN")
-TG_CHAT_ID = os.environ.get("TG_CHAT_ID")
+TG_TOKEN = os.environ.get("TG_TOKEN", "").strip()
+TG_CHAT_ID = os.environ.get("TG_CHAT_ID", "").strip()
 
 STOCKS = [
     "RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "ICICIBANK.NS", "INFY.NS",
@@ -23,7 +23,7 @@ def send_tg(msg):
     url = f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage"
     try:
         r = requests.post(url, data={"chat_id": TG_CHAT_ID, "text": msg, "parse_mode": "Markdown"}, timeout=10)
-        print("TG Status:", r.status_code)
+        print("TG Status:", r.status_code, "| Resp:", r.text)
     except Exception as e:
         print("TG Error:", e)
 
