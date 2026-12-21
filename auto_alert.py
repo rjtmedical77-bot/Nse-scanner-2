@@ -32,6 +32,9 @@ SL_COOLDOWN_SEC = 1800  # 30 minutes
 WEB_HTTP = requests.Session()
 WEB_HTTP.headers.update({"User-Agent": "Mozilla/5.0"})
 
+# Simple in-run cache so news for the same ticker is fetched only once per scan
+NEWS_CACHE = {}
+
 # ==============================================================================
 # 2. UNIVERSAL WATCHLISTS (INDIAN ₹ vs GLOBAL $, NO DUPLICATES)
 # ==============================================================================
@@ -263,6 +266,10 @@ def get_macro_data():
     return vix_val, dxy_val, usdinr_rate, fg_txt
 
 def get_latest_news_title(ticker, display_name=""):
+    if ticker in NEWS_CACHE:
+        return NEWS_CACHE[ticker]
+
+    found = ""
     try:
         news = yf.Ticker(ticker).news
         if news and isinstance(news, list):
@@ -270,28 +277,31 @@ def get_latest_news_title(ticker, display_name=""):
             content = item.get("content") or {}
             title = item.get("title") or content.get("title")
             if title:
-                return title[:95] + ("..." if len(title) > 95 else "")
+                found = title[:95] + ("..." if len(title) > 95 else "")
     except Exception:
         pass
 
-    try:
-        q_name = display_name or ticker.replace(".NS", "").replace("=F", "").replace("=X", "")
-        query = f"{q_name} when:1d"
-        is_indian = ticker.endswith(".NS") or ticker in ("^NSEI", "^NSEBANK", "^BSESN")
-        hl, gl, ceid = ("en-IN", "IN", "IN:en") if is_indian else ("en-US", "US", "US:en")
-        url = f"https://news.google.com/rss/search?q={quote(query, safe='')}&hl={hl}&gl={gl}&ceid={ceid}"
-        r = WEB_HTTP.get(url, timeout=8)
-        if r.status_code == 200:
-            root = ET.fromstring(r.content)
-            item = root.find(".//item")
-            if item is not None:
-                title = item.findtext("title", "")
-                if title:
-                    title = title.split(" - ")[0].strip()
-                    return title[:95] + ("..." if len(title) > 95 else "")
-    except Exception:
-        pass
-    return ""
+    if not found:
+        try:
+            q_name = display_name or ticker.replace(".NS", "").replace("=F", "").replace("=X", "")
+            query = f"{q_name} when:1d"
+            is_indian = ticker.endswith(".NS") or ticker in ("^NSEI", "^NSEBANK", "^BSESN")
+            hl, gl, ceid = ("en-IN", "IN", "IN:en") if is_indian else ("en-US", "US", "US:en")
+            url = f"https://news.google.com/rss/search?q={quote(query, safe='')}&hl={hl}&gl={gl}&ceid={ceid}"
+            r = WEB_HTTP.get(url, timeout=8)
+            if r.status_code == 200:
+                root = ET.fromstring(r.content)
+                item = root.find(".//item")
+                if item is not None:
+                    title = item.findtext("title", "")
+                    if title:
+                        title = title.split(" - ")[0].strip()
+                        found = title[:95] + ("..." if len(title) > 95 else "")
+        except Exception:
+            pass
+
+    NEWS_CACHE[ticker] = found
+    return found
 
 # ==============================================================================
 # 7. TECHNICAL ENGINE (ANTI-STOP-HUNT SL + AUTOMATIC T1–T5 LADDER)
@@ -409,7 +419,7 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0):
         return None
 
 # ==============================================================================
-# 8. BOXED UI CARDS (ALAG-ALAG BOX PER TRADE)
+# 8. BOXED UI CARDS (ALAG-ALAG BOX PER TRADE + NEWS TAG IN HOLD & FRESH)
 # ==============================================================================
 def calc_pnl_pct(side, entry, price):
     if entry <= 0:
@@ -425,6 +435,9 @@ def next_target_info(pos, fmt_fn):
     return "T5 Done"
 
 def format_board_box(sym, r, ffn, pos=None):
+    news_line = get_latest_news_title(r["ticker"], sym)
+    news_txt = f"\n📰 {news_line}" if news_line else ""
+
     if pos and pos.get("side") in ("BUY", "SELL"):
         ps = pos["side"]
         entry = pos["entry"]
@@ -440,7 +453,7 @@ def format_board_box(sym, r, ffn, pos=None):
             f"<blockquote>"
             f"⏳ <b>{sym} — HOLD {ps}</b> ({pnl_icon} {pnl:+.2f}%{lvl_txt})\n"
             f"📍 Entry: {ffn(entry)} → Now: <b>{ffn(r['price'])}</b>\n"
-            f"🛡️ SL: {ffn(pos['sl'])} | 🎯 Next {nxt}"
+            f"🛡️ SL: {ffn(pos['sl'])} | 🎯 Next {nxt}{news_txt}"
             f"</blockquote>"
         )
 
@@ -449,12 +462,12 @@ def format_board_box(sym, r, ffn, pos=None):
         return (
             f"<blockquote>"
             f"<b>{sym}</b> {ffn(r['price'])} → {tag} ({r['score']}/100)\n"
-            f"🛡️ SL: {ffn(r['sl'])} | 🎯 T1: {ffn(r['t1'])} | T5: {ffn(r['t5'])}"
+            f"🛡️ SL: {ffn(r['sl'])} | 🎯 T1: {ffn(r['t1'])} | T5: {ffn(r['t5'])}{news_txt}"
             f"</blockquote>"
         )
     return (
         f"<blockquote>"
-        f"<b>{sym}</b> {ffn(r['price'])} → {tag} ({r['score']}/100)"
+        f"<b>{sym}</b> {ffn(r['price'])} → {tag} ({r['score']}/100){news_txt}"
         f"</blockquote>"
     )
 
@@ -582,6 +595,7 @@ def dispatch_reply_updates(updates, msg_log, permanent=False):
 # 10. MAIN EXECUTION
 # ==============================================================================
 def main():
+    NEWS_CACHE.clear()
     now_ist = get_ist_now()
     open_cats = get_open_categories(now_ist)
     positions = load_json(POSITIONS_FILE, {})
