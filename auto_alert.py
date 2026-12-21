@@ -9,19 +9,19 @@ import yfinance as yf
 import pandas as pd
 import numpy as np
 
-# 1. TELEGRAM & RISK SETTINGS (MASTER_PRO_V20)
+# 1. TELEGRAM & RISK SETTINGS (MASTER_PRO_V21)
 TG_TOKEN = os.environ.get("TG_TOKEN", "").strip()
 TG_CHAT_ID = os.environ.get("TG_CHAT_ID", "").strip()
 
-CAPITAL_INR = 100000.0
-CAPITAL_USD = 1000.0
-RISK_PCT = 1.0
-MAX_EXT_PCT = 10.0
+CAPITAL_INR = 100000.0   # Tamari trading capital (₹)
+CAPITAL_USD = 1000.0     # Reference capital ($) for MCX/Global/Crypto
+RISK_PCT = 1.0           # Van Tharp 1% Risk Rule per trade
+MAX_EXT_PCT = 10.0       # Anti-Chase: Max distance from 50 EMA (%)
 ST_LEN = 25
 ST_MULT = 3.5
 ADX_MIN = 15.0
 TP_STEP_MULT = 1.5
-MAX_PER_CAT = 4
+MAX_PER_CAT = 5          # Dar category mathi TOP 5 signals
 STATE_FILE = "positions.json"
 
 # Fallback NSE dynamic stocks
@@ -33,7 +33,7 @@ FALLBACK_NSE = [
     "BEL.NS", "HAL.NS", "TRENT.NS", "TITAN.NS", "ETERNAL.NS"
 ]
 
-# Fixed Intraday/Swing Markets: FUT Proxy, BSE, MCX (Indian ₹ Approx + Intl $), Global/Crypto
+# Fixed Multi-Market Watchlist: (Ticker, Display Name, Category, Currency, MCX_Conv_Factor)
 FIXED_MARKETS = [
     # --- INDIAN FUTURES PROXY (INDICES) ---
     ("^NSEI", "NIFTY 50", "FUT", "₹", None),
@@ -114,8 +114,8 @@ def get_news_effect(query_name):
         title = (item.findtext("title") or "").strip()
         if " - " in title:
             title = title.rsplit(" - ", 1)[0].strip()
-        if len(title) > 70:
-            title = title[:67] + "..."
+        if len(title) > 65:
+            title = title[:62] + "..."
         tl = title.lower()
         bull_w = ["surge", "jump", "gain", "rally", "profit", "beat", "buy", "high", "boom", "upgrade", "order", "win", "rise"]
         bear_w = ["fall", "drop", "slump", "loss", "crash", "sell", "cut", "downgrade", "low", "decline", "dip", "risk", "miss"]
@@ -143,15 +143,17 @@ def send_tg(msg):
         print("Telegram credentials missing!")
         return
     url = f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage"
-    try:
-        r = requests.post(
-            url,
-            data={"chat_id": TG_CHAT_ID, "text": msg, "parse_mode": "Markdown"},
-            timeout=15
-        )
-        print("TG Status:", r.status_code)
-    except Exception as e:
-        print("TG Error:", e)
+    chunks = [msg[i:i+3900] for i in range(0, len(msg), 3900)]
+    for ch in chunks:
+        try:
+            r = requests.post(
+                url,
+                data={"chat_id": TG_CHAT_ID, "text": ch, "parse_mode": "Markdown"},
+                timeout=15
+            )
+            print("TG Status:", r.status_code)
+        except Exception as e:
+            print("TG Error:", e)
 
 def calc_atr(df, period=14):
     hl = df["High"] - df["Low"]
@@ -226,12 +228,12 @@ def check_open_positions(positions, data_15m):
         stage = int(pos.get("stage", 0))
 
         if side == "BUY" and cur_low <= sl:
-            tag = "🛑 *SL HIT / FULL CLOSE*" if stage == 0 else "💰 *TRAILING SL HIT / FULL PROFIT BOOK*"
+            tag = "🛑 *SL HIT / FULL CLOSE*" if stage == 0 else "💰 *TRAIL SL HIT / FULL PROFIT*"
             exit_alerts.append(f"{tag}: *{name}*\n   Exit: {cur}{sl:.2f} (Entry: {cur}{entry:.2f})")
             del updated[sym]
             continue
         if side == "SELL" and cur_high >= sl:
-            tag = "🛑 *SL HIT / FULL CLOSE*" if stage == 0 else "💰 *TRAILING SL HIT / FULL PROFIT BOOK*"
+            tag = "🛑 *SL HIT / FULL CLOSE*" if stage == 0 else "💰 *TRAIL SL HIT / FULL PROFIT*"
             exit_alerts.append(f"{tag}: *{name}*\n   Exit: {cur}{sl:.2f} (Entry: {cur}{entry:.2f})")
             del updated[sym]
             continue
@@ -240,11 +242,11 @@ def check_open_positions(positions, data_15m):
             if stage < 1 and cur_high >= t1:
                 updated[sym]["stage"] = 1
                 updated[sym]["sl"] = entry
-                exit_alerts.append(f"✅ *T1 HIT (BOOK 50%): {name}*\n   Price: {cur}{cur_close:.2f} | SL → Entry ({cur}{entry:.2f})")
+                exit_alerts.append(f"✅ *T1 HIT (BOOK 50%): {name}*\n   Price: {cur}{cur_close:.2f} | 🛡 SL → Entry ({cur}{entry:.2f})")
             elif stage < 2 and cur_high >= t2:
                 updated[sym]["stage"] = 2
                 updated[sym]["sl"] = t1
-                exit_alerts.append(f"🎯 *T2 HIT: {name}*\n   Price: {cur}{cur_close:.2f} | SL → T1 ({cur}{t1:.2f})")
+                exit_alerts.append(f"🎯 *T2 HIT: {name}*\n   Price: {cur}{cur_close:.2f} | 🛡 SL → T1 ({cur}{t1:.2f})")
             elif stage < 3 and cur_high >= t3:
                 exit_alerts.append(f"🚀 *T3 HIT / FULL CLOSE: {name}*\n   Price: {cur}{cur_close:.2f} (Entry: {cur}{entry:.2f})")
                 del updated[sym]
@@ -252,11 +254,11 @@ def check_open_positions(positions, data_15m):
             if stage < 1 and cur_low <= t1:
                 updated[sym]["stage"] = 1
                 updated[sym]["sl"] = entry
-                exit_alerts.append(f"✅ *T1 HIT (BOOK 50%): {name}*\n   Price: {cur}{cur_close:.2f} | SL → Entry ({cur}{entry:.2f})")
+                exit_alerts.append(f"✅ *T1 HIT (BOOK 50%): {name}*\n   Price: {cur}{cur_close:.2f} | 🛡 SL → Entry ({cur}{entry:.2f})")
             elif stage < 2 and cur_low <= t2:
                 updated[sym]["stage"] = 2
                 updated[sym]["sl"] = t1
-                exit_alerts.append(f"🎯 *T2 HIT: {name}*\n   Price: {cur}{cur_close:.2f} | SL → T1 ({cur}{t1:.2f})")
+                exit_alerts.append(f"🎯 *T2 HIT: {name}*\n   Price: {cur}{cur_close:.2f} | 🛡 SL → T1 ({cur}{t1:.2f})")
             elif stage < 3 and cur_low <= t3:
                 exit_alerts.append(f"🚀 *T3 HIT / FULL CLOSE: {name}*\n   Price: {cur}{cur_close:.2f} (Entry: {cur}{entry:.2f})")
                 del updated[sym]
@@ -281,7 +283,7 @@ def scan_gold_list():
             name = sym.replace(".NS", "").replace(".BO", "")
             if ltp > ema200 and ema50 > ema200:
                 dist_50 = ((ltp - ema50) / ema50) * 100
-                status = "💎 *STRONG HOLD*" if dist_50 <= 12 else "⚠️ *HOLD (EXTENDED)*"
+                status = "💎 *STRONG HOLD*" if dist_50 <= 12 else "⚠️ *HOLD (EXT)*"
                 picks.append((dist_50, f"🏆 *{name}* | ₹{ltp:.2f} | {status}"))
         except Exception:
             continue
@@ -339,40 +341,48 @@ def analyze_symbol(sym, meta, df_15m, df_60m, usdinr, positions):
     lt_bull = sig_c > c_e200 and c_e50 > c_e200
     lt_bear = sig_c < c_e200 and c_e50 < c_e200
 
+    prev_side = positions.get(sym, {}).get("side")
+
+    cont_buy = (not flip_up) and c_trend == 1 and lt_bull and htf_bull and c_adx >= 22.0 and prev_side != "BUY"
+    cont_sell = (not flip_dn) and c_trend == -1 and lt_bear and htf_bear and c_adx >= 22.0 and prev_side != "SELL"
+
     step_risk = c_atr * TP_STEP_MULT
     cap = CAPITAL_INR if cur == "₹" else CAPITAL_USD
     risk_per_share = max(abs(ltp - c_st), 0.0001)
     safe_qty = max(1, math.floor((cap * (RISK_PCT / 100.0)) / risk_per_share))
     mcx_line = f" (₹{ltp * usdinr * mcx_factor:,.0f})" if mcx_factor is not None else ""
-    prev_side = positions.get(sym, {}).get("side")
 
-    if flip_up:
+    if (flip_up or cont_buy) and prev_side != "BUY":
         is_super = lt_bull and htf_bull and vol_strong
         rev_tag = "FULL SELL → " if prev_side == "SELL" else ""
+        mode_tag = "" if flip_up else " (TREND)"
         icon = "🔥★" if is_super else "🟢"
-        label = rev_tag + ("SUPER BUY" if is_super else "BUY")
+        label = rev_tag + ("SUPER BUY" if is_super else "BUY") + mode_tag
         t1, t2, t3 = ltp + step_risk, ltp + step_risk * 2, ltp + step_risk * 3
         msg_core = (
             f"{icon} *{label}: {name}{vcp_tag}*\n"
-            f"   Entry: {cur}{ltp:.2f}{mcx_line} | Qty: *{safe_qty}* | SL: {cur}{c_st:.2f}\n"
-            f"   T1: {cur}{t1:.2f} | T2: {cur}{t2:.2f} | T3: {cur}{t3:.2f}"
+            f"   💰 Entry: {cur}{ltp:.2f}{mcx_line} | 📦 Qty: *{safe_qty}* | 🛡 SL: {cur}{c_st:.2f}\n"
+            f"   🎯 T1: {cur}{t1:.2f} | T2: {cur}{t2:.2f} | T3: {cur}{t3:.2f}"
         )
         new_pos = {"name": name, "cur": cur, "side": "BUY", "entry": ltp, "sl": c_st, "t1": t1, "t2": t2, "t3": t3, "stage": 0}
-        return (cat, c_adx + (30 if is_super else 0), name, msg_core), new_pos
+        score = c_adx + (30 if flip_up else 0) + (20 if is_super else 0)
+        return (cat, score, name, msg_core), new_pos
 
-    if flip_dn:
+    if (flip_dn or cont_sell) and prev_side != "SELL":
         is_super = lt_bear and htf_bear and vol_strong
         rev_tag = "FULL BUY → " if prev_side == "BUY" else ""
+        mode_tag = "" if flip_dn else " (TREND)"
         icon = "🔻★" if is_super else "🔴"
-        label = rev_tag + ("SUPER SELL" if is_super else "SELL")
+        label = rev_tag + ("SUPER SELL" if is_super else "SELL") + mode_tag
         t1, t2, t3 = ltp - step_risk, ltp - step_risk * 2, ltp - step_risk * 3
         msg_core = (
             f"{icon} *{label}: {name}{vcp_tag}*\n"
-            f"   Entry: {cur}{ltp:.2f}{mcx_line} | Qty: *{safe_qty}* | SL: {cur}{c_st:.2f}\n"
-            f"   T1: {cur}{t1:.2f} | T2: {cur}{t2:.2f} | T3: {cur}{t3:.2f}"
+            f"   💰 Entry: {cur}{ltp:.2f}{mcx_line} | 📦 Qty: *{safe_qty}* | 🛡 SL: {cur}{c_st:.2f}\n"
+            f"   🎯 T1: {cur}{t1:.2f} | T2: {cur}{t2:.2f} | T3: {cur}{t3:.2f}"
         )
         new_pos = {"name": name, "cur": cur, "side": "SELL", "entry": ltp, "sl": c_st, "t1": t1, "t2": t2, "t3": t3, "stage": 0}
-        return (cat, c_adx + (30 if is_super else 0), name, msg_core), new_pos
+        score = c_adx + (30 if flip_dn else 0) + (20 if is_super else 0)
+        return (cat, score, name, msg_core), new_pos
 
     return None, None
 
@@ -437,10 +447,10 @@ def run_scan():
         sections.append("🏆 *LONG-TERM GOLD LIST (SAFE 1D)*\n" + "\n".join(gold_picks))
 
     if sections:
-        final_msg = "🌐 *MASTER PRO V20 • ULTIMATE ALERT*\n\n" + "\n\n━━━━━━━━━━━━━━\n".join(sections)
+        final_msg = "🌐 *MASTER PRO V21 • ALL-MARKET TOP PACK*\n\n" + "\n\n━━━━━━━━━━━━━━\n".join(sections)
         send_tg(final_msg)
     else:
-        print("No new signals or SL/TP events right now.")
+        print("No new V21 signals or SL/TP events right now.")
 
 if __name__ == "__main__":
     run_scan()
