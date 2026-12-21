@@ -5,6 +5,7 @@ from datetime import datetime, timezone, timedelta
 from flask import Flask, jsonify, request
 import yfinance as yf
 import auto_alert
+import angel_data
 
 app = Flask(__name__)
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -66,15 +67,6 @@ def _run_scan_worker():
         scan_lock.release()
 
 
-def _parse_option_query(text):
-    """Detects queries like 'bank nifty 54000 pe' or 'nifty 25500 ce'."""
-    m = re.search(r"(.+?)\s+(\d{3,6})\s+(ce|pe)\b", text.lower().strip())
-    if not m:
-        return None
-    base_raw, strike, opt_type = m.group(1).strip(), m.group(2), m.group(3).upper()
-    return base_raw, strike, opt_type
-
-
 def _resolve_symbol(text):
     q = text.lower().strip()
     if q in ALIASES:
@@ -82,12 +74,17 @@ def _resolve_symbol(text):
     for k, v in ALIASES.items():
         if k in q:
             return v
-    sym = q.replace(" ", "").upper()
+    noise = {
+        "fut", "future", "futures", "eq", "nse", "bse", "indian", "mcx",
+        "jan", "feb", "mar", "apr", "may", "jun",
+        "jul", "aug", "sep", "sept", "oct", "nov", "dec"
+    }
+    words = [w for w in re.split(r"[\s\-_]+", q) if w and w not in noise]
+    sym = (words[0] if words else q.replace(" ", "")).upper()
     return (sym, f"{sym}.NS", False)
 
 
 def _fetch_single_df(ticker, period="10d", interval="15m"):
-    """Always returns flat single-level OHLCV DataFrame for a single ticker."""
     try:
         df = yf.Ticker(ticker).history(period=period, interval=interval, auto_adjust=True)
         if df is not None and not df.empty:
@@ -110,50 +107,50 @@ def _send_reply(chat_id, text):
 
 def _handle_deep_query(chat_id, text):
     try:
-        opt_info = _parse_option_query(text)
-        base_query = opt_info[0] if opt_info else text
+        df_15m = df_1d = None
+        source = "yfinance"
+        display_name = text.upper().strip()
+        ticker = ""
+        ffn = lambda v: f"₹{v:,.2f}"
 
-        display_name, ticker, is_mcx = _resolve_symbol(base_query)
-        _, _, usdinr_rate, _ = auto_alert.get_macro_data()
+        # 1) Try Angel One SmartAPI first (Live NSE / NFO Options / MCX Futures & Options)
+        if angel_data.has_angel_creds():
+            contract = angel_data.find_contract(text)
+            if contract:
+                df_15m = angel_data.get_candles(contract["exch_seg"], contract["token"], "FIFTEEN_MINUTE", days=15)
+                df_1d = angel_data.get_candles(contract["exch_seg"], contract["token"], "ONE_DAY", days=180)
+                if df_15m is not None or df_1d is not None:
+                    display_name = contract["name"]
+                    ticker = contract["symbol"]
+                    source = f"Angel One ({contract['exch_seg']})"
+                    ffn = lambda v: f"₹{v:,.2f}"
 
-        df_15m = _fetch_single_df(ticker, period="10d", interval="15m")
-        df_1d = _fetch_single_df(ticker, period="6mo", interval="1d")
+        # 2) Fallback to yfinance (International, Crypto, or if Angel contract not found)
+        if df_15m is None and df_1d is None:
+            display_name, ticker, is_mcx = _resolve_symbol(text)
+            _, _, usdinr_rate, _ = auto_alert.get_macro_data()
+            df_15m = _fetch_single_df(ticker, period="10d", interval="15m")
+            df_1d = _fetch_single_df(ticker, period="6mo", interval="1d")
+            if is_mcx:
+                base = display_name.replace("MCX ", "")
+                ffn = lambda v: auto_alert.fmt_inr_only(base, v, usdinr_rate)
+            elif ticker.endswith(".NS") or ticker in ("^NSEI", "^NSEBANK", "^BSESN"):
+                ffn = lambda v: f"₹{v:,.2f}"
+            else:
+                ffn = lambda v: auto_alert.fmt_global(display_name.split("-")[0], v)
 
-        r_15m = auto_alert.analyze_df(display_name, ticker, df_15m, min_score=65, atr_mult=2.2 if is_mcx else 2.0)
+        r_15m = auto_alert.analyze_df(display_name, ticker, df_15m, min_score=65, atr_mult=2.0)
         r_1d = auto_alert.analyze_df(display_name, ticker, df_1d, min_score=60, atr_mult=2.5)
 
         if not r_15m and not r_1d:
-            _send_reply(chat_id, f"❌ <b>{display_name}</b> ({ticker}) no live data na malyo. Naam check kari fari moklo.")
+            _send_reply(chat_id, f"❌ <b>{display_name}</b> no live data na malyo. Naam check kari fari moklo.")
             return
 
-        if is_mcx:
-            base = display_name.replace("MCX ", "")
-            ffn = lambda v: auto_alert.fmt_inr_only(base, v, usdinr_rate)
-        elif ticker.endswith(".NS") or ticker in ("^NSEI", "^NSEBANK", "^BSESN"):
-            ffn = lambda v: f"₹{v:,.2f}"
-        else:
-            ffn = lambda v: auto_alert.fmt_global(display_name.split("-")[0], v)
+        lines = [
+            f"🔍 <b>DEEP ANALYSIS: {display_name}</b>",
+            f"📡 Source: <b>{source}</b> | 🕒 {now_ist_str()}"
+        ]
 
-        title = f"{display_name} {opt_info[1]} {opt_info[2]}" if opt_info else display_name
-        lines = [f"🔍 <b>DEEP ANALYSIS: {title}</b>", f"🕒 {now_ist_str()}"]
-
-        # Smart CE / PE Option Verdict (Spot-based)
-        if opt_info and r_15m:
-            _, strike, opt_type = opt_info
-            side = r_15m["side"]
-            if (opt_type == "CE" and side == "BUY") or (opt_type == "PE" and side == "SELL"):
-                verdict = f"🟩✅ <b>{opt_type} FAVORABLE</b> ({display_name} spot {side} trend ma che)"
-            elif (opt_type == "CE" and side == "SELL") or (opt_type == "PE" and side == "BUY"):
-                verdict = f"⛔❌ <b>{opt_type} AVOID</b> ({display_name} spot opposite {side} trend ma che)"
-            else:
-                verdict = f"⬜⏸️ <b>{opt_type} WAIT</b> ({display_name} spot sideways / no clear trend)"
-            lines.append(
-                f"<blockquote>🎯 <b>OPTION VERDICT ({strike} {opt_type})</b>\n"
-                f"{verdict}\n"
-                f"<i>Note: Aa spot-based signal che (exact option premium nahi).</i></blockquote>"
-            )
-
-        # Intraday 15m Block
         if r_15m:
             tag = auto_alert.get_pro_tag(r_15m["side"], r_15m["score"])
             setup = " • ".join(r_15m["tags"]) if r_15m["tags"] else "TREND"
@@ -170,7 +167,6 @@ def _handle_deep_query(chat_id, text):
             block.append("</blockquote>")
             lines.append("\n".join(block))
 
-        # Long-Term 1D Block
         if r_1d:
             tag = auto_alert.get_pro_tag(r_1d["side"], r_1d["score"])
             setup = " • ".join(r_1d["tags"]) if r_1d["tags"] else "TREND"
@@ -198,7 +194,8 @@ def _handle_deep_query(chat_id, text):
 @app.route("/")
 def home():
     return jsonify({
-        "service": "Nse-scanner-2 (V40 + Deep Query + Smart CE/PE)",
+        "service": "Nse-scanner-2 (V40 Hybrid: Angel One + yfinance)",
+        "angel_ready": angel_data.has_angel_creds(),
         "status": "live",
         "endpoints": ["/scan", "/status", "/webhook"],
         "time": now_ist_str()
