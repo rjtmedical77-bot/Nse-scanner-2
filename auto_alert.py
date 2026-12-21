@@ -33,19 +33,22 @@ FALLBACK_NSE = [
     "BEL.NS", "HAL.NS", "TRENT.NS", "TITAN.NS", "ETERNAL.NS"
 ]
 
-# Fixed Intraday/Swing Markets: FUT Proxy, MCX (Indian ₹ Approx + Intl $), Global/Crypto
+# Fixed Intraday/Swing Markets: FUT Proxy, BSE, MCX (Indian ₹ Approx + Intl $), Global/Crypto
 FIXED_MARKETS = [
+    # --- INDIAN FUTURES PROXY (INDICES) ---
     ("^NSEI", "NIFTY 50", "FUT", "₹", None),
     ("^NSEBANK", "BANKNIFTY", "FUT", "₹", None),
     ("^BSESN", "SENSEX", "FUT", "₹", None),
     ("^CNXFIN", "FINNIFTY", "FUT", "₹", None),
 
+    # --- MCX (INDIAN ₹ APPROX + INTERNATIONAL $) ---
     ("CL=F", "CRUDE OIL", "MCX", "$", 1.0),
     ("NG=F", "NATURAL GAS", "MCX", "$", 1.0),
     ("GC=F", "GOLD (10g)", "MCX", "$", 10.0 / 31.1035),
     ("SI=F", "SILVER (1kg)", "MCX", "$", 1000.0 / 31.1035),
     ("HG=F", "COPPER (1kg)", "MCX", "$", 2.20462),
 
+    # --- INTERNATIONAL INDICES & CRYPTO ---
     ("^GSPC", "S&P 500", "INTL", "$", None),
     ("^IXIC", "NASDAQ", "INTL", "$", None),
     ("BTC-USD", "BITCOIN", "INTL", "$", None),
@@ -53,10 +56,10 @@ FIXED_MARKETS = [
     ("BNB-USD", "BNB", "INTL", "$", None),
 ]
 
-# Long-Term Gold List (Quality, Growth & Bluechip Safe Universe - Daily 1D Check)
+# Long-Term Gold List (Verified NSE/BSE Tickers - Daily 1D Check)
 GOLD_LIST_STOCKS = [
-    "WAAREEENER.NS", "ACE.NS", "SHILCHAR.BO", "INOXINDIA.NS",
-    "SHARDAMOTR.NS", "FRONTIERSP.BO", "RELIANCE.NS", "TCS.NS",
+    "WAAREEENER.NS", "ACE.NS", "SHILCTECH.NS", "INOXINDIA.NS",
+    "SHARDAMOTR.NS", "FRONTSP.NS", "RELIANCE.NS", "TCS.NS",
     "HDFCBANK.NS", "ICICIBANK.NS", "INFY.NS", "SBIN.NS",
     "BHARTIARTL.NS", "LT.NS", "SUNPHARMA.NS", "BEL.NS",
     "HAL.NS", "TITAN.NS", "TRENT.NS", "ITC.NS"
@@ -200,11 +203,9 @@ def calc_supertrend(df, period=25, mult=3.5):
     st_line = np.where(trend == 1, final_up, final_dn)
     return pd.Series(trend, index=df.index), pd.Series(st_line, index=df.index)
 
-def check_open_positions(positions, data_15m, meta_map):
-    """Check SL HIT, Target HIT, and FULL CLOSE using live candle High/Low/Close."""
+def check_open_positions(positions, data_15m):
     exit_alerts = []
     updated = dict(positions)
-
     for sym, pos in list(positions.items()):
         if sym not in data_15m:
             continue
@@ -213,7 +214,6 @@ def check_open_positions(positions, data_15m, meta_map):
             df.columns = df.columns.get_level_values(0)
         if len(df) < 2:
             continue
-
         cur_high = float(df["High"].iloc[-1])
         cur_low = float(df["Low"].iloc[-1])
         cur_close = float(df["Close"].iloc[-1])
@@ -225,7 +225,6 @@ def check_open_positions(positions, data_15m, meta_map):
         t1, t2, t3 = float(pos["t1"]), float(pos["t2"]), float(pos["t3"])
         stage = int(pos.get("stage", 0))
 
-        # Check SL HIT first
         if side == "BUY" and cur_low <= sl:
             tag = "🛑 *SL HIT / FULL CLOSE*" if stage == 0 else "💰 *TRAILING SL HIT / FULL PROFIT BOOK*"
             exit_alerts.append(f"{tag}: *{name}*\n   Exit: {cur}{sl:.2f} (Entry: {cur}{entry:.2f})")
@@ -237,7 +236,6 @@ def check_open_positions(positions, data_15m, meta_map):
             del updated[sym]
             continue
 
-        # Check Target Hits & Auto Trail SL
         if side == "BUY":
             if stage < 1 and cur_high >= t1:
                 updated[sym]["stage"] = 1
@@ -262,11 +260,9 @@ def check_open_positions(positions, data_15m, meta_map):
             elif stage < 3 and cur_low <= t3:
                 exit_alerts.append(f"🚀 *T3 HIT / FULL CLOSE: {name}*\n   Price: {cur}{cur_close:.2f} (Entry: {cur}{entry:.2f})")
                 del updated[sym]
-
     return updated, exit_alerts
 
 def scan_gold_list():
-    """Daily timeframe Long-Term Gold List scanner (Safe Stage-2 Uptrend)."""
     data_1d = yf.download(GOLD_LIST_STOCKS, period="1y", interval="1d", group_by="ticker", progress=False, threads=False)
     picks = []
     for sym in GOLD_LIST_STOCKS:
@@ -278,20 +274,17 @@ def scan_gold_list():
                 df.columns = df.columns.get_level_values(0)
             if len(df) < 200:
                 continue
-
             close = df["Close"]
             ltp = float(close.iloc[-1])
             ema50 = float(close.ewm(span=50, adjust=False).mean().iloc[-1])
             ema200 = float(close.ewm(span=200, adjust=False).mean().iloc[-1])
             name = sym.replace(".NS", "").replace(".BO", "")
-
             if ltp > ema200 and ema50 > ema200:
                 dist_50 = ((ltp - ema50) / ema50) * 100
                 status = "💎 *STRONG HOLD*" if dist_50 <= 12 else "⚠️ *HOLD (EXTENDED)*"
                 picks.append((dist_50, f"🏆 *{name}* | ₹{ltp:.2f} | {status}"))
         except Exception:
             continue
-
     picks.sort(key=lambda x: x[0])
     return [p[1] for p in picks[:5]]
 
@@ -351,7 +344,6 @@ def analyze_symbol(sym, meta, df_15m, df_60m, usdinr, positions):
     risk_per_share = max(abs(ltp - c_st), 0.0001)
     safe_qty = max(1, math.floor((cap * (RISK_PCT / 100.0)) / risk_per_share))
     mcx_line = f" (₹{ltp * usdinr * mcx_factor:,.0f})" if mcx_factor is not None else ""
-
     prev_side = positions.get(sym, {}).get("side")
 
     if flip_up:
@@ -397,10 +389,8 @@ def run_scan():
     time.sleep(1)
     data_60m = yf.download(tickers, period="30d", interval="60m", group_by="ticker", progress=False, threads=False)
 
-    # 1. Check Open Positions (SL HIT, T1/T2/T3 HIT, FULL CLOSE)
-    positions, exit_alerts = check_open_positions(positions, data_15m, meta_map)
+    positions, exit_alerts = check_open_positions(positions, data_15m)
 
-    # 2. Scan New Signals
     buckets = {"NSE": [], "FUT": [], "MCX": [], "INTL": []}
     for sym in tickers:
         try:
@@ -442,7 +432,6 @@ def run_scan():
                 top_blocks.append(core_text + get_news_effect(name))
             sections.append(f"{title}\n" + "\n\n".join(top_blocks))
 
-    # 3. Long-Term Gold List (Daily 1D Check)
     gold_picks = scan_gold_list()
     if gold_picks and (exit_alerts or len(sections) > 0):
         sections.append("🏆 *LONG-TERM GOLD LIST (SAFE 1D)*\n" + "\n".join(gold_picks))
