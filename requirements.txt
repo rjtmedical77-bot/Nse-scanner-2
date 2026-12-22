@@ -3,7 +3,7 @@ gunicorn
 requests
 numpy
 pandas
-pandas_ta
+ta
 yfinance>=1.9.0
 smartapi-python
 pyotp
