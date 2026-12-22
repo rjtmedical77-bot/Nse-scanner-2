@@ -111,7 +111,6 @@ def get_open_categories(now_ist=None):
     open_cats = []
     if weekday < 5 and 900 <= hhmm <= 1545:
         open_cats.extend(["NSE", "INDIAN_INDICES"])
-    # Winter (DST OFF): MCX non-agri runs till 11:55 PM IST
     if weekday < 5 and 900 <= hhmm <= 2355:
         open_cats.append("MCX")
     if weekday < 5:
@@ -157,11 +156,12 @@ def batch_download(tickers, period="10d", interval="15m", retries=2):
     return result
 
 def mcx_inr_factor(name, usdinr_rate):
-    if name == "GOLD": return (usdinr_rate / 31.1035) * 10.0, 0
-    if name == "SILVER": return 32.1507 * usdinr_rate, 0
-    if name == "CRUDEOIL": return usdinr_rate, 0
-    if name == "NATGAS": return usdinr_rate, 2
-    if name == "COPPER": return (usdinr_rate / 0.4535), 2
+    nm = (name or "").upper().strip()
+    if nm == "GOLD": return (usdinr_rate / 31.1035) * 10.0, 0
+    if nm == "SILVER": return 32.1507 * usdinr_rate, 0
+    if nm == "CRUDEOIL": return usdinr_rate, 0
+    if nm == "NATGAS": return usdinr_rate, 2
+    if nm == "COPPER": return (usdinr_rate / 0.4535), 2
     return 0.0, 2
 
 def fmt_inr_only(name, usd_val, usdinr_rate):
@@ -567,7 +567,7 @@ def check_pos_updates(key, sym, price, fmt_fn, positions, new_side, r):
     return updates, is_fresh
 
 # ==============================================================================
-# 10. MAIN RUNNER
+# 10. MAIN RUNNER (FIXED MCX INR FORMATTER PASS-THROUGH)
 # ==============================================================================
 def main():
     now_ist = get_ist_now()
@@ -605,16 +605,18 @@ def main():
             if not r:
                 continue
             is_banned = (cat_key == "NSE") and (sym.upper() in ban_set)
+            # FIX: Pass commodity symbol (sym) so GOLD/SILVER/CRUDEOIL/NATGAS/COPPER convert to INR
+            fn = (lambda v, s=sym: fmt_fn(s, v)) if cat_key == "MCX" else fmt_fn
             key = f"{cat_key}:{sym}"
-            ups, is_fresh = check_pos_updates(key, sym, r["price"], fmt_fn, positions, r["side"], r)
+            ups, is_fresh = check_pos_updates(key, sym, r["price"], fn, positions, r["side"], r)
             alert_cards.extend(ups)
             if is_fresh and (not is_global or r["score"] >= 85):
                 if r["score"] >= 85:
                     super_hit = True
-                alert_cards.append(build_signal_card(r, label, fmt_fn, is_banned=is_banned))
+                alert_cards.append(build_signal_card(r, label, fn, is_banned=is_banned))
             if not is_global or allow_intl_board or super_hit:
                 pos = positions.get(key) if positions.get(key, {}).get("side") in ("BUY", "SELL") else None
-                boxes.append(format_board_box(sym, r, fmt_fn, pos, is_banned=is_banned))
+                boxes.append(format_board_box(sym, r, fn, pos, is_banned=is_banned))
         if boxes:
             sections.append(f"\n<b>{label}</b>\n" + "\n".join(boxes))
 
@@ -626,7 +628,7 @@ def main():
         process_group("NSE", "NSE STOCKS", nse_map, lambda v: f"₹{v:,.2f}", is_global=False)
 
     if "MCX" in open_cats:
-        process_group("MCX", "MCX COMMODITIES (₹)", MCX_COMMODITIES, lambda v: fmt_inr_only("", v, usdinr_rate), is_global=False)
+        process_group("MCX", "MCX COMMODITIES (₹)", MCX_COMMODITIES, lambda s, v: fmt_inr_only(s, v, usdinr_rate), is_global=False)
 
     global_sent = False
     if "INTL" in open_cats:
