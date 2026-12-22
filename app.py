@@ -1,4 +1,5 @@
 import os
+import re
 import threading
 import requests
 import yfinance as yf
@@ -25,26 +26,28 @@ SHORT_MAP = {
 
 def send_telegram_reply(chat_id: str, text: str, reply_to_msg_id=None):
     if not TELEGRAM_TOKEN or not chat_id:
+        print(f"[TG SKIP] Missing token or chat_id={chat_id}", flush=True)
         return
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
     payload = {"chat_id": chat_id, "text": text[:3900], "disable_web_page_preview": True}
     if reply_to_msg_id:
         payload["reply_to_message_id"] = reply_to_msg_id
     try:
-        requests.post(url, json=payload, timeout=15)
+        r = requests.post(url, json=payload, timeout=15)
+        print(f"[TG SEND] status={r.status_code} resp={r.text[:200]}", flush=True)
     except Exception as e:
-        print(f"Telegram reply error: {e}")
+        print(f"[TG ERROR] Telegram reply error: {e}", flush=True)
 
 
 def get_quick_tech_summary(query: str) -> str:
-    q = query.lower()
+    clean_words = re.findall(r"[a-zA-Z]+", query.lower())
     ticker = None
-    for k, v in SHORT_MAP.items():
-        if k in q.split() or k == q.strip():
-            ticker = v
+    for w in clean_words:
+        if w in SHORT_MAP:
+            ticker = SHORT_MAP[w]
             break
     if not ticker:
-        words = [w.upper() for w in query.split() if w.isalpha() and len(w) >= 2]
+        words = [w.upper() for w in clean_words if len(w) >= 2]
         if words:
             ticker = f"{words[0]}.NS"
 
@@ -69,9 +72,16 @@ def get_quick_tech_summary(query: str) -> str:
 
 
 def process_message(chat_id: str, text: str, msg_id=None):
-    tech_data = get_quick_tech_summary(text)
-    reply = ask_ai_research(text, tech_data, chat_id=chat_id)
-    send_telegram_reply(chat_id, reply, reply_to_msg_id=msg_id)
+    try:
+        print(f"[AI START] chat_id={chat_id} text={text!r}", flush=True)
+        tech_data = get_quick_tech_summary(text)
+        print(f"[TECH DONE] {tech_data[:120]}", flush=True)
+        reply = ask_ai_research(text, tech_data, chat_id=chat_id)
+        print(f"[AI DONE] len={len(str(reply))}", flush=True)
+        send_telegram_reply(chat_id, str(reply), reply_to_msg_id=msg_id)
+    except Exception as e:
+        print(f"[PROCESS ERROR] {e}", flush=True)
+        send_telegram_reply(chat_id, f"Bot error: {e}", reply_to_msg_id=msg_id)
 
 
 @app.route("/", methods=["GET"])
@@ -87,13 +97,18 @@ def home():
 @app.route("/webhook", methods=["POST"])
 def webhook():
     update = request.get_json(silent=True) or {}
-    msg = update.get("message") or {}
+    msg = update.get("message") or update.get("edited_message") or {}
     chat_id = str(msg.get("chat", {}).get("id", ""))
     text = (msg.get("text") or "").strip()
     msg_id = msg.get("message_id")
 
-    if text and chat_id and (not TELEGRAM_CHAT_ID or chat_id == TELEGRAM_CHAT_ID):
-        threading.Thread(target=process_message, args=(chat_id, text, msg_id), daemon=True).start()
+    print(f"[WEBHOOK] chat_id={chat_id} expected={TELEGRAM_CHAT_ID} text={text!r}", flush=True)
+
+    if text and chat_id:
+        if not TELEGRAM_CHAT_ID or chat_id == TELEGRAM_CHAT_ID:
+            threading.Thread(target=process_message, args=(chat_id, text, msg_id), daemon=True).start()
+        else:
+            print(f"[WEBHOOK IGNORED] chat_id mismatch: got {chat_id}, expected {TELEGRAM_CHAT_ID}", flush=True)
 
     return jsonify({"ok": True}), 200
 
