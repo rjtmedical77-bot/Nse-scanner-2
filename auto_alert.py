@@ -14,7 +14,7 @@ import yfinance as yf
 warnings.filterwarnings("ignore")
 
 # ==============================================================================
-# 1. CONFIGURATION & TELEGRAM
+# 1. CONFIGURATION & TIMING
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 TG_CHAT_ID = (os.getenv("TG_CHAT_ID") or os.getenv("TELEGRAM_CHAT_ID") or "").strip()
@@ -23,8 +23,10 @@ MSG_LOG_FILE = "message_log.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 
 AUTO_DELETE_HOURS = 46
-SL_COOLDOWN_SEC = 1800          # 30 min cooldown after SL/T5 hit
-GLOBAL_INTERVAL_SEC = 180       # 3 min gap for grouped GLOBAL & CRYPTO board
+SL_COOLDOWN_SEC = 1800          # 30 min cooldown after SL / T5 hit
+GLOBAL_INTERVAL_SEC = 600       # 10 min normal board gap for GLOBAL & CRYPTO ($)
+LOOP_CYCLES = 2                 # Run 2 fast cycles per 5-min GitHub workflow (~2.5 min each)
+LOOP_SLEEP_SEC = 150            # 2.5 min gap between Indian/MCX cycles
 NSE_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 
 WEB_HTTP = requests.Session()
@@ -55,13 +57,6 @@ COMMODITIES = {
     "CRUDEOIL": "CL=F",
     "NATGAS": "NG=F",
     "COPPER": "HG=F",
-}
-
-INTL_MARKETS = {
-    "DXY": "DX-Y.NYB",
-    "EURUSD": "EURUSD=X",
-    "GBPUSD": "GBPUSD=X",
-    "USDJPY": "USDJPY=X",
 }
 
 CRYPTO_MARKETS = {
@@ -185,6 +180,21 @@ def batch_download(tickers, period="10d", interval="15m", retries=2, chunk_size=
 
 def fmt_inr(val):
     return f"₹{val:,.2f}"
+
+
+def fmt_mcx_inr(name, usd_val, usdinr_rate):
+    nm = (name or "").upper().strip()
+    if nm == "GOLD":
+        return f"₹{(usd_val * (usdinr_rate / 31.1035) * 10.0):,.0f}"
+    if nm == "SILVER":
+        return f"₹{(usd_val * 32.1507 * usdinr_rate):,.0f}"
+    if nm == "CRUDEOIL":
+        return f"₹{(usd_val * usdinr_rate):,.0f}"
+    if nm == "NATGAS":
+        return f"₹{(usd_val * usdinr_rate):,.2f}"
+    if nm == "COPPER":
+        return f"₹{(usd_val * (usdinr_rate / 0.4535)):,.2f}"
+    return f"₹{usd_val:,.2f}"
 
 
 def fmt_global(sym, val):
@@ -472,7 +482,7 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0):
 
 
 # ==============================================================================
-# 9. CARDS & GROUPED POSITION TRACKER
+# 9. CARDS & GROUPED POSITION TRACKER (BOOK 25% -> HALF -> TRAIL -> FULL)
 # ==============================================================================
 def get_pro_tag(side, score):
     if side == "BUY":
@@ -577,11 +587,20 @@ def process_symbol_grouped(key, res, cat_label, fmt_fn, positions, ban_set, time
                     prev[f"t{idx}_hit"] = True
                     new_sl = entry if idx == 1 else prev.get(f"t{idx - 1}", entry)
                     prev["sl"] = new_sl
-                    book_pct = 25 if idx < 5 else 100
+
+                    if idx == 1:
+                        book_label = "BOOK 25%"
+                    elif idx == 2:
+                        book_label = "BOOK HALF (50%)"
+                    elif idx < 5:
+                        book_label = "TRAIL SL"
+                    else:
+                        book_label = "BOOK FULL (100%)"
+
                     updates_list.append(
                         f"<blockquote>"
-                        f"🟨✅ <b>T{idx} HIT (BOOK {book_pct}%): {res['name']} ({pnl:+.2f}%)</b>\n"
-                        f'"{time_str} no {side} (Entry: {fmt_fn(entry)}) → Have {fmt_fn(price)} | {book_pct}% Book karo | SL → {fmt_fn(new_sl)}"'
+                        f"🟨✅ <b>T{idx} HIT ({book_label}): {res['name']} ({pnl:+.2f}%)</b>\n"
+                        f'"{time_str} no {side} (Entry: {fmt_fn(entry)}) → Have {fmt_fn(price)} | {book_label} | SL → {fmt_fn(new_sl)}"'
                         f"</blockquote>"
                     )
                     if idx == 5:
@@ -607,20 +626,17 @@ def process_symbol_grouped(key, res, cat_label, fmt_fn, positions, ban_set, time
 
 
 # ==============================================================================
-# 10. MAIN RUNNER
+# 10. SINGLE SCAN CYCLE
 # ==============================================================================
-def main():
+def run_one_cycle(positions, msg_log, ban_set, cycle_num):
     now_ist = get_ist_now()
     time_str = now_ist.strftime("%I:%M %p IST")
     open_cats = get_open_categories(now_ist)
-    positions = load_json(POSITIONS_FILE, {})
-    msg_log = cleanup_old_messages(load_json(MSG_LOG_FILE, []))
-    ban_set = get_nse_fo_ban_set()
-
     vix_val, dxy_val, usdinr_rate, fg_txt = get_macro_data()
-    print(f"[SCAN START] {time_str} | Open={open_cats} | Ban={len(ban_set)}", flush=True)
 
-    # 1. INDIAN MARKET (₹)
+    print(f"[CYCLE {cycle_num}] {time_str} | Open={open_cats} | Ban={len(ban_set)}", flush=True)
+
+    # 1. INDIAN MARKET (₹) — 09:00 AM to 03:45 PM IST (~2.5 min cadence)
     if "INDIAN_INDICES" in open_cats or "NSE" in open_cats:
         ind_updates, ind_fresh = [], []
         if "INDIAN_INDICES" in open_cats:
@@ -645,42 +661,80 @@ def main():
         if ind_fresh:
             send_telegram("✨ <b>FRESH SIGNALS</b>\n" + "\n".join(ind_fresh), msg_log=msg_log)
 
-    # 2. GLOBAL & CRYPTO ($) — SINGLE GROUPED BOARD + FRESH SIGNALS
-    now_ts = time.time()
-    last_global = positions.get("_meta_last_global", 0)
-    if (now_ts - last_global) >= GLOBAL_INTERVAL_SEC:
-        all_global = {**COMMODITIES, **CRYPTO_MARKETS}
-        g_data = batch_download(list(all_global.values()), period="10d", interval="15m", chunk_size=10)
-
-        g_lines = [
-            f"🌐 <b>GLOBAL & CRYPTO ($) • {time_str}</b>",
-            f"💲 DXY: <b>{dxy_val}</b> | 🧭 Crypto F&G: <b>{fg_txt}</b>",
-            "",
-            "<b>COMMODITIES & CRYPTO</b>",
-        ]
-        g_updates, g_fresh = [], []
-
-        for sym, tk in all_global.items():
-            res = analyze_df(sym, tk, g_data.get(tk))
+    # 2. MCX LIVE (₹) BOARD — 09:00 AM to 11:55 PM IST (~2.5 min cadence)
+    if "MCX" in open_cats:
+        mcx_data = batch_download(list(COMMODITIES.values()), period="10d", interval="15m")
+        mcx_lines = [f"<b>📊 MCX LIVE (₹) • {time_str}</b> | VIX: {vix_val} | USD/INR: ₹{usdinr_rate:.2f}"]
+        mcx_updates, mcx_fresh = [], []
+        for sym, tk in COMMODITIES.items():
+            res = analyze_df(sym, tk, mcx_data.get(tk))
             if not res:
                 continue
-            cat = "CRYPTO" if sym in CRYPTO_MARKETS else "GLOBAL"
-            key = f"{cat}:{sym}"
-            ffn = lambda v, s=sym: fmt_global(s, v)
-            process_symbol_grouped(key, res, cat, ffn, positions, ban_set, time_str, g_updates, g_fresh, False)
-            g_lines.append(format_board_box(sym, res, ffn, pos=positions.get(key), is_banned=False))
+            key = f"MCX:{sym}"
+            ffn = lambda v, s=sym: fmt_mcx_inr(s, v, usdinr_rate)
+            process_symbol_grouped(key, res, "MCX", ffn, positions, ban_set, time_str, mcx_updates, mcx_fresh, False)
+            mcx_lines.append(format_board_box(sym, res, ffn, pos=positions.get(key), is_banned=False))
+        if len(mcx_lines) > 1:
+            send_telegram("\n".join(mcx_lines), msg_log=msg_log)
+        if mcx_updates:
+            send_telegram(f"🔔⚡ <b>MCX UPDATES ({len(mcx_updates)})</b>\n" + "\n".join(mcx_updates), msg_log=msg_log)
+        if mcx_fresh:
+            send_telegram("✨ <b>MCX FRESH SIGNALS</b>\n" + "\n".join(mcx_fresh), msg_log=msg_log)
 
-        if len(g_lines) > 4:
-            send_telegram("\n".join(g_lines), msg_log=msg_log)
-        if g_updates:
-            send_telegram(f"🔔⚡ <b>TRADE UPDATES ({len(g_updates)})</b>\n" + "\n".join(g_updates), msg_log=msg_log)
-        if g_fresh:
-            send_telegram("✨ <b>FRESH SIGNALS</b>\n" + "\n".join(g_fresh), msg_log=msg_log)
+    # 3. GLOBAL & CRYPTO ($) — Normal board every 10 min; Full Trend / Updates INSTANTLY
+    now_ts = time.time()
+    last_global = positions.get("_meta_last_global", 0)
+    send_full_board = (now_ts - last_global) >= GLOBAL_INTERVAL_SEC
 
+    all_global = {**COMMODITIES, **CRYPTO_MARKETS}
+    g_data = batch_download(list(all_global.values()), period="10d", interval="15m", chunk_size=10)
+
+    g_lines = [
+        f"🌐 <b>GLOBAL & CRYPTO ($) • {time_str}</b>",
+        f"💲 DXY: <b>{dxy_val}</b> | 🧭 Crypto F&G: <b>{fg_txt}</b>",
+        "",
+        "<b>COMMODITIES & CRYPTO</b>",
+    ]
+    g_updates, g_fresh = [], []
+    super_trend_detected = False
+
+    for sym, tk in all_global.items():
+        res = analyze_df(sym, tk, g_data.get(tk))
+        if not res:
+            continue
+        cat = "CRYPTO" if sym in CRYPTO_MARKETS else "GLOBAL"
+        key = f"{cat}:{sym}"
+        ffn = lambda v, s=sym: fmt_global(s, v)
+
+        process_symbol_grouped(key, res, cat, ffn, positions, ban_set, time_str, g_updates, g_fresh, False)
+        g_lines.append(format_board_box(sym, res, ffn, pos=positions.get(key), is_banned=False))
+
+        if res["side"] in ("BUY", "SELL") and res["score"] >= 85:
+            super_trend_detected = True
+
+    if (send_full_board or g_updates or g_fresh or super_trend_detected) and len(g_lines) > 4:
+        tag_hdr = "🚀 <b>FULL TREND ALERT • </b>" if (not send_full_board and (g_fresh or super_trend_detected)) else ""
+        send_telegram(tag_hdr + "\n".join(g_lines), msg_log=msg_log)
         positions["_meta_last_global"] = now_ts
 
-    save_json(POSITIONS_FILE, positions)
-    save_json(MSG_LOG_FILE, msg_log)
+    if g_updates:
+        send_telegram(f"🔔⚡ <b>GLOBAL UPDATES ({len(g_updates)})</b>\n" + "\n".join(g_updates), msg_log=msg_log)
+    if g_fresh:
+        send_telegram("✨ <b>FRESH SIGNALS</b>\n" + "\n".join(g_fresh), msg_log=msg_log)
+
+
+def main():
+    positions = load_json(POSITIONS_FILE, {})
+    msg_log = cleanup_old_messages(load_json(MSG_LOG_FILE, []))
+    ban_set = get_nse_fo_ban_set()
+
+    for c in range(1, LOOP_CYCLES + 1):
+        run_one_cycle(positions, msg_log, ban_set, c)
+        save_json(POSITIONS_FILE, positions)
+        save_json(MSG_LOG_FILE, msg_log)
+        if c < LOOP_CYCLES:
+            time.sleep(LOOP_SLEEP_SEC)
+
     print(f"[SCAN DONE] Positions={len(positions)} | Msgs={len(msg_log)}", flush=True)
 
 
