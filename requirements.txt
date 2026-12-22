@@ -4,9 +4,10 @@ requests
 numpy
 pandas
 pandas_ta
+yfinance>=1.9.0
 smartapi-python
 pyotp
 logzero
 websocket-client
 pycryptodome
-google-genai>=3.2.0
+google-genai>=3.12.0
