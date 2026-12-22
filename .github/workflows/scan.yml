@@ -2,9 +2,9 @@ name: NSE Auto Alert Scanner
 
 on:
   schedule:
-    # Odd-minute offset avoids GitHub top-of-the-hour queue drops
+    # GitHub minimum is 5 minutes; odd-minute offset reduces top-of-hour queue drops
     - cron: "2,7,12,17,22,27,32,37,42,47,52,57 * * * *"
-  workflow_dispatch:   # Instant trigger for cron-job.org & manual button
+  workflow_dispatch:   # Instant trigger via cron-job.org or manual button
 
 permissions:
   contents: write
@@ -16,7 +16,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 6
 
     steps:
       - name: Checkout repository
@@ -33,7 +33,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run auto_alert.py
+      - name: Run auto_alert.py (2.5-min loop for Indian & MCX | 10-min Global + Instant Breakout)
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
