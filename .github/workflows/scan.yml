@@ -2,15 +2,21 @@ name: NSE Auto Alert Scanner
 
 on:
   schedule:
-    - cron: "*/15 * * * *"   # Dar 15 minute e auto-scan chalase
-  workflow_dispatch:         # Manual 'Run workflow' button mate
+    # Odd-minute offset avoids GitHub top-of-the-hour queue drops
+    - cron: "2,7,12,17,22,27,32,37,42,47,52,57 * * * *"
+  workflow_dispatch:   # Instant trigger for cron-job.org & manual button
 
 permissions:
   contents: write
 
+concurrency:
+  group: nse-auto-alert
+  cancel-in-progress: false
+
 jobs:
   scan:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     steps:
       - name: Checkout repository
