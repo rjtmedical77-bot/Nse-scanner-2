@@ -8,7 +8,7 @@ def _calc_wma(series: pd.Series, period: int) -> pd.Series:
 
 
 def _calc_hma(series: pd.Series, period: int = 55) -> pd.Series:
-    """Hull Moving Average: WMA(2*WMA(n/2) - WMA(n), sqrt(n))"""
+    """Hull Moving Average (Alan Hull / TA-Lib standard): Integer truncation for n/2 and sqrt(n)."""
     half_len = max(1, int(period / 2))
     sqrt_len = max(1, int(np.sqrt(period)))
     wma_half = _calc_wma(series, half_len)
@@ -50,25 +50,25 @@ def analyze_stock(symbol: str, df_daily: pd.DataFrame) -> dict | None:
         return None
 
     df = df_daily.copy()
-    df.columns = [c.lower() for c in df.columns]
+    df.columns = [str(col).lower() for col in df.columns]
 
     c = df["close"].astype(float)
     h = df["high"].astype(float)
     l = df["low"].astype(float)
-    v = df["volume"].astype(float)
+    v = df["volume"].astype(float).fillna(0.0) if "volume" in df.columns else pd.Series(0.0, index=df.index)
 
     df["ema21"] = c.ewm(span=21, adjust=False).mean()
     df["ema50"] = c.ewm(span=50, adjust=False).mean()
     df["ema200"] = c.ewm(span=200, adjust=False).mean()
     df["hma55"] = _calc_hma(c, period=55)
 
-    # RSI (14)
+    # RSI (14) - Wilder's smoothing
     delta = c.diff()
     gain = delta.clip(lower=0).ewm(alpha=1 / 14, adjust=False).mean()
     loss = (-delta.clip(upper=0)).ewm(alpha=1 / 14, adjust=False).mean().replace(0, np.nan)
     df["rsi"] = 100 - (100 / (1 + gain / loss))
 
-    # ATR (14)
+    # ATR (14) & Volume Spike
     prev_c = c.shift(1)
     tr = pd.concat([(h - l), (h - prev_c).abs(), (l - prev_c).abs()], axis=1).max(axis=1)
     df["atr"] = tr.ewm(alpha=1 / 14, adjust=False).mean()
@@ -84,44 +84,87 @@ def analyze_stock(symbol: str, df_daily: pd.DataFrame) -> dict | None:
     ema200 = float(last["ema200"])
     hma55 = float(last["hma55"]) if pd.notna(last["hma55"]) else ema50
     rsi_val = float(last["rsi"]) if pd.notna(last["rsi"]) else 50.0
-    atr_val = float(last["atr"]) if pd.notna(last["atr"]) else price * 0.015
+    atr_val = float(last["atr"]) if pd.notna(last["atr"]) and float(last["atr"]) > 0 else price * 0.015
     vol_avg = float(last["vol_avg20"]) if pd.notna(last["vol_avg20"]) else 0.0
-    vol_spike = vol_avg > 0 and float(last["volume"]) >= vol_avg * 1.3
+    vol_spike = vol_avg > 0 and float(v.iloc[-1]) >= vol_avg * 1.3
     st_dir = int(last["st_dir"]) if pd.notna(last["st_dir"]) else 0
 
     day_chg_pct = ((price - prev_close) / prev_close * 100.0) if prev_close > 0 else 0.0
     circuit_warning = abs(day_chg_pct) >= 4.5
 
-    # 52-Week High / Low
+    # 52-Week High / Low (~252 trading days)
     window = df.tail(252)
     high_52w = float(window["high"].max())
     low_52w = float(window["low"].min())
     near_52w_high = price >= high_52w * 0.95
     near_52w_low = price <= low_52w * 1.05
 
-    # Confluence Signal
+    # Confluence Score (0–100)
     bull_ema = price > ema21 > ema50 > ema200
     bear_ema = price < ema21 < ema50 < ema200
     hma_bull = price > hma55
 
+    bull_score = 0
+    if bull_ema:
+        bull_score += 30
+    elif price > ema50:
+        bull_score += 15
+    if st_dir == 1:
+        bull_score += 25
+    if hma_bull:
+        bull_score += 20
+    if rsi_val >= 52:
+        bull_score += 15
+    if vol_spike:
+        bull_score += 10
+
+    bear_score = 0
+    if bear_ema:
+        bear_score += 30
+    elif price < ema50:
+        bear_score += 15
+    if st_dir == -1:
+        bear_score += 25
+    if not hma_bull:
+        bear_score += 20
+    if rsi_val <= 48:
+        bear_score += 15
+    if vol_spike:
+        bear_score += 10
+
+    # Setup Type Badge (TREND / SQZ / SWEEP)
+    atr_ratio = atr_val / price if price > 0 else 0.0
+    if atr_ratio < 0.015:
+        setup_type = "SQZ"
+    elif near_52w_high or near_52w_low:
+        setup_type = "SWEEP"
+    else:
+        setup_type = "TREND"
+
+    # Signal + Anti-Stop-Hunt SL & T1–T5 Targets
     if bull_ema and st_dir == 1 and rsi_val >= 52 and hma_bull:
         signal = "SUPER BUY" if vol_spike else "BUY"
+        score = min(100, bull_score)
         sl = price - 2.0 * atr_val
         risk = max(price - sl, atr_val)
         targets = [price + k * risk for k in (1.0, 1.8, 2.5, 3.5, 4.5)]
     elif bear_ema and st_dir == -1 and rsi_val <= 48 and not hma_bull:
         signal = "SUPER SELL" if vol_spike else "SELL"
+        score = min(100, bear_score)
         sl = price + 2.0 * atr_val
         risk = max(sl - price, atr_val)
         targets = [price - k * risk for k in (1.0, 1.8, 2.5, 3.5, 4.5)]
     else:
-        signal = "WAIT / HOLD"
+        score = min(100, max(bull_score, bear_score))
+        signal = "AVOID" if score < 50 else "WAIT / HOLD"
         sl = price - 2.0 * atr_val
         targets = [price + k * atr_val for k in (1.0, 2.0, 3.0, 4.0, 5.0)]
 
     return {
         "symbol": symbol,
         "signal": signal,
+        "score": int(score),
+        "setup_type": setup_type,
         "price": round(price, 2),
         "day_chg_pct": round(day_chg_pct, 2),
         "circuit_warning": circuit_warning,
