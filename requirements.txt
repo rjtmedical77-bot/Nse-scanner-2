@@ -3,9 +3,10 @@ gunicorn
 requests
 numpy
 pandas
-yfinance
+pandas_ta
 smartapi-python
 pyotp
 logzero
 websocket-client
 pycryptodome
+google-genai>=3.2.0
