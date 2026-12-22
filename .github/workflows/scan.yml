@@ -1,49 +1,44 @@
 name: NSE Auto Alert Scanner
 
 on:
-  schedule:
-    # GitHub minimum is 5 minutes; odd-minute offset reduces top-of-hour queue drops
-    - cron: "2,7,12,17,22,27,32,37,42,47,52,57 * * * *"
-  workflow_dispatch:   # Instant trigger via cron-job.org or manual button
-
-permissions:
-  contents: write
+  workflow_dispatch:
 
 concurrency:
   group: nse-auto-alert
   cancel-in-progress: false
 
+permissions:
+  contents: write
+
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: "pip"
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          pip install smartapi-python pyotp logzero websocket-client pycryptodome yfinance pandas numpy requests
 
       - name: Run auto_alert.py (2.5-min loop for Indian & MCX | 10-min Global + Instant Breakout)
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANGEL_API_KEY: ${{ secrets.ANGEL_API_KEY }}
-          ANGEL_CLIENT_CODE: ${{ secrets.ANGEL_CLIENT_CODE }}
           ANGEL_CLIENT_ID: ${{ secrets.ANGEL_CLIENT_ID }}
-          ANGEL_PIN: ${{ secrets.ANGEL_PIN }}
+          ANGEL_PASSWORD: ${{ secrets.ANGEL_PASSWORD }}
           ANGEL_TOTP_SECRET: ${{ secrets.ANGEL_TOTP_SECRET }}
         run: python auto_alert.py
 
@@ -52,7 +47,8 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add positions.json message_log.json
-          if ! git diff --staged --quiet; then
+          if ! git diff --cached --quiet; then
             git commit -m "chore: update scanner state [skip ci]"
-            git push
+            git pull --rebase --autostash origin main || true
+            git push origin main || true
           fi
