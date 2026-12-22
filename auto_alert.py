@@ -27,11 +27,12 @@ MSG_LOG_FILE = "message_log.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 
 AUTO_DELETE_HOURS = 46
-SL_COOLDOWN_SEC = 1800          # 30 min cooldown after SL / T5 hit
+SL_COOLDOWN_SEC = 1800          # 30 min cooldown after SL / T5 / Exit
 GLOBAL_INTERVAL_SEC = 600       # 10 min normal board gap for GLOBAL & CRYPTO ($)
-LOOP_CYCLES = 2                 # Run 2 fast cycles per 5-min GitHub workflow (~2.5 min each)
+LOOP_CYCLES = 2                 # Run 2 fast cycles per workflow (~2.5 min each)
 LOOP_SLEEP_SEC = 150            # 2.5 min gap between Indian/MCX cycles
-API_CALL_GAP = 0.5              # Safe gap for Angel One rate limit
+API_CALL_GAP = 1.0              # Safer gap to prevent Angel One AB1021 throttle
+REVERSAL_MIN_SCORE = 80         # Min score for Profit Lock / Reversal Full Close
 NSE_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 
 WEB_HTTP = requests.Session()
@@ -100,13 +101,13 @@ IMPACT_WORDS = (
 
 
 # ==============================================================================
-# 3. ANGEL ONE SMARTAPI (LIVE MCX CONNECT)
+# 3. ANGEL ONE SMARTAPI (LIVE MCX CONNECT + AB1021 BACKOFF)
 # ==============================================================================
 def get_angel_session():
     api_key = os.getenv("ANGEL_API_KEY", "").strip()
     client_id = os.getenv("ANGEL_CLIENT_ID", "").strip()
     password = os.getenv("ANGEL_PASSWORD", "").strip()
-    totp_secret = os.getenv("ANGEL_TOTP_SECRET", "").strip()
+    totp_secret = os.getenv("ANGEL_TOTP_SECRET", "").replace(" ", "").upper()
     if not (api_key and client_id and password and totp_secret):
         return None
     try:
@@ -141,14 +142,17 @@ def fetch_mcx_angel_df(smart, name, interval="FIFTEEN_MINUTE", days=7):
         "fromdate": from_dt,
         "todate": to_dt,
     }
-    for attempt in range(2):
+    for attempt in range(3):
         try:
             time.sleep(API_CALL_GAP)
             res = smart.getCandleData(params)
             if isinstance(res, dict) and not res.get("status"):
                 msg = str(res.get("message", "")).lower()
-                if "rate" in msg or "many" in msg or "ab1021" in msg:
-                    time.sleep(1.5 * (attempt + 1))
+                err_code = str(res.get("errorcode", "")).lower()
+                if "rate" in msg or "many" in msg or "ab1021" in msg or "ab1021" in err_code:
+                    wait_sec = 2.0 * (2 ** attempt)
+                    print(f"[ANGEL AB1021] {name} rate limit — backing off {wait_sec:.1f}s", flush=True)
+                    time.sleep(wait_sec)
                     continue
             rows = res.get("data") if isinstance(res, dict) else None
             if not rows:
@@ -159,7 +163,7 @@ def fetch_mcx_angel_df(smart, name, interval="FIFTEEN_MINUTE", days=7):
             return contract["label"], df.dropna()
         except Exception as e:
             print(f"[ANGEL MCX ERROR] {name}: {e}", flush=True)
-            time.sleep(1.0)
+            time.sleep(1.5 * (attempt + 1))
     return name, None
 
 
@@ -560,7 +564,7 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0):
 
 
 # ==============================================================================
-# 10. CARDS & POSITION TRACKER (BOOK 25% -> HALF -> TRAIL -> FULL)
+# 10. CARDS & POSITION TRACKER (BOOK 25% -> HALF BOOK -> TRAIL -> PROFIT LOCK -> FULL CLOSE)
 # ==============================================================================
 def get_pro_tag(side, score):
     if side == "BUY":
@@ -636,15 +640,30 @@ def update_position(positions, key, r, ffn):
         entry = pos["entry"]
         pnl = calc_pnl_pct(side, entry, price)
 
+        # 1. Stop Loss / Cost-to-Cost Exit
         sl_hit = (price <= pos["sl"]) if side == "BUY" else (price >= pos["sl"])
         if sl_hit:
+            sl_label = "COST-TO-COST EXIT" if pos.get("t1_hit") else "SL HIT"
             msg = (
-                f"<blockquote>🛑 <b>SL HIT — {r['name']}</b> ({pnl:+.2f}%)\n"
+                f"<blockquote>🛑 <b>{sl_label} — {r['name']}</b> ({pnl:+.2f}%)\n"
                 f"Entry: {ffn(entry)} → Exit: <b>{ffn(price)}</b></blockquote>"
             )
             positions[key] = {"cooldown_until": now_ts + SL_COOLDOWN_SEC}
             return None, msg
 
+        # 2. Strong Signal Reversal -> Profit Lock / Full Close
+        if r["side"] in ("BUY", "SELL") and r["side"] != side and r["score"] >= REVERSAL_MIN_SCORE:
+            label = "CLOSE (PROFIT LOCK)" if pnl >= 0 else "EARLY EXIT (REVERSAL)"
+            action = "Profit lock sathe FULL CLOSE karo." if pnl >= 0 else "Opposite strong signal — FULL CLOSE karo."
+            msg = (
+                f"<blockquote>🛡️💙 <b>{label}: {r['name']}</b> ({pnl:+.2f}%)\n"
+                f"Entry ({side}): {ffn(entry)} → Have <b>{ffn(price)}</b> | {action}</blockquote>"
+            )
+            positions[key] = {"cooldown_until": now_ts + SL_COOLDOWN_SEC}
+            return None, msg
+
+        # 3. Target Ladder (T1 -> T5)
+        events = []
         for i in range(1, 6):
             if pos.get(f"t{i}_hit", False):
                 continue
@@ -654,14 +673,36 @@ def update_position(positions, key, r, ffn):
                 pos[f"t{i}_hit"] = True
                 if i == 1:
                     pos["sl"] = entry
-                elif i >= 2:
-                    pos["sl"] = pos[f"t{i - 1}"]
-                if i == 5:
+                    events.append(
+                        f"<blockquote>🎯 <b>T1 HIT — {r['name']}</b> ({pnl:+.2f}%)\n"
+                        f"Action: <b>Book 25% Profit</b> | 🛡️ SL moved to <b>Cost ({ffn(entry)})</b></blockquote>"
+                    )
+                elif i == 2:
+                    pos["sl"] = pos["t1"]
+                    events.append(
+                        f"<blockquote>💰 <b>T2 HIT — {r['name']}</b> ({pnl:+.2f}%)\n"
+                        f"Action: <b>HALF BOOK (50%)</b> | 🛡️ Trail SL to <b>T1 ({ffn(pos['t1'])})</b></blockquote>"
+                    )
+                elif i == 3:
+                    pos["sl"] = pos["t2"]
+                    events.append(
+                        f"<blockquote>🚀 <b>T3 HIT — {r['name']}</b> ({pnl:+.2f}%)\n"
+                        f"Action: <b>Book 75%</b> | 🛡️ Trail SL to <b>T2 ({ffn(pos['t2'])})</b></blockquote>"
+                    )
+                elif i == 4:
+                    pos["sl"] = pos["t3"]
+                    events.append(
+                        f"<blockquote>🔥 <b>T4 HIT — {r['name']}</b> ({pnl:+.2f}%)\n"
+                        f"Action: <b>Trail SL to T3 ({ffn(pos['t3'])})</b> | Hold for T5</blockquote>"
+                    )
+                elif i == 5:
                     positions[key] = {"cooldown_until": now_ts + SL_COOLDOWN_SEC}
                     return None, (
                         f"<blockquote>🏆 <b>T5 FULL HIT — {r['name']}</b> ({pnl:+.2f}%)\n"
-                        f"Entry: {ffn(entry)} → Exit: <b>{ffn(price)}</b></blockquote>"
+                        f"Action: <b>FULL CLOSE (100% Book)</b> | Entry: {ffn(entry)} → Exit: <b>{ffn(price)}</b></blockquote>"
                     )
+        if events:
+            return pos, "\n".join(events)
         return pos, None
 
     # Open new position if fresh signal
@@ -700,9 +741,9 @@ def run_scan(smart, positions, msg_log):
             "<b>MCX LIVE (₹)</b>",
         ]
         fresh_cards = []
+        trade_updates = []
 
         for name, ticker in COMMODITIES.items():
-            # Live Angel One MCX contract first, safe fallback to yfinance
             label, a_df = fetch_mcx_angel_df(smart, name)
             if a_df is not None and len(a_df) >= 60:
                 r = analyze_df(label, ticker, a_df)
@@ -720,7 +761,7 @@ def run_scan(smart, positions, msg_log):
             if ev == "NEW":
                 fresh_cards.append(build_signal_card(r, "MCX", ffn))
             elif ev:
-                in_lines.append(ev)
+                trade_updates.append(ev)
             in_lines.append(format_board_box(r["name"], r, ffn, pos=pos))
 
         if "NSE" in open_cats:
@@ -735,7 +776,11 @@ def run_scan(smart, positions, msg_log):
                 if ev == "NEW":
                     fresh_cards.append(build_signal_card(r, "NSE", fmt_inr, is_banned=is_banned))
                 elif ev:
-                    in_lines.append(ev)
+                    trade_updates.append(ev)
+
+        if trade_updates:
+            in_lines.append(f"\n🔔⚡ <b>TRADE UPDATES ({len(trade_updates)})</b>")
+            in_lines.extend(trade_updates)
 
         if fresh_cards:
             in_lines.append("\n✨ <b>FRESH SIGNALS</b>")
@@ -755,6 +800,7 @@ def run_scan(smart, positions, msg_log):
             "<b>COMMODITIES & CRYPTO</b>",
         ]
         g_fresh = []
+        g_updates = []
 
         for name, ticker in {**COMMODITIES, **CRYPTO_MARKETS}.items():
             r = analyze_df(name, ticker, g_data.get(ticker))
@@ -765,8 +811,12 @@ def run_scan(smart, positions, msg_log):
             if ev == "NEW":
                 g_fresh.append(build_signal_card(r, "GLOBAL", ffn))
             elif ev:
-                g_lines.append(ev)
+                g_updates.append(ev)
             g_lines.append(format_board_box(name, r, ffn, pos=pos))
+
+        if g_updates:
+            g_lines.append(f"\n🔔⚡ <b>TRADE UPDATES ({len(g_updates)})</b>")
+            g_lines.extend(g_updates)
 
         if g_fresh:
             g_lines.append("\n✨ <b>FRESH SIGNALS</b>")
