@@ -16,8 +16,8 @@ warnings.filterwarnings("ignore")
 # ==============================================================================
 # 1. CONFIGURATION & TELEGRAM
 # ==============================================================================
-TG_TOKEN = os.getenv("TG_TOKEN", "").strip()
-TG_CHAT_ID = os.getenv("TG_CHAT_ID", "").strip()
+TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
+TG_CHAT_ID = (os.getenv("TG_CHAT_ID") or os.getenv("TELEGRAM_CHAT_ID") or "").strip()
 POSITIONS_FILE = "positions.json"
 MSG_LOG_FILE = "message_log.json"
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -25,6 +25,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 AUTO_DELETE_HOURS = 46
 SL_COOLDOWN_SEC = 1800          # 30 min cooldown after SL hit
 INTL_NORMAL_INTERVAL_SEC = 720  # 12 min gap for normal INTL/CRYPTO updates
+NSE_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 
 WEB_HTTP = requests.Session()
 WEB_HTTP.headers.update({"User-Agent": "Mozilla/5.0"})
@@ -72,8 +73,6 @@ CRYPTO_MARKETS = {
     "SOL-USDT": "SOL-USD"
 }
 
-LONG_TERM_GOLD = ["BHARTIARTL.NS", "SBIN.NS", "TITAN.NS", "TCS.NS", "TRENT.NS"]
-
 IMPACT_WORDS = (
     "fed", "rbi", "rate", "cut", "hike", "inflation", "cpi", "gdp", "war",
     "crash", "surge", "rally", "ban", "sec", "etf", "earnings", "profit",
@@ -81,7 +80,24 @@ IMPACT_WORDS = (
 )
 
 # ==============================================================================
-# 3. IST MARKET HOURS FILTER (MCX 09:00 AM - 11:30 PM IST)
+# 3. LIVE NSE F&O BAN LIST (OFFICIAL CSV)
+# ==============================================================================
+def get_nse_fo_ban_set():
+    banned = set()
+    try:
+        r = WEB_HTTP.get(NSE_BAN_URL, timeout=6)
+        if r.status_code == 200:
+            lines = [ln.strip() for ln in r.text.splitlines() if ln.strip()]
+            for ln in lines[1:]:
+                parts = ln.split(",")
+                if len(parts) >= 2:
+                    banned.add(parts[1].strip().upper())
+    except Exception as e:
+        print(f"F&O Ban fetch error: {e}")
+    return banned
+
+# ==============================================================================
+# 4. IST MARKET HOURS FILTER (MCX WINTER: 09:00 AM - 11:55 PM IST)
 # ==============================================================================
 def get_ist_now():
     return datetime.now(IST)
@@ -95,7 +111,8 @@ def get_open_categories(now_ist=None):
     open_cats = []
     if weekday < 5 and 900 <= hhmm <= 1545:
         open_cats.extend(["NSE", "INDIAN_INDICES"])
-    if weekday < 5 and 900 <= hhmm <= 2330:
+    # Winter (DST OFF): MCX non-agri runs till 11:55 PM IST
+    if weekday < 5 and 900 <= hhmm <= 2355:
         open_cats.append("MCX")
     if weekday < 5:
         open_cats.append("INTL")
@@ -103,7 +120,7 @@ def get_open_categories(now_ist=None):
     return open_cats
 
 # ==============================================================================
-# 4. BATCH DOWNLOADER & FORMATTERS
+# 5. BATCH DOWNLOADER & FORMATTERS
 # ==============================================================================
 def batch_download(tickers, period="10d", interval="15m", retries=2):
     tickers = list(dict.fromkeys(tickers))
@@ -160,7 +177,7 @@ def fmt_global(sym, val):
     return f"${val:,.2f}"
 
 # ==============================================================================
-# 5. TAGS, JSON & TELEGRAM
+# 6. TAGS, JSON & TELEGRAM
 # ==============================================================================
 def get_pro_tag(side, score):
     if side == "BUY":
@@ -242,7 +259,7 @@ def send_telegram(text, msg_log=None, permanent=False, reply_to_msg_id=None):
     return last_mid
 
 # ==============================================================================
-# 6. LIVE MACRO & NEWS ENGINE
+# 7. LIVE MACRO & NEWS ENGINE
 # ==============================================================================
 def get_macro_data():
     vix_val, dxy_val, usdinr_rate, fg_txt = "-", "-", 92.36, "-"
@@ -306,7 +323,7 @@ def get_latest_news_title(ticker, display_name=""):
     return found
 
 # ==============================================================================
-# 7. TECHNICAL ENGINE (ANTI-STOP-HUNT SL + T1–T5 LADDER)
+# 8. TECHNICAL ENGINE (ANTI-STOP-HUNT SL + T1–T5 LADDER)
 # ==============================================================================
 def ema(s, n): return s.ewm(span=n, adjust=False).mean()
 
@@ -388,6 +405,7 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0):
         if sqz: tags.append("SQZ")
         if sweep: tags.append("SWEEP")
         if abs(roc_10) >= 1.5: tags.append("MOMENTUM")
+        if abs(roc_10) >= 4.5: tags.append("CIRCUIT-RISK")
 
         swing_low = float(df["Low"].iloc[-8:].min())
         swing_high = float(df["High"].iloc[-8:].max())
@@ -418,7 +436,7 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0):
         return None
 
 # ==============================================================================
-# 8. CARDS & STRICT POSITION TRACKER (FIXES NATGAS SL BUG)
+# 9. CARDS & STRICT POSITION TRACKER (FIXES NATGAS SL BUG)
 # ==============================================================================
 def calc_pnl_pct(side, entry, price):
     if entry <= 0:
@@ -433,7 +451,8 @@ def next_target_info(pos, fmt_fn):
                 return f"T{idx}: {fmt_fn(tv)}"
     return "T5 Done"
 
-def format_board_box(sym, r, ffn, pos=None):
+def format_board_box(sym, r, ffn, pos=None, is_banned=False):
+    ban_badge = " ⚠️ <b>F&O BAN</b>" if is_banned else ""
     news_txt = format_news_badge(get_latest_news_title(r["ticker"], sym))
     if pos and pos.get("side") in ("BUY", "SELL"):
         ps, entry = pos["side"], pos["entry"]
@@ -445,7 +464,7 @@ def format_board_box(sym, r, ffn, pos=None):
         lvl_txt = f" | ⭐ T{done_lvl} Done" if done_lvl > 0 else ""
         return (
             f"<blockquote>"
-            f"{hold_badge} <b>{sym} — HOLD {ps}</b> ({pnl_icon} {pnl:+.2f}%{lvl_txt})\n"
+            f"{hold_badge} <b>{sym} — HOLD {ps}</b>{ban_badge} ({pnl_icon} {pnl:+.2f}%{lvl_txt})\n"
             f"📍 Entry: {ffn(entry)} → Now: <b>{ffn(r['price'])}</b>\n"
             f"🛡️ SL: {ffn(pos['sl'])} | 🎯 Next {nxt}{news_txt}"
             f"</blockquote>"
@@ -454,19 +473,20 @@ def format_board_box(sym, r, ffn, pos=None):
     if r["side"] in ("BUY", "SELL"):
         return (
             f"<blockquote>"
-            f"{tag} • <b>{sym}</b> {ffn(r['price'])} ({r['score']}/100)\n"
+            f"{tag} • <b>{sym}</b>{ban_badge} {ffn(r['price'])} ({r['score']}/100)\n"
             f"🛡️ SL: {ffn(r['sl'])} | 🎯 T1: {ffn(r['t1'])} | 🏆 T5: {ffn(r['t5'])}{news_txt}"
             f"</blockquote>"
         )
-    return f"<blockquote>{tag} • <b>{sym}</b> {ffn(r['price'])} ({r['score']}/100){news_txt}</blockquote>"
+    return f"<blockquote>{tag} • <b>{sym}</b>{ban_badge} {ffn(r['price'])} ({r['score']}/100){news_txt}</blockquote>"
 
-def build_signal_card(s, cat_label, fmt_fn):
+def build_signal_card(s, cat_label, fmt_fn, is_banned=False):
     tag = get_pro_tag(s["side"], s["score"])
+    ban_badge = " | ⚠️ <b>F&O BAN</b>" if is_banned else ""
     setup = " • ".join(s["tags"]) if s["tags"] else "TREND"
     news_txt = format_news_badge(get_latest_news_title(s["ticker"], s["name"]))
     return (
         f"<blockquote>"
-        f"{tag} — <b>[{cat_label}] {s['name']}</b> ({s['score']}/100 | {setup})\n"
+        f"{tag} — <b>[{cat_label}] {s['name']}</b> ({s['score']}/100 | {setup}){ban_badge}\n"
         f"📍 Entry: <b>{fmt_fn(s['price'])}</b> | 🛡️ SL: <b>{fmt_fn(s['sl'])}</b>\n"
         f"🎯 T1: {fmt_fn(s['t1'])} | T2: {fmt_fn(s['t2'])} | T3: {fmt_fn(s['t3'])}\n"
         f"🚀 T4: {fmt_fn(s['t4'])} | 🏆 T5: {fmt_fn(s['t5'])}{news_txt}"
@@ -547,7 +567,7 @@ def check_pos_updates(key, sym, price, fmt_fn, positions, new_side, r):
     return updates, is_fresh
 
 # ==============================================================================
-# 9. MAIN RUNNER (INDIAN FULL LIVE + INTL/CRYPTO 12-MIN OR SUPER SIGNAL)
+# 10. MAIN RUNNER
 # ==============================================================================
 def main():
     now_ist = get_ist_now()
@@ -558,6 +578,7 @@ def main():
     msg_log = cleanup_old_messages(load_json(MSG_LOG_FILE, []))
     open_cats = get_open_categories(now_ist)
     vix_val, dxy_val, usdinr_rate, fg_txt = get_macro_data()
+    ban_set = get_nse_fo_ban_set()
 
     last_intl_ts = float(positions.get("_meta_last_intl_ts", 0))
     allow_intl_board = (now_ts - last_intl_ts) >= INTL_NORMAL_INTERVAL_SEC
@@ -566,6 +587,9 @@ def main():
         f"🇮🇳 <b>INDIAN MARKET (₹) • {now_str}</b>\n"
         f"📊 VIX: <b>{vix_val}</b> | 💵 USD/INR: <b>₹{usdinr_rate:.2f}</b>"
     )
+    if ban_set:
+        header += f"\n⚠️ F&O Ban ({len(ban_set)}): <code>{', '.join(sorted(ban_set))}</code>"
+
     sections = [header]
     alert_cards = []
 
@@ -580,16 +604,17 @@ def main():
             r = analyze_df(sym, tkr, df, min_score=70, atr_mult=2.0)
             if not r:
                 continue
+            is_banned = (cat_key == "NSE") and (sym.upper() in ban_set)
             key = f"{cat_key}:{sym}"
             ups, is_fresh = check_pos_updates(key, sym, r["price"], fmt_fn, positions, r["side"], r)
             alert_cards.extend(ups)
             if is_fresh and (not is_global or r["score"] >= 85):
                 if r["score"] >= 85:
                     super_hit = True
-                alert_cards.append(build_signal_card(r, label, fmt_fn))
+                alert_cards.append(build_signal_card(r, label, fmt_fn, is_banned=is_banned))
             if not is_global or allow_intl_board or super_hit:
                 pos = positions.get(key) if positions.get(key, {}).get("side") in ("BUY", "SELL") else None
-                boxes.append(format_board_box(sym, r, fmt_fn, pos))
+                boxes.append(format_board_box(sym, r, fmt_fn, pos, is_banned=is_banned))
         if boxes:
             sections.append(f"\n<b>{label}</b>\n" + "\n".join(boxes))
 
