@@ -1,5 +1,6 @@
 import os
 import re
+import time
 import threading
 import requests
 import yfinance as yf
@@ -7,6 +8,14 @@ from flask import Flask, request, jsonify
 
 from scanner_engine import analyze_stock
 from ai_brain import ask_ai_research
+
+try:
+    from angel_data import has_angel_creds, find_contract, get_candles, get_ltp
+except Exception:
+    has_angel_creds = lambda: False
+    find_contract = lambda q: None
+    get_candles = lambda *a, **k: None
+    get_ltp = lambda *a, **k: None
 
 app = Flask(__name__)
 
@@ -21,9 +30,31 @@ SHORT_MAP = {
     "gold": "GC=F", "gld": "GC=F", "silver": "SI=F",
     "natgas": "NG=F", "ng": "NG=F",
     "nifty": "^NSEI", "banknifty": "^NSEBANK", "bnf": "^NSEBANK", "sensex": "^BSESN",
-    "sbi": "SBIN.NS", "sbin": "SBIN.NS", "rel": "RELIANCE.NS", "hdfc": "HDFCBANK.NS",
-    "ltf": "LTF.NS", "infy": "INFY.NS", "hal": "HAL.NS", "bel": "BEL.NS",
+    "sbi": "SBIN.NS", "sbin": "SBIN.NS", "rel": "RELIANCE.NS", "reliance": "RELIANCE.NS",
+    "hdfc": "HDFCBANK.NS", "hdfcbank": "HDFCBANK.NS", "icici": "ICICIBANK.NS",
+    "axis": "AXISBANK.NS", "axisbank": "AXISBANK.NS",
+    "ltf": "LTF.NS", "infy": "INFY.NS", "tcs": "TCS.NS",
+    "hal": "HAL.NS", "bel": "BEL.NS", "sail": "SAIL.NS",
 }
+
+SKIP_WORDS = {
+    "fut", "future", "futures", "jan", "feb", "mar", "apr", "may", "jun",
+    "jul", "aug", "sep", "oct", "nov", "dec", "hold", "kru", "karu",
+    "close", "exit", "ke", "buy", "sell", "ok", "ce", "pe", "price", "target",
+}
+
+
+def send_chat_action(chat_id: str, action: str = "typing"):
+    if not TELEGRAM_TOKEN or not chat_id:
+        return
+    try:
+        requests.post(
+            f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendChatAction",
+            json={"chat_id": chat_id, "action": action},
+            timeout=5,
+        )
+    except Exception:
+        pass
 
 
 def send_telegram_reply(chat_id: str, text: str, reply_to_msg_id=None):
@@ -31,7 +62,11 @@ def send_telegram_reply(chat_id: str, text: str, reply_to_msg_id=None):
         print(f"[TG SKIP] Missing token or chat_id={chat_id}", flush=True)
         return
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
-    payload = {"chat_id": chat_id, "text": text[:3900], "disable_web_page_preview": True}
+    payload = {
+        "chat_id": chat_id,
+        "text": text[:3900],
+        "disable_web_page_preview": True,
+    }
     if reply_to_msg_id:
         payload["reply_to_message_id"] = reply_to_msg_id
     try:
@@ -41,7 +76,54 @@ def send_telegram_reply(chat_id: str, text: str, reply_to_msg_id=None):
         print(f"[TG ERROR] {e}", flush=True)
 
 
+def _fetch_yf_with_retry(ticker: str, retries: int = 3, delay: float = 1.5):
+    """Cloud IP rate-limit (YFRateLimitError) bachava mate exponential backoff retry."""
+    for attempt in range(retries):
+        try:
+            df = yf.Ticker(ticker).history(period="1y", interval="1d", auto_adjust=True)
+            if df is not None and not df.empty:
+                return df
+        except Exception as e:
+            print(f"[YF RETRY {attempt + 1}] {ticker}: {e}", flush=True)
+        time.sleep(delay * (2 ** attempt))
+    return None
+
+
+def _format_tech_result(res: dict, source: str = "YFinance", live_ltp: float | None = None) -> str:
+    warn = " | ⚠️ CIRCUIT/HIGH-MOVE WARNING" if res.get("circuit_warning") else ""
+    ltp_str = f" | Live LTP: {live_ltp}" if live_ltp else ""
+    score = res.get("score", "N/A")
+    setup = res.get("setup_type", "TREND")
+    hma = res.get("hma55", res.get("ema50"))
+    return (
+        f"Source: {source}{ltp_str}\n"
+        f"Symbol: {res['symbol']} | Signal: {res['signal']} ({score}/100 | {setup})\n"
+        f"Price: {res['price']} ({res['day_chg_pct']:+}%){warn}\n"
+        f"EMA21: {res['ema21']} | EMA50: {res['ema50']} | EMA200: {res['ema200']} | HMA55: {hma}\n"
+        f"RSI: {res['rsi']} | Supertrend: {res['supertrend']} | Vol Spike: {res['vol_spike']}\n"
+        f"52W High: {res['high_52w']} | 52W Low: {res['low_52w']}\n"
+        f"SL: {res['sl']} | T1: {res['t1']} | T2: {res['t2']} | T3: {res['t3']} | T4: {res['t4']} | T5: {res['t5']}"
+    )
+
+
 def get_quick_tech_summary(query: str) -> str:
+    # 1) Pehla Angel One SmartAPI live data try karo (jo credentials set hoy)
+    if has_angel_creds():
+        try:
+            contract = find_contract(query)
+            if contract:
+                df_angel = get_candles(
+                    contract["exch_seg"], contract["token"], interval="ONE_DAY", days=365
+                )
+                ltp = get_ltp(contract["exch_seg"], contract["symbol"], contract["token"])
+                if df_angel is not None and len(df_angel) >= 200:
+                    res = analyze_stock(contract["name"], df_angel)
+                    if res:
+                        return _format_tech_result(res, source="Angel One Live", live_ltp=ltp)
+        except Exception as e:
+            print(f"[ANGEL TECH FALLBACK] {e}", flush=True)
+
+    # 2) YFinance retry fallback
     clean_words = re.findall(r"[a-zA-Z]+", query.lower())
     ticker = None
     for w in clean_words:
@@ -49,36 +131,30 @@ def get_quick_tech_summary(query: str) -> str:
             ticker = SHORT_MAP[w]
             break
     if not ticker:
-        skip = {"fut", "dec", "jan", "feb", "hold", "kru", "close", "ke", "buy", "sell", "ok"}
-        words = [w.upper() for w in clean_words if len(w) >= 2 and w not in skip]
+        words = [w.upper() for w in clean_words if len(w) >= 2 and w not in SKIP_WORDS]
         if words:
             ticker = f"{words[0]}.NS"
 
     if not ticker:
         return "No symbol detected."
 
-    try:
-        df = yf.Ticker(ticker).history(period="1y", interval="1d", auto_adjust=True)
-        res = analyze_stock(ticker, df)
-        if not res:
-            return f"Insufficient daily data for {ticker}."
-        warn = " | ⚠️ CIRCUIT/HIGH-MOVE WARNING" if res["circuit_warning"] else ""
-        return (
-            f"Symbol: {res['symbol']} | Signal: {res['signal']} | Price: {res['price']} ({res['day_chg_pct']:+}%){warn}\n"
-            f"EMA21: {res['ema21']} | EMA50: {res['ema50']} | EMA200: {res['ema200']}\n"
-            f"RSI: {res['rsi']} | Supertrend: {res['supertrend']} | Vol Spike: {res['vol_spike']}\n"
-            f"52W High: {res['high_52w']} | 52W Low: {res['low_52w']}\n"
-            f"SL: {res['sl']} | T1: {res['t1']} | T2: {res['t2']} | T3: {res['t3']} | T4: {res['t4']} | T5: {res['t5']}"
-        )
-    except Exception as e:
-        return f"Fetch error for {ticker}: {e}"
+    df = _fetch_yf_with_retry(ticker)
+    if df is None or df.empty:
+        return f"Fetch error or no daily data for {ticker}."
+
+    res = analyze_stock(ticker, df)
+    if not res:
+        return f"Insufficient daily data for {ticker}."
+    return _format_tech_result(res, source="YFinance")
 
 
 def process_message(chat_id: str, text: str, msg_id=None):
     try:
         print(f"[AI START] chat_id={chat_id} text={text!r}", flush=True)
+        send_chat_action(chat_id, "typing")
         tech_data = get_quick_tech_summary(text)
         print(f"[TECH DONE] {tech_data[:120]}", flush=True)
+        send_chat_action(chat_id, "typing")
         reply = ask_ai_research(text, tech_data, chat_id=chat_id)
         print(f"[AI DONE] len={len(str(reply))}", flush=True)
         send_telegram_reply(chat_id, str(reply), reply_to_msg_id=msg_id)
@@ -91,9 +167,10 @@ def process_message(chat_id: str, text: str, msg_id=None):
 def home():
     return jsonify({
         "status": "live",
-        "service": "Nse-scanner-2 AI Trading Bot",
+        "service": "Nse-scanner-2 AI Trading Bot (Interactions API + Angel One + NSE Ban)",
         "gemini_ready": bool(os.environ.get("GEMINI_API_KEY", "").strip()),
         "telegram_ready": bool(TELEGRAM_TOKEN),
+        "angel_ready": bool(has_angel_creds()),
     }), 200
 
 
