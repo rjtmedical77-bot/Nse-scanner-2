@@ -1,6 +1,7 @@
 import os
 import json
 import time
+import math
 import warnings
 import xml.etree.ElementTree as ET
 from urllib.parse import quote
@@ -26,13 +27,18 @@ POSITIONS_FILE = "positions.json"
 MSG_LOG_FILE = "message_log.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 
+# Risk & Quant Settings (2026 Research Defaults)
+CAPITAL_INR = 100000.0          # Total Capital for Van Tharp Safe Qty Calc
+RISK_PCT = 1.0                  # Max Risk % per trade (0.5% - 1.0% recommended)
+MAX_EXT_50EMA_PCT = 10.0        # Anti-Chase: Skip if >10% away from 50 EMA
+REVERSAL_MIN_SCORE = 80         # Min score for Profit Lock / Reversal Full Close
+
 AUTO_DELETE_HOURS = 46
 SL_COOLDOWN_SEC = 1800          # 30 min cooldown after SL / T5 / Exit
 GLOBAL_INTERVAL_SEC = 600       # 10 min normal board gap for GLOBAL & CRYPTO ($)
 LOOP_CYCLES = 2                 # Run 2 fast cycles per workflow (~2.5 min each)
 LOOP_SLEEP_SEC = 150            # 2.5 min gap between Indian/MCX cycles
-API_CALL_GAP = 1.0              # Safer gap to prevent Angel One AB1021 throttle
-REVERSAL_MIN_SCORE = 80         # Min score for Profit Lock / Reversal Full Close
+API_CALL_GAP = 1.0              # Safe gap to prevent Angel One AB1021 throttle
 NSE_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 
 WEB_HTTP = requests.Session()
@@ -424,7 +430,7 @@ def get_latest_news_title(ticker, display_name=""):
 
 
 # ==============================================================================
-# 9. TECHNICAL ENGINE (ANTI-STOP-HUNT SL + T1–T5 LADDER)
+# 9. QUANT TECHNICAL ENGINE (VWAP + RVOL + VCP + ANTI-CHASE + SAFE QTY)
 # ==============================================================================
 def ema(s, n):
     return s.ewm(span=n, adjust=False).mean()
@@ -456,10 +462,29 @@ def adx(df, n=14):
     return dx.ewm(alpha=1 / n, adjust=False).mean()
 
 
+def calc_rolling_vwap(df, lb=24):
+    tp = (df["High"] + df["Low"] + df["Close"]) / 3.0
+    v = df["Volume"].replace(0, np.nan)
+    num = (tp * v).iloc[-lb:].sum()
+    den = v.iloc[-lb:].sum()
+    if den and not np.isnan(den) and den > 0:
+        return float(num / den)
+    return float(df["Close"].iloc[-1])
+
+
 def ttm_squeeze(df, n=20):
     c = df["Close"]
     b, std, ka = c.rolling(n).mean(), c.rolling(n).std(), atr(df, n)
     return bool(((b + 2.0 * std).iloc[-1] < (b + 1.5 * ka).iloc[-1]) and ((b - 2.0 * std).iloc[-1] > (b - 1.5 * ka).iloc[-1]))
+
+
+def detect_vcp(df, a14, vol, vol_ratio):
+    if len(a14) < 12 or len(vol) < 12:
+        return False
+    vol_sma = vol.rolling(20).mean()
+    atr_tight = float(a14.iloc[-2]) < (float(a14.iloc[-11]) * 0.90)
+    vol_dry = float(vol_sma.iloc[-2]) < (float(vol_sma.iloc[-11]) * 0.90) if not np.isnan(vol_sma.iloc[-11]) else False
+    return bool(atr_tight and vol_dry and vol_ratio >= 1.2)
 
 
 def liquidity_sweep(df, lb=15):
@@ -488,14 +513,31 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0):
         cur_rsi = float(r14.iloc[-1]) if not np.isnan(r14.iloc[-1]) else 50.0
         cur_atr = float(a14.iloc[-1]) if not np.isnan(a14.iloc[-1]) else price * 0.01
         cur_adx = float(adx14.iloc[-1]) if not np.isnan(adx14.iloc[-1]) else 15.0
+        vwap_val = calc_rolling_vwap(df, lb=24)
 
         avg_vol = float(vol.iloc[-21:-1].mean()) if len(vol) > 21 else float(vol.mean())
-        vol_ratio = (float(vol.iloc[-1]) / avg_vol) if avg_vol > 0 else 1.0
-        sqz, sweep = ttm_squeeze(df), liquidity_sweep(df)
+        rvol = (float(vol.iloc[-1]) / avg_vol) if avg_vol > 0 else 1.0
+        sqz = ttm_squeeze(df)
+        is_vcp = detect_vcp(df, a14, vol, rvol)
+        sweep = liquidity_sweep(df)
         roc_10 = ((price / float(close.iloc[-11])) - 1) * 100 if len(close) > 11 else 0.0
+
+        # Anti-Chase Filter (Distance from 50 EMA)
+        dist50_pct = (abs(price - ce50) / ce50 * 100.0) if ce50 > 0 else 0.0
+        is_extended = dist50_pct > MAX_EXT_50EMA_PCT
+
+        # Long-Term Status (200 EMA & 50 EMA)
+        lt_status = "LT HOLD" if (price > ce200 and ce50 > ce200) else ("LT EXIT" if (price < ce200 and ce50 < ce200) else "LT WAIT")
 
         bull = (20 if ce9 > ce21 else 0) + (15 if ce21 > ce50 else 0) + (15 if price > ce200 else 0)
         bear = (20 if ce9 <= ce21 else 0) + (15 if ce21 <= ce50 else 0) + (15 if price <= ce200 else 0)
+
+        # VWAP Institutional Alignment Bonus
+        if price > vwap_val:
+            bull += 10
+        elif price < vwap_val:
+            bear += 10
+
         if 52 <= cur_rsi <= 74:
             bull += 15
         elif 26 <= cur_rsi <= 48:
@@ -505,7 +547,7 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0):
                 bull += 10
             else:
                 bear += 10
-        if vol_ratio >= 1.25:
+        if rvol >= 1.5:
             if price >= float(df["Open"].iloc[-1]):
                 bull += 10
             else:
@@ -519,17 +561,22 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0):
         elif roc_10 < -1.0:
             bear += 5
 
-        side, score = None, max(bull, bear)
-        if bull >= min_score and bull > bear + 12:
-            side, score = "BUY", min(100, bull)
-        elif bear >= min_score and bear > bull + 12:
-            side, score = "SELL", min(100, bear)
+        side, score = None, min(100, max(bull, bear))
+        if not is_extended:
+            if bull >= min_score and bull > bear + 12:
+                side, score = "BUY", min(100, bull)
+            elif bear >= min_score and bear > bull + 12:
+                side, score = "SELL", min(100, bear)
 
         tags = []
+        if is_vcp:
+            tags.append("VCP")
         if sqz:
             tags.append("SQZ")
         if sweep:
             tags.append("SWEEP")
+        if rvol >= 1.8:
+            tags.append(f"RVOL {rvol:.1f}x")
         if abs(roc_10) >= 1.5:
             tags.append("MOMENTUM")
         if not tags:
@@ -537,6 +584,7 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0):
 
         swing_low = float(df["Low"].iloc[-8:].min())
         swing_high = float(df["High"].iloc[-8:].max())
+        safe_qty = 0
         if side == "BUY":
             sl = min(price - atr_mult * cur_atr, swing_low - 0.5 * cur_atr)
             risk = max(price - sl, 0.8 * cur_atr)
@@ -544,6 +592,7 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0):
                 price + 0.8 * risk, price + 1.4 * risk, price + 2.0 * risk,
                 price + 2.8 * risk, price + 3.8 * risk,
             )
+            safe_qty = max(1, math.floor((CAPITAL_INR * (RISK_PCT / 100.0)) / max(risk, 0.01)))
         elif side == "SELL":
             sl = max(price + atr_mult * cur_atr, swing_high + 0.5 * cur_atr)
             risk = max(sl - price, 0.8 * cur_atr)
@@ -551,12 +600,15 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0):
                 price - 0.8 * risk, price - 1.4 * risk, price - 2.0 * risk,
                 price - 2.8 * risk, price - 3.8 * risk,
             )
+            safe_qty = max(1, math.floor((CAPITAL_INR * (RISK_PCT / 100.0)) / max(risk, 0.01)))
         else:
             sl = t1 = t2 = t3 = t4 = t5 = 0.0
 
         return {
             "name": name, "ticker": ticker, "price": price, "side": side,
             "score": score, "tags": tags, "rsi": cur_rsi, "adx": cur_adx,
+            "vwap": vwap_val, "rvol": rvol, "dist50": dist50_pct,
+            "is_extended": is_extended, "lt_status": lt_status, "safe_qty": safe_qty,
             "sl": sl, "t1": t1, "t2": t2, "t3": t3, "t4": t4, "t5": t5,
         }
     except Exception:
@@ -566,7 +618,9 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0):
 # ==============================================================================
 # 10. CARDS & POSITION TRACKER (BOOK 25% -> HALF BOOK -> TRAIL -> PROFIT LOCK -> FULL CLOSE)
 # ==============================================================================
-def get_pro_tag(side, score):
+def get_pro_tag(side, score, is_extended=False):
+    if is_extended and not side:
+        return "🟠⏳ <b>WAIT (EXT)</b>"
     if side == "BUY":
         return "🟩🚀 <b>SUPER BUY</b>" if score >= 85 else "🟢📈 <b>BUY</b>"
     if side == "SELL":
@@ -591,6 +645,7 @@ def next_target_info(pos, fmt_fn):
 
 def format_board_box(sym, r, ffn, pos=None, is_banned=False):
     ban_badge = " ⚠️ <b>F&O BAN</b>" if is_banned else ""
+    vwap_side = "↑VWAP" if r["price"] >= r["vwap"] else "↓VWAP"
     news_txt = format_news_badge(get_latest_news_title(r["ticker"], sym))
     if pos and pos.get("side") in ("BUY", "SELL"):
         ps, entry = pos["side"], pos["entry"]
@@ -603,23 +658,26 @@ def format_board_box(sym, r, ffn, pos=None, is_banned=False):
         return (
             f"<blockquote>"
             f"{hold_badge} <b>{sym} — HOLD {ps}</b>{ban_badge} ({pnl_icon} {pnl:+.2f}%{lvl_txt})\n"
-            f"📍 Entry: {ffn(entry)} → Now: <b>{ffn(r['price'])}</b>\n"
+            f"📍 Entry: {ffn(entry)} → Now: <b>{ffn(r['price'])}</b> | {vwap_side}\n"
             f"🛡️ SL: {ffn(pos['sl'])} | 🎯 Next {nxt}{news_txt}"
             f"</blockquote>"
         )
-    tag = get_pro_tag(r["side"], r["score"])
-    return f"<blockquote>{tag} • <b>{sym}</b>{ban_badge} {ffn(r['price'])} ({r['score']}/100){news_txt}</blockquote>"
+    tag = get_pro_tag(r["side"], r["score"], r.get("is_extended", False))
+    return f"<blockquote>{tag} • <b>{sym}</b>{ban_badge} {ffn(r['price'])} ({r['score']}/100 | {vwap_side}){news_txt}</blockquote>"
 
 
 def build_signal_card(s, cat_label, fmt_fn, is_banned=False):
     tag = get_pro_tag(s["side"], s["score"])
     ban_badge = " | ⚠️ <b>F&O BAN</b>" if is_banned else ""
     setup = " • ".join(s["tags"])
+    qty_txt = f" | Qty: <b>{s['safe_qty']}</b> (1% Risk)" if cat_label == "NSE" and s.get("safe_qty", 0) > 0 else ""
+    vwap_side = "↑VWAP" if s["price"] >= s["vwap"] else "↓VWAP"
     news_txt = format_news_badge(get_latest_news_title(s["ticker"], s["name"]))
     return (
         f"<blockquote>"
         f"{tag} — <b>[{cat_label}] {s['name']}</b> ({s['score']}/100 | {setup}){ban_badge}\n"
-        f"📍 Entry: <b>{fmt_fn(s['price'])}</b> | 🛡️ SL: <b>{fmt_fn(s['sl'])}</b>\n"
+        f"📍 Entry: <b>{fmt_fn(s['price'])}</b> | 🛡️ SL: <b>{fmt_fn(s['sl'])}</b>{qty_txt}\n"
+        f"📊 {vwap_side} | RVOL: <b>{s['rvol']:.1f}x</b> | {s['lt_status']}\n"
         f"🎯 T1: {fmt_fn(s['t1'])} | T2: {fmt_fn(s['t2'])} | T3: {fmt_fn(s['t3'])}\n"
         f"🚀 T4: {fmt_fn(s['t4'])} | 🏆 T5: {fmt_fn(s['t5'])}{news_txt}"
         f"</blockquote>"
