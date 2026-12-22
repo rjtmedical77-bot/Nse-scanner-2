@@ -18,9 +18,11 @@ SHORT_MAP = {
     "eth": "ETH-USD", "bnb": "BNB-USD", "sol": "SOL-USD",
     "copr": "HG=F", "copper": "HG=F",
     "crde": "CL=F", "crude": "CL=F", "crudeoil": "CL=F",
-    "gold": "GC=F", "gld": "GC=F", "silver": "SI=F", "natgas": "NG=F",
+    "gold": "GC=F", "gld": "GC=F", "silver": "SI=F",
+    "natgas": "NG=F", "ng": "NG=F",
     "nifty": "^NSEI", "banknifty": "^NSEBANK", "bnf": "^NSEBANK", "sensex": "^BSESN",
-    "sbi": "SBIN.NS", "rel": "RELIANCE.NS", "hdfc": "HDFCBANK.NS",
+    "sbi": "SBIN.NS", "sbin": "SBIN.NS", "rel": "RELIANCE.NS", "hdfc": "HDFCBANK.NS",
+    "ltf": "LTF.NS", "infy": "INFY.NS", "hal": "HAL.NS", "bel": "BEL.NS",
 }
 
 
@@ -34,9 +36,9 @@ def send_telegram_reply(chat_id: str, text: str, reply_to_msg_id=None):
         payload["reply_to_message_id"] = reply_to_msg_id
     try:
         r = requests.post(url, json=payload, timeout=15)
-        print(f"[TG SEND] status={r.status_code} resp={r.text[:200]}", flush=True)
+        print(f"[TG SEND] status={r.status_code}", flush=True)
     except Exception as e:
-        print(f"[TG ERROR] Telegram reply error: {e}", flush=True)
+        print(f"[TG ERROR] {e}", flush=True)
 
 
 def get_quick_tech_summary(query: str) -> str:
@@ -47,7 +49,8 @@ def get_quick_tech_summary(query: str) -> str:
             ticker = SHORT_MAP[w]
             break
     if not ticker:
-        words = [w.upper() for w in clean_words if len(w) >= 2]
+        skip = {"fut", "dec", "jan", "feb", "hold", "kru", "close", "ke", "buy", "sell", "ok"}
+        words = [w.upper() for w in clean_words if len(w) >= 2 and w not in skip]
         if words:
             ticker = f"{words[0]}.NS"
 
@@ -88,7 +91,7 @@ def process_message(chat_id: str, text: str, msg_id=None):
 def home():
     return jsonify({
         "status": "live",
-        "service": "Nse-scanner-2 AI Trading Bot (Interactions API + gemini-helium + NSE Ban)",
+        "service": "Nse-scanner-2 AI Trading Bot",
         "gemini_ready": bool(os.environ.get("GEMINI_API_KEY", "").strip()),
         "telegram_ready": bool(TELEGRAM_TOKEN),
     }), 200
@@ -108,7 +111,7 @@ def webhook():
         if not TELEGRAM_CHAT_ID or chat_id == TELEGRAM_CHAT_ID:
             threading.Thread(target=process_message, args=(chat_id, text, msg_id), daemon=True).start()
         else:
-            print(f"[WEBHOOK IGNORED] chat_id mismatch: got {chat_id}, expected {TELEGRAM_CHAT_ID}", flush=True)
+            print(f"[WEBHOOK IGNORED] mismatch got={chat_id} expected={TELEGRAM_CHAT_ID}", flush=True)
 
     return jsonify({"ok": True}), 200
 
