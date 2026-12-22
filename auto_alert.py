@@ -22,20 +22,16 @@ POSITIONS_FILE = "positions.json"
 MSG_LOG_FILE = "message_log.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 
-# Auto-delete short-term messages after 46 hours (Telegram API limit ~48h)
 AUTO_DELETE_HOURS = 46
+SL_COOLDOWN_SEC = 1800          # 30 min cooldown after SL hit
+INTL_NORMAL_INTERVAL_SEC = 720  # 12 min gap for normal INTL/CRYPTO updates
 
-# Cooldown after initial SL hit (seconds) to avoid whipsaw re-entries
-SL_COOLDOWN_SEC = 1800  # 30 minutes
-
-# HTTP Session ONLY for Telegram, Google News RSS & Fear/Greed API (DO NOT pass to yfinance!)
 WEB_HTTP = requests.Session()
 WEB_HTTP.headers.update({"User-Agent": "Mozilla/5.0"})
-
 NEWS_CACHE = {}
 
 # ==============================================================================
-# 2. UNIVERSAL WATCHLISTS (INDIAN ₹ vs GLOBAL $, NO DUPLICATES)
+# 2. UNIVERSAL WATCHLISTS (INDIAN ₹ vs GLOBAL $)
 # ==============================================================================
 NSE_STOCKS = [
     "RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "ICICIBANK.NS", "INFY.NS",
@@ -78,7 +74,6 @@ CRYPTO_MARKETS = {
 
 LONG_TERM_GOLD = ["BHARTIARTL.NS", "SBIN.NS", "TITAN.NS", "TCS.NS", "TRENT.NS"]
 
-# High-impact news keywords for market-moving badge
 IMPACT_WORDS = (
     "fed", "rbi", "rate", "cut", "hike", "inflation", "cpi", "gdp", "war",
     "crash", "surge", "rally", "ban", "sec", "etf", "earnings", "profit",
@@ -86,7 +81,7 @@ IMPACT_WORDS = (
 )
 
 # ==============================================================================
-# 3. SMART IST MARKET HOURS FILTER
+# 3. IST MARKET HOURS FILTER (MCX 09:00 AM - 11:30 PM IST)
 # ==============================================================================
 def get_ist_now():
     return datetime.now(IST)
@@ -94,13 +89,13 @@ def get_ist_now():
 def get_open_categories(now_ist=None):
     if now_ist is None:
         now_ist = get_ist_now()
-    weekday = now_ist.weekday()  # 0=Mon, 6=Sun
+    weekday = now_ist.weekday()
     hhmm = now_ist.hour * 100 + now_ist.minute
 
     open_cats = []
     if weekday < 5 and 900 <= hhmm <= 1545:
         open_cats.extend(["NSE", "INDIAN_INDICES"])
-    if weekday < 5 and 900 <= hhmm <= 2335:
+    if weekday < 5 and 900 <= hhmm <= 2330:
         open_cats.append("MCX")
     if weekday < 5:
         open_cats.append("INTL")
@@ -118,12 +113,8 @@ def batch_download(tickers, period="10d", interval="15m", retries=2):
     for _ in range(retries):
         try:
             raw = yf.download(
-                tickers=tickers,
-                period=period,
-                interval=interval,
-                group_by="ticker",
-                threads=False,
-                progress=False
+                tickers=tickers, period=period, interval=interval,
+                group_by="ticker", threads=False, progress=False
             )
             if raw is None or raw.empty:
                 time.sleep(2.0)
@@ -169,7 +160,7 @@ def fmt_global(sym, val):
     return f"${val:,.2f}"
 
 # ==============================================================================
-# 5. COLOR-CODED EMOJI TAGS & JSON STORAGE
+# 5. TAGS, JSON & TELEGRAM
 # ==============================================================================
 def get_pro_tag(side, score):
     if side == "BUY":
@@ -251,7 +242,7 @@ def send_telegram(text, msg_log=None, permanent=False, reply_to_msg_id=None):
     return last_mid
 
 # ==============================================================================
-# 6. LIVE MACRO & MARKET-MOVING NEWS ENGINE (yfinance + Google News RSS)
+# 6. LIVE MACRO & NEWS ENGINE
 # ==============================================================================
 def get_macro_data():
     vix_val, dxy_val, usdinr_rate, fg_txt = "-", "-", 92.36, "-"
@@ -282,7 +273,6 @@ def format_news_badge(title):
 def get_latest_news_title(ticker, display_name=""):
     if ticker in NEWS_CACHE:
         return NEWS_CACHE[ticker]
-
     found = ""
     try:
         news = yf.Ticker(ticker).news
@@ -294,7 +284,6 @@ def get_latest_news_title(ticker, display_name=""):
                 found = title[:95] + ("..." if len(title) > 95 else "")
     except Exception:
         pass
-
     if not found:
         try:
             q_name = display_name or ticker.replace(".NS", "").replace("=F", "").replace("=X", "")
@@ -313,12 +302,11 @@ def get_latest_news_title(ticker, display_name=""):
                         found = title[:95] + ("..." if len(title) > 95 else "")
         except Exception:
             pass
-
     NEWS_CACHE[ticker] = found
     return found
 
 # ==============================================================================
-# 7. TECHNICAL ENGINE (ANTI-STOP-HUNT SL + AUTOMATIC T1–T5 LADDER)
+# 7. TECHNICAL ENGINE (ANTI-STOP-HUNT SL + T1–T5 LADDER)
 # ==============================================================================
 def ema(s, n): return s.ewm(span=n, adjust=False).mean()
 
@@ -430,7 +418,7 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0):
         return None
 
 # ==============================================================================
-# 8. MULTI-COLOR EMOJI BOX CARDS (HOLD / FRESH / LONG-TERM)
+# 8. CARDS & STRICT POSITION TRACKER (FIXES NATGAS SL BUG)
 # ==============================================================================
 def calc_pnl_pct(side, entry, price):
     if entry <= 0:
@@ -447,18 +435,13 @@ def next_target_info(pos, fmt_fn):
 
 def format_board_box(sym, r, ffn, pos=None):
     news_txt = format_news_badge(get_latest_news_title(r["ticker"], sym))
-
     if pos and pos.get("side") in ("BUY", "SELL"):
-        ps = pos["side"]
-        entry = pos["entry"]
+        ps, entry = pos["side"], pos["entry"]
         pnl = calc_pnl_pct(ps, entry, r["price"])
         hold_badge = "🟦⏳" if ps == "BUY" else "🟪⏳"
         pnl_icon = "💚" if pnl >= 0 else "🧡"
         nxt = next_target_info(pos, ffn)
-        done_lvl = 0
-        for i in range(1, 6):
-            if pos.get(f"t{i}_hit", False):
-                done_lvl = i
+        done_lvl = max([i for i in range(1, 6) if pos.get(f"t{i}_hit", False)], default=0)
         lvl_txt = f" | ⭐ T{done_lvl} Done" if done_lvl > 0 else ""
         return (
             f"<blockquote>"
@@ -467,7 +450,6 @@ def format_board_box(sym, r, ffn, pos=None):
             f"🛡️ SL: {ffn(pos['sl'])} | 🎯 Next {nxt}{news_txt}"
             f"</blockquote>"
         )
-
     tag = get_pro_tag(r["side"], r["score"])
     if r["side"] in ("BUY", "SELL"):
         return (
@@ -476,11 +458,7 @@ def format_board_box(sym, r, ffn, pos=None):
             f"🛡️ SL: {ffn(r['sl'])} | 🎯 T1: {ffn(r['t1'])} | 🏆 T5: {ffn(r['t5'])}{news_txt}"
             f"</blockquote>"
         )
-    return (
-        f"<blockquote>"
-        f"{tag} • <b>{sym}</b> {ffn(r['price'])} ({r['score']}/100){news_txt}"
-        f"</blockquote>"
-    )
+    return f"<blockquote>{tag} • <b>{sym}</b> {ffn(r['price'])} ({r['score']}/100){news_txt}</blockquote>"
 
 def build_signal_card(s, cat_label, fmt_fn):
     tag = get_pro_tag(s["side"], s["score"])
@@ -495,19 +473,14 @@ def build_signal_card(s, cat_label, fmt_fn):
         f"</blockquote>"
     )
 
-# ==============================================================================
-# 9. UNIVERSAL POSITION TRACKER (COLOR-CODED T1 → T5 + CLOSE + SL)
-# ==============================================================================
 def ensure_t1_t5(prev):
     if "t4" in prev and "t5" in prev:
         return prev
     entry = prev["entry"]
     t3 = prev.get("t3", entry)
     step = (t3 - entry) / 3.0 if t3 != entry else 0.0
-    if "t4" not in prev:
-        prev["t4"] = entry + 4.0 * step
-    if "t5" not in prev:
-        prev["t5"] = entry + 5.0 * step
+    prev.setdefault("t4", entry + 4.0 * step)
+    prev.setdefault("t5", entry + 5.0 * step)
     return prev
 
 def check_pos_updates(key, sym, price, fmt_fn, positions, new_side, r):
@@ -518,252 +491,136 @@ def check_pos_updates(key, sym, price, fmt_fn, positions, new_side, r):
     if prev and prev.get("side") in ("BUY", "SELL"):
         prev = ensure_t1_t5(prev)
         ps = prev["side"]
-        call_time = prev.get("time", "earlier")
-        reply_mid = prev.get("msg_id")
-        entry = prev["entry"]
-        sl = prev["sl"]
+        entry = float(prev["entry"])
+        sl = float(prev["sl"])
         pnl = calc_pnl_pct(ps, entry, price)
 
-        def make_reply(icon, title, action):
-            return {
-                "reply_to": reply_mid,
-                "text": (
-                    f"<blockquote>"
-                    f"{icon} <b>{title}: {sym}</b> ({pnl:+.2f}%)\n"
-                    f"\"<b>{call_time}</b> no <b>{ps}</b> (Entry: <b>{fmt_fn(entry)}</b>) "
-                    f"→ Have <b>{fmt_fn(price)}</b> | {action}\""
-                    f"</blockquote>"
-                )
-            }
-
-        is_buy = (ps == "BUY")
-        sl_hit = (price <= sl) if is_buy else (price >= sl)
-        t_vals = [prev[f"t{i}"] for i in range(1, 6)]
-        t_hits = [prev.get(f"t{i}_hit", False) for i in range(1, 6)]
-
-        def reached(tv):
-            return (price >= tv) if is_buy else (price <= tv)
-
+        sl_hit = (ps == "BUY" and price <= sl) or (ps == "SELL" and price >= sl)
         if sl_hit:
-            if any(t_hits[1:]):
-                updates.append(make_reply("🛡️💙", "CLOSE (PROFIT LOCK)", "Profit lock sathe FULL CLOSE karo."))
-            elif t_hits[0]:
-                updates.append(make_reply("💠🔒", "CLOSE (COST-TO-COST)", "No-loss safe FULL CLOSE karo."))
-            else:
-                updates.append(make_reply("⛔💔", "CLOSE (SL HIT)", "SL hit — Position FULL CLOSE karo."))
-            positions[key] = {
-                "side": "FLAT",
-                "cooldown_until": now_ts + (SL_COOLDOWN_SEC if not t_hits[0] else 0)
-            }
-        elif not t_hits[4] and reached(t_vals[4]):
-            updates.append(make_reply("🏆💚", "CLOSE (T5 FULL PROFIT)", "Baki nu 15% Book kari 100% EXIT karo."))
-            positions[key] = {"side": "FLAT"}
-        elif not t_hits[3] and reached(t_vals[3]):
-            prev["t1_hit"] = prev["t2_hit"] = prev["t3_hit"] = prev["t4_hit"] = True
-            prev["sl"] = t_vals[2]
-            positions[key] = prev
-            updates.append(make_reply("🟧🚀", "T4 HIT (BOOK 15%)", f"15% Book karo | SL Lock at T3 ({fmt_fn(t_vals[2])})"))
-        elif not t_hits[2] and reached(t_vals[2]):
-            prev["t1_hit"] = prev["t2_hit"] = prev["t3_hit"] = True
-            prev["sl"] = t_vals[1]
-            positions[key] = prev
-            updates.append(make_reply("🟧🔥", "T3 HIT (BOOK 20%)", f"20% Book karo | SL Lock at T2 ({fmt_fn(t_vals[1])})"))
-        elif not t_hits[1] and reached(t_vals[1]):
-            prev["t1_hit"] = prev["t2_hit"] = True
-            prev["sl"] = t_vals[0]
-            positions[key] = prev
-            updates.append(make_reply("🟨✨", "T2 HIT (BOOK 25%)", f"25% Book karo | SL Lock at T1 ({fmt_fn(t_vals[0])})"))
-        elif not t_hits[0] and reached(t_vals[0]):
-            prev["t1_hit"] = True
-            prev["sl"] = entry
-            positions[key] = prev
-            updates.append(make_reply("🟨✅", "T1 HIT (BOOK 25%)", f"25% Book karo | SL → Entry ({fmt_fn(entry)})"))
+            updates.append(
+                f"<blockquote>🟥🛑 <b>{sym} — SL HIT (EXIT {ps})</b>\n"
+                f"📍 Entry: {fmt_fn(entry)} → Exit: <b>{fmt_fn(price)}</b> ({pnl:+.2f}%)\n"
+                f"⏳ Cooldown: 30 min</blockquote>"
+            )
+            positions[key] = {"side": "COOLDOWN", "until": now_ts + SL_COOLDOWN_SEC}
+            return updates, False
 
-    cur = positions.get(key, {})
-    in_cooldown = now_ts < cur.get("cooldown_until", 0)
-    prev_side = cur.get("side", "FLAT")
-    if not in_cooldown and new_side in ("BUY", "SELL") and prev_side == "FLAT":
-        positions[key] = {
-            "side": new_side, "entry": price, "sl": r["sl"],
-            "t1": r["t1"], "t2": r["t2"], "t3": r["t3"], "t4": r["t4"], "t5": r["t5"],
-            "t1_hit": False, "t2_hit": False, "t3_hit": False, "t4_hit": False, "t5_hit": False,
-            "time": get_ist_now().strftime("%I:%M %p IST"),
-            "msg_id": None
-        }
+        for i in range(1, 6):
+            tk = f"t{i}"
+            if prev.get(f"{tk}_hit", False):
+                continue
+            tv = float(prev.get(tk, 0))
+            if tv <= 0:
+                continue
+            hit = (ps == "BUY" and price >= tv) or (ps == "SELL" and price <= tv)
+            if hit:
+                prev[f"{tk}_hit"] = True
+                if i == 1:
+                    prev["sl"] = entry
+                elif i >= 2:
+                    prev["sl"] = float(prev.get(f"t{i-1}", entry))
+                updates.append(
+                    f"<blockquote>⭐🎯 <b>{sym} — T{i} HIT ({ps})</b>\n"
+                    f"📍 Now: <b>{fmt_fn(price)}</b> ({pnl:+.2f}%) | New SL: <b>{fmt_fn(prev['sl'])}</b></blockquote>"
+                )
+        if prev.get("t5_hit", False):
+            positions.pop(key, None)
+        else:
+            positions[key] = prev
+        return updates, False
+
+    if prev and prev.get("side") == "COOLDOWN":
+        if now_ts < prev.get("until", 0):
+            return updates, False
+        positions.pop(key, None)
+
+    if new_side in ("BUY", "SELL"):
         is_fresh = True
+        positions[key] = {
+            "side": new_side,
+            "entry": float(price),
+            "sl": float(r["sl"]),
+            "t1": float(r["t1"]), "t2": float(r["t2"]), "t3": float(r["t3"]),
+            "t4": float(r["t4"]), "t5": float(r["t5"]),
+            "time": get_ist_now().strftime("%I:%M %p IST")
+        }
     return updates, is_fresh
 
-def dispatch_reply_updates(updates, msg_log, permanent=False):
-    if not updates:
-        return
-    combined = f"🔔⚡ <b>TRADE UPDATES ({len(updates)})</b>\n" + "\n".join(u["text"] for u in updates)
-    reply_id = updates[0].get("reply_to") if len(updates) == 1 else None
-    send_telegram(combined, msg_log=msg_log, permanent=permanent, reply_to_msg_id=reply_id)
-
 # ==============================================================================
-# 10. MAIN EXECUTION
+# 9. MAIN RUNNER (INDIAN FULL LIVE + INTL/CRYPTO 12-MIN OR SUPER SIGNAL)
 # ==============================================================================
 def main():
-    NEWS_CACHE.clear()
     now_ist = get_ist_now()
-    open_cats = get_open_categories(now_ist)
+    now_str = now_ist.strftime("%I:%M %p IST")
+    now_ts = time.time()
+
     positions = load_json(POSITIONS_FILE, {})
-    msg_log = load_json(MSG_LOG_FILE, [])
-    if not isinstance(msg_log, list):
-        msg_log = []
-
-    msg_log = cleanup_old_messages(msg_log)
+    msg_log = cleanup_old_messages(load_json(MSG_LOG_FILE, []))
+    open_cats = get_open_categories(now_ist)
     vix_val, dxy_val, usdinr_rate, fg_txt = get_macro_data()
-    time_str = now_ist.strftime("%I:%M %p IST")
 
-    all_tickers = list(MCX_COMMODITIES.values()) + list(CRYPTO_MARKETS.values())
-    if "NSE" in open_cats: all_tickers += NSE_STOCKS
-    if "INDIAN_INDICES" in open_cats: all_tickers += list(INDIAN_INDICES.values())
-    if "INTL" in open_cats: all_tickers += list(INTL_MARKETS.values())
+    last_intl_ts = float(positions.get("_meta_last_intl_ts", 0))
+    allow_intl_board = (now_ts - last_intl_ts) >= INTL_NORMAL_INTERVAL_SEC
 
-    data_map = batch_download(all_tickers, period="10d", interval="15m", retries=2)
+    header = (
+        f"🇮🇳 <b>INDIAN MARKET (₹) • {now_str}</b>\n"
+        f"📊 VIX: <b>{vix_val}</b> | 💵 USD/INR: <b>₹{usdinr_rate:.2f}</b>"
+    )
+    sections = [header]
+    alert_cards = []
 
-    # MESSAGE 1: INDIAN MARKET (ONLY ₹ INR)
-    ind_board, ind_updates, ind_cards, ind_fresh_keys = [], [], [], []
-    if "NSE" in open_cats:
-        for t in NSE_STOCKS:
-            sym = t.replace(".NS", "")
-            r = analyze_df(sym, t, data_map.get(t), min_score=70, atr_mult=2.0)
-            if not r: continue
-            ffn = lambda v: f"₹{v:,.2f}"
-            key = f"IN_{sym}"
-            up, fr = check_pos_updates(key, sym, r["price"], ffn, positions, r["side"], r)
-            ind_updates.extend(up)
-            if fr:
-                ind_cards.append(build_signal_card(r, "NSE", ffn))
-                ind_fresh_keys.append(key)
+    def process_group(cat_key, label, items, fmt_fn, is_global=False):
+        nonlocal alert_cards
+        tickers = list(items.values())
+        data = batch_download(tickers, period="10d", interval="15m")
+        boxes = []
+        super_hit = False
+        for sym, tkr in items.items():
+            df = data.get(tkr)
+            r = analyze_df(sym, tkr, df, min_score=70, atr_mult=2.0)
+            if not r:
+                continue
+            key = f"{cat_key}:{sym}"
+            ups, is_fresh = check_pos_updates(key, sym, r["price"], fmt_fn, positions, r["side"], r)
+            alert_cards.extend(ups)
+            if is_fresh and (not is_global or r["score"] >= 85):
+                if r["score"] >= 85:
+                    super_hit = True
+                alert_cards.append(build_signal_card(r, label, fmt_fn))
+            if not is_global or allow_intl_board or super_hit:
+                pos = positions.get(key) if positions.get(key, {}).get("side") in ("BUY", "SELL") else None
+                boxes.append(format_board_box(sym, r, fmt_fn, pos))
+        if boxes:
+            sections.append(f"\n<b>{label}</b>\n" + "\n".join(boxes))
 
     if "INDIAN_INDICES" in open_cats:
-        for sym, t in INDIAN_INDICES.items():
-            r = analyze_df(sym, t, data_map.get(t), min_score=70, atr_mult=2.0)
-            if not r: continue
-            ffn = lambda v: f"₹{v:,.2f}"
-            key = f"IN_{sym}"
-            up, fr = check_pos_updates(key, sym, r["price"], ffn, positions, r["side"], r)
-            ind_updates.extend(up)
-            if fr:
-                ind_cards.append(build_signal_card(r, "INDEX", ffn))
-                ind_fresh_keys.append(key)
+        process_group("IDX", "INDIAN INDICES", INDIAN_INDICES, lambda v: f"{v:,.2f}", is_global=False)
+
+    if "NSE" in open_cats:
+        nse_map = {t.replace(".NS", ""): t for t in NSE_STOCKS}
+        process_group("NSE", "NSE STOCKS", nse_map, lambda v: f"₹{v:,.2f}", is_global=False)
 
     if "MCX" in open_cats:
-        for sym, t in MCX_COMMODITIES.items():
-            r = analyze_df(sym, t, data_map.get(t), min_score=70, atr_mult=2.2)
-            if not r: continue
-            ffn = lambda v, nm=sym: fmt_inr_only(nm, v, usdinr_rate)
-            key = f"IN_MCX_{sym}"
-            up, fr = check_pos_updates(key, f"MCX {sym}", r["price"], ffn, positions, r["side"], r)
-            ind_board.append(format_board_box(sym, r, ffn, positions.get(key)))
-            ind_updates.extend(up)
-            if fr:
-                ind_cards.append(build_signal_card(r, "MCX", ffn))
-                ind_fresh_keys.append(key)
+        process_group("MCX", "MCX COMMODITIES (₹)", MCX_COMMODITIES, lambda v: fmt_inr_only("", v, usdinr_rate), is_global=False)
 
-    ind_msg = [
-        f"🇮🇳 <b>INDIAN MARKET (₹)</b> • {time_str}",
-        f"📊 VIX: <b>{vix_val}</b> | 💵 USD/INR: <b>₹{usdinr_rate:.2f}</b>"
-    ]
-    if ind_board:
-        ind_msg.append("\n<b>MCX LIVE (₹)</b>\n" + "\n".join(ind_board))
-    if ind_cards:
-        ind_msg.append("\n<b>✨ FRESH SIGNALS</b>\n" + "\n".join(ind_cards[:6]))
-    ind_mid = send_telegram("\n".join(ind_msg), msg_log=msg_log, permanent=False)
-    for fk in ind_fresh_keys[:6]:
-        if fk in positions:
-            positions[fk]["msg_id"] = ind_mid
-    dispatch_reply_updates(ind_updates, msg_log, permanent=False)
-
-    time.sleep(1.0)
-
-    # MESSAGE 2: GLOBAL & CRYPTO ($)
-    intl_board, intl_updates, intl_cards, intl_fresh_keys = [], [], [], []
-    if "MCX" in open_cats:
-        for sym, t in MCX_COMMODITIES.items():
-            r = analyze_df(sym, t, data_map.get(t), min_score=70, atr_mult=2.2)
-            if not r: continue
-            ffn = lambda v, s=sym: fmt_global(s, v)
-            key = f"GL_COM_{sym}"
-            up, fr = check_pos_updates(key, f"COMEX {sym}", r["price"], ffn, positions, r["side"], r)
-            intl_board.append(format_board_box(sym, r, ffn, positions.get(key)))
-            intl_updates.extend(up)
-            if fr:
-                intl_cards.append(build_signal_card(r, "GLOBAL", ffn))
-                intl_fresh_keys.append(key)
-
+    global_sent = False
     if "INTL" in open_cats:
-        for sym, t in INTL_MARKETS.items():
-            r = analyze_df(sym, t, data_map.get(t), min_score=70, atr_mult=2.0)
-            if not r: continue
-            ffn = lambda v, s=sym: fmt_global(s, v)
-            key = f"GL_FX_{sym}"
-            up, fr = check_pos_updates(key, sym, r["price"], ffn, positions, r["side"], r)
-            intl_updates.extend(up)
-            if fr:
-                intl_cards.append(build_signal_card(r, "INTL", ffn))
-                intl_fresh_keys.append(key)
+        process_group("INTL", "GLOBAL / FOREX ($)", INTL_MARKETS, lambda v: fmt_global("", v), is_global=True)
+        global_sent = global_sent or allow_intl_board
 
     if "CRYPTO" in open_cats:
-        for sym, t in CRYPTO_MARKETS.items():
-            r = analyze_df(sym, t, data_map.get(t), min_score=70, atr_mult=2.5)
-            if not r: continue
-            ffn = lambda v, s=sym: fmt_global(s, v)
-            key = f"GL_CR_{sym}"
-            up, fr = check_pos_updates(key, sym, r["price"], ffn, positions, r["side"], r)
-            intl_board.append(format_board_box(sym.split("-")[0], r, ffn, positions.get(key)))
-            intl_updates.extend(up)
-            if fr:
-                intl_cards.append(build_signal_card(r, "CRYPTO", ffn))
-                intl_fresh_keys.append(key)
+        process_group("CRYPTO", "CRYPTO ($)", CRYPTO_MARKETS, lambda v: fmt_global("", v), is_global=True)
+        global_sent = global_sent or allow_intl_board
 
-    intl_msg = [
-        f"🌐 <b>GLOBAL & CRYPTO ($)</b> • {time_str}",
-        f"💲 DXY: <b>{dxy_val}</b> | 🧭 Crypto F&G: <b>{fg_txt}</b>"
-    ]
-    if intl_board:
-        intl_msg.append("\n<b>COMMODITIES & CRYPTO</b>\n" + "\n".join(intl_board))
-    if intl_cards:
-        intl_msg.append("\n<b>✨ FRESH SIGNALS</b>\n" + "\n".join(intl_cards[:6]))
-    intl_mid = send_telegram("\n".join(intl_msg), msg_log=msg_log, permanent=False)
-    for fk in intl_fresh_keys[:6]:
-        if fk in positions:
-            positions[fk]["msg_id"] = intl_mid
-    dispatch_reply_updates(intl_updates, msg_log, permanent=False)
+    if global_sent:
+        positions["_meta_last_intl_ts"] = now_ts
+        sections.append(f"\n🌐 <b>GLOBAL MACRO</b> • DXY: <b>{dxy_val}</b> | F&G: <b>{fg_txt}</b>")
 
-    # MESSAGE 3: LONG-TERM GOLD LIST (1D • PERMANENT)
-    today_key = now_ist.strftime("%Y-%m-%d")
-    if "NSE" in open_cats and positions.get("_LT_LAST_DATE") != today_key:
-        gold_map = batch_download(LONG_TERM_GOLD, period="6mo", interval="1d", retries=2)
-        lt_updates, lt_cards, lt_fresh_keys, lt_board = [], [], [], []
-        for gt in LONG_TERM_GOLD:
-            sym = gt.replace(".NS", "")
-            r = analyze_df(sym, gt, gold_map.get(gt), min_score=65, atr_mult=2.5)
-            if not r: continue
-            ffn = lambda v: f"₹{v:,.2f}"
-            key = f"LT_{sym}"
-            up, fr = check_pos_updates(key, f"LT {sym}", r["price"], ffn, positions, r["side"], r)
-            lt_board.append(format_board_box(sym, r, ffn, positions.get(key)))
-            lt_updates.extend(up)
-            if fr:
-                lt_cards.append(build_signal_card(r, "LONG-TERM 1D", ffn))
-                lt_fresh_keys.append(key)
+    for card in alert_cards:
+        send_telegram(card, msg_log=msg_log, permanent=False)
 
-        if lt_board:
-            lt_msg = [
-                f"👑💎 <b>LONG-TERM GOLD LIST (1D • ₹)</b> • {now_ist.strftime('%d %b %Y')}",
-                "\n".join(lt_board)
-            ]
-            if lt_cards:
-                lt_msg.append("\n<b>💎 FRESH LONG-TERM SIGNALS</b>\n" + "\n".join(lt_cards))
-            lt_mid = send_telegram("\n".join(lt_msg), msg_log=msg_log, permanent=True)
-            for fk in lt_fresh_keys:
-                if fk in positions:
-                    positions[fk]["msg_id"] = lt_mid
-            dispatch_reply_updates(lt_updates, msg_log, permanent=True)
-            positions["_LT_LAST_DATE"] = today_key
+    if len(sections) > 1:
+        send_telegram("\n".join(sections), msg_log=msg_log, permanent=False)
 
     save_json(POSITIONS_FILE, positions)
     save_json(MSG_LOG_FILE, msg_log)
