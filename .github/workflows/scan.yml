@@ -2,6 +2,13 @@ name: NSE Auto Alert Scanner
 
 on:
   workflow_dispatch:
+  # Auto-run mate niche ni 2 lines uncomment kari sako (every 15 min)
+  # schedule:
+  #   - cron: "*/15 * * * *"
+
+concurrency:
+  group: nse-scanner-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -11,22 +18,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
+          python-version: "3.13"
+          cache: "pip"
 
       - name: Install dependencies
         run: |
-          pip install --upgrade pip
-          pip install yfinance pandas numpy requests
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
 
       - name: Run Auto Scanner
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANGEL_API_KEY: ${{ secrets.ANGEL_API_KEY }}
+          ANGEL_CLIENT_ID: ${{ secrets.ANGEL_CLIENT_ID }}
+          ANGEL_PIN: ${{ secrets.ANGEL_PIN }}
+          ANGEL_TOTP_SECRET: ${{ secrets.ANGEL_TOTP_SECRET }}
         run: python auto_alert.py
 
       - name: Save positions and message log state
