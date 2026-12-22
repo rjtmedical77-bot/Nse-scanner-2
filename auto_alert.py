@@ -28,7 +28,7 @@ INTL_NORMAL_INTERVAL_SEC = 720  # 12 min gap for normal INTL/CRYPTO updates
 NSE_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 
 WEB_HTTP = requests.Session()
-WEB_HTTP.headers.update({"User-Agent": "Mozilla/5.0"})
+WEB_HTTP.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"})
 NEWS_CACHE = {}
 
 # ==============================================================================
@@ -39,13 +39,14 @@ NSE_STOCKS = [
     "SBIN.NS", "BHARTIARTL.NS", "ITC.NS", "LT.NS", "KOTAKBANK.NS",
     "AXISBANK.NS", "TATAMOTORS.NS", "TATASTEEL.NS", "SUNPHARMA.NS",
     "DRREDDY.NS", "TITAN.NS", "TRENT.NS", "ZOMATO.NS", "BEL.NS",
-    "HAL.NS", "DATAPATTNS.NS", "ADANIENT.NS", "ADANIPORTS.NS"
+    "HAL.NS", "DATAPATTNS.NS", "ADANIENT.NS", "ADANIPORTS.NS",
+    "LTF.NS", "SAIL.NS",
 ]
 
 INDIAN_INDICES = {
     "NIFTY": "^NSEI",
     "BANKNIFTY": "^NSEBANK",
-    "SENSEX": "^BSESN"
+    "SENSEX": "^BSESN",
 }
 
 MCX_COMMODITIES = {
@@ -53,7 +54,7 @@ MCX_COMMODITIES = {
     "SILVER": "SI=F",
     "CRUDEOIL": "CL=F",
     "NATGAS": "NG=F",
-    "COPPER": "HG=F"
+    "COPPER": "HG=F",
 }
 
 INTL_MARKETS = {
@@ -63,21 +64,22 @@ INTL_MARKETS = {
     "DXY": "DX-Y.NYB",
     "SP500": "^GSPC",
     "NASDAQ": "^IXIC",
-    "DOW30": "^DJI"
+    "DOW30": "^DJI",
 }
 
 CRYPTO_MARKETS = {
     "BTC-USDT": "BTC-USD",
     "ETH-USDT": "ETH-USD",
     "BNB-USDT": "BNB-USD",
-    "SOL-USDT": "SOL-USD"
+    "SOL-USDT": "SOL-USD",
 }
 
 IMPACT_WORDS = (
     "fed", "rbi", "rate", "cut", "hike", "inflation", "cpi", "gdp", "war",
     "crash", "surge", "rally", "ban", "sec", "etf", "earnings", "profit",
-    "loss", "tariff", "opec", "sanction", "hack", "record", "billion", "trillion"
+    "loss", "tariff", "opec", "sanction", "hack", "record", "billion", "trillion",
 )
+
 
 # ==============================================================================
 # 3. LIVE NSE F&O BAN LIST (OFFICIAL CSV)
@@ -85,22 +87,26 @@ IMPACT_WORDS = (
 def get_nse_fo_ban_set():
     banned = set()
     try:
-        r = WEB_HTTP.get(NSE_BAN_URL, timeout=6)
+        r = WEB_HTTP.get(NSE_BAN_URL, timeout=8)
         if r.status_code == 200:
             lines = [ln.strip() for ln in r.text.splitlines() if ln.strip()]
             for ln in lines[1:]:
                 parts = ln.split(",")
                 if len(parts) >= 2:
-                    banned.add(parts[1].strip().upper())
+                    sym = parts[1].strip().upper()
+                    if sym and sym.isalpha():
+                        banned.add(sym)
     except Exception as e:
-        print(f"F&O Ban fetch error: {e}")
+        print(f"[F&O BAN ERROR] {e}", flush=True)
     return banned
+
 
 # ==============================================================================
 # 4. IST MARKET HOURS FILTER (MCX WINTER: 09:00 AM - 11:55 PM IST)
 # ==============================================================================
 def get_ist_now():
     return datetime.now(IST)
+
 
 def get_open_categories(now_ist=None):
     if now_ist is None:
@@ -118,51 +124,69 @@ def get_open_categories(now_ist=None):
     open_cats.append("CRYPTO")
     return open_cats
 
+
 # ==============================================================================
-# 5. BATCH DOWNLOADER & FORMATTERS
+# 5. CHUNKED BATCH DOWNLOADER (PREVENTS YFRateLimitError) & FORMATTERS
 # ==============================================================================
-def batch_download(tickers, period="10d", interval="15m", retries=2):
+def batch_download(tickers, period="10d", interval="15m", retries=2, chunk_size=15):
     tickers = list(dict.fromkeys(tickers))
     if not tickers:
         return {}
     result = {}
-    for _ in range(retries):
-        try:
-            raw = yf.download(
-                tickers=tickers, period=period, interval=interval,
-                group_by="ticker", threads=False, progress=False
-            )
-            if raw is None or raw.empty:
-                time.sleep(2.0)
-                continue
-            if len(tickers) == 1:
-                df = raw.dropna()
-                if not df.empty:
-                    result[tickers[0]] = df
-            else:
-                lvl0 = raw.columns.get_level_values(0)
-                for t in tickers:
-                    try:
-                        if t in lvl0:
-                            df = raw[t].dropna()
-                            if not df.empty:
-                                result[t] = df
-                    except Exception:
-                        continue
-            if result:
-                return result
-        except Exception:
-            time.sleep(2.0)
+
+    for i in range(0, len(tickers), chunk_size):
+        chunk = tickers[i:i + chunk_size]
+        for attempt in range(retries):
+            try:
+                raw = yf.download(
+                    tickers=chunk,
+                    period=period,
+                    interval=interval,
+                    group_by="ticker",
+                    threads=False,
+                    progress=False,
+                    auto_adjust=True,
+                )
+                if raw is None or raw.empty:
+                    time.sleep(1.8 * (attempt + 1))
+                    continue
+
+                if len(chunk) == 1:
+                    df = raw.dropna()
+                    if not df.empty:
+                        result[chunk[0]] = df
+                else:
+                    lvl0 = raw.columns.get_level_values(0)
+                    for t in chunk:
+                        try:
+                            if t in lvl0:
+                                df = raw[t].dropna()
+                                if not df.empty:
+                                    result[t] = df
+                        except Exception:
+                            continue
+                break
+            except Exception as e:
+                print(f"[YF CHUNK ERROR] {e}", flush=True)
+                time.sleep(2.0 * (attempt + 1))
+        time.sleep(0.4)
     return result
+
 
 def mcx_inr_factor(name, usdinr_rate):
     nm = (name or "").upper().strip()
-    if nm == "GOLD": return (usdinr_rate / 31.1035) * 10.0, 0
-    if nm == "SILVER": return 32.1507 * usdinr_rate, 0
-    if nm == "CRUDEOIL": return usdinr_rate, 0
-    if nm == "NATGAS": return usdinr_rate, 2
-    if nm == "COPPER": return (usdinr_rate / 0.4535), 2
+    if nm == "GOLD":
+        return (usdinr_rate / 31.1035) * 10.0, 0
+    if nm == "SILVER":
+        return 32.1507 * usdinr_rate, 0
+    if nm == "CRUDEOIL":
+        return usdinr_rate, 0
+    if nm == "NATGAS":
+        return usdinr_rate, 2
+    if nm == "COPPER":
+        return (usdinr_rate / 0.4535), 2
     return 0.0, 2
+
 
 def fmt_inr_only(name, usd_val, usdinr_rate):
     fac, dec = mcx_inr_factor(name, usdinr_rate)
@@ -171,10 +195,12 @@ def fmt_inr_only(name, usd_val, usdinr_rate):
     inr = usd_val * fac
     return f"₹{inr:,.0f}" if dec == 0 else f"₹{inr:,.2f}"
 
+
 def fmt_global(sym, val):
     if sym in ("EURUSD", "GBPUSD", "USDJPY", "DXY"):
         return f"{val:,.4f}" if sym in ("EURUSD", "GBPUSD") else f"{val:,.2f}"
     return f"${val:,.2f}"
+
 
 # ==============================================================================
 # 6. TAGS, JSON & TELEGRAM
@@ -186,6 +212,7 @@ def get_pro_tag(side, score):
         return "🟥⚡ <b>SUPER SELL</b>" if score >= 85 else "🔴📉 <b>SELL</b>"
     return "⬜⏸️ <b>AVOID</b>"
 
+
 def load_json(path, default):
     if os.path.exists(path):
         try:
@@ -195,12 +222,14 @@ def load_json(path, default):
             return default
     return default
 
+
 def save_json(path, data):
     try:
         with open(path, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2)
-    except Exception:
-        pass
+    except Exception as e:
+        print(f"[SAVE JSON ERROR] {path}: {e}", flush=True)
+
 
 def delete_telegram_msg(msg_id):
     if not TG_TOKEN or not TG_CHAT_ID:
@@ -211,6 +240,7 @@ def delete_telegram_msg(msg_id):
         return r.status_code == 200
     except Exception:
         return False
+
 
 def cleanup_old_messages(msg_log):
     now_ts = time.time()
@@ -226,9 +256,10 @@ def cleanup_old_messages(msg_log):
             kept.append(item)
     return kept
 
+
 def send_telegram(text, msg_log=None, permanent=False, reply_to_msg_id=None):
     if not TG_TOKEN or not TG_CHAT_ID:
-        print(text)
+        print(text, flush=True)
         return None
     url = f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage"
     max_len = 3900
@@ -239,7 +270,7 @@ def send_telegram(text, msg_log=None, permanent=False, reply_to_msg_id=None):
             "chat_id": TG_CHAT_ID,
             "text": ch,
             "parse_mode": "HTML",
-            "disable_web_page_preview": True
+            "disable_web_page_preview": True,
         }
         if idx == 0 and reply_to_msg_id:
             payload["reply_to_message_id"] = reply_to_msg_id
@@ -258,11 +289,12 @@ def send_telegram(text, msg_log=None, permanent=False, reply_to_msg_id=None):
                 time.sleep(1.5)
     return last_mid
 
+
 # ==============================================================================
 # 7. LIVE MACRO & NEWS ENGINE
 # ==============================================================================
 def get_macro_data():
-    vix_val, dxy_val, usdinr_rate, fg_txt = "-", "-", 92.36, "-"
+    vix_val, dxy_val, usdinr_rate, fg_txt = "-", "-", 85.00, "-"
     macro_data = batch_download(["^INDIAVIX", "DX-Y.NYB", "INR=X"], period="5d", interval="1d", retries=2)
     if "^INDIAVIX" in macro_data and not macro_data["^INDIAVIX"].empty:
         vix_val = f"{float(macro_data['^INDIAVIX']['Close'].iloc[-1]):.1f}"
@@ -279,6 +311,7 @@ def get_macro_data():
         pass
     return vix_val, dxy_val, usdinr_rate, fg_txt
 
+
 def format_news_badge(title):
     if not title:
         return ""
@@ -286,6 +319,7 @@ def format_news_badge(title):
     if any(w in low for w in IMPACT_WORDS):
         return f"\n🗞️🔥 <i>{title}</i>"
     return f"\n📰 <i>{title}</i>"
+
 
 def get_latest_news_title(ticker, display_name=""):
     if ticker in NEWS_CACHE:
@@ -322,10 +356,13 @@ def get_latest_news_title(ticker, display_name=""):
     NEWS_CACHE[ticker] = found
     return found
 
+
 # ==============================================================================
 # 8. TECHNICAL ENGINE (ANTI-STOP-HUNT SL + T1–T5 LADDER)
 # ==============================================================================
-def ema(s, n): return s.ewm(span=n, adjust=False).mean()
+def ema(s, n):
+    return s.ewm(span=n, adjust=False).mean()
+
 
 def rsi(s, n=14):
     d = s.diff()
@@ -333,10 +370,12 @@ def rsi(s, n=14):
     l = (-d.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
     return 100 - (100 / (1 + g / l.replace(0, np.nan)))
 
+
 def atr(df, n=14):
     h, l, c = df["High"], df["Low"], df["Close"]
     tr = pd.concat([h - l, (h - c.shift(1)).abs(), (l - c.shift(1)).abs()], axis=1).max(axis=1)
     return tr.ewm(alpha=1 / n, adjust=False).mean()
+
 
 def adx(df, n=14):
     h, l, c = df["High"], df["Low"], df["Close"]
@@ -350,22 +389,29 @@ def adx(df, n=14):
     dx = 100 * (pdi - mdi).abs() / (pdi + mdi).replace(0, np.nan)
     return dx.ewm(alpha=1 / n, adjust=False).mean()
 
+
 def ttm_squeeze(df, n=20):
     c = df["Close"]
     b, std, ka = c.rolling(n).mean(), c.rolling(n).std(), atr(df, n)
     return bool(((b + 2.0 * std).iloc[-1] < (b + 1.5 * ka).iloc[-1]) and ((b - 2.0 * std).iloc[-1] > (b - 1.5 * ka).iloc[-1]))
 
+
 def liquidity_sweep(df, lb=15):
-    if len(df) < lb + 3: return None
+    if len(df) < lb + 3:
+        return None
     ph, pl = df["High"].iloc[-(lb + 1):-1].max(), df["Low"].iloc[-(lb + 1):-1].min()
     last = df.iloc[-1]
-    if last["Low"] < pl and last["Close"] > pl: return "BULL_SWEEP"
-    if last["High"] > ph and last["Close"] < ph: return "BEAR_SWEEP"
+    if last["Low"] < pl and last["Close"] > pl:
+        return "BULL_SWEEP"
+    if last["High"] > ph and last["Close"] < ph:
+        return "BEAR_SWEEP"
     return None
+
 
 def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0):
     try:
-        if df is None or len(df) < 60: return None
+        if df is None or len(df) < 60:
+            return None
         close, vol = df["Close"], df["Volume"]
         e9, e21, e50 = ema(close, 9), ema(close, 21), ema(close, 50)
         e200 = ema(close, 200) if len(df) >= 200 else e50
@@ -384,28 +430,44 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0):
 
         bull = (20 if ce9 > ce21 else 0) + (15 if ce21 > ce50 else 0) + (15 if price > ce200 else 0)
         bear = (20 if ce9 <= ce21 else 0) + (15 if ce21 <= ce50 else 0) + (15 if price <= ce200 else 0)
-        if 52 <= cur_rsi <= 74: bull += 15
-        elif 26 <= cur_rsi <= 48: bear += 15
+        if 52 <= cur_rsi <= 74:
+            bull += 15
+        elif 26 <= cur_rsi <= 48:
+            bear += 15
         if cur_adx >= 20:
-            if ce9 > ce21: bull += 10
-            else: bear += 10
+            if ce9 > ce21:
+                bull += 10
+            else:
+                bear += 10
         if vol_ratio >= 1.25:
-            if price >= float(df["Open"].iloc[-1]): bull += 10
-            else: bear += 10
-        if sweep == "BULL_SWEEP": bull += 15
-        elif sweep == "BEAR_SWEEP": bear += 15
-        if roc_10 > 1.0: bull += 5
-        elif roc_10 < -1.0: bear += 5
+            if price >= float(df["Open"].iloc[-1]):
+                bull += 10
+            else:
+                bear += 10
+        if sweep == "BULL_SWEEP":
+            bull += 15
+        elif sweep == "BEAR_SWEEP":
+            bear += 15
+        if roc_10 > 1.0:
+            bull += 5
+        elif roc_10 < -1.0:
+            bear += 5
 
         side, score = None, max(bull, bear)
-        if bull >= min_score and bull > bear + 12: side, score = "BUY", min(100, bull)
-        elif bear >= min_score and bear > bull + 12: side, score = "SELL", min(100, bear)
+        if bull >= min_score and bull > bear + 12:
+            side, score = "BUY", min(100, bull)
+        elif bear >= min_score and bear > bull + 12:
+            side, score = "SELL", min(100, bear)
 
         tags = []
-        if sqz: tags.append("SQZ")
-        if sweep: tags.append("SWEEP")
-        if abs(roc_10) >= 1.5: tags.append("MOMENTUM")
-        if abs(roc_10) >= 4.5: tags.append("CIRCUIT-RISK")
+        if sqz:
+            tags.append("SQZ")
+        if sweep:
+            tags.append("SWEEP")
+        if abs(roc_10) >= 1.5:
+            tags.append("MOMENTUM")
+        if abs(roc_10) >= 4.5:
+            tags.append("CIRCUIT-RISK")
 
         swing_low = float(df["Low"].iloc[-8:].min())
         swing_high = float(df["High"].iloc[-8:].max())
@@ -414,14 +476,14 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0):
             risk = max(price - sl, 0.8 * cur_atr)
             t1, t2, t3, t4, t5 = (
                 price + 0.8 * risk, price + 1.4 * risk, price + 2.0 * risk,
-                price + 2.8 * risk, price + 3.8 * risk
+                price + 2.8 * risk, price + 3.8 * risk,
             )
         elif side == "SELL":
             sl = max(price + atr_mult * cur_atr, swing_high + 0.5 * cur_atr)
             risk = max(sl - price, 0.8 * cur_atr)
             t1, t2, t3, t4, t5 = (
                 price - 0.8 * risk, price - 1.4 * risk, price - 2.0 * risk,
-                price - 2.8 * risk, price - 3.8 * risk
+                price - 2.8 * risk, price - 3.8 * risk,
             )
         else:
             sl = t1 = t2 = t3 = t4 = t5 = 0.0
@@ -430,18 +492,20 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0):
             "name": name, "ticker": ticker, "price": price, "side": side,
             "score": score, "tags": tags, "rsi": cur_rsi, "adx": cur_adx,
             "vol_ratio": vol_ratio, "sl": sl,
-            "t1": t1, "t2": t2, "t3": t3, "t4": t4, "t5": t5
+            "t1": t1, "t2": t2, "t3": t3, "t4": t4, "t5": t5,
         }
     except Exception:
         return None
 
+
 # ==============================================================================
-# 9. CARDS & STRICT POSITION TRACKER (FIXES NATGAS SL BUG)
+# 9. CARDS & STRICT POSITION TRACKER (EXACT 1ST SCREENSHOT FORMAT)
 # ==============================================================================
 def calc_pnl_pct(side, entry, price):
     if entry <= 0:
         return 0.0
     return ((price - entry) / entry * 100.0) if side == "BUY" else ((entry - price) / entry * 100.0)
+
 
 def next_target_info(pos, fmt_fn):
     for idx in range(1, 6):
@@ -450,6 +514,7 @@ def next_target_info(pos, fmt_fn):
             if tv:
                 return f"T{idx}: {fmt_fn(tv)}"
     return "T5 Done"
+
 
 def format_board_box(sym, r, ffn, pos=None, is_banned=False):
     ban_badge = " ⚠️ <b>F&O BAN</b>" if is_banned else ""
@@ -479,6 +544,7 @@ def format_board_box(sym, r, ffn, pos=None, is_banned=False):
         )
     return f"<blockquote>{tag} • <b>{sym}</b>{ban_badge} {ffn(r['price'])} ({r['score']}/100){news_txt}</blockquote>"
 
+
 def build_signal_card(s, cat_label, fmt_fn, is_banned=False):
     tag = get_pro_tag(s["side"], s["score"])
     ban_badge = " | ⚠️ <b>F&O BAN</b>" if is_banned else ""
@@ -493,6 +559,7 @@ def build_signal_card(s, cat_label, fmt_fn, is_banned=False):
         f"</blockquote>"
     )
 
+
 def ensure_t1_t5(prev):
     if "t4" in prev and "t5" in prev:
         return prev
@@ -503,154 +570,146 @@ def ensure_t1_t5(prev):
     prev.setdefault("t5", entry + 5.0 * step)
     return prev
 
-def check_pos_updates(key, sym, price, fmt_fn, positions, new_side, r):
-    updates, is_fresh = [], False
+
+def process_symbol(key, res, cat_label, fmt_fn, positions, msg_log, ban_set, is_nse=False):
     now_ts = time.time()
-    prev = positions.get(key)
+    price = res["price"]
+    prev = positions.get(key, {})
+    is_banned = is_nse and (res["name"].upper() in ban_set)
 
-    if prev and prev.get("side") in ("BUY", "SELL"):
+    # 1) Check Active Position (SL Hit or T1–T5 Hit + Trailing SL)
+    if prev.get("side") in ("BUY", "SELL"):
         prev = ensure_t1_t5(prev)
-        ps = prev["side"]
-        entry = float(prev["entry"])
-        sl = float(prev["sl"])
-        pnl = calc_pnl_pct(ps, entry, price)
+        side = prev["side"]
+        entry = prev["entry"]
+        sl = prev["sl"]
+        pnl = calc_pnl_pct(side, entry, price)
 
-        sl_hit = (ps == "BUY" and price <= sl) or (ps == "SELL" and price >= sl)
+        sl_hit = (side == "BUY" and price <= sl) or (side == "SELL" and price >= sl)
         if sl_hit:
-            updates.append(
-                f"<blockquote>🟥🛑 <b>{sym} — SL HIT (EXIT {ps})</b>\n"
+            msg = (
+                f"<blockquote>"
+                f"🟥🛑 <b>{res['name']} — SL HIT (EXIT {side})</b>\n"
                 f"📍 Entry: {fmt_fn(entry)} → Exit: <b>{fmt_fn(price)}</b> ({pnl:+.2f}%)\n"
-                f"⏳ Cooldown: 30 min</blockquote>"
+                f"⌛ Cooldown: {SL_COOLDOWN_SEC // 60} min"
+                f"</blockquote>"
             )
-            positions[key] = {"side": "COOLDOWN", "until": now_ts + SL_COOLDOWN_SEC}
-            return updates, False
+            send_telegram(msg, msg_log=msg_log, reply_to_msg_id=prev.get("msg_id"))
+            positions[key] = {"cooldown_until": now_ts + SL_COOLDOWN_SEC}
+            return
 
-        for i in range(1, 6):
-            tk = f"t{i}"
-            if prev.get(f"{tk}_hit", False):
-                continue
-            tv = float(prev.get(tk, 0))
-            if tv <= 0:
-                continue
-            hit = (ps == "BUY" and price >= tv) or (ps == "SELL" and price <= tv)
-            if hit:
-                prev[f"{tk}_hit"] = True
-                if i == 1:
-                    prev["sl"] = entry
-                elif i >= 2:
-                    prev["sl"] = float(prev.get(f"t{i-1}", entry))
-                updates.append(
-                    f"<blockquote>⭐🎯 <b>{sym} — T{i} HIT ({ps})</b>\n"
-                    f"📍 Now: <b>{fmt_fn(price)}</b> ({pnl:+.2f}%) | New SL: <b>{fmt_fn(prev['sl'])}</b></blockquote>"
-                )
-        if prev.get("t5_hit", False):
-            positions.pop(key, None)
-        else:
-            positions[key] = prev
-        return updates, False
+        # Check Target Hits (T1 -> T5) & Auto-Trail SL
+        for idx in range(1, 6):
+            if not prev.get(f"t{idx}_hit", False):
+                tv = prev.get(f"t{idx}", 0.0)
+                hit = (side == "BUY" and price >= tv) or (side == "SELL" and price <= tv)
+                if hit:
+                    prev[f"t{idx}_hit"] = True
+                    # Trail SL: T1 hit -> Entry, T2 -> T1, T3 -> T2, etc.
+                    new_sl = entry if idx == 1 else prev.get(f"t{idx - 1}", entry)
+                    prev["sl"] = new_sl
+                    msg = (
+                        f"<blockquote>"
+                        f"⭐🎯 <b>{res['name']} — T{idx} HIT ({side})</b>\n"
+                        f"📍 Now: <b>{fmt_fn(price)}</b> ({pnl:+.2f}%) | New SL: <b>{fmt_fn(new_sl)}</b>"
+                        f"</blockquote>"
+                    )
+                    send_telegram(msg, msg_log=msg_log, reply_to_msg_id=prev.get("msg_id"))
+                    if idx == 5:
+                        positions[key] = {"cooldown_until": now_ts + SL_COOLDOWN_SEC}
+                        return
+                    positions[key] = prev
+                    return
+        positions[key] = prev
+        return
 
-    if prev and prev.get("side") == "COOLDOWN":
-        if now_ts < prev.get("until", 0):
-            return updates, False
-        positions.pop(key, None)
+    # 2) Respect Cooldown after SL/T5 exit
+    if prev.get("cooldown_until", 0) > now_ts:
+        return
 
-    if new_side in ("BUY", "SELL"):
-        is_fresh = True
+    # 3) Open New Position on Valid BUY/SELL Signal
+    if res["side"] in ("BUY", "SELL"):
+        card = build_signal_card(res, cat_label, fmt_fn, is_banned=is_banned)
+        mid = send_telegram(card, msg_log=msg_log)
         positions[key] = {
-            "side": new_side,
-            "entry": float(price),
-            "sl": float(r["sl"]),
-            "t1": float(r["t1"]), "t2": float(r["t2"]), "t3": float(r["t3"]),
-            "t4": float(r["t4"]), "t5": float(r["t5"]),
-            "time": get_ist_now().strftime("%I:%M %p IST")
+            "side": res["side"],
+            "entry": price,
+            "sl": res["sl"],
+            "t1": res["t1"], "t2": res["t2"], "t3": res["t3"], "t4": res["t4"], "t5": res["t5"],
+            "msg_id": mid,
+            "ts": now_ts,
         }
-    return updates, is_fresh
+
 
 # ==============================================================================
-# 10. MAIN RUNNER (FIXED MCX INR FORMATTER PASS-THROUGH)
+# 10. MAIN RUNNER (GITHUB ACTIONS READY)
 # ==============================================================================
 def main():
     now_ist = get_ist_now()
-    now_str = now_ist.strftime("%I:%M %p IST")
-    now_ts = time.time()
-
+    open_cats = get_open_categories(now_ist)
     positions = load_json(POSITIONS_FILE, {})
     msg_log = cleanup_old_messages(load_json(MSG_LOG_FILE, []))
-    open_cats = get_open_categories(now_ist)
-    vix_val, dxy_val, usdinr_rate, fg_txt = get_macro_data()
     ban_set = get_nse_fo_ban_set()
 
-    last_intl_ts = float(positions.get("_meta_last_intl_ts", 0))
-    allow_intl_board = (now_ts - last_intl_ts) >= INTL_NORMAL_INTERVAL_SEC
+    vix_val, dxy_val, usdinr_rate, fg_txt = get_macro_data()
+    print(f"[SCAN START] {now_ist.strftime('%Y-%m-%d %H:%M IST')} | Open={open_cats} | Ban={len(ban_set)}", flush=True)
 
-    header = (
-        f"🇮🇳 <b>INDIAN MARKET (₹) • {now_str}</b>\n"
-        f"📊 VIX: <b>{vix_val}</b> | 💵 USD/INR: <b>₹{usdinr_rate:.2f}</b>"
-    )
-    if ban_set:
-        header += f"\n⚠️ F&O Ban ({len(ban_set)}): <code>{', '.join(sorted(ban_set))}</code>"
-
-    sections = [header]
-    alert_cards = []
-
-    def process_group(cat_key, label, items, fmt_fn, is_global=False):
-        nonlocal alert_cards
-        tickers = list(items.values())
-        data = batch_download(tickers, period="10d", interval="15m")
-        boxes = []
-        super_hit = False
-        for sym, tkr in items.items():
-            df = data.get(tkr)
-            r = analyze_df(sym, tkr, df, min_score=70, atr_mult=2.0)
-            if not r:
-                continue
-            is_banned = (cat_key == "NSE") and (sym.upper() in ban_set)
-            # FIX: Pass commodity symbol (sym) so GOLD/SILVER/CRUDEOIL/NATGAS/COPPER convert to INR
-            fn = (lambda v, s=sym: fmt_fn(s, v)) if cat_key == "MCX" else fmt_fn
-            key = f"{cat_key}:{sym}"
-            ups, is_fresh = check_pos_updates(key, sym, r["price"], fn, positions, r["side"], r)
-            alert_cards.extend(ups)
-            if is_fresh and (not is_global or r["score"] >= 85):
-                if r["score"] >= 85:
-                    super_hit = True
-                alert_cards.append(build_signal_card(r, label, fn, is_banned=is_banned))
-            if not is_global or allow_intl_board or super_hit:
-                pos = positions.get(key) if positions.get(key, {}).get("side") in ("BUY", "SELL") else None
-                boxes.append(format_board_box(sym, r, fn, pos, is_banned=is_banned))
-        if boxes:
-            sections.append(f"\n<b>{label}</b>\n" + "\n".join(boxes))
-
-    if "INDIAN_INDICES" in open_cats:
-        process_group("IDX", "INDIAN INDICES", INDIAN_INDICES, lambda v: f"{v:,.2f}", is_global=False)
-
-    if "NSE" in open_cats:
-        nse_map = {t.replace(".NS", ""): t for t in NSE_STOCKS}
-        process_group("NSE", "NSE STOCKS", nse_map, lambda v: f"₹{v:,.2f}", is_global=False)
-
+    # --- 1) MCX LIVE BOARD (EXACT 1ST SCREENSHOT STYLE) ---
     if "MCX" in open_cats:
-        process_group("MCX", "MCX COMMODITIES (₹)", MCX_COMMODITIES, lambda s, v: fmt_inr_only(s, v, usdinr_rate), is_global=False)
+        mcx_tickers = list(MCX_COMMODITIES.values())
+        mcx_data = batch_download(mcx_tickers, period="10d", interval="15m")
+        board_lines = [
+            f"<b>📊 MCX LIVE (₹)</b> | VIX: {vix_val} | USD/INR: ₹{usdinr_rate:.2f}",
+        ]
+        for sym, tk in MCX_COMMODITIES.items():
+            df = mcx_data.get(tk)
+            res = analyze_df(sym, tk, df)
+            if not res:
+                continue
+            key = f"MCX:{sym}"
+            ffn = lambda v, s=sym: fmt_inr_only(s, v, usdinr_rate)
+            process_symbol(key, res, "MCX", ffn, positions, msg_log, ban_set, is_nse=False)
+            board_lines.append(format_board_box(sym, res, ffn, pos=positions.get(key), is_banned=False))
+        if len(board_lines) > 1:
+            send_telegram("\n".join(board_lines), msg_log=msg_log)
 
-    global_sent = False
-    if "INTL" in open_cats:
-        process_group("INTL", "GLOBAL / FOREX ($)", INTL_MARKETS, lambda v: fmt_global("", v), is_global=True)
-        global_sent = global_sent or allow_intl_board
+    # --- 2) INDIAN INDICES ---
+    if "INDIAN_INDICES" in open_cats:
+        idx_data = batch_download(list(INDIAN_INDICES.values()), period="10d", interval="15m")
+        for sym, tk in INDIAN_INDICES.items():
+            res = analyze_df(sym, tk, idx_data.get(tk))
+            if res:
+                ffn = lambda v: f"₹{v:,.2f}"
+                process_symbol(f"IDX:{sym}", res, "INDEX", ffn, positions, msg_log, ban_set, is_nse=False)
 
-    if "CRYPTO" in open_cats:
-        process_group("CRYPTO", "CRYPTO ($)", CRYPTO_MARKETS, lambda v: fmt_global("", v), is_global=True)
-        global_sent = global_sent or allow_intl_board
+    # --- 3) NSE STOCKS ---
+    if "NSE" in open_cats:
+        nse_data = batch_download(NSE_STOCKS, period="10d", interval="15m", chunk_size=12)
+        for tk in NSE_STOCKS:
+            sym = tk.replace(".NS", "")
+            res = analyze_df(sym, tk, nse_data.get(tk))
+            if res:
+                ffn = lambda v: f"₹{v:,.2f}"
+                process_symbol(f"NSE:{sym}", res, "NSE STOCKS", ffn, positions, msg_log, ban_set, is_nse=True)
 
-    if global_sent:
-        positions["_meta_last_intl_ts"] = now_ts
-        sections.append(f"\n🌐 <b>GLOBAL MACRO</b> • DXY: <b>{dxy_val}</b> | F&G: <b>{fg_txt}</b>")
-
-    for card in alert_cards:
-        send_telegram(card, msg_log=msg_log, permanent=False)
-
-    if len(sections) > 1:
-        send_telegram("\n".join(sections), msg_log=msg_log, permanent=False)
+    # --- 4) INTL & CRYPTO (WITH 12-MIN THROTTLE) ---
+    now_ts = time.time()
+    last_intl = positions.get("_meta_last_intl", 0)
+    if (now_ts - last_intl) >= INTL_NORMAL_INTERVAL_SEC:
+        all_global = {**INTL_MARKETS, **CRYPTO_MARKETS}
+        g_data = batch_download(list(all_global.values()), period="10d", interval="15m", chunk_size=10)
+        for sym, tk in all_global.items():
+            res = analyze_df(sym, tk, g_data.get(tk))
+            if res:
+                cat = "CRYPTO" if sym in CRYPTO_MARKETS else "INTL"
+                ffn = lambda v, s=sym: fmt_global(s, v)
+                process_symbol(f"{cat}:{sym}", res, cat, ffn, positions, msg_log, ban_set, is_nse=False)
+        positions["_meta_last_intl"] = now_ts
 
     save_json(POSITIONS_FILE, positions)
     save_json(MSG_LOG_FILE, msg_log)
+    print(f"[SCAN DONE] Positions={len(positions)} | Msgs={len(msg_log)}", flush=True)
+
 
 if __name__ == "__main__":
     main()
