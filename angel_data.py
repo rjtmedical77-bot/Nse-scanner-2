@@ -1,11 +1,17 @@
 import os
+import re
 import json
 from datetime import datetime, timedelta, timezone
 import requests
 import pandas as pd
 
 IST = timezone(timedelta(hours=5, minutes=30))
-SCRIP_MASTER_URL = "https://margincalculator.angelone.in/OpenAPI_File/files/OpenAPIScripMaster.json"
+
+# Dual official URLs (ek truncate thay to auto bija par switch thay)
+SCRIP_MASTER_URLS = [
+    "https://margincalculator.angelone.in/OpenAPI_File/files/OpenAPIScripMaster.json",
+    "https://margincalculator.angelbroking.com/OpenAPI_File/files/OpenAPIScripMaster.json",
+]
 SCRIP_CACHE_FILE = "scrip_master.json"
 
 _smart_api = None
@@ -19,27 +25,45 @@ MCX_NAME_MAP = {
     "NATURALGAS": "NATURALGAS",
     "NATURAL": "NATURALGAS",
     "GOLD": "GOLD",
+    "GOLDM": "GOLDM",
     "SILVER": "SILVER",
+    "SILVERM": "SILVERM",
     "COPPER": "COPPER",
     "ZINC": "ZINC",
     "LEAD": "LEAD",
     "ALUMINIUM": "ALUMINIUM",
 }
 
+INDEX_MAP = {
+    "BNF": "BANKNIFTY",
+    "BANKNIFTY": "BANKNIFTY",
+    "NIFTY": "NIFTY",
+    "FINNIFTY": "FINNIFTY",
+    "MIDCPNIFTY": "MIDCPNIFTY",
+    "SENSEX": "SENSEX",
+}
 
-def has_angel_creds():
-    return all(os.getenv(k, "").strip() for k in (
-        "ANGEL_API_KEY", "ANGEL_CLIENT_CODE", "ANGEL_PIN", "ANGEL_TOTP_SECRET"
-    ))
+
+def _get_client_code() -> str:
+    return (os.getenv("ANGEL_CLIENT_CODE") or os.getenv("ANGEL_CLIENT_ID") or "").strip()
 
 
-def get_client():
+def has_angel_creds() -> bool:
+    return bool(
+        os.getenv("ANGEL_API_KEY", "").strip()
+        and _get_client_code()
+        and os.getenv("ANGEL_PIN", "").strip()
+        and os.getenv("ANGEL_TOTP_SECRET", "").strip()
+    )
+
+
+def get_client(force_relogin: bool = False):
     global _smart_api, _login_date
     if not has_angel_creds():
         return None
 
     today = datetime.now(IST).strftime("%Y-%m-%d")
-    if _smart_api is not None and _login_date == today:
+    if not force_relogin and _smart_api is not None and _login_date == today:
         return _smart_api
 
     try:
@@ -47,7 +71,7 @@ def get_client():
         import pyotp
 
         api_key = os.getenv("ANGEL_API_KEY").strip()
-        client_code = os.getenv("ANGEL_CLIENT_CODE").strip()
+        client_code = _get_client_code()
         pin = os.getenv("ANGEL_PIN").strip()
         totp_secret = os.getenv("ANGEL_TOTP_SECRET").strip().replace(" ", "")
 
@@ -57,13 +81,15 @@ def get_client():
         if data and data.get("status"):
             _smart_api = obj
             _login_date = today
+            print("[ANGEL] Login success", flush=True)
             return _smart_api
+        print(f"[ANGEL] Login failed response: {data}", flush=True)
     except Exception as e:
-        print(f"Angel One login failed: {e}")
+        print(f"[ANGEL] Login error: {e}", flush=True)
     return None
 
 
-def load_scrip_master():
+def load_scrip_master() -> pd.DataFrame:
     global _scrip_df
     if _scrip_df is not None and not _scrip_df.empty:
         return _scrip_df
@@ -75,13 +101,28 @@ def load_scrip_master():
             need_dl = False
 
     if need_dl:
-        try:
-            r = requests.get(SCRIP_MASTER_URL, timeout=60)
-            if r.status_code == 200:
-                with open(SCRIP_CACHE_FILE, "wb") as f:
-                    f.write(r.content)
-        except Exception as e:
-            print(f"Scrip master download error: {e}")
+        tmp_file = f"{SCRIP_CACHE_FILE}.tmp"
+        headers = {"User-Agent": "Mozilla/5.0"}
+        for url in SCRIP_MASTER_URLS:
+            try:
+                print(f"[ANGEL] Downloading scrip master from {url}", flush=True)
+                with requests.get(url, headers=headers, stream=True, timeout=90) as r:
+                    if r.status_code == 200:
+                        with open(tmp_file, "wb") as f:
+                            for chunk in r.iter_content(chunk_size=1024 * 256):
+                                if chunk:
+                                    f.write(chunk)
+                        # Verify valid JSON before replacing cache
+                        with open(tmp_file, "r", encoding="utf-8") as f:
+                            raw = json.load(f)
+                        os.replace(tmp_file, SCRIP_CACHE_FILE)
+                        _scrip_df = pd.DataFrame(raw)
+                        print(f"[ANGEL] Scrip master loaded ({len(_scrip_df)} rows)", flush=True)
+                        return _scrip_df
+            except Exception as e:
+                print(f"[ANGEL] Scrip master error ({url}): {e}", flush=True)
+                if os.path.exists(tmp_file):
+                    os.remove(tmp_file)
 
     if os.path.exists(SCRIP_CACHE_FILE):
         try:
@@ -90,16 +131,31 @@ def load_scrip_master():
             _scrip_df = pd.DataFrame(raw)
             return _scrip_df
         except Exception as e:
-            print(f"Scrip master parse error: {e}")
+            print(f"[ANGEL] Scrip master parse error: {e}", flush=True)
     return pd.DataFrame()
 
 
-def find_contract(query_text):
+def _clean_tokens(query_text: str) -> list[str]:
+    cleaned = re.sub(r"[^A-Za-z0-9. ]+", " ", query_text.upper())
+    return [p for p in cleaned.split() if p]
+
+
+def _pick_nearest_expiry(sub: pd.DataFrame) -> pd.Series | None:
+    if sub.empty:
+        return None
+    sub = sub.copy()
+    sub["exp_dt"] = pd.to_datetime(sub["expiry"], format="%d%b%Y", errors="coerce")
+    today_norm = pd.Timestamp.now(tz=IST).tz_localize(None).normalize()
+    sub = sub[sub["exp_dt"] >= today_norm].sort_values("exp_dt")
+    return sub.iloc[0] if not sub.empty else None
+
+
+def find_contract(query_text: str):
     df = load_scrip_master()
     if df.empty:
         return None
 
-    parts = query_text.upper().replace("-", " ").split()
+    parts = _clean_tokens(query_text)
     if not parts:
         return None
 
@@ -112,68 +168,66 @@ def find_contract(query_text):
         base = parts[0]
         if base == "BANK" and len(parts) > 1 and parts[1] == "NIFTY":
             base = "BANKNIFTY"
-        base = MCX_NAME_MAP.get(base, base)
+        base = INDEX_MAP.get(base, MCX_NAME_MAP.get(base, base))
+        strike_pat = rf"{re.escape(strike)}{opt_type}$"
         sub = df[
-            (df["exch_seg"].isin(["NFO", "MCX", "BFO"])) &
-            (df["name"] == base) &
-            (df["symbol"].str.endswith(opt_type, na=False)) &
-            (df["symbol"].str.contains(strike, na=False))
-        ].copy()
-        if not sub.empty:
-            sub["exp_dt"] = pd.to_datetime(sub["expiry"], format="%d%b%Y", errors="coerce")
-            sub = sub[sub["exp_dt"] >= pd.Timestamp.now().normalize()].sort_values("exp_dt")
-            if not sub.empty:
-                row = sub.iloc[0]
-                return {
-                    "symbol": row["symbol"],
-                    "token": str(row["token"]),
-                    "exch_seg": row["exch_seg"],
-                    "name": f"{row['exch_seg']} {row['symbol']}"
-                }
+            (df["exch_seg"].isin(["NFO", "MCX", "BFO"]))
+            & (df["name"] == base)
+            & (df["symbol"].str.contains(strike_pat, regex=True, na=False))
+        ]
+        row = _pick_nearest_expiry(sub)
+        if row is not None:
+            return {
+                "symbol": row["symbol"],
+                "token": str(row["token"]),
+                "exch_seg": row["exch_seg"],
+                "name": f"{row['exch_seg']} {row['symbol']}",
+            }
 
     # 2) MCX COMMODITY FUTURES
     if "MCX" in parts or any(p in MCX_NAME_MAP for p in parts):
         base = next((MCX_NAME_MAP[p] for p in parts if p in MCX_NAME_MAP), None)
         if base:
             sub = df[
-                (df["exch_seg"] == "MCX") &
-                (df["name"] == base) &
-                (df["instrumenttype"] == "FUTCOM")
-            ].copy()
-            if not sub.empty:
-                sub["exp_dt"] = pd.to_datetime(sub["expiry"], format="%d%b%Y", errors="coerce")
-                sub = sub[sub["exp_dt"] >= pd.Timestamp.now().normalize()].sort_values("exp_dt")
-                if not sub.empty:
-                    row = sub.iloc[0]
-                    return {
-                        "symbol": row["symbol"],
-                        "token": str(row["token"]),
-                        "exch_seg": "MCX",
-                        "name": f"MCX {row['symbol']}"
-                    }
-
-    # 3) INDEX / STOCK FUTURES ("nifty fut", "reliance fut")
-    if "FUT" in parts or "FUTURE" in parts or "FUTURES" in parts:
-        base = next((p for p in parts if p not in ("FUT", "FUTURE", "FUTURES", "NSE", "NFO")), parts[0])
-        sub = df[
-            (df["exch_seg"] == "NFO") &
-            (df["name"] == base) &
-            (df["instrumenttype"].isin(["FUTIDX", "FUTSTK"]))
-        ].copy()
-        if not sub.empty:
-            sub["exp_dt"] = pd.to_datetime(sub["expiry"], format="%d%b%Y", errors="coerce")
-            sub = sub[sub["exp_dt"] >= pd.Timestamp.now().normalize()].sort_values("exp_dt")
-            if not sub.empty:
-                row = sub.iloc[0]
+                (df["exch_seg"] == "MCX")
+                & (df["name"] == base)
+                & (df["instrumenttype"] == "FUTCOM")
+            ]
+            row = _pick_nearest_expiry(sub)
+            if row is not None:
                 return {
                     "symbol": row["symbol"],
                     "token": str(row["token"]),
-                    "exch_seg": "NFO",
-                    "name": f"FUT {row['symbol']}"
+                    "exch_seg": "MCX",
+                    "name": f"MCX {row['symbol']}",
                 }
 
+    # 3) INDEX / STOCK FUTURES ("nifty fut", "ltf fut dec", "reliance fut")
+    if any(k in parts for k in ("FUT", "FUTURE", "FUTURES")):
+        skip = {
+            "FUT", "FUTURE", "FUTURES", "NSE", "NFO",
+            "JAN", "FEB", "MAR", "APR", "MAY", "JUN",
+            "JUL", "AUG", "SEP", "OCT", "NOV", "DEC",
+            "HOLD", "CLOSE", "KE", "KRU",
+        }
+        base = next((p for p in parts if p not in skip), parts[0])
+        base = INDEX_MAP.get(base, base)
+        sub = df[
+            (df["exch_seg"] == "NFO")
+            & (df["name"] == base)
+            & (df["instrumenttype"].isin(["FUTIDX", "FUTSTK"]))
+        ]
+        row = _pick_nearest_expiry(sub)
+        if row is not None:
+            return {
+                "symbol": row["symbol"],
+                "token": str(row["token"]),
+                "exch_seg": "NFO",
+                "name": f"FUT {row['symbol']}",
+            }
+
     # 4) NSE CASH EQUITY
-    sym = parts[0]
+    sym = INDEX_MAP.get(parts[0], parts[0])
     eq = df[(df["exch_seg"] == "NSE") & (df["symbol"] == f"{sym}-EQ")]
     if not eq.empty:
         row = eq.iloc[0]
@@ -181,34 +235,58 @@ def find_contract(query_text):
             "symbol": row["symbol"],
             "token": str(row["token"]),
             "exch_seg": "NSE",
-            "name": f"NSE {row['symbol']}"
+            "name": f"NSE {row['symbol']}",
         }
     return None
 
 
-def get_candles(exch_seg, token, interval="FIFTEEN_MINUTE", days=15):
+def get_ltp(exch_seg: str, symbol: str, token: str) -> float | None:
+    """Live LTP helper via Angel One ltpData."""
     api = get_client()
     if api is None:
         return None
     try:
-        now = datetime.now(IST)
-        frm = now - timedelta(days=days)
-        params = {
-            "exchange": exch_seg,
-            "symboltoken": str(token),
-            "interval": interval,
-            "fromdate": frm.strftime("%Y-%m-%d %H:%M"),
-            "todate": now.strftime("%Y-%m-%d %H:%M"),
-        }
-        res = api.getCandleData(params)
-        if not res or not res.get("status") or not res.get("data"):
-            return None
-        df = pd.DataFrame(res["data"], columns=["DateTime", "Open", "High", "Low", "Close", "Volume"])
-        df["DateTime"] = pd.to_datetime(df["DateTime"])
-        df.set_index("DateTime", inplace=True)
-        for col in ("Open", "High", "Low", "Close", "Volume"):
-            df[col] = pd.to_numeric(df[col], errors="coerce")
-        return df.dropna()
+        res = api.ltpData(exch_seg, symbol, str(token))
+        if res and res.get("status") and res.get("data"):
+            return float(res["data"]["ltp"])
     except Exception as e:
-        print(f"Angel getCandleData error: {e}")
+        print(f"[ANGEL] LTP error: {e}", flush=True)
+    return None
+
+
+def get_candles(exch_seg: str, token: str, interval: str = "FIFTEEN_MINUTE", days: int = 15):
+    api = get_client()
+    if api is None:
         return None
+    for attempt in range(2):
+        try:
+            now = datetime.now(IST)
+            frm = now - timedelta(days=days)
+            params = {
+                "exchange": exch_seg,
+                "symboltoken": str(token),
+                "interval": interval,
+                "fromdate": frm.strftime("%Y-%m-%d %H:%M"),
+                "todate": now.strftime("%Y-%m-%d %H:%M"),
+            }
+            res = api.getCandleData(params)
+            if not res or not res.get("status") or not res.get("data"):
+                if attempt == 0:
+                    api = get_client(force_relogin=True)
+                    if api is None:
+                        return None
+                    continue
+                return None
+            df = pd.DataFrame(res["data"], columns=["DateTime", "Open", "High", "Low", "Close", "Volume"])
+            df["DateTime"] = pd.to_datetime(df["DateTime"])
+            df.set_index("DateTime", inplace=True)
+            for col in ("Open", "High", "Low", "Close", "Volume"):
+                df[col] = pd.to_numeric(df[col], errors="coerce")
+            return df.dropna()
+        except Exception as e:
+            print(f"[ANGEL] getCandleData error (try {attempt+1}): {e}", flush=True)
+            if attempt == 0:
+                api = get_client(force_relogin=True)
+                if api is None:
+                    return None
+    return None
