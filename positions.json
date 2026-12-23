@@ -177,7 +177,7 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true
   },
-  "_meta_last_global_ts": 1798042876.7254913,
+  "_meta_last_global_ts": 1798043484.859016,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3594.5,
@@ -225,8 +225,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 3.2130000591278076,
-    "last_price_alert_ts": 1798042879.6658,
+    "last_alert_price": 3.194000005722046,
+    "last_price_alert_ts": 1798043488.5037348,
     "super_alerted": true
   },
   "GLOBAL:BTC": {
@@ -613,7 +613,7 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST"
   },
-  "_meta_last_summary_ts": 1798042421.765184,
+  "_meta_last_summary_ts": 1798043495.4003003,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -740,8 +740,8 @@
     "t4": 39.835402175292366,
     "t5": 39.33733168709809,
     "ts": 1798033578.0702612,
-    "last_alert_price": 41.119998931884766,
-    "last_price_alert_ts": 1798038247.7242813,
+    "last_alert_price": 41.279998779296875,
+    "last_price_alert_ts": 1798043487.2163298,
     "super_alerted": true,
     "entry_msg_id": 1819,
     "entry_date": "23 Dec 2026",
