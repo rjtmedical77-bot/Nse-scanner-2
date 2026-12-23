@@ -15,7 +15,7 @@
   "MCX_ANGEL:COPPER": {
     "side": "BUY",
     "entry": 1147.0,
-    "sl": 1143.6701849867588,
+    "sl": 1147.0,
     "t1": 1149.663852010593,
     "t2": 1151.6617410185377,
     "t3": 1153.6596300264823,
@@ -24,7 +24,8 @@
     "ts": 1798017387.9903917,
     "entry_msg_id": 1247,
     "entry_date": "23 Dec 2026",
-    "super_alerted": true
+    "super_alerted": true,
+    "t1_hit": true
   },
   "NSE:TCS": {
     "side": "SELL",
