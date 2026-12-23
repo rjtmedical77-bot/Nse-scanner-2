@@ -1,17 +1,6 @@
 {
   "MCX_ANGEL:GOLD": {
-    "side": "BUY",
-    "entry": 124366.0,
-    "sl": 124005.35351899316,
-    "t1": 124654.51718480547,
-    "t2": 124870.90507340958,
-    "t3": 125087.29296201369,
-    "t4": 125375.81014681916,
-    "t5": 125736.456627826,
-    "ts": 1798017362.168533,
-    "entry_msg_id": 1246,
-    "entry_date": "23 Dec 2026",
-    "last_news_title": "India gold price December 23: MCX gold rate in \u20b91.23 lakh to \u20b91.27 lakh range; should you ..."
+    "cooldown_until": 1798031168.0655632
   },
   "MCX_ANGEL:COPPER": {
     "side": "BUY",
