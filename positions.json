@@ -178,9 +178,26 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true
   },
-  "_meta_last_global_ts": 1798054410.5628467,
+  "_meta_last_global_ts": 1798055161.1640446,
   "GLOBAL:GOLD": {
-    "cooldown_until": 1798055001.3317244
+    "side": "BUY",
+    "entry": 3622.699951171875,
+    "sl": 3610.1947939662377,
+    "t1": 3632.704076936385,
+    "t2": 3640.207171259767,
+    "t3": 3647.7102655831495,
+    "t4": 3657.7143913476593,
+    "t5": 3670.2195485532966,
+    "ts": 1798055162.4878192,
+    "last_alert_price": 3622.699951171875,
+    "last_price_alert_ts": 1798055162.4878192,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 1963,
+      "group": 144
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "01:15 AM IST"
   },
   "GLOBAL:CRUDEOIL": {
     "side": "SELL",
@@ -196,8 +213,8 @@
     "entry_date": "23 Dec 2026",
     "last_news_title": "Indigo Stock Price, HPCL Share Price Fall as Brent Crude Surges 4% to $94.20 Amid West Asi...",
     "super_alerted": true,
-    "last_alert_price": 80.97000122070312,
-    "last_price_alert_ts": 1798054413.0862646,
+    "last_alert_price": 81.31999969482422,
+    "last_price_alert_ts": 1798055164.3994436,
     "t1_hit": true,
     "t2_hit": true
   },
@@ -235,7 +252,24 @@
     "entry_time": "08:33 PM IST"
   },
   "GLOBAL:BNB": {
-    "cooldown_until": 1798055010.3767905
+    "side": "BUY",
+    "entry": 453.1099853515625,
+    "sl": 449.3956910503146,
+    "t1": 456.08142079256083,
+    "t2": 458.30999737330956,
+    "t3": 460.5385739540583,
+    "t4": 463.5100093950566,
+    "t5": 467.2243036963045,
+    "ts": 1798055168.9402666,
+    "last_alert_price": 453.1099853515625,
+    "last_price_alert_ts": 1798055168.9402666,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 1965,
+      "group": 146
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "01:15 AM IST"
   },
   "GLOBAL:SOL": {
     "side": "BUY",
