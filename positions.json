@@ -10,7 +10,8 @@
     "t5": 125736.456627826,
     "ts": 1798017362.168533,
     "entry_msg_id": 1246,
-    "entry_date": "23 Dec 2026"
+    "entry_date": "23 Dec 2026",
+    "last_news_title": "India gold price December 23: MCX gold rate in \u20b91.23 lakh to \u20b91.27 lakh range; should you ..."
   },
   "MCX_ANGEL:COPPER": {
     "side": "BUY",
@@ -170,7 +171,7 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true
   },
-  "_meta_last_global_ts": 1798028344.647693,
+  "_meta_last_global_ts": 1798029091.1356215,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3622.699951171875,
@@ -182,7 +183,8 @@
     "t5": 3693.0126747782583,
     "ts": 1798017406.4612913,
     "entry_msg_id": 1260,
-    "entry_date": "23 Dec 2026"
+    "entry_date": "23 Dec 2026",
+    "last_news_title": "India gold price December 23: MCX gold rate in \u20b91.23 lakh to \u20b91.27 lakh range; should you ..."
   },
   "GLOBAL:CRUDEOIL": {
     "side": "SELL",
@@ -583,7 +585,7 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST"
   },
-  "_meta_last_summary_ts": 1798028072.5939188,
+  "_meta_last_summary_ts": 1798029095.8972032,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -659,5 +661,35 @@
     "entry_msg_id": 1369,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:39 PM IST"
+  },
+  "GLOBAL:COPPER": {
+    "side": "SELL",
+    "entry": 5.448999881744385,
+    "sl": 5.469831785913502,
+    "t1": 5.432334358409091,
+    "t2": 5.41983521590762,
+    "t3": 5.4073360734061495,
+    "t4": 5.390670550070856,
+    "t5": 5.369838645901738,
+    "ts": 1798029093.5248227,
+    "super_alerted": false,
+    "entry_msg_id": 1749,
+    "entry_date": "23 Dec 2026",
+    "entry_time": "06:01 PM IST"
+  },
+  "GLOBAL:ETH": {
+    "side": "BUY",
+    "entry": 1524.0699462890625,
+    "sl": 1509.7103400685291,
+    "t1": 1535.5576312654891,
+    "t2": 1544.1733949978093,
+    "t3": 1552.7891587301292,
+    "t4": 1564.2768437065558,
+    "t5": 1578.6364499270892,
+    "ts": 1798029094.1802292,
+    "super_alerted": false,
+    "entry_msg_id": 1750,
+    "entry_date": "23 Dec 2026",
+    "entry_time": "06:01 PM IST"
   }
 }
