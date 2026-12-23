@@ -21,6 +21,7 @@ app = Flask(__name__)
 
 TELEGRAM_TOKEN = (os.environ.get("TELEGRAM_TOKEN") or os.environ.get("TG_TOKEN") or "").strip()
 TELEGRAM_CHAT_ID = (os.environ.get("TELEGRAM_CHAT_ID") or os.environ.get("TG_CHAT_ID") or "").strip()
+TV_WEBHOOK_SECRET = os.environ.get("TV_WEBHOOK_SECRET", "master_v20_secret").strip()
 
 SHORT_MAP = {
     "btc": "BTC-USD", "bitcoin": "BTC-USD",
@@ -57,23 +58,27 @@ def send_chat_action(chat_id: str, action: str = "typing"):
         pass
 
 
-def send_telegram_reply(chat_id: str, text: str, reply_to_msg_id=None):
+def send_telegram_reply(chat_id: str, text: str, reply_to_msg_id=None, parse_mode: str | None = None):
     if not TELEGRAM_TOKEN or not chat_id:
         print(f"[TG SKIP] Missing token or chat_id={chat_id}", flush=True)
-        return
+        return False
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
     payload = {
         "chat_id": chat_id,
         "text": text[:3900],
         "disable_web_page_preview": True,
     }
+    if parse_mode:
+        payload["parse_mode"] = parse_mode
     if reply_to_msg_id:
         payload["reply_to_message_id"] = reply_to_msg_id
     try:
         r = requests.post(url, json=payload, timeout=15)
         print(f"[TG SEND] status={r.status_code}", flush=True)
+        return r.status_code == 200
     except Exception as e:
         print(f"[TG ERROR] {e}", flush=True)
+        return False
 
 
 def _fetch_yf_with_retry(ticker: str, retries: int = 3, delay: float = 1.5):
@@ -167,10 +172,11 @@ def process_message(chat_id: str, text: str, msg_id=None):
 def home():
     return jsonify({
         "status": "live",
-        "service": "Nse-scanner-2 AI Trading Bot (Interactions API + Angel One + NSE Ban)",
+        "service": "Nse-scanner-2 AI Trading Bot (Interactions API + Angel One + TV Webhook)",
         "gemini_ready": bool(os.environ.get("GEMINI_API_KEY", "").strip()),
         "telegram_ready": bool(TELEGRAM_TOKEN),
         "angel_ready": bool(has_angel_creds()),
+        "tv_webhook_ready": bool(TV_WEBHOOK_SECRET),
     }), 200
 
 
@@ -191,6 +197,39 @@ def webhook():
             print(f"[WEBHOOK IGNORED] mismatch got={chat_id} expected={TELEGRAM_CHAT_ID}", flush=True)
 
     return jsonify({"ok": True}), 200
+
+
+@app.route("/tv-webhook", methods=["POST"])
+def tv_webhook():
+    """TradingView MASTER_V20 Alert Webhook (Optional - Paid Plan)."""
+    data = request.get_json(silent=True) or {}
+    if data.get("secret") != TV_WEBHOOK_SECRET:
+        return jsonify({"error": "Unauthorized"}), 403
+
+    symbol = data.get("ticker", "UNKNOWN")
+    tf = data.get("timeframe", "15m")
+    action = data.get("action", "ALERT")
+    price = data.get("price", "")
+    sl = data.get("sl", "")
+    t1 = data.get("t1", "")
+    t2 = data.get("t2", "")
+    note = data.get("note", "")
+
+    emoji = "🟢" if "BUY" in action.upper() else "🔴" if "SELL" in action.upper() else "🔔"
+    msg = (
+        f"<blockquote>{emoji} <b>TRADINGVIEW {action} — {symbol} ({tf})</b>\n"
+        f"📍 Price: <b>{price}</b>\n"
+    )
+    if sl:
+        msg += f"🛡️ SL: <b>{sl}</b>\n"
+    if t1 or t2:
+        msg += f"🎯 T1: {t1} | T2: {t2}\n"
+    if note:
+        msg += f"📝 <i>{note}</i>"
+    msg += "</blockquote>"
+
+    ok = send_telegram_reply(TELEGRAM_CHAT_ID, msg, parse_mode="HTML")
+    return jsonify({"status": "sent" if ok else "failed"}), 200
 
 
 if __name__ == "__main__":
