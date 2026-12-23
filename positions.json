@@ -177,7 +177,7 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true
   },
-  "_meta_last_global_ts": 1798038898.9869711,
+  "_meta_last_global_ts": 1798039509.4647849,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3594.5,
@@ -225,8 +225,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 3.180999994277954,
-    "last_price_alert_ts": 1798037032.5723484,
+    "last_alert_price": 3.194999933242798,
+    "last_price_alert_ts": 1798039511.327276,
     "super_alerted": true
   },
   "GLOBAL:BTC": {
@@ -239,8 +239,8 @@
     "t4": 44932.31907135427,
     "t5": 44293.840670498656,
     "ts": 1798038248.4048505,
-    "last_alert_price": 46406.9609375,
-    "last_price_alert_ts": 1798038901.6973596,
+    "last_alert_price": 46248.01171875,
+    "last_price_alert_ts": 1798039512.308188,
     "super_alerted": false,
     "entry_msg_id": 1860,
     "entry_date": "23 Dec 2026",
@@ -273,9 +273,9 @@
     "t4": 55.46143741796682,
     "t5": 54.408379407450646,
     "ts": 1798036285.8878627,
-    "last_alert_price": 58.27000045776367,
+    "last_alert_price": 58.119998931884766,
     "last_price_alert_ts": 1798038904.4091156,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": 1847,
     "entry_date": "23 Dec 2026",
     "entry_time": "08:01 PM IST"
@@ -613,7 +613,7 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST"
   },
-  "_meta_last_summary_ts": 1798038372.8601785,
+  "_meta_last_summary_ts": 1798039345.9009168,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -712,19 +712,20 @@
   "GLOBAL:ETH": {
     "side": "SELL",
     "entry": 1506.3800048828125,
-    "sl": 1527.2978342598774,
+    "sl": 1506.3800048828125,
     "t1": 1489.6457413811606,
     "t2": 1477.0950437549216,
     "t3": 1464.5443461286827,
     "t4": 1447.8100826270309,
     "t5": 1426.892253249966,
     "ts": 1798035673.4185052,
-    "last_alert_price": 1494.969970703125,
+    "last_alert_price": 1489.3499755859375,
     "last_price_alert_ts": 1798038902.6259477,
     "super_alerted": true,
     "entry_msg_id": 1838,
     "entry_date": "23 Dec 2026",
-    "entry_time": "07:50 PM IST"
+    "entry_time": "07:50 PM IST",
+    "t1_hit": true
   },
   "MCX_ANGEL:SILVER": {
     "side": "SELL",
