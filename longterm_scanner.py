@@ -1,0 +1,407 @@
+import os
+import json
+import time
+import math
+import html
+import warnings
+from datetime import datetime, timezone, timedelta
+
+import numpy as np
+import pandas as pd
+import yfinance as yf
+import requests
+
+warnings.filterwarnings("ignore")
+
+TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
+TG_CHAT_ID = (os.getenv("TG_CHAT_ID") or os.getenv("TELEGRAM_CHAT_ID") or "").strip()
+LT_POSITIONS_FILE = "longterm_positions.json"
+IST = timezone(timedelta(hours=5, minutes=30))
+
+CAPITAL_INR = 100000.0
+LT_RISK_PCT = 2.0
+WEB_HTTP = requests.Session()
+WEB_HTTP.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"})
+
+LONGTERM_LEADERS = [
+    "FORCEMOT.NS", "RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "ICICIBANK.NS",
+    "SBIN.NS", "LT.NS", "BHARTIARTL.NS", "INFY.NS", "TITAN.NS",
+    "TRENT.NS", "HAL.NS", "BEL.NS", "DATAPATTNS.NS", "SUNPHARMA.NS",
+    "DRREDDY.NS", "ADANIPORTS.NS", "ADANIENT.NS", "MARUTI.NS", "M&M.NS",
+    "BAJFINANCE.NS", "NTPC.NS", "POWERGRID.NS", "COALINDIA.NS", "ONGC.NS",
+    "SIEMENS.NS", "ABB.NS", "CGPOWER.NS", "TVSMOTOR.NS", "ZOMATO.NS",
+    "IRCTC.NS", "DLF.NS", "HINDALCO.NS", "TATASTEEL.NS", "JSWSTEEL.NS",
+]
+
+PENNY_UNDER_50 = [
+    "RPOWER.NS", "HCC.NS", "RENUKA.NS", "BAJAJHIND.NS", "SUBEXLTD.NS",
+    "UTKARSHBNK.NS", "SINDHUTRAD.NS", "AGL.NS", "IDEA.NS", "YESBANK.NS",
+    "SUZLON.NS", "UCOBANK.NS", "NHPC.NS", "SJVN.NS", "IRFC.NS",
+]
+
+
+def get_ist_now():
+    return datetime.now(IST)
+
+
+def load_json(path, default):
+    if os.path.exists(path):
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            return default
+    return default
+
+
+def save_json(path, data):
+    try:
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2)
+    except Exception:
+        pass
+
+
+def send_telegram(text, reply_to_msg_id=None):
+    if not TG_TOKEN or not TG_CHAT_ID:
+        print(text, flush=True)
+        return None
+    url = f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage"
+    payload = {
+        "chat_id": TG_CHAT_ID,
+        "text": text,
+        "parse_mode": "HTML",
+        "disable_web_page_preview": True,
+    }
+    if reply_to_msg_id:
+        payload["reply_parameters"] = {
+            "message_id": int(reply_to_msg_id),
+            "allow_sending_without_reply": True,
+        }
+    for _ in range(3):
+        try:
+            r = WEB_HTTP.post(url, json=payload, timeout=15)
+            if r.status_code == 200:
+                return r.json().get("result", {}).get("message_id")
+        except Exception:
+            time.sleep(1.5)
+    return None
+
+
+def fmt_inr(val):
+    return f"₹{val:,.2f}"
+
+
+def fmt_mcap_cr(mcap):
+    if not mcap or mcap <= 0:
+        return "N/A"
+    return f"₹{(mcap / 1e7):,.0f} Cr"
+
+
+def fetch_fundamentals(ticker):
+    out = {
+        "sector": "N/A", "industry": "N/A", "mcap_str": "N/A",
+        "pe": None, "pb": None, "roe": None, "de": None,
+        "rev_growth": None, "summary": "", "fund_score": 0, "fund_verdict": "NEUTRAL",
+    }
+    try:
+        info = yf.Ticker(ticker).info or {}
+        out["sector"] = info.get("sector") or "N/A"
+        out["industry"] = info.get("industry") or "N/A"
+        out["mcap_str"] = fmt_mcap_cr(info.get("marketCap"))
+        out["pe"] = info.get("trailingPE")
+        out["pb"] = info.get("priceToBook")
+        roe_raw = info.get("returnOnEquity")
+        out["roe"] = (roe_raw * 100.0) if roe_raw is not None else None
+        de_raw = info.get("debtToEquity")
+        out["de"] = (de_raw / 100.0) if de_raw is not None else None
+        rg_raw = info.get("revenueGrowth")
+        out["rev_growth"] = (rg_raw * 100.0) if rg_raw is not None else None
+        desc = (info.get("longBusinessSummary") or "").strip()
+        out["summary"] = (desc[:160] + "...") if len(desc) > 160 else desc
+
+        fscore = 0
+        if out["roe"] is not None:
+            fscore += 15 if out["roe"] >= 15 else (8 if out["roe"] >= 10 else 0)
+        if out["de"] is not None:
+            if out["de"] <= 0.5:
+                fscore += 10
+            elif out["de"] <= 1.2:
+                fscore += 5
+            elif out["de"] > 2.0:
+                fscore -= 10
+        if out["rev_growth"] is not None:
+            fscore += 10 if out["rev_growth"] >= 12 else (5 if out["rev_growth"] > 0 else 0)
+        if out["pe"] is not None and 5 <= out["pe"] <= 55:
+            fscore += 5
+
+        out["fund_score"] = max(0, min(40, fscore))
+        out["fund_verdict"] = "STRONG" if fscore >= 25 else ("GOOD" if fscore >= 12 else "RISKY / HIGH DEBT")
+    except Exception:
+        pass
+    return out
+
+
+def sma(s, n):
+    return s.rolling(n).mean()
+
+
+def rsi(s, n=14):
+    d = s.diff()
+    g = d.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean()
+    l = (-d.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
+    return 100 - (100 / (1 + g / l.replace(0, np.nan)))
+
+
+def atr(df, n=14):
+    h, l, c = df["High"], df["Low"], df["Close"]
+    tr = pd.concat([h - l, (h - c.shift(1)).abs(), (l - c.shift(1)).abs()], axis=1).max(axis=1)
+    return tr.ewm(alpha=1 / n, adjust=False).mean()
+
+
+def batch_download_daily(tickers, period="2y"):
+    result = {}
+    for i in range(0, len(tickers), 15):
+        chunk = tickers[i:i + 15]
+        try:
+            raw = yf.download(
+                tickers=chunk, period=period, interval="1d",
+                group_by="ticker", threads=False, progress=False, auto_adjust=True,
+            )
+            if raw is None or raw.empty:
+                continue
+            if len(chunk) == 1:
+                df = raw.dropna()
+                if not df.empty:
+                    result[chunk[0]] = df
+            else:
+                lvl0 = raw.columns.get_level_values(0)
+                for t in chunk:
+                    if t in lvl0:
+                        df = raw[t].dropna()
+                        if not df.empty:
+                            result[t] = df
+        except Exception as e:
+            print(f"[LT DOWNLOAD ERROR] {e}", flush=True)
+        time.sleep(0.4)
+    return result
+
+
+def analyze_longterm(sym, ticker, df, nifty_6m_ret=0.0, is_penny=False):
+    if df is None or len(df) < 225:
+        return None
+    close, vol = df["Close"], df["Volume"]
+    s50 = float(sma(close, 50).iloc[-1])
+    s150 = float(sma(close, 150).iloc[-1])
+    s200_series = sma(close, 200)
+    s200 = float(s200_series.iloc[-1])
+    s200_prev = float(s200_series.iloc[-22]) if len(s200_series) > 22 else s200
+
+    cur_rsi = float(rsi(close, 14).iloc[-1])
+    cur_atr = float(atr(df, 14).iloc[-1])
+    price = float(close.iloc[-1])
+    high_52w = float(df["High"].iloc[-252:].max()) if len(df) >= 252 else float(df["High"].max())
+    low_52w = float(df["Low"].iloc[-252:].min()) if len(df) >= 252 else float(df["Low"].min())
+    avg_vol = float(vol.iloc[-21:-1].mean()) if len(vol) > 21 else float(vol.mean())
+    rvol = (float(vol.iloc[-1]) / avg_vol) if avg_vol > 0 else 1.0
+
+    if is_penny and avg_vol < 50000:
+        return None
+
+    ma_stack = (price > s50 > s150 > s200)
+    s200_rising = (s200 > s200_prev)
+    above_52w_low = ((price / low_52w) >= 1.30) if low_52w > 0 else False
+    near_52w_high = (price >= high_52w * 0.75)
+    at_52w_breakout = (price >= high_52w * 0.98)
+
+    stock_6m_ret = ((price / float(close.iloc[-126])) - 1.0) * 100.0 if len(close) > 126 else 0.0
+    outperforms_nifty = (stock_6m_ret > nifty_6m_ret)
+
+    tech_score = 0
+    if ma_stack:
+        tech_score += 20
+    if s200_rising:
+        tech_score += 10
+    if above_52w_low:
+        tech_score += 10
+    if near_52w_high:
+        tech_score += 10
+    if outperforms_nifty:
+        tech_score += 10
+
+    fund = fetch_fundamentals(ticker) if tech_score >= 30 else {
+        "sector": "N/A", "industry": "N/A", "mcap_str": "N/A",
+        "pe": None, "pb": None, "roe": None, "de": None,
+        "rev_growth": None, "summary": "", "fund_score": 0, "fund_verdict": "SKIPPED",
+    }
+
+    total_score = min(100, tech_score + fund["fund_score"])
+    dip_bounce = (price >= s200 * 0.97 and 34 <= cur_rsi <= 52)
+
+    signal = None
+    if fund["fund_verdict"] != "RISKY / HIGH DEBT":
+        if (ma_stack and s200_rising and total_score >= 70) or (dip_bounce and total_score >= 60):
+            signal = "LONGTERM BUY"
+
+    tags = []
+    if at_52w_breakout:
+        tags.append("52W HIGH BREAKOUT")
+    if ma_stack and s200_rising:
+        tags.append("MINERVINI STAGE-2")
+    if dip_bounce:
+        tags.append("DIP SUPPORT")
+    if outperforms_nifty:
+        tags.append("RS > NIFTY")
+    if rvol >= 1.5:
+        tags.append(f"VOL {rvol:.1f}x")
+    if not tags:
+        tags.append("VALUE TREND")
+
+    sl = max(s200 * 0.94, price - 2.8 * cur_atr)
+    risk = max(price - sl, price * 0.08)
+    t1, t2, t3, t4, t5 = price + 1.0*risk, price + 1.8*risk, price + 2.8*risk, price + 4.0*risk, price + 5.5*risk
+    safe_qty = max(1, math.floor((CAPITAL_INR * (LT_RISK_PCT / 100.0)) / max(risk, 0.01)))
+
+    return {
+        "sym": sym, "ticker": ticker, "price": price, "score": total_score,
+        "signal": signal, "tags": tags, "is_penny": is_penny,
+        "s50": s50, "s150": s150, "s200": s200, "rsi": cur_rsi, "rvol": rvol,
+        "high_52w": high_52w, "low_52w": low_52w, "at_52w_breakout": at_52w_breakout,
+        "stock_6m_ret": stock_6m_ret, "nifty_6m_ret": nifty_6m_ret,
+        "sl": sl, "t1": t1, "t2": t2, "t3": t3, "t4": t4, "t5": t5,
+        "safe_qty": safe_qty, "fund": fund,
+    }
+
+
+def build_lt_base_card(r, call_date):
+    f = r["fund"]
+    cat = "💎🪙 PENNY GEM (<₹50)" if r["is_penny"] else "🏛️🚀 LONG-TERM LEADER"
+    setup = " • ".join(r["tags"])
+    pe_txt = f"{f['pe']:.1f}" if f["pe"] is not None else "N/A"
+    roe_txt = f"{f['roe']:.1f}%" if f["roe"] is not None else "N/A"
+    de_txt = f"{f['de']:.2f}" if f["de"] is not None else "N/A"
+    rg_txt = f"{f['rev_growth']:+.1f}%" if f["rev_growth"] is not None else "N/A"
+    biz_txt = html.escape(f["summary"]) if f["summary"] else f"{html.escape(f['sector'])} — {html.escape(f['industry'])}"
+
+    return (
+        f"<blockquote>"
+        f"{cat} — <b>{r['sym']}</b>\n"
+        f"🏆 Score: <b>{r['score']}/100</b> ({f['fund_verdict']}) | Setup: <b>{setup}</b>\n"
+        f"📅 Base Call: <b>{call_date}</b> (Permanent 1Y+ Tracker)\n"
+        f"📍 Entry: <b>{fmt_inr(r['price'])}</b> | 🛡️ SL: <b>{fmt_inr(r['sl'])}</b> | Qty: <b>{r['safe_qty']}</b>\n"
+        f"🎯 T1: {fmt_inr(r['t1'])} | T2: {fmt_inr(r['t2'])} | T3: {fmt_inr(r['t3'])}\n"
+        f"🚀 T4: {fmt_inr(r['t4'])} | 🏆 T5: {fmt_inr(r['t5'])}"
+        f"</blockquote>\n"
+        f"<blockquote expandable>"
+        f"🔬 <b>COMPANY &amp; FUNDAMENTAL RESEARCH (Tap to Expand)</b>\n"
+        f"• Sector: <b>{html.escape(f['sector'])}</b> | MCap: <b>{f['mcap_str']}</b>\n"
+        f"• P/E: <b>{pe_txt}</b> | ROE: <b>{roe_txt}</b> | Debt/Eq: <b>{de_txt}</b> | Rev Growth: <b>{rg_txt}</b>\n"
+        f"• Business: <i>{biz_txt}</i>\n"
+        f"• 50/150/200 DMA: {fmt_inr(r['s50'])} / {fmt_inr(r['s150'])} / {fmt_inr(r['s200'])}\n"
+        f"• 6M Return: <b>{r['stock_6m_ret']:+.1f}%</b> (Nifty 50: {r['nifty_6m_ret']:+.1f}%)\n"
+        f"• 52W High: {fmt_inr(r['high_52w'])} | 52W Low: {fmt_inr(r['low_52w'])} | RVOL: <b>{r['rvol']:.2f}x</b>"
+        f"</blockquote>"
+    )
+
+
+def process_longterm_ticker(lt_positions, r, call_date):
+    key = f"LT:{r['sym']}"
+    pos = lt_positions.get(key)
+    price = r["price"]
+
+    if pos and pos.get("active", False):
+        entry = pos["entry"]
+        pnl = ((price - entry) / entry * 100.0) if entry > 0 else 0.0
+        base_mid = pos.get("entry_msg_id")
+        base_date = pos.get("entry_date", "")
+        days_held = int((time.time() - pos.get("entry_ts", time.time())) / 86400)
+        hdr = f"↩️ <i>Long-Term Base Call: {base_date} ({days_held} Days Held)</i>\n"
+
+        if price <= pos["sl"]:
+            msg = (
+                f"{hdr}<blockquote>🛑 <b>LONG-TERM EXIT — {r['sym']}</b> ({pnl:+.2f}%)\n"
+                f"Entry: {fmt_inr(entry)} → Exit: <b>{fmt_inr(price)}</b>\n"
+                f"Action: <b>Exit / Book Remaining Profit</b></blockquote>"
+            )
+            send_telegram(msg, reply_to_msg_id=base_mid)
+            pos["active"] = False
+            return
+
+        if r["at_52w_breakout"] and price > pos.get("last_52w_alert_price", 0) * 1.03:
+            pos["last_52w_alert_price"] = price
+            msg = (
+                f"{hdr}<blockquote>🌟🚀 <b>NEW 52-WEEK HIGH — {r['sym']}</b> ({pnl:+.2f}%)\n"
+                f"Entry: {fmt_inr(entry)} → Now: <b>{fmt_inr(price)}</b> | Hold strong trend!</blockquote>"
+            )
+            send_telegram(msg, reply_to_msg_id=base_mid)
+
+        for i in range(1, 6):
+            if pos.get(f"t{i}_hit", False):
+                continue
+            tv = pos.get(f"t{i}", 0)
+            if price >= tv:
+                pos[f"t{i}_hit"] = True
+                if i == 1:
+                    pos["sl"] = entry
+                    action = f"Book 20% | Trail SL → Cost ({fmt_inr(entry)})"
+                elif i == 2:
+                    pos["sl"] = pos["t1"]
+                    action = f"Book 40% | Trail SL → T1 ({fmt_inr(pos['t1'])})"
+                elif i == 3:
+                    pos["sl"] = pos["t2"]
+                    action = f"Book 60% | Trail SL → T2 ({fmt_inr(pos['t2'])})"
+                elif i == 4:
+                    pos["sl"] = pos["t3"]
+                    action = f"Book 80% | Trail SL → T3 ({fmt_inr(pos['t3'])})"
+                else:
+                    action = "🏆 FULL BOOK (100%) — Multibagger Complete!"
+                    pos["active"] = False
+                msg = (
+                    f"{hdr}<blockquote>🎯🔥 <b>LONG-TERM T{i} HIT — {r['sym']}</b> ({pnl:+.2f}%)\n"
+                    f"Entry: {fmt_inr(entry)} → Now: <b>{fmt_inr(price)}</b>\n"
+                    f"Action: <b>{action}</b></blockquote>"
+                )
+                send_telegram(msg, reply_to_msg_id=base_mid)
+                break
+        return
+
+    if r["signal"] == "LONGTERM BUY":
+        mid = send_telegram(build_lt_base_card(r, call_date))
+        lt_positions[key] = {
+            "active": True, "entry": price, "sl": r["sl"],
+            "t1": r["t1"], "t2": r["t2"], "t3": r["t3"], "t4": r["t4"], "t5": r["t5"],
+            "entry_msg_id": mid, "entry_date": call_date, "entry_ts": time.time(),
+        }
+
+
+def main():
+    lt_positions = load_json(LT_POSITIONS_FILE, {})
+    call_date = get_ist_now().strftime("%d %b %Y")
+
+    nifty_6m_ret = 0.0
+    n_df = batch_download_daily(["^NSEI"], period="1y").get("^NSEI")
+    if n_df is not None and len(n_df) > 126:
+        nifty_6m_ret = ((float(n_df["Close"].iloc[-1]) / float(n_df["Close"].iloc[-126])) - 1.0) * 100.0
+
+    all_tickers = LONGTERM_LEADERS + PENNY_UNDER_50
+    print(f"[LONGTERM] Scanning {len(all_tickers)} stocks (Minervini Stage-2 + Fundamentals)...", flush=True)
+    data = batch_download_daily(all_tickers, period="2y")
+
+    for t in LONGTERM_LEADERS:
+        sym = t.replace(".NS", "")
+        r = analyze_longterm(sym, t, data.get(t), nifty_6m_ret=nifty_6m_ret, is_penny=False)
+        if r:
+            process_longterm_ticker(lt_positions, r, call_date)
+
+    for t in PENNY_UNDER_50:
+        sym = t.replace(".NS", "")
+        r = analyze_longterm(sym, t, data.get(t), nifty_6m_ret=nifty_6m_ret, is_penny=True)
+        if r:
+            process_longterm_ticker(lt_positions, r, call_date)
+
+    save_json(LT_POSITIONS_FILE, lt_positions)
+    print("[LONGTERM] Scan complete & saved!", flush=True)
+
+
+if __name__ == "__main__":
+    main()
