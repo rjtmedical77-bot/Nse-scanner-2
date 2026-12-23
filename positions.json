@@ -178,28 +178,14 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true
   },
-  "_meta_last_global_ts": 1798052469.7740448,
+  "_meta_last_global_ts": 1798053198.4900997,
   "GLOBAL:GOLD": {
-    "side": "SELL",
-    "entry": 3594.5,
-    "sl": 3626.2404790187625,
-    "t1": 3569.10761678499,
-    "t2": 3550.0633293737324,
-    "t3": 3531.019041962475,
-    "t4": 3505.626658747465,
-    "t5": 3473.8861797287027,
-    "ts": 1798036283.386046,
-    "last_alert_price": 3622.300048828125,
-    "last_price_alert_ts": 1798048436.1335616,
-    "super_alerted": true,
-    "entry_msg_id": 1843,
-    "entry_date": "23 Dec 2026",
-    "entry_time": "08:01 PM IST"
+    "cooldown_until": 1798055001.3317244
   },
   "GLOBAL:CRUDEOIL": {
     "side": "SELL",
     "entry": 82.2699966430664,
-    "sl": 82.2699966430664,
+    "sl": 81.39891466231558,
     "t1": 81.39891466231558,
     "t2": 80.74560317675245,
     "t3": 80.09229169118933,
@@ -210,9 +196,10 @@
     "entry_date": "23 Dec 2026",
     "last_news_title": "Indigo Stock Price, HPCL Share Price Fall as Brent Crude Surges 4% to $94.20 Amid West Asi...",
     "super_alerted": true,
-    "last_alert_price": 80.94999694824219,
+    "last_alert_price": 80.66000366210938,
     "last_price_alert_ts": 1798052472.7562137,
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "GLOBAL:NATGAS": {
     "side": "SELL",
@@ -226,8 +213,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 3.1489999294281006,
-    "last_price_alert_ts": 1798052474.132105,
+    "last_alert_price": 3.1640000343322754,
+    "last_price_alert_ts": 1798053206.1401339,
     "super_alerted": true
   },
   "GLOBAL:BTC": {
@@ -248,21 +235,7 @@
     "entry_time": "08:33 PM IST"
   },
   "GLOBAL:BNB": {
-    "side": "SELL",
-    "entry": 447.25,
-    "sl": 452.9584127210793,
-    "t1": 442.6832698231366,
-    "t2": 439.258222190489,
-    "t3": 435.8331745578414,
-    "t4": 431.266444380978,
-    "t5": 425.5580316598987,
-    "ts": 1798036285.071503,
-    "last_alert_price": 451.8399963378906,
-    "last_price_alert_ts": 1798051108.0914447,
-    "super_alerted": false,
-    "entry_msg_id": 1846,
-    "entry_date": "23 Dec 2026",
-    "entry_time": "08:01 PM IST"
+    "cooldown_until": 1798055010.3767905
   },
   "GLOBAL:SOL": {
     "side": "BUY",
