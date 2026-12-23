@@ -174,7 +174,7 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true
   },
-  "_meta_last_global_ts": 1798031728.5184853,
+  "_meta_last_global_ts": 1798032359.7904046,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3622.699951171875,
@@ -642,21 +642,7 @@
     "entry_time": "03:29 PM IST"
   },
   "MCX_ANGEL:NATGAS": {
-    "side": "BUY",
-    "entry": 297.5,
-    "sl": 293.8968139321664,
-    "t1": 300.3825488542669,
-    "t2": 302.544460494967,
-    "t3": 304.70637213566715,
-    "t4": 307.588920989934,
-    "t5": 311.1921070577676,
-    "ts": 1798020391.0955489,
-    "super_alerted": false,
-    "entry_msg_id": 1363,
-    "entry_date": "23 Dec 2026",
-    "entry_time": "03:36 PM IST",
-    "last_alert_price": 295.3,
-    "last_price_alert_ts": 1798032234.617156
+    "cooldown_until": 1798034157.0495179
   },
   "NSE:JSWSTEEL": {
     "side": "SELL",
