@@ -18,7 +18,21 @@
     "last_news_title": "India gold price December 23: MCX gold rate in \u20b91.23 lakh to \u20b91.27 lakh range; should you ..."
   },
   "MCX_ANGEL:COPPER": {
-    "cooldown_until": 1798034766.7321107
+    "side": "BUY",
+    "entry": 1146.7,
+    "sl": 1142.480984735296,
+    "t1": 1150.0752122117633,
+    "t2": 1152.6066213705856,
+    "t3": 1155.138030529408,
+    "t4": 1158.5132427411713,
+    "t5": 1162.7322580058753,
+    "ts": 1798035231.7618775,
+    "last_alert_price": 1146.7,
+    "last_price_alert_ts": 1798035231.7618775,
+    "super_alerted": false,
+    "entry_msg_id": 1833,
+    "entry_date": "23 Dec 2026",
+    "entry_time": "07:43 PM IST"
   },
   "NSE:TCS": {
     "side": "SELL",
@@ -163,7 +177,7 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true
   },
-  "_meta_last_global_ts": 1798034330.3464787,
+  "_meta_last_global_ts": 1798035065.083969,
   "GLOBAL:GOLD": {
     "cooldown_until": 1798036132.0398781
   },
@@ -541,7 +555,7 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST"
   },
-  "_meta_last_summary_ts": 1798034167.5042245,
+  "_meta_last_summary_ts": 1798035232.6406448,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -598,8 +612,8 @@
     "t4": 306.2685612105502,
     "t5": 309.4716187857467,
     "ts": 1798034481.160224,
-    "last_alert_price": 297.3,
-    "last_price_alert_ts": 1798034481.160224,
+    "last_alert_price": 296.0,
+    "last_price_alert_ts": 1798035229.071791,
     "super_alerted": false,
     "entry_msg_id": 1828,
     "entry_date": "23 Dec 2026",
@@ -650,8 +664,8 @@
     "t4": 142698.4699790002,
     "t5": 141456.1378286431,
     "ts": 1798032845.8387003,
-    "last_alert_price": 144692.0,
-    "last_price_alert_ts": 1798034322.7001028,
+    "last_alert_price": 145331.0,
+    "last_price_alert_ts": 1798035056.9891062,
     "super_alerted": true,
     "entry_msg_id": 1808,
     "entry_date": "23 Dec 2026",
