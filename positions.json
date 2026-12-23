@@ -177,7 +177,7 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true
   },
-  "_meta_last_global_ts": 1798046332.357661,
+  "_meta_last_global_ts": 1798047090.1145098,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3594.5,
@@ -239,8 +239,8 @@
     "t4": 44932.31907135427,
     "t5": 44293.840670498656,
     "ts": 1798038248.4048505,
-    "last_alert_price": 46735.94140625,
-    "last_price_alert_ts": 1798042883.143303,
+    "last_alert_price": 46876.12109375,
+    "last_price_alert_ts": 1798047093.2298105,
     "super_alerted": false,
     "entry_msg_id": 1860,
     "entry_date": "23 Dec 2026",
@@ -273,8 +273,8 @@
     "t4": 55.46143741796682,
     "t5": 54.408379407450646,
     "ts": 1798036285.8878627,
-    "last_alert_price": 58.560001373291016,
-    "last_price_alert_ts": 1798042887.2533855,
+    "last_alert_price": 58.7400016784668,
+    "last_price_alert_ts": 1798047100.2481432,
     "super_alerted": true,
     "entry_msg_id": 1847,
     "entry_date": "23 Dec 2026",
@@ -696,22 +696,7 @@
     "cooldown_until": 1798048142.9127617
   },
   "GLOBAL:ETH": {
-    "side": "SELL",
-    "entry": 1506.3800048828125,
-    "sl": 1506.3800048828125,
-    "t1": 1489.6457413811606,
-    "t2": 1477.0950437549216,
-    "t3": 1464.5443461286827,
-    "t4": 1447.8100826270309,
-    "t5": 1426.892253249966,
-    "ts": 1798035673.4185052,
-    "last_alert_price": 1502.5,
-    "last_price_alert_ts": 1798044246.4975889,
-    "super_alerted": true,
-    "entry_msg_id": 1838,
-    "entry_date": "23 Dec 2026",
-    "entry_time": "07:50 PM IST",
-    "t1_hit": true
+    "cooldown_until": 1798048896.4787724
   },
   "MCX_ANGEL:SILVER": {
     "side": "BUY",
@@ -734,20 +719,6 @@
     "entry_time": "10:45 PM IST"
   },
   "GLOBAL:SILVER": {
-    "side": "SELL",
-    "entry": 41.22999954223633,
-    "sl": 41.7280700304306,
-    "t1": 40.83154315168091,
-    "t2": 40.53270085876434,
-    "t3": 40.23385856584778,
-    "t4": 39.835402175292366,
-    "t5": 39.33733168709809,
-    "ts": 1798033578.0702612,
-    "last_alert_price": 41.64500045776367,
-    "last_price_alert_ts": 1798046336.0716546,
-    "super_alerted": true,
-    "entry_msg_id": 1819,
-    "entry_date": "23 Dec 2026",
-    "entry_time": "07:15 PM IST"
+    "cooldown_until": 1798048892.0246615
   }
 }
