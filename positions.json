@@ -1,20 +1,6 @@
 {
   "MCX_ANGEL:GOLD": {
-    "side": "SELL",
-    "entry": 124130.0,
-    "sl": 124498.71088966148,
-    "t1": 123835.03128827081,
-    "t2": 123613.80475447392,
-    "t3": 123392.57822067704,
-    "t4": 123097.60950894785,
-    "t5": 122728.89861928637,
-    "ts": 1798031269.4111664,
-    "last_alert_price": 124130.0,
-    "last_price_alert_ts": 1798031269.4111664,
-    "super_alerted": false,
-    "entry_msg_id": 1758,
-    "entry_date": "23 Dec 2026",
-    "entry_time": "06:37 PM IST"
+    "cooldown_until": 1798034475.9018302
   },
   "MCX_ANGEL:COPPER": {
     "side": "BUY",
@@ -690,5 +676,22 @@
     "entry_time": "06:01 PM IST",
     "last_alert_price": 1519.219970703125,
     "last_price_alert_ts": 1798031732.5424457
+  },
+  "MCX_ANGEL:SILVER": {
+    "side": "SELL",
+    "entry": 146177.0,
+    "sl": 147419.33215035708,
+    "t1": 145183.13427971434,
+    "t2": 144437.73498950008,
+    "t3": 143692.33569928585,
+    "t4": 142698.4699790002,
+    "t5": 141456.1378286431,
+    "ts": 1798032845.8387003,
+    "last_alert_price": 146177.0,
+    "last_price_alert_ts": 1798032845.8387003,
+    "super_alerted": false,
+    "entry_msg_id": 1808,
+    "entry_date": "23 Dec 2026",
+    "entry_time": "07:04 PM IST"
   }
 }
