@@ -9,12 +9,13 @@
     "t4": 120317.57157396892,
     "t5": 119218.13285038639,
     "ts": 1798034636.8846354,
-    "last_alert_price": 123396.0,
+    "last_alert_price": 123525.0,
     "last_price_alert_ts": 1798034636.8846354,
     "super_alerted": true,
     "entry_msg_id": 1829,
     "entry_date": "23 Dec 2026",
-    "entry_time": "07:33 PM IST"
+    "entry_time": "07:33 PM IST",
+    "last_news_title": "India gold price December 23: MCX gold rate in \u20b91.23 lakh to \u20b91.27 lakh range; should you ..."
   },
   "MCX_ANGEL:COPPER": {
     "cooldown_until": 1798034766.7321107
