@@ -20,19 +20,25 @@ from contract_resolver import resolve_mcx_contract
 warnings.filterwarnings("ignore")
 
 # ==============================================================================
-# 1. CONFIGURATION, AUTO TOPIC ROUTER & LIVE TAG-FOLLOW SETTINGS
+# 1. CONFIGURATION & DUAL-CHAT (MY ALERT + DHAVAL SETUP) SETTINGS
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
-TG_CHAT_ID = "-1005626177574"       # DHAVAL SETUP Supergroup ID
+PERSONAL_CHAT_ID = (os.getenv("TG_CHAT_ID") or os.getenv("TELEGRAM_CHAT_ID") or "").strip()  # Original 'my alert'
+GROUP_CHAT_ID = "-1005626177574"    # DHAVAL SETUP Supergroup ID
 
 TOPICS = {
-    "MCX": 2,
-    "NSE": 4,
-    "INDEX": 4,
-    "GLOBAL": 6,
-    "CRYPTO": 6,
-    "LONGTERM": 8,
+    "MCX": 2,       # MCX INDIA
+    "NSE": 4,       # NSE BSE
+    "INDEX": 4,     # NSE BSE
+    "GLOBAL": 6,    # GLOBAL AND CRYPTO
+    "CRYPTO": 6,    # GLOBAL AND CRYPTO
+    "LONGTERM": 8,  # LONG TERM PENNY
 }
+
+# Per-chat safe pacing (Telegram 2026: ~1 msg/s private, 20 msg/min group)
+PERSONAL_MIN_GAP_SEC = 1.1
+GROUP_MIN_GAP_SEC = 3.1
+LAST_SENT_BY_CHAT = {}
 
 POSITIONS_FILE = "positions.json"
 MSG_LOG_FILE = "message_log.json"
@@ -46,19 +52,19 @@ REVERSAL_MIN_SCORE = 80
 SUPER_SCORE = 85
 
 # Live Tag-Follow Settings (reply_parameters to original Base Call)
-ENABLE_LIVE_PRICE_FOLLOW = True
-PRICE_FOLLOW_MIN_PCT = 0.25
-PRICE_FOLLOW_COOLDOWN_SEC = 600
+ENABLE_LIVE_PRICE_FOLLOW = True     # True = Tag original msg on meaningful price move
+PRICE_FOLLOW_MIN_PCT = 0.25         # Min % change from last alerted price (e.g. 0.25%)
+PRICE_FOLLOW_COOLDOWN_SEC = 600     # 10 min gap between price-move tags (no flood!)
 
 # Zero-Spam Summary Timing
 EVENT_ONLY_MODE = True
-SUMMARY_INTERVAL_SEC = 900
-AUTO_DELETE_HOURS = 46
-SL_COOLDOWN_SEC = 1800
-GLOBAL_INTERVAL_SEC = 600
+SUMMARY_INTERVAL_SEC = 900          # 15 min clean summary board
+AUTO_DELETE_HOURS = 46              # Summary boards auto-delete; Base Calls = PERMANENT
+SL_COOLDOWN_SEC = 1800              # 30 min cooldown after SL / T5 / Exit
+GLOBAL_INTERVAL_SEC = 600           # 10 min scan gap for GLOBAL & CRYPTO ($)
 LOOP_CYCLES = 2
 LOOP_SLEEP_SEC = 150
-API_CALL_GAP = 1.0
+API_CALL_GAP = 1.0                  # Safe gap under Angel One 3 req/sec cap
 NSE_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 
 WEB_HTTP = requests.Session()
@@ -290,7 +296,7 @@ def fmt_global(sym, val):
 
 
 # ==============================================================================
-# 5. JSON, TELEGRAM & AUTO TOPIC ROUTER (+ 429 RETRY_AFTER AUTO-WAIT)
+# 5. JSON, TELEGRAM & DUAL PERMANENT CALL-CHAIN REPLY THREADING + PACING
 # ==============================================================================
 def load_json(path, default):
     if os.path.exists(path):
@@ -310,13 +316,14 @@ def save_json(path, data):
         pass
 
 
-def delete_telegram_msg(msg_id):
-    if not TG_TOKEN or not TG_CHAT_ID:
+def delete_telegram_msg(msg_id, chat_id=None):
+    target_chat = chat_id or PERSONAL_CHAT_ID
+    if not TG_TOKEN or not target_chat:
         return False
     try:
         r = WEB_HTTP.post(
             f"https://api.telegram.org/bot{TG_TOKEN}/deleteMessage",
-            json={"chat_id": TG_CHAT_ID, "message_id": msg_id}, timeout=10,
+            json={"chat_id": target_chat, "message_id": msg_id}, timeout=10,
         )
         return r.status_code == 200
     except Exception:
@@ -332,55 +339,97 @@ def cleanup_old_messages(msg_log):
             kept.append(item)
             continue
         if (now_ts - item.get("ts", now_ts)) >= cutoff:
-            delete_telegram_msg(item["id"])
+            delete_telegram_msg(item["id"], chat_id=item.get("chat_id"))
         else:
             kept.append(item)
     return kept
 
 
+def _send_single_chat(url, chat_id, text, reply_id=None, topic_id=None, min_gap=1.1, label="TG"):
+    last_ts = LAST_SENT_BY_CHAT.get(chat_id, 0.0)
+    elapsed = time.time() - last_ts
+    if elapsed < min_gap:
+        time.sleep(min_gap - elapsed)
+
+    payload = {
+        "chat_id": chat_id,
+        "text": text,
+        "parse_mode": "HTML",
+        "disable_web_page_preview": True,
+    }
+    if topic_id is not None:
+        payload["message_thread_id"] = int(topic_id)
+    if reply_id:
+        payload["reply_parameters"] = {
+            "message_id": int(reply_id),
+            "allow_sending_without_reply": True,
+        }
+
+    for _ in range(3):
+        try:
+            r = WEB_HTTP.post(url, json=payload, timeout=15)
+            LAST_SENT_BY_CHAT[chat_id] = time.time()
+            if r.status_code == 200:
+                return r.json().get("result", {}).get("message_id")
+            elif r.status_code == 429:
+                wait = r.json().get("parameters", {}).get("retry_after", 3)
+                print(f"[{label} 429] Waiting {wait}s...", flush=True)
+                time.sleep(wait + 1)
+            else:
+                print(f"[{label} ERROR {r.status_code}] {r.text[:160]}", flush=True)
+                return None
+        except Exception as e:
+            print(f"[{label} EXC] {e}", flush=True)
+            time.sleep(1.2)
+    return None
+
+
 def send_telegram(text, msg_log=None, permanent=False, reply_to_msg_id=None, topic_id=None):
-    if not TG_TOKEN or not TG_CHAT_ID:
+    if not TG_TOKEN:
         print(text, flush=True)
-        return None
+        return {"personal": None, "group": None}
+
     url = f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage"
     max_len = 3900
     chunks = [text[i:i + max_len] for i in range(0, len(text), max_len)]
-    last_mid = None
+
+    p_reply = reply_to_msg_id.get("personal") if isinstance(reply_to_msg_id, dict) else reply_to_msg_id
+    g_reply = reply_to_msg_id.get("group") if isinstance(reply_to_msg_id, dict) else None
+
+    result_ids = {"personal": None, "group": None}
+
     for idx, ch in enumerate(chunks):
-        payload = {
-            "chat_id": TG_CHAT_ID,
-            "text": ch,
-            "parse_mode": "HTML",
-            "disable_web_page_preview": True,
-        }
-        if topic_id is not None:
-            payload["message_thread_id"] = int(topic_id)
-        if idx == 0 and reply_to_msg_id:
-            payload["reply_parameters"] = {
-                "message_id": int(reply_to_msg_id),
-                "allow_sending_without_reply": True,
-            }
-        for _ in range(3):
-            try:
-                r = WEB_HTTP.post(url, json=payload, timeout=15)
-                if r.status_code == 200:
-                    mid = r.json().get("result", {}).get("message_id")
-                    if mid:
-                        last_mid = mid
-                        if msg_log is not None:
-                            msg_log.append({"id": mid, "ts": time.time(), "permanent": permanent})
-                    break
-                elif r.status_code == 429:
-                    wait = r.json().get("parameters", {}).get("retry_after", 3)
-                    print(f"[TG 429] Waiting {wait}s...", flush=True)
-                    time.sleep(wait + 1)
-                else:
-                    print(f"[TG ERROR {r.status_code}] {r.text[:160]}", flush=True)
-                    break
-            except Exception as e:
-                print(f"[TG EXC] {e}", flush=True)
-                time.sleep(1.2)
-    return last_mid
+        # 1. ORIGINAL 'my alert' PERSONAL CHAT
+        if PERSONAL_CHAT_ID:
+            pmid = _send_single_chat(
+                url, PERSONAL_CHAT_ID, ch,
+                reply_id=p_reply if idx == 0 else None,
+                topic_id=None, min_gap=PERSONAL_MIN_GAP_SEC, label="PERSONAL",
+            )
+            if pmid:
+                result_ids["personal"] = pmid
+                if msg_log is not None:
+                    msg_log.append({
+                        "id": pmid, "chat_id": PERSONAL_CHAT_ID,
+                        "ts": time.time(), "permanent": permanent,
+                    })
+
+        # 2. 'DHAVAL SETUP' GROUP TOPIC
+        if GROUP_CHAT_ID and GROUP_CHAT_ID != PERSONAL_CHAT_ID:
+            gmid = _send_single_chat(
+                url, GROUP_CHAT_ID, ch,
+                reply_id=g_reply if idx == 0 else None,
+                topic_id=topic_id, min_gap=GROUP_MIN_GAP_SEC, label="GROUP",
+            )
+            if gmid:
+                result_ids["group"] = gmid
+                if msg_log is not None:
+                    msg_log.append({
+                        "id": gmid, "chat_id": GROUP_CHAT_ID,
+                        "ts": time.time(), "permanent": permanent,
+                    })
+
+    return result_ids
 
 
 # ==============================================================================
@@ -717,6 +766,7 @@ def update_position(positions, key, r, ffn, lot_size=0):
         base_time = pos.get("entry_time", "")
         base_stamp = f"{base_date} • {base_time}".strip(" •")
 
+        # 1. SL / Cost-to-Cost Exit
         sl_hit = (price <= pos["sl"]) if side == "BUY" else (price >= pos["sl"])
         if sl_hit:
             sl_label = "COST-TO-COST EXIT" if pos.get("t1_hit") else "SL HIT"
@@ -727,6 +777,7 @@ def update_position(positions, key, r, ffn, lot_size=0):
             positions[key] = {"cooldown_until": now_ts + SL_COOLDOWN_SEC}
             return None, msg, base_mid, base_stamp
 
+        # 2. Strong Opposite Reversal
         if r["side"] in ("BUY", "SELL") and r["side"] != side and r["score"] >= REVERSAL_MIN_SCORE:
             label = "CLOSE (PROFIT LOCK)" if pnl >= 0 else "EARLY EXIT (REVERSAL)"
             action = "Profit lock sathe FULL CLOSE karo." if pnl >= 0 else "Opposite strong signal — FULL CLOSE karo."
@@ -740,6 +791,7 @@ def update_position(positions, key, r, ffn, lot_size=0):
 
         events = []
 
+        # 3. SUPER TREND CONFIRMED (only when genuinely in profit >= 0.30%)
         if r["side"] == side and r["score"] >= SUPER_SCORE and pnl >= 0.30 and not pos.get("super_alerted", False):
             pos["super_alerted"] = True
             events.append(
@@ -747,6 +799,7 @@ def update_position(positions, key, r, ffn, lot_size=0):
                 f"Score: <b>{r['score']}/100</b> | Now: <b>{ffn(price)}</b> | {pts_info}</blockquote>"
             )
 
+        # 4. Target Laddering T1 -> T5
         for i in range(1, 6):
             if pos.get(f"t{i}_hit", False):
                 continue
@@ -785,6 +838,7 @@ def update_position(positions, key, r, ffn, lot_size=0):
                         f"{pts_info}\nAction: <b>FULL CLOSE (100% Book)</b> | Entry: {ffn(entry)} → Exit: <b>{ffn(price)}</b></blockquote>"
                     ), base_mid, base_stamp
 
+        # 5. Breaking News Tag
         news_title = get_latest_news_title(r["ticker"], r["name"])
         if is_breaking_news(news_title) and news_title != pos.get("last_news_title", ""):
             pos["last_news_title"] = news_title
@@ -794,6 +848,7 @@ def update_position(positions, key, r, ffn, lot_size=0):
                 f"Now: <b>{ffn(price)}</b> ({pnl:+.2f}%)</blockquote>"
             )
 
+        # 6. LIVE PRICE-FOLLOW TAG (same Base Call replied when price moves >= 0.25%)
         if ENABLE_LIVE_PRICE_FOLLOW and not events:
             last_alert_price = float(pos.get("last_alert_price", entry) or entry)
             last_alert_ts = float(pos.get("last_price_alert_ts", 0))
@@ -827,17 +882,17 @@ def update_position(positions, key, r, ffn, lot_size=0):
 
 
 # ==============================================================================
-# 9. MAIN SCAN & AUTO TOPIC DISPATCH (MCX=2 | NSE/BSE=4 | GLOBAL=6)
+# 9. MAIN SCAN & DUAL DISPATCH (MY ALERT + DHAVAL SETUP TOPICS)
 # ==============================================================================
 def dispatch_event(positions, msg_log, key, cat_label, r, ffn, call_date, call_time, ev, base_mid, base_stamp, is_banned=False, lot_size=0):
     topic_id = TOPICS.get(cat_label)
     if ev == "NEW":
-        mid = send_telegram(
+        mids = send_telegram(
             build_ultra_signal_card(r, cat_label, ffn, call_date, call_time, is_banned=is_banned, lot_size=lot_size),
             msg_log=msg_log, permanent=True, topic_id=topic_id,
         )
         if key in positions and isinstance(positions[key], dict):
-            positions[key]["entry_msg_id"] = mid
+            positions[key]["entry_msg_id"] = mids   # {"personal": ..., "group": ...}
             positions[key]["entry_date"] = call_date
             positions[key]["entry_time"] = call_time
     elif ev:
@@ -856,8 +911,10 @@ def run_scan(smart, positions, msg_log):
 
     send_summary = (not EVENT_ONLY_MODE) or ((time.time() - positions.get("_meta_last_summary_ts", 0)) >= SUMMARY_INTERVAL_SEC)
 
-    if "MCX" in open_cats:
-        mcx_boxes = []
+    if "MCX" in open_cats or "NSE" in open_cats:
+        in_boxes = []
+        nse_boxes = []
+
         for name, ticker in COMMODITIES.items():
             label, a_df = fetch_mcx_angel_df(smart, name)
             if a_df is not None and len(a_df) >= 60:
@@ -870,18 +927,8 @@ def run_scan(smart, positions, msg_log):
             lot_sz = MCX_LOT_SIZES.get(name.upper(), 0)
             pos, ev, base_mid, base_stamp = update_position(positions, key, r, ffn, lot_size=lot_sz)
             dispatch_event(positions, msg_log, key, "MCX", r, ffn, call_date, time_str, ev, base_mid, base_stamp, lot_size=lot_sz)
-            mcx_boxes.append(format_board_box(r["name"], r, ffn, pos=pos))
+            in_boxes.append(format_board_box(r["name"], r, ffn, pos=pos))
 
-        if send_summary and mcx_boxes:
-            mcx_summary = "\n".join([
-                f"🇮🇳 <b>INDIAN MCX SUMMARY (₹) • {time_str}</b>",
-                f"📊 VIX: <b>{vix_val}</b> | 💵 USD/INR: <b>₹{usdinr_rate:.2f}</b>\n",
-                *mcx_boxes,
-            ])
-            send_telegram(mcx_summary, msg_log=msg_log, permanent=False, topic_id=TOPICS["MCX"])
-
-    if "NSE" in open_cats or "INDIAN_INDICES" in open_cats:
-        nse_boxes = []
         if "INDIAN_INDICES" in open_cats:
             idx_data = batch_download(list(INDIAN_INDICES.values()), period="10d", interval="15m")
             for sym, ticker in INDIAN_INDICES.items():
@@ -906,6 +953,14 @@ def run_scan(smart, positions, msg_log):
                 dispatch_event(positions, msg_log, key, "NSE", r, fmt_inr, call_date, time_str, ev, base_mid, base_stamp, is_banned=is_banned)
                 if pos or r["side"]:
                     nse_boxes.append(format_board_box(sym, r, fmt_inr, pos=pos, is_banned=is_banned))
+
+        if send_summary and in_boxes:
+            summary_msg = "\n".join([
+                f"🇮🇳 <b>INDIAN MCX SUMMARY (₹) • {time_str}</b>",
+                f"📊 VIX: <b>{vix_val}</b> | 💵 USD/INR: <b>₹{usdinr_rate:.2f}</b>\n",
+                *in_boxes,
+            ])
+            send_telegram(summary_msg, msg_log=msg_log, permanent=False, topic_id=TOPICS["MCX"])
 
         if send_summary and nse_boxes:
             nse_summary = "\n".join([
@@ -950,7 +1005,7 @@ def main():
     msg_log = cleanup_old_messages(msg_log)
 
     smart = get_angel_session()
-    print("[ANGEL ONE] Connected — Auto Topic Router Active!" if smart else "[ANGEL ONE] Not connected — MCX skipped safely.", flush=True)
+    print("[ANGEL ONE] Connected — Dual Live Tag-Follow Engine Active!" if smart else "[ANGEL ONE] Not connected — MCX skipped safely.", flush=True)
 
     for i in range(LOOP_CYCLES):
         print(f"[CYCLE {i + 1}/{LOOP_CYCLES}] Running scan...", flush=True)
