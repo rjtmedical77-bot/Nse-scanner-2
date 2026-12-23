@@ -15,20 +15,21 @@ import requests
 warnings.filterwarnings("ignore")
 
 # ==============================================================================
-# 1. CONFIGURATION (LIVE WHOLE-NSE + GEMINI 3.5 FLASH-LITE + 1Y+ TRACKER)
+# 1. CONFIGURATION (FULL NSE + PENNY + SMALLCAP + LEADER | SCORE >= 90 | BUY+SELL)
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 TG_CHAT_ID = (os.getenv("TG_CHAT_ID") or os.getenv("TELEGRAM_CHAT_ID") or "").strip()
 GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or "").strip()
-GEMINI_MODEL = "gemini-3.5-flash-lite"  # Verified active Dec 2026 replacement
+GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 LT_POSITIONS_FILE = "longterm_positions.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 
 CAPITAL_INR = 100000.0
 LT_RISK_PCT = 2.0
-MAX_LIVE_UNIVERSE = 2200        # Full NSE EQ universe (use 500 for ultra-fast ~2m run)
-CHUNK_SIZE = 25                 # Safe batch size for GitHub Actions shared IP
+MAX_LIVE_UNIVERSE = 2200        # Full NSE EQ universe (no Top-20 cap)
+MIN_STRONG_SCORE = 90           # Strict >= 90 score filter for ALL signals
+CHUNK_SIZE = 25
 MIN_AVG_VOLUME = 50000          # Liquidity guard against operator traps
 
 NSE_EQUITY_CSV_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
@@ -39,7 +40,6 @@ WEB_HTTP.headers.update({
     "Referer": "https://www.nseindia.com/",
 })
 
-# Priority Favorites (Always scanned first!)
 PRIORITY_LEADERS = [
     "FORCEMOT.NS", "RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "ICICIBANK.NS",
     "SBIN.NS", "LT.NS", "BHARTIARTL.NS", "INFY.NS", "TITAN.NS",
@@ -112,16 +112,14 @@ def fmt_mcap_cr(mcap):
     return f"₹{(mcap / 1e7):,.0f} Cr"
 
 
-# ==============================================================================
-# 2. GEMINI 3.5 FLASH-LITE INSTITUTIONAL VERDICT (DEC 2026 ACTIVE ENDPOINT)
-# ==============================================================================
 def get_ai_verdict(sym, r):
     if not GEMINI_API_KEY:
         return ""
     f = r["fund"]
+    side_txt = "BUY" if r["side"] == "BUY" else "SELL / EXIT"
     prompt = (
         f"You are an Indian equity analyst. In 2 concise lines (simple English), "
-        f"give 1 bull reason and 1 key risk for long-term buying {sym} (NSE). "
+        f"give 1 key reason and 1 risk for a long-term {side_txt} on {sym} (NSE). "
         f"Sector: {f['sector']}, MCap: {f['mcap_str']}, PE: {f['pe']}, ROE: {f['roe']}, "
         f"Debt/Eq: {f['de']}, RevGrowth: {f['rev_growth']}, 6M Return: {r['stock_6m_ret']:.1f}% vs Nifty {r['nifty_6m_ret']:.1f}%."
     )
@@ -138,9 +136,6 @@ def get_ai_verdict(sym, r):
     return ""
 
 
-# ==============================================================================
-# 3. LIVE OFFICIAL NSE MARKET UNIVERSE AUTO-LOADER (EQUITY_L.csv)
-# ==============================================================================
 def fetch_live_nse_universe(lt_positions):
     universe = []
     # Always keep active open positions tracked forever
@@ -164,21 +159,16 @@ def fetch_live_nse_universe(lt_positions):
     except Exception as e:
         print(f"[UNIVERSE WARN] NSE CSV fallback to priority list: {e}", flush=True)
 
-    dedup = list(dict.fromkeys(universe))
-    return dedup[:MAX_LIVE_UNIVERSE]
+    return list(dict.fromkeys(universe))[:MAX_LIVE_UNIVERSE]
 
 
-# ==============================================================================
-# 4. LIVE FUNDAMENTAL RESEARCH (FOR STAGE-2 WINNERS ONLY -> FAST & NO 429)
-# ==============================================================================
-def fetch_fundamentals(ticker):
+def fetch_fundamentals(ticker, side="BUY"):
     out = {
         "sector": "N/A", "industry": "N/A", "mcap_str": "N/A",
         "pe": None, "pb": None, "roe": None, "de": None,
         "rev_growth": None, "summary": "", "fund_score": 0, "fund_verdict": "NEUTRAL",
     }
     try:
-        # Let yfinance manage its own curl_cffi session (no custom session arg!)
         info = yf.Ticker(ticker).info or {}
         out["sector"] = info.get("sector") or "N/A"
         out["industry"] = info.get("industry") or "N/A"
@@ -194,31 +184,38 @@ def fetch_fundamentals(ticker):
         desc = (info.get("longBusinessSummary") or "").strip()
         out["summary"] = (desc[:160] + "...") if len(desc) > 160 else desc
 
-        fscore = 0
-        if out["roe"] is not None:
-            fscore += 15 if out["roe"] >= 15 else (8 if out["roe"] >= 10 else 0)
-        if out["de"] is not None:
-            if out["de"] <= 0.5:
-                fscore += 10
-            elif out["de"] <= 1.2:
+        if side == "BUY":
+            fscore = 0
+            if out["roe"] is not None:
+                fscore += 15 if out["roe"] >= 15 else (8 if out["roe"] >= 10 else 0)
+            if out["de"] is not None:
+                if out["de"] <= 0.5:
+                    fscore += 10
+                elif out["de"] <= 1.2:
+                    fscore += 5
+                elif out["de"] > 2.0:
+                    fscore -= 10
+            if out["rev_growth"] is not None:
+                fscore += 10 if out["rev_growth"] >= 12 else (5 if out["rev_growth"] > 0 else 0)
+            if out["pe"] is not None and 5 <= out["pe"] <= 55:
                 fscore += 5
-            elif out["de"] > 2.0:
-                fscore -= 10
-        if out["rev_growth"] is not None:
-            fscore += 10 if out["rev_growth"] >= 12 else (5 if out["rev_growth"] > 0 else 0)
-        if out["pe"] is not None and 5 <= out["pe"] <= 55:
-            fscore += 5
-
-        out["fund_score"] = max(0, min(40, fscore))
-        out["fund_verdict"] = "STRONG" if fscore >= 25 else ("GOOD" if fscore >= 12 else "RISKY / HIGH DEBT")
+            out["fund_score"] = max(0, min(40, fscore))
+            out["fund_verdict"] = "STRONG" if fscore >= 25 else ("GOOD" if fscore >= 12 else "RISKY / HIGH DEBT")
+        else:
+            wscore = 0
+            if out["roe"] is not None:
+                wscore += 15 if out["roe"] < 5 else (8 if out["roe"] < 10 else 0)
+            if out["de"] is not None:
+                wscore += 15 if out["de"] >= 1.5 else (8 if out["de"] >= 1.0 else 0)
+            if out["rev_growth"] is not None:
+                wscore += 10 if out["rev_growth"] < 0 else (5 if out["rev_growth"] < 5 else 0)
+            out["fund_score"] = max(0, min(40, wscore))
+            out["fund_verdict"] = "WEAK / BEARISH" if wscore >= 20 else "TREND BREAK"
     except Exception:
         pass
     return out
 
 
-# ==============================================================================
-# 5. TECHNICAL ENGINE (MINERVINI STAGE-2 + RS vs NIFTY 50 + MultiIndex SAFE)
-# ==============================================================================
 def sma(s, n):
     return s.rolling(n).mean()
 
@@ -269,6 +266,14 @@ def batch_download_daily(tickers, period="2y"):
     return result
 
 
+def get_stock_tier(price):
+    if price <= 50.0:
+        return "PENNY"
+    if price <= 250.0:
+        return "SMALLCAP"
+    return "LEADER"
+
+
 def analyze_longterm(sym, ticker, df, nifty_6m_ret=0.0, is_active_pos=False):
     if df is None or len(df) < 225:
         return None
@@ -291,73 +296,117 @@ def analyze_longterm(sym, ticker, df, nifty_6m_ret=0.0, is_active_pos=False):
     low_52w = float(df["Low"].iloc[-252:].min()) if len(df) >= 252 else float(df["Low"].min())
     avg_vol = float(vol.iloc[-21:-1].mean()) if len(vol) > 21 else float(vol.mean())
     rvol = (float(vol.iloc[-1]) / avg_vol) if avg_vol > 0 else 1.0
-    is_penny = price <= 50.0
+    tier = get_stock_tier(price)
 
     if not is_active_pos and avg_vol < MIN_AVG_VOLUME:
         return None
 
-    ma_stack = (price > s50 > s150 > s200)
+    stock_6m_ret = ((price / float(close.iloc[-126])) - 1.0) * 100.0 if len(close) > 126 else 0.0
+
+    # --- BULLISH (Stage-2 BUY) ---
+    ma_stack_bull = (price > s50 > s150 > s200)
     s200_rising = (s200 > s200_prev)
     above_52w_low = ((price / low_52w) >= 1.30) if low_52w > 0 else False
     near_52w_high = (price >= high_52w * 0.75)
     at_52w_breakout = (price >= high_52w * 0.98)
-
-    stock_6m_ret = ((price / float(close.iloc[-126])) - 1.0) * 100.0 if len(close) > 126 else 0.0
     outperforms_nifty = (stock_6m_ret > nifty_6m_ret)
 
-    tech_score = 0
-    if ma_stack:
-        tech_score += 20
+    bull_tech = 0
+    if ma_stack_bull:
+        bull_tech += 20
     if s200_rising:
-        tech_score += 10
+        bull_tech += 10
     if above_52w_low:
-        tech_score += 10
+        bull_tech += 10
     if near_52w_high:
-        tech_score += 10
+        bull_tech += 10
     if outperforms_nifty:
-        tech_score += 10
+        bull_tech += 10
 
-    if not is_active_pos and tech_score < 50:
+    # --- BEARISH (Stage-4 SELL) ---
+    ma_stack_bear = (price < s50 < s150 < s200)
+    s200_falling = (s200 < s200_prev)
+    below_52w_high = (price <= high_52w * 0.70) if high_52w > 0 else False
+    near_52w_low = (price <= low_52w * 1.25) if low_52w > 0 else False
+    at_52w_breakdown = (price <= low_52w * 1.02) if low_52w > 0 else False
+    underperforms_nifty = (stock_6m_ret < nifty_6m_ret)
+
+    bear_tech = 0
+    if ma_stack_bear:
+        bear_tech += 20
+    if s200_falling:
+        bear_tech += 10
+    if below_52w_high:
+        bear_tech += 10
+    if near_52w_low:
+        bear_tech += 10
+    if underperforms_nifty:
+        bear_tech += 10
+
+    best_side = "BUY" if bull_tech >= bear_tech else "SELL"
+    best_tech = max(bull_tech, bear_tech)
+
+    if not is_active_pos and best_tech < 50:
         return None
 
-    fund = fetch_fundamentals(ticker) if not is_active_pos else {
+    fund = fetch_fundamentals(ticker, side=best_side) if not is_active_pos else {
         "sector": "N/A", "industry": "N/A", "mcap_str": "N/A",
         "pe": None, "pb": None, "roe": None, "de": None,
         "rev_growth": None, "summary": "", "fund_score": 0, "fund_verdict": "HOLDING",
     }
 
-    total_score = min(100, tech_score + fund["fund_score"])
+    total_score = min(100, best_tech + fund["fund_score"])
     dip_bounce = (price >= s200 * 0.97 and 34 <= cur_rsi <= 52)
+    rally_reject = (price <= s200 * 1.03 and 48 <= cur_rsi <= 68)
 
     signal = None
-    if not is_active_pos and fund["fund_verdict"] != "RISKY / HIGH DEBT":
-        if (ma_stack and s200_rising and total_score >= 75) or (dip_bounce and total_score >= 68):
+    if not is_active_pos and total_score >= MIN_STRONG_SCORE:
+        if best_side == "BUY" and fund["fund_verdict"] == "STRONG" and ((ma_stack_bull and s200_rising) or dip_bounce):
             signal = "LONGTERM BUY"
+        elif best_side == "SELL" and ((ma_stack_bear and s200_falling) or rally_reject):
+            signal = "LONGTERM SELL"
 
     tags = []
-    if at_52w_breakout:
-        tags.append("52W HIGH BREAKOUT")
-    if ma_stack and s200_rising:
-        tags.append("MINERVINI STAGE-2")
-    if dip_bounce:
-        tags.append("DIP SUPPORT")
-    if outperforms_nifty:
-        tags.append("RS > NIFTY")
+    if best_side == "BUY":
+        if at_52w_breakout:
+            tags.append("52W HIGH BREAKOUT")
+        if ma_stack_bull and s200_rising:
+            tags.append("MINERVINI STAGE-2")
+        if dip_bounce:
+            tags.append("DIP SUPPORT")
+        if outperforms_nifty:
+            tags.append("RS > NIFTY")
+    else:
+        if at_52w_breakdown:
+            tags.append("52W LOW BREAKDOWN")
+        if ma_stack_bear and s200_falling:
+            tags.append("STAGE-4 SELL")
+        if rally_reject:
+            tags.append("RALLY REJECTION")
+        if underperforms_nifty:
+            tags.append("RS < NIFTY")
     if rvol >= 1.5:
         tags.append(f"VOL {rvol:.1f}x")
     if not tags:
-        tags.append("VALUE TREND")
+        tags.append("TREND")
 
-    sl = max(s200 * 0.94, price - 2.8 * cur_atr)
-    risk = max(price - sl, price * 0.08)
-    t1, t2, t3, t4, t5 = price + 1.0*risk, price + 1.8*risk, price + 2.8*risk, price + 4.0*risk, price + 5.5*risk
+    if best_side == "BUY":
+        sl = max(s200 * 0.94, price - 2.8 * cur_atr)
+        risk = max(price - sl, price * 0.08)
+        t1, t2, t3, t4, t5 = price + 1.0*risk, price + 1.8*risk, price + 2.8*risk, price + 4.0*risk, price + 5.5*risk
+    else:
+        sl = min(s200 * 1.06, price + 2.8 * cur_atr)
+        risk = max(sl - price, price * 0.08)
+        t1, t2, t3, t4, t5 = max(0.05, price - 1.0*risk), max(0.05, price - 1.8*risk), max(0.05, price - 2.8*risk), max(0.05, price - 4.0*risk), max(0.05, price - 5.5*risk)
+
     safe_qty = max(1, math.floor((CAPITAL_INR * (LT_RISK_PCT / 100.0)) / max(risk, 0.01)))
 
     return {
-        "sym": sym, "ticker": ticker, "price": price, "score": total_score,
-        "signal": signal, "tags": tags, "is_penny": is_penny,
+        "sym": sym, "ticker": ticker, "price": price, "side": best_side, "score": total_score,
+        "signal": signal, "tags": tags, "tier": tier,
         "s50": s50, "s150": s150, "s200": s200, "rsi": cur_rsi, "rvol": rvol,
-        "high_52w": high_52w, "low_52w": low_52w, "at_52w_breakout": at_52w_breakout,
+        "high_52w": high_52w, "low_52w": low_52w,
+        "at_52w_breakout": at_52w_breakout, "at_52w_breakdown": at_52w_breakdown,
         "stock_6m_ret": stock_6m_ret, "nifty_6m_ret": nifty_6m_ret,
         "sl": sl, "t1": t1, "t2": t2, "t3": t3, "t4": t4, "t5": t5,
         "safe_qty": safe_qty, "fund": fund,
@@ -366,7 +415,22 @@ def analyze_longterm(sym, ticker, df, nifty_6m_ret=0.0, is_active_pos=False):
 
 def build_lt_base_card(r, call_date, ai_note=""):
     f = r["fund"]
-    cat = "💎🪙 PENNY GEM (<₹50)" if r["is_penny"] else "🏛️🚀 LONG-TERM LEADER"
+    tier = r["tier"]
+    if r["side"] == "BUY":
+        if tier == "PENNY":
+            cat = "💎🪙 PENNY GEM BUY (<₹50)"
+        elif tier == "SMALLCAP":
+            cat = "🚀📈 SMALLCAP QUALITY BUY (₹50–₹250)"
+        else:
+            cat = "🏛️🚀 LONG-TERM LEADER BUY"
+    else:
+        if tier == "PENNY":
+            cat = "🔻🪙 PENNY SELL (<₹50)"
+        elif tier == "SMALLCAP":
+            cat = "🔻📉 SMALLCAP SELL (₹50–₹250)"
+        else:
+            cat = "🔻📉 LONG-TERM LEADER SELL"
+
     setup = " • ".join(r["tags"])
     pe_txt = f"{f['pe']:.1f}" if f["pe"] is not None else "N/A"
     roe_txt = f"{f['roe']:.1f}%" if f["roe"] is not None else "N/A"
@@ -402,16 +466,18 @@ def process_longterm_ticker(lt_positions, r, call_date):
     price = r["price"]
 
     if pos and pos.get("active", False):
+        side = pos.get("side", "BUY")
         entry = pos["entry"]
-        pnl = ((price - entry) / entry * 100.0) if entry > 0 else 0.0
+        pnl = ((price - entry) / entry * 100.0) if side == "BUY" else ((entry - price) / entry * 100.0)
         base_mid = pos.get("entry_msg_id")
         base_date = pos.get("entry_date", "")
         days_held = int((time.time() - pos.get("entry_ts", time.time())) / 86400)
-        hdr = f"↩️ <i>Long-Term Base Call: {base_date} ({days_held} Days Held)</i>\n"
+        hdr = f"↩️ <i>Long-Term {side} Base Call: {base_date} ({days_held} Days Held)</i>\n"
 
-        if price <= pos["sl"]:
+        sl_hit = (price <= pos["sl"]) if side == "BUY" else (price >= pos["sl"])
+        if sl_hit:
             msg = (
-                f"{hdr}<blockquote>🛑 <b>LONG-TERM EXIT — {r['sym']}</b> ({pnl:+.2f}%)\n"
+                f"{hdr}<blockquote>🛑 <b>LONG-TERM EXIT ({side}) — {r['sym']}</b> ({pnl:+.2f}%)\n"
                 f"Entry: {fmt_inr(entry)} → Exit: <b>{fmt_inr(price)}</b>\n"
                 f"Action: <b>Exit / Book Remaining Profit</b></blockquote>"
             )
@@ -419,11 +485,18 @@ def process_longterm_ticker(lt_positions, r, call_date):
             pos["active"] = False
             return
 
-        if r["at_52w_breakout"] and price > pos.get("last_52w_alert_price", 0) * 1.03:
+        if side == "BUY" and r["at_52w_breakout"] and price > pos.get("last_52w_alert_price", 0) * 1.03:
             pos["last_52w_alert_price"] = price
             msg = (
                 f"{hdr}<blockquote>🌟🚀 <b>NEW 52-WEEK HIGH — {r['sym']}</b> ({pnl:+.2f}%)\n"
                 f"Entry: {fmt_inr(entry)} → Now: <b>{fmt_inr(price)}</b> | Hold strong trend!</blockquote>"
+            )
+            send_telegram(msg, reply_to_msg_id=base_mid)
+        elif side == "SELL" and r["at_52w_breakdown"] and (pos.get("last_52w_low_price", 0) == 0 or price < pos.get("last_52w_low_price", 0) * 0.97):
+            pos["last_52w_low_price"] = price
+            msg = (
+                f"{hdr}<blockquote>⚠️🔻 <b>NEW 52-WEEK LOW — {r['sym']}</b> ({pnl:+.2f}%)\n"
+                f"Entry: {fmt_inr(entry)} → Now: <b>{fmt_inr(price)}</b> | Weak trend continues!</blockquote>"
             )
             send_telegram(msg, reply_to_msg_id=base_mid)
 
@@ -431,7 +504,8 @@ def process_longterm_ticker(lt_positions, r, call_date):
             if pos.get(f"t{i}_hit", False):
                 continue
             tv = pos.get(f"t{i}", 0)
-            if price >= tv:
+            reached = (price >= tv) if side == "BUY" else (price <= tv)
+            if reached:
                 pos[f"t{i}_hit"] = True
                 if i == 1:
                     pos["sl"] = entry
@@ -446,10 +520,10 @@ def process_longterm_ticker(lt_positions, r, call_date):
                     pos["sl"] = pos["t3"]
                     action = f"Book 80% | Trail SL → T3 ({fmt_inr(pos['t3'])})"
                 else:
-                    action = "🏆 FULL BOOK (100%) — Multibagger Complete!"
+                    action = "🏆 FULL BOOK (100%) — Move Complete!"
                     pos["active"] = False
                 msg = (
-                    f"{hdr}<blockquote>🎯🔥 <b>LONG-TERM T{i} HIT — {r['sym']}</b> ({pnl:+.2f}%)\n"
+                    f"{hdr}<blockquote>🎯🔥 <b>LONG-TERM T{i} HIT ({side}) — {r['sym']}</b> ({pnl:+.2f}%)\n"
                     f"Entry: {fmt_inr(entry)} → Now: <b>{fmt_inr(price)}</b>\n"
                     f"Action: <b>{action}</b></blockquote>"
                 )
@@ -457,11 +531,11 @@ def process_longterm_ticker(lt_positions, r, call_date):
                 break
         return
 
-    if r["signal"] == "LONGTERM BUY":
+    if r["signal"] in ("LONGTERM BUY", "LONGTERM SELL"):
         ai_note = get_ai_verdict(r["sym"], r)
         mid = send_telegram(build_lt_base_card(r, call_date, ai_note=ai_note))
         lt_positions[key] = {
-            "active": True, "entry": price, "sl": r["sl"],
+            "active": True, "side": r["side"], "entry": price, "sl": r["sl"],
             "t1": r["t1"], "t2": r["t2"], "t3": r["t3"], "t4": r["t4"], "t5": r["t5"],
             "entry_msg_id": mid, "entry_date": call_date, "entry_ts": time.time(),
         }
@@ -479,18 +553,24 @@ def main():
         nifty_6m_ret = ((float(n_df["Close"].iloc[-1]) / float(n_df["Close"].iloc[-126])) - 1.0) * 100.0
 
     universe = fetch_live_nse_universe(lt_positions)
-    print(f"[LONGTERM] Scanning {len(universe)} LIVE NSE stocks (Minervini Stage-2 + Fundamentals + AI)...", flush=True)
+    print(f"[LONGTERM] Scanning FULL {len(universe)} LIVE NSE stocks (PENNY + SMALLCAP + LEADER | Score >= {MIN_STRONG_SCORE})...", flush=True)
     data = batch_download_daily(universe, period="2y")
 
+    sent_count = 0
     for t in universe:
         sym = t.replace(".NS", "")
         is_active = bool(lt_positions.get(f"LT:{sym}", {}).get("active", False))
         r = analyze_longterm(sym, t, data.get(t), nifty_6m_ret=nifty_6m_ret, is_active_pos=is_active)
-        if r:
+        if not r:
+            continue
+        if is_active:
             process_longterm_ticker(lt_positions, r, call_date)
+        elif r["signal"] in ("LONGTERM BUY", "LONGTERM SELL"):
+            process_longterm_ticker(lt_positions, r, call_date)
+            sent_count += 1
 
     save_json(LT_POSITIONS_FILE, lt_positions)
-    print("[LONGTERM] Full-market scan complete & saved!", flush=True)
+    print(f"[LONGTERM] Complete! New >=90 signals sent: {sent_count}", flush=True)
 
 
 if __name__ == "__main__":
