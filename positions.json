@@ -168,7 +168,7 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true
   },
-  "_meta_last_global_ts": 1798026087.9676104,
+  "_meta_last_global_ts": 1798026847.38008,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3622.699951171875,
@@ -194,7 +194,8 @@
     "ts": 1798017406.8036706,
     "entry_msg_id": 1261,
     "entry_date": "23 Dec 2026",
-    "last_news_title": "Indigo Stock Price, HPCL Share Price Fall as Brent Crude Surges 4% to $94.20 Amid West Asi..."
+    "last_news_title": "Indigo Stock Price, HPCL Share Price Fall as Brent Crude Surges 4% to $94.20 Amid West Asi...",
+    "super_alerted": true
   },
   "GLOBAL:NATGAS": {
     "side": "SELL",
