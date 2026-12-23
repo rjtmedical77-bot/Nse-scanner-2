@@ -2805,7 +2805,8 @@
     "t5": 44.30720153808594,
     "entry_msg_id": null,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798031635.7593994
+    "entry_ts": 1798031635.7593994,
+    "last_52w_low_price": 79.12000274658203
   },
   "LT:RTNINDIA": {
     "active": true,
