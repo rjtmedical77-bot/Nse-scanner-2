@@ -20,19 +20,20 @@
   "MCX_ANGEL:COPPER": {
     "side": "BUY",
     "entry": 1146.7,
-    "sl": 1142.480984735296,
+    "sl": 1146.7,
     "t1": 1150.0752122117633,
     "t2": 1152.6066213705856,
     "t3": 1155.138030529408,
     "t4": 1158.5132427411713,
     "t5": 1162.7322580058753,
     "ts": 1798035231.7618775,
-    "last_alert_price": 1146.9,
-    "last_price_alert_ts": 1798040037.5112264,
-    "super_alerted": false,
+    "last_alert_price": 1150.5,
+    "last_price_alert_ts": 1798047967.8326569,
+    "super_alerted": true,
     "entry_msg_id": 1833,
     "entry_date": "23 Dec 2026",
-    "entry_time": "07:43 PM IST"
+    "entry_time": "07:43 PM IST",
+    "t1_hit": true
   },
   "NSE:TCS": {
     "side": "SELL",
@@ -661,21 +662,7 @@
     "entry_time": "03:29 PM IST"
   },
   "MCX_ANGEL:NATGAS": {
-    "side": "BUY",
-    "entry": 297.3,
-    "sl": 294.0969424248035,
-    "t1": 299.8624460601572,
-    "t2": 301.7842806052751,
-    "t3": 303.70611515039303,
-    "t4": 306.2685612105502,
-    "t5": 309.4716187857467,
-    "ts": 1798034481.160224,
-    "last_alert_price": 295.5,
-    "last_price_alert_ts": 1798047665.3110461,
-    "super_alerted": true,
-    "entry_msg_id": 1828,
-    "entry_date": "23 Dec 2026",
-    "entry_time": "07:31 PM IST"
+    "cooldown_until": 1798049930.4345052
   },
   "NSE:JSWSTEEL": {
     "side": "SELL",
