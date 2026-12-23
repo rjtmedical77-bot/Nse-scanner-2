@@ -20,7 +20,7 @@ from contract_resolver import resolve_mcx_contract
 warnings.filterwarnings("ignore")
 
 # ==============================================================================
-# 1. CONFIGURATION & ZERO-SPAM TIMING (15-MIN SUMMARY + INSTANT EVENTS)
+# 1. CONFIGURATION & LIVE TAG-FOLLOW SETTINGS
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 TG_CHAT_ID = (os.getenv("TG_CHAT_ID") or os.getenv("TELEGRAM_CHAT_ID") or "").strip()
@@ -29,21 +29,26 @@ MSG_LOG_FILE = "message_log.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 
 # Risk & Quant Settings
-CAPITAL_INR = 100000.0          # Total Capital for Van Tharp Safe Qty Calc
-RISK_PCT = 1.0                  # Max Risk % per trade (0.5% - 1.0%)
-MAX_EXT_50EMA_PCT = 10.0        # Anti-Chase: Skip if >10% away from 50 EMA
-REVERSAL_MIN_SCORE = 80         # Min score for Profit Lock / Reversal Full Close
-SUPER_SCORE = 85                # Threshold for SUPER BUY / SUPER SELL upgrade
+CAPITAL_INR = 100000.0
+RISK_PCT = 1.0
+MAX_EXT_50EMA_PCT = 10.0
+REVERSAL_MIN_SCORE = 80
+SUPER_SCORE = 85
 
-# ZERO-SPAM MODE (Event-Driven Alerts + 15-min clean summary board)
-EVENT_ONLY_MODE = True          # No 2.5 min HOLD spam; only events + 15-min summary
-SUMMARY_INTERVAL_SEC = 900      # 15 min clean summary board
-AUTO_DELETE_HOURS = 46          # Only summary boards auto-delete (Base Calls = PERMANENT)
-SL_COOLDOWN_SEC = 1800          # 30 min cooldown after SL / T5 / Exit
-GLOBAL_INTERVAL_SEC = 600       # 10 min scan gap for GLOBAL & CRYPTO ($)
-LOOP_CYCLES = 2                 # 2 fast cycles per workflow (~2.5 min each)
-LOOP_SLEEP_SEC = 150            # 2.5 min gap between Indian/MCX cycles
-API_CALL_GAP = 1.0              # Safe gap for Angel One 3/sec & 180/min AB1021 limit
+# Live Tag-Follow Settings (reply_parameters to original Base Call)
+ENABLE_LIVE_PRICE_FOLLOW = True     # True = Tag original msg on meaningful price move
+PRICE_FOLLOW_MIN_PCT = 0.25         # Min % change from last alerted price (e.g. 0.25%)
+PRICE_FOLLOW_COOLDOWN_SEC = 600     # 10 min gap between price-move tags (no flood!)
+
+# Zero-Spam Summary Timing
+EVENT_ONLY_MODE = True
+SUMMARY_INTERVAL_SEC = 900          # 15 min clean summary board
+AUTO_DELETE_HOURS = 46              # Summary boards auto-delete; Base Calls = PERMANENT
+SL_COOLDOWN_SEC = 1800              # 30 min cooldown after SL / T5 / Exit
+GLOBAL_INTERVAL_SEC = 600           # 10 min scan gap for GLOBAL & CRYPTO ($)
+LOOP_CYCLES = 2
+LOOP_SLEEP_SEC = 150
+API_CALL_GAP = 1.0                  # Safe gap under Angel One 3 req/sec cap
 NSE_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 
 WEB_HTTP = requests.Session()
@@ -51,7 +56,7 @@ WEB_HTTP.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64
 NEWS_CACHE = {}
 
 # ==============================================================================
-# 2. UNIVERSAL WATCHLISTS (NSE TOP 50 LIQUID + INDICES + MCX + GLOBAL/CRYPTO)
+# 2. UNIVERSAL WATCHLISTS
 # ==============================================================================
 INDIAN_INDICES = {
     "NIFTY": "^NSEI",
@@ -124,7 +129,7 @@ IMPACT_WORDS = (
 
 
 # ==============================================================================
-# 3. ANGEL ONE SMARTAPI (LIVE MCX + AB1021 / HTTP 403 EXPONENTIAL BACKOFF)
+# 3. ANGEL ONE SMARTAPI (LIVE MCX + AB1021 EXPONENTIAL BACKOFF)
 # ==============================================================================
 def get_angel_session():
     api_key = os.getenv("ANGEL_API_KEY", "").strip()
@@ -246,7 +251,10 @@ def batch_download(tickers, period="10d", interval="15m", retries=2, chunk_size=
                     time.sleep(1.5 * (attempt + 1))
                     continue
                 if len(chunk) == 1:
-                    df = raw.dropna()
+                    if isinstance(raw.columns, pd.MultiIndex):
+                        df = raw[chunk[0]].dropna() if chunk[0] in raw.columns.get_level_values(0) else raw.droplevel(0, axis=1).dropna()
+                    else:
+                        df = raw.dropna()
                     if not df.empty:
                         result[chunk[0]] = df
                 else:
@@ -259,7 +267,7 @@ def batch_download(tickers, period="10d", interval="15m", retries=2, chunk_size=
                 break
             except Exception:
                 time.sleep(2.0 * (attempt + 1))
-        time.sleep(0.3)
+        time.sleep(0.4)
     return result
 
 
@@ -410,7 +418,7 @@ def format_news_badge(title):
 
 
 # ==============================================================================
-# 7. ULTRA-PREMIUM QUANT ENGINE (VWAP + RVOL + VCP + SQZ + SWEEP + DIP)
+# 7. QUANT ENGINE (VWAP + RVOL + VCP + SQZ + SWEEP + DIP)
 # ==============================================================================
 def ema(s, n):
     return s.ewm(span=n, adjust=False).mean()
@@ -480,6 +488,8 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0):
     try:
         if df is None or len(df) < 60:
             return None
+        if isinstance(df.columns, pd.MultiIndex):
+            df = df.droplevel(0, axis=1)
         close, vol = df["Close"], df["Volume"]
         e9, e21, e50 = ema(close, 9), ema(close, 21), ema(close, 50)
         e200 = ema(close, 200) if len(df) >= 200 else e50
@@ -581,7 +591,7 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0):
 
 
 # ==============================================================================
-# 8. ULTRA-PREMIUM TELEGRAM CARDS & ZERO-SPAM EVENT ENGINE
+# 8. TELEGRAM CARDS & LIVE TAG-FOLLOW EVENT ENGINE
 # ==============================================================================
 def get_pro_tag(side, score, is_extended=False):
     if is_extended and not side:
@@ -638,11 +648,12 @@ def format_board_box(sym, r, ffn, pos=None, is_banned=False):
     return f"<blockquote>{tag} • <b>{sym}</b>{ban_badge} {ffn(r['price'])} (<b>{r['score']}/100</b> | {setup_short} | {vwap_tag})</blockquote>"
 
 
-def build_ultra_signal_card(s, cat_label, fmt_fn, call_date, call_time, is_banned=False):
+def build_ultra_signal_card(s, cat_label, fmt_fn, call_date, call_time, is_banned=False, lot_size=0):
     tag = get_pro_tag(s["side"], s["score"])
     ban_badge = " | ⚠️ <b>F&O BAN</b>" if is_banned else ""
     setup = " • ".join(s["tags"])
     qty_line = f" | Safe Qty: <b>{s['safe_qty']}</b> (1% Risk)" if cat_label == "NSE" and s.get("safe_qty", 0) > 0 else ""
+    lot_line = f" | Lot Size: <b>{lot_size}</b>" if lot_size and lot_size > 0 else ""
     vwap_side = "↑ ABOVE VWAP" if s["price"] >= s["vwap"] else "↓ BELOW VWAP"
     ext_txt = "EXTENDED" if s["is_extended"] else "OK"
     news_line = format_news_badge(get_latest_news_title(s["ticker"], s["name"]))
@@ -652,7 +663,7 @@ def build_ultra_signal_card(s, cat_label, fmt_fn, call_date, call_time, is_banne
         f"{tag} — <b>[{cat_label}] {s['name']}</b>{ban_badge}\n"
         f"🏆 Score: <b>{s['score']}/100</b> | Setup: <b>{setup}</b>\n"
         f"📅 Base Call: <b>{call_date} • {call_time}</b>\n"
-        f"📍 Entry: <b>{fmt_fn(s['price'])}</b> | 🛡️ SL: <b>{fmt_fn(s['sl'])}</b>{qty_line}\n"
+        f"📍 Entry: <b>{fmt_fn(s['price'])}</b> | 🛡️ SL: <b>{fmt_fn(s['sl'])}</b>{qty_line}{lot_line}\n"
         f"🎯 T1: {fmt_fn(s['t1'])} | T2: {fmt_fn(s['t2'])} | T3: {fmt_fn(s['t3'])}\n"
         f"🚀 T4: {fmt_fn(s['t4'])} | 🏆 T5: {fmt_fn(s['t5'])}"
         f"</blockquote>"
@@ -686,6 +697,7 @@ def update_position(positions, key, r, ffn, lot_size=0):
         base_time = pos.get("entry_time", "")
         base_stamp = f"{base_date} • {base_time}".strip(" •")
 
+        # 1. SL / Cost-to-Cost Exit
         sl_hit = (price <= pos["sl"]) if side == "BUY" else (price >= pos["sl"])
         if sl_hit:
             sl_label = "COST-TO-COST EXIT" if pos.get("t1_hit") else "SL HIT"
@@ -696,6 +708,7 @@ def update_position(positions, key, r, ffn, lot_size=0):
             positions[key] = {"cooldown_until": now_ts + SL_COOLDOWN_SEC}
             return None, msg, base_mid, base_stamp
 
+        # 2. Strong Opposite Reversal
         if r["side"] in ("BUY", "SELL") and r["side"] != side and r["score"] >= REVERSAL_MIN_SCORE:
             label = "CLOSE (PROFIT LOCK)" if pnl >= 0 else "EARLY EXIT (REVERSAL)"
             action = "Profit lock sathe FULL CLOSE karo." if pnl >= 0 else "Opposite strong signal — FULL CLOSE karo."
@@ -708,13 +721,16 @@ def update_position(positions, key, r, ffn, lot_size=0):
             return None, msg, base_mid, base_stamp
 
         events = []
-        if r["side"] == side and r["score"] >= SUPER_SCORE and not pos.get("super_alerted", False):
+
+        # 3. SUPER TREND CONFIRMED (only when genuinely in profit >= 0.30%)
+        if r["side"] == side and r["score"] >= SUPER_SCORE and pnl >= 0.30 and not pos.get("super_alerted", False):
             pos["super_alerted"] = True
             events.append(
                 f"<blockquote>⚡🚀 <b>SUPER TREND CONFIRMED — {r['name']}</b> ({pnl:+.2f}%)\n"
-                f"Score upgraded to <b>{r['score']}/100</b> | Now: <b>{ffn(price)}</b> | Strong continuation!</blockquote>"
+                f"Score: <b>{r['score']}/100</b> | Now: <b>{ffn(price)}</b> | {pts_info}</blockquote>"
             )
 
+        # 4. Target Laddering T1 -> T5
         for i in range(1, 6):
             if pos.get(f"t{i}_hit", False):
                 continue
@@ -753,6 +769,7 @@ def update_position(positions, key, r, ffn, lot_size=0):
                         f"{pts_info}\nAction: <b>FULL CLOSE (100% Book)</b> | Entry: {ffn(entry)} → Exit: <b>{ffn(price)}</b></blockquote>"
                     ), base_mid, base_stamp
 
+        # 5. Breaking News Tag
         news_title = get_latest_news_title(r["ticker"], r["name"])
         if is_breaking_news(news_title) and news_title != pos.get("last_news_title", ""):
             pos["last_news_title"] = news_title
@@ -762,7 +779,23 @@ def update_position(positions, key, r, ffn, lot_size=0):
                 f"Now: <b>{ffn(price)}</b> ({pnl:+.2f}%)</blockquote>"
             )
 
+        # 6. LIVE PRICE-FOLLOW TAG (same Base Call replied when price moves >= 0.25%)
+        if ENABLE_LIVE_PRICE_FOLLOW and not events:
+            last_alert_price = float(pos.get("last_alert_price", entry) or entry)
+            last_alert_ts = float(pos.get("last_price_alert_ts", 0))
+            move_pct = abs((price - last_alert_price) / last_alert_price * 100.0) if last_alert_price > 0 else 0.0
+            if move_pct >= PRICE_FOLLOW_MIN_PCT and (now_ts - last_alert_ts) >= PRICE_FOLLOW_COOLDOWN_SEC:
+                pos["last_alert_price"] = price
+                pos["last_price_alert_ts"] = now_ts
+                dir_icon = "📈" if price > last_alert_price else "📉"
+                events.append(
+                    f"<blockquote>{dir_icon} <b>LIVE UPDATE — {r['name']} ({side})</b>\n"
+                    f"Prev: {ffn(last_alert_price)} → Now: <b>{ffn(price)}</b> ({pnl:+.2f}%)\n"
+                    f"{pts_info} | SL: {ffn(pos['sl'])} | Next {next_target_info(pos, ffn)}</blockquote>"
+                )
+
         if events:
+            pos["last_alert_price"] = price
             return pos, "\n".join(events), base_mid, base_stamp
         return pos, None, base_mid, base_stamp
 
@@ -770,7 +803,8 @@ def update_position(positions, key, r, ffn, lot_size=0):
         new_pos = {
             "side": r["side"], "entry": r["price"], "sl": r["sl"],
             "t1": r["t1"], "t2": r["t2"], "t3": r["t3"], "t4": r["t4"], "t5": r["t5"],
-            "ts": now_ts, "super_alerted": (r["score"] >= SUPER_SCORE),
+            "ts": now_ts, "last_alert_price": r["price"], "last_price_alert_ts": now_ts,
+            "super_alerted": (r["score"] >= SUPER_SCORE),
         }
         positions[key] = new_pos
         return new_pos, "NEW", None, ""
@@ -781,10 +815,10 @@ def update_position(positions, key, r, ffn, lot_size=0):
 # ==============================================================================
 # 9. MAIN SCAN & ZERO-SPAM DISPATCH
 # ==============================================================================
-def dispatch_event(positions, msg_log, key, cat_label, r, ffn, call_date, call_time, ev, base_mid, base_stamp, is_banned=False):
+def dispatch_event(positions, msg_log, key, cat_label, r, ffn, call_date, call_time, ev, base_mid, base_stamp, is_banned=False, lot_size=0):
     if ev == "NEW":
         mid = send_telegram(
-            build_ultra_signal_card(r, cat_label, ffn, call_date, call_time, is_banned=is_banned),
+            build_ultra_signal_card(r, cat_label, ffn, call_date, call_time, is_banned=is_banned, lot_size=lot_size),
             msg_log=msg_log, permanent=True,
         )
         if key in positions and isinstance(positions[key], dict):
@@ -807,7 +841,6 @@ def run_scan(smart, positions, msg_log):
 
     send_summary = (not EVENT_ONLY_MODE) or ((time.time() - positions.get("_meta_last_summary_ts", 0)) >= SUMMARY_INTERVAL_SEC)
 
-    # ---------- INDIAN & MCX (₹) ----------
     if "MCX" in open_cats or "NSE" in open_cats:
         in_boxes = []
 
@@ -822,7 +855,7 @@ def run_scan(smart, positions, msg_log):
 
             lot_sz = MCX_LOT_SIZES.get(name.upper(), 0)
             pos, ev, base_mid, base_stamp = update_position(positions, key, r, ffn, lot_size=lot_sz)
-            dispatch_event(positions, msg_log, key, "MCX", r, ffn, call_date, time_str, ev, base_mid, base_stamp)
+            dispatch_event(positions, msg_log, key, "MCX", r, ffn, call_date, time_str, ev, base_mid, base_stamp, lot_size=lot_sz)
             in_boxes.append(format_board_box(r["name"], r, ffn, pos=pos))
 
         if "INDIAN_INDICES" in open_cats:
@@ -855,7 +888,6 @@ def run_scan(smart, positions, msg_log):
             ])
             send_telegram(summary_msg, msg_log=msg_log, permanent=False)
 
-    # ---------- GLOBAL & CRYPTO ($) ----------
     last_global_ts = positions.get("_meta_last_global_ts", 0)
     if (time.time() - last_global_ts) >= GLOBAL_INTERVAL_SEC:
         positions["_meta_last_global_ts"] = time.time()
@@ -891,7 +923,7 @@ def main():
     msg_log = cleanup_old_messages(msg_log)
 
     smart = get_angel_session()
-    print("[ANGEL ONE] Connected — Zero-Spam Event Engine (15m Summary) Active!" if smart else "[ANGEL ONE] Not connected — MCX skipped safely.", flush=True)
+    print("[ANGEL ONE] Connected — Live Tag-Follow Engine Active!" if smart else "[ANGEL ONE] Not connected — MCX skipped safely.", flush=True)
 
     for i in range(LOOP_CYCLES):
         print(f"[CYCLE {i + 1}/{LOOP_CYCLES}] Running scan...", flush=True)
