@@ -39,7 +39,7 @@ SL_COOLDOWN_SEC = 1800          # 30 min cooldown after SL / T5 / Exit
 GLOBAL_INTERVAL_SEC = 600       # 10 min board gap for GLOBAL & CRYPTO ($)
 LOOP_CYCLES = 2                 # 2 fast cycles per workflow (~2.5 min each)
 LOOP_SLEEP_SEC = 150            # 2.5 min gap between Indian/MCX cycles
-API_CALL_GAP = 1.0              # Safe gap for Angel One 120/min & AB1021 limit
+API_CALL_GAP = 1.0              # Safe gap for Angel One 3/sec & 180/min limit
 NSE_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 
 WEB_HTTP = requests.Session()
@@ -101,7 +101,7 @@ IMPACT_WORDS = (
 
 
 # ==============================================================================
-# 3. ANGEL ONE SMARTAPI (LIVE MCX + 2026 AB1021 / HTTP 403 SHIELD)
+# 3. ANGEL ONE SMARTAPI (LIVE MCX + AB1021 / HTTP 403 EXPONENTIAL BACKOFF)
 # ==============================================================================
 def get_angel_session():
     api_key = os.getenv("ANGEL_API_KEY", "").strip()
@@ -249,7 +249,7 @@ def fmt_global(sym, val):
 
 
 # ==============================================================================
-# 5. JSON, TELEGRAM & PERMANENT CALL-CHAIN REPLY THREADING
+# 5. JSON, TELEGRAM & PERMANENT CALL-CHAIN REPLY THREADING (Bot API 10.5)
 # ==============================================================================
 def load_json(path, default):
     if os.path.exists(path):
@@ -743,7 +743,6 @@ def run_scan(smart, positions, msg_log):
             if a_df is not None and len(a_df) >= 60:
                 r, ffn, key = analyze_df(label, ticker, a_df), fmt_inr, f"MCX_ANGEL:{name}"
             else:
-                # Angel One temporary miss thay to yfinance ma duplicate call na open thay
                 continue
 
             if not r:
