@@ -178,7 +178,7 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true
   },
-  "_meta_last_global_ts": 1798050367.0661845,
+  "_meta_last_global_ts": 1798051096.9179692,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3594.5,
@@ -210,8 +210,8 @@
     "entry_date": "23 Dec 2026",
     "last_news_title": "Indigo Stock Price, HPCL Share Price Fall as Brent Crude Surges 4% to $94.20 Amid West Asi...",
     "super_alerted": true,
-    "last_alert_price": 81.47000122070312,
-    "last_price_alert_ts": 1798042878.142658,
+    "last_alert_price": 81.2300033569336,
+    "last_price_alert_ts": 1798051099.6893873,
     "t1_hit": true
   },
   "GLOBAL:NATGAS": {
@@ -226,8 +226,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 3.1700000762939453,
-    "last_price_alert_ts": 1798049659.4553719,
+    "last_alert_price": 3.1540000438690186,
+    "last_price_alert_ts": 1798051101.2950983,
     "super_alerted": true
   },
   "GLOBAL:BTC": {
@@ -257,8 +257,8 @@
     "t4": 431.266444380978,
     "t5": 425.5580316598987,
     "ts": 1798036285.071503,
-    "last_alert_price": 450.6400146484375,
-    "last_price_alert_ts": 1798047836.6078615,
+    "last_alert_price": 451.8399963378906,
+    "last_price_alert_ts": 1798051108.0914447,
     "super_alerted": false,
     "entry_msg_id": 1846,
     "entry_date": "23 Dec 2026",
@@ -703,7 +703,24 @@
     "entry_time": "11:23 PM IST"
   },
   "GLOBAL:ETH": {
-    "cooldown_until": 1798048896.4787724
+    "side": "BUY",
+    "entry": 1511.43994140625,
+    "sl": 1496.928223159241,
+    "t1": 1523.0493160038573,
+    "t2": 1531.7563469520626,
+    "t3": 1540.463377900268,
+    "t4": 1552.0727524978752,
+    "t5": 1566.5844707448841,
+    "ts": 1798051105.313046,
+    "last_alert_price": 1511.43994140625,
+    "last_price_alert_ts": 1798051105.313046,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 1948,
+      "group": 129
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "12:08 AM IST"
   },
   "MCX_ANGEL:SILVER": {
     "side": "BUY",
