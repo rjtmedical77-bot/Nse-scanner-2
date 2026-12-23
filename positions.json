@@ -148,22 +148,9 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true
   },
-  "_meta_last_global_ts": 1798033574.2867677,
+  "_meta_last_global_ts": 1798034330.3464787,
   "GLOBAL:GOLD": {
-    "side": "BUY",
-    "entry": 3622.699951171875,
-    "sl": 3604.1966028544057,
-    "t1": 3637.5026298258504,
-    "t2": 3648.604638816332,
-    "t3": 3659.7066478068136,
-    "t4": 3674.509326460789,
-    "t5": 3693.0126747782583,
-    "ts": 1798017406.4612913,
-    "entry_msg_id": 1260,
-    "entry_date": "23 Dec 2026",
-    "last_news_title": "India gold price December 23: MCX gold rate in \u20b91.23 lakh to \u20b91.27 lakh range; should you ...",
-    "last_alert_price": 3610.89990234375,
-    "last_price_alert_ts": 1798033577.0335073
+    "cooldown_until": 1798036132.0398781
   },
   "GLOBAL:CRUDEOIL": {
     "side": "SELL",
@@ -539,7 +526,7 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST"
   },
-  "_meta_last_summary_ts": 1798033144.4570084,
+  "_meta_last_summary_ts": 1798034167.5042245,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -607,7 +594,7 @@
   "GLOBAL:COPPER": {
     "side": "SELL",
     "entry": 5.448999881744385,
-    "sl": 5.469831785913502,
+    "sl": 5.448999881744385,
     "t1": 5.432334358409091,
     "t2": 5.41983521590762,
     "t3": 5.4073360734061495,
@@ -617,7 +604,9 @@
     "super_alerted": true,
     "entry_msg_id": 1749,
     "entry_date": "23 Dec 2026",
-    "entry_time": "06:01 PM IST"
+    "entry_time": "06:01 PM IST",
+    "t1_hit": true,
+    "last_alert_price": 5.428500175476074
   },
   "GLOBAL:ETH": {
     "cooldown_until": 1798034771.1455655
@@ -632,8 +621,8 @@
     "t4": 142698.4699790002,
     "t5": 141456.1378286431,
     "ts": 1798032845.8387003,
-    "last_alert_price": 145156.0,
-    "last_price_alert_ts": 1798032845.8387003,
+    "last_alert_price": 144692.0,
+    "last_price_alert_ts": 1798034322.7001028,
     "super_alerted": true,
     "entry_msg_id": 1808,
     "entry_date": "23 Dec 2026",
@@ -650,8 +639,8 @@
     "t4": 39.835402175292366,
     "t5": 39.33733168709809,
     "ts": 1798033578.0702612,
-    "last_alert_price": 41.22999954223633,
-    "last_price_alert_ts": 1798033578.0702612,
+    "last_alert_price": 40.95000076293945,
+    "last_price_alert_ts": 1798034332.3812466,
     "super_alerted": true,
     "entry_msg_id": 1819,
     "entry_date": "23 Dec 2026",
