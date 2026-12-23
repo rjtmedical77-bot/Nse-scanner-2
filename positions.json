@@ -64,7 +64,8 @@
     "t5": 316.15273404376313,
     "ts": 1798017397.8141418,
     "entry_msg_id": 1250,
-    "entry_date": "23 Dec 2026"
+    "entry_date": "23 Dec 2026",
+    "last_news_title": "ITC Hotels shares up 45% from 52-week low; Nomura hikes target price by 17% on valuation c..."
   },
   "NSE:LT": {
     "cooldown_until": 1798020913.671584
@@ -167,7 +168,7 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true
   },
-  "_meta_last_global_ts": 1798019670.161995,
+  "_meta_last_global_ts": 1798020429.747396,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3622.699951171875,
@@ -436,7 +437,8 @@
     "super_alerted": true,
     "entry_msg_id": 1308,
     "entry_date": "23 Dec 2026",
-    "entry_time": "03:25 PM IST"
+    "entry_time": "03:25 PM IST",
+    "last_news_title": "Sensex erases losses to end higher, Nifty below 25,500; TechM falls 3%"
   },
   "NSE:ULTRACEMCO": {
     "side": "BUY",
@@ -498,7 +500,7 @@
     "entry_msg_id": 1312,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_news_title": "IndusInd Bank Ltd. Market Cap \u2013 NSE:INDUSINDBK"
+    "last_news_title": "Kotak Mahindra Bank slides Tuesday, underperforms competitors"
   },
   "NSE:BANKBARODA": {
     "side": "BUY",
@@ -525,7 +527,7 @@
     "t4": 144.96358041525892,
     "t5": 145.97914659314156,
     "ts": 1798019805.4500043,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": 1314,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST"
@@ -601,10 +603,11 @@
     "t4": 903.8925609747046,
     "t5": 899.4613371110388,
     "ts": 1798020004.3330271,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": 1325,
     "entry_date": "23 Dec 2026",
-    "entry_time": "03:29 PM IST"
+    "entry_time": "03:29 PM IST",
+    "last_news_title": "Hindalco plans INR 500 billion spend to boost primary aluminium production"
   },
   "NSE:DLF": {
     "side": "BUY",
@@ -620,5 +623,35 @@
     "entry_msg_id": 1329,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:29 PM IST"
+  },
+  "MCX_ANGEL:NATGAS": {
+    "side": "BUY",
+    "entry": 297.5,
+    "sl": 293.8968139321664,
+    "t1": 300.3825488542669,
+    "t2": 302.544460494967,
+    "t3": 304.70637213566715,
+    "t4": 307.588920989934,
+    "t5": 311.1921070577676,
+    "ts": 1798020391.0955489,
+    "super_alerted": false,
+    "entry_msg_id": 1363,
+    "entry_date": "23 Dec 2026",
+    "entry_time": "03:36 PM IST"
+  },
+  "NSE:JSWSTEEL": {
+    "side": "SELL",
+    "entry": 1300.0,
+    "sl": 1308.9827090538504,
+    "t1": 1292.8138327569197,
+    "t2": 1287.4242073246094,
+    "t3": 1282.0345818922992,
+    "t4": 1274.848414649219,
+    "t5": 1265.8657055953686,
+    "ts": 1798020636.333809,
+    "super_alerted": true,
+    "entry_msg_id": 1369,
+    "entry_date": "23 Dec 2026",
+    "entry_time": "03:39 PM IST"
   }
 }
