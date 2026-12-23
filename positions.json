@@ -662,7 +662,24 @@
     "entry_time": "03:29 PM IST"
   },
   "MCX_ANGEL:NATGAS": {
-    "cooldown_until": 1798049930.4345052
+    "side": "SELL",
+    "entry": 295.5,
+    "sl": 299.59298642112947,
+    "t1": 292.22561086309645,
+    "t2": 289.76981901041876,
+    "t3": 287.31402715774107,
+    "t4": 284.0396380208375,
+    "t5": 279.94665159970805,
+    "ts": 1798049941.1265934,
+    "last_alert_price": 295.5,
+    "last_price_alert_ts": 1798049941.1265934,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 1941,
+      "group": 122
+    },
+    "entry_date": "23 Dec 2026",
+    "entry_time": "11:48 PM IST"
   },
   "NSE:JSWSTEEL": {
     "side": "SELL",
