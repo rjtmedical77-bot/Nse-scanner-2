@@ -2,6 +2,7 @@ import os
 import json
 import time
 import math
+import html
 import warnings
 import xml.etree.ElementTree as ET
 from urllib.parse import quote
@@ -27,18 +28,18 @@ POSITIONS_FILE = "positions.json"
 MSG_LOG_FILE = "message_log.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 
-# Risk & Quant Settings (2026 Research Defaults)
+# Risk & Quant Settings
 CAPITAL_INR = 100000.0          # Total Capital for Van Tharp Safe Qty Calc
-RISK_PCT = 1.0                  # Max Risk % per trade (0.5% - 1.0% recommended)
+RISK_PCT = 1.0                  # Max Risk % per trade (0.5% - 1.0%)
 MAX_EXT_50EMA_PCT = 10.0        # Anti-Chase: Skip if >10% away from 50 EMA
 REVERSAL_MIN_SCORE = 80         # Min score for Profit Lock / Reversal Full Close
 
-AUTO_DELETE_HOURS = 46
+AUTO_DELETE_HOURS = 46          # Only normal HOLD boards auto-delete
 SL_COOLDOWN_SEC = 1800          # 30 min cooldown after SL / T5 / Exit
-GLOBAL_INTERVAL_SEC = 600       # 10 min normal board gap for GLOBAL & CRYPTO ($)
-LOOP_CYCLES = 2                 # Run 2 fast cycles per workflow (~2.5 min each)
+GLOBAL_INTERVAL_SEC = 600       # 10 min board gap for GLOBAL & CRYPTO ($)
+LOOP_CYCLES = 2                 # 2 fast cycles per workflow (~2.5 min each)
 LOOP_SLEEP_SEC = 150            # 2.5 min gap between Indian/MCX cycles
-API_CALL_GAP = 1.0              # Safe gap to prevent Angel One AB1021 throttle
+API_CALL_GAP = 1.0              # Safe gap for Angel One 120/min & AB1021 limit
 NSE_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 
 WEB_HTTP = requests.Session()
@@ -56,12 +57,6 @@ NSE_STOCKS = [
     "HAL.NS", "DATAPATTNS.NS", "ADANIENT.NS", "ADANIPORTS.NS",
     "LTF.NS", "SAIL.NS",
 ]
-
-INDIAN_INDICES = {
-    "NIFTY": "^NSEI",
-    "BANKNIFTY": "^NSEBANK",
-    "SENSEX": "^BSESN",
-}
 
 COMMODITIES = {
     "GOLD": "GC=F",
@@ -96,7 +91,6 @@ NEWS_QUERY_MAP = {
     "ETH": "ethereum ETH price crypto",
     "BNB": "binance coin BNB crypto",
     "SOL": "solana SOL crypto",
-    "DXY": "US dollar index DXY",
 }
 
 IMPACT_WORDS = (
@@ -107,7 +101,7 @@ IMPACT_WORDS = (
 
 
 # ==============================================================================
-# 3. ANGEL ONE SMARTAPI (LIVE MCX CONNECT + AB1021 BACKOFF)
+# 3. ANGEL ONE SMARTAPI (LIVE MCX + 2026 AB1021 / HTTP 403 SHIELD)
 # ==============================================================================
 def get_angel_session():
     api_key = os.getenv("ANGEL_API_KEY", "").strip()
@@ -128,7 +122,6 @@ def get_angel_session():
 
 
 def fetch_mcx_angel_df(smart, name, interval="FIFTEEN_MINUTE", days=7):
-    """Returns (contract_label, df) from Angel One MCX, or (name, None) on fallback."""
     if not smart:
         return name, None
     base = ANGEL_MCX_MAP.get(name.upper())
@@ -155,9 +148,9 @@ def fetch_mcx_angel_df(smart, name, interval="FIFTEEN_MINUTE", days=7):
             if isinstance(res, dict) and not res.get("status"):
                 msg = str(res.get("message", "")).lower()
                 err_code = str(res.get("errorcode", "")).lower()
-                if "rate" in msg or "many" in msg or "ab1021" in msg or "ab1021" in err_code:
+                if any(k in msg or k in err_code for k in ("rate", "many", "ab1021", "access denied")):
                     wait_sec = 2.0 * (2 ** attempt)
-                    print(f"[ANGEL AB1021] {name} rate limit — backing off {wait_sec:.1f}s", flush=True)
+                    print(f"[ANGEL AB1021] {name} — backing off {wait_sec:.1f}s", flush=True)
                     time.sleep(wait_sec)
                     continue
             rows = res.get("data") if isinstance(res, dict) else None
@@ -168,13 +161,15 @@ def fetch_mcx_angel_df(smart, name, interval="FIFTEEN_MINUTE", days=7):
                 df[col] = pd.to_numeric(df[col], errors="coerce")
             return contract["label"], df.dropna()
         except Exception as e:
-            print(f"[ANGEL MCX ERROR] {name}: {e}", flush=True)
-            time.sleep(1.5 * (attempt + 1))
+            err_s = str(e).lower()
+            wait_sec = 2.5 * (2 ** attempt) if ("rate" in err_s or "access denied" in err_s) else 1.5 * (attempt + 1)
+            print(f"[ANGEL MCX ERROR] {name}: {e} (wait {wait_sec:.1f}s)", flush=True)
+            time.sleep(wait_sec)
     return name, None
 
 
 # ==============================================================================
-# 4. LIVE NSE F&O BAN LIST
+# 4. HELPERS (BAN LIST, HOURS, DOWNLOAD, FORMATTERS)
 # ==============================================================================
 def get_nse_fo_ban_set():
     banned = set()
@@ -184,18 +179,13 @@ def get_nse_fo_ban_set():
             lines = [ln.strip() for ln in r.text.splitlines() if ln.strip()]
             for ln in lines[1:]:
                 parts = ln.split(",")
-                if len(parts) >= 2:
-                    sym = parts[1].strip().upper()
-                    if sym and sym.isalpha():
-                        banned.add(sym)
-    except Exception as e:
-        print(f"[F&O BAN ERROR] {e}", flush=True)
+                if len(parts) >= 2 and parts[1].strip().isalpha():
+                    banned.add(parts[1].strip().upper())
+    except Exception:
+        pass
     return banned
 
 
-# ==============================================================================
-# 5. IST MARKET HOURS
-# ==============================================================================
 def get_ist_now():
     return datetime.now(IST)
 
@@ -205,7 +195,6 @@ def get_open_categories(now_ist=None):
         now_ist = get_ist_now()
     weekday = now_ist.weekday()
     hhmm = now_ist.hour * 100 + now_ist.minute
-
     open_cats = []
     if weekday < 5 and 900 <= hhmm <= 1545:
         open_cats.extend(["NSE", "INDIAN_INDICES"])
@@ -217,32 +206,22 @@ def get_open_categories(now_ist=None):
     return open_cats
 
 
-# ==============================================================================
-# 6. BATCH DOWNLOADER & FORMATTERS
-# ==============================================================================
 def batch_download(tickers, period="10d", interval="15m", retries=2, chunk_size=15):
     tickers = list(dict.fromkeys(tickers))
     if not tickers:
         return {}
     result = {}
-
     for i in range(0, len(tickers), chunk_size):
         chunk = tickers[i:i + chunk_size]
         for attempt in range(retries):
             try:
                 raw = yf.download(
-                    tickers=chunk,
-                    period=period,
-                    interval=interval,
-                    group_by="ticker",
-                    threads=False,
-                    progress=False,
-                    auto_adjust=True,
+                    tickers=chunk, period=period, interval=interval,
+                    group_by="ticker", threads=False, progress=False, auto_adjust=True,
                 )
                 if raw is None or raw.empty:
                     time.sleep(1.5 * (attempt + 1))
                     continue
-
                 if len(chunk) == 1:
                     df = raw.dropna()
                     if not df.empty:
@@ -250,16 +229,12 @@ def batch_download(tickers, period="10d", interval="15m", retries=2, chunk_size=
                 else:
                     lvl0 = raw.columns.get_level_values(0)
                     for t in chunk:
-                        try:
-                            if t in lvl0:
-                                df = raw[t].dropna()
-                                if not df.empty:
-                                    result[t] = df
-                        except Exception:
-                            continue
+                        if t in lvl0:
+                            df = raw[t].dropna()
+                            if not df.empty:
+                                result[t] = df
                 break
-            except Exception as e:
-                print(f"[YF CHUNK ERROR] {e}", flush=True)
+            except Exception:
                 time.sleep(2.0 * (attempt + 1))
         time.sleep(0.3)
     return result
@@ -285,15 +260,11 @@ def fmt_mcx_inr(name, usd_val, usdinr_rate):
 
 
 def fmt_global(sym, val):
-    if sym in ("EURUSD", "GBPUSD"):
-        return f"{val:,.4f}"
-    if sym in ("USDJPY", "DXY"):
-        return f"{val:,.2f}"
     return f"${val:,.2f}"
 
 
 # ==============================================================================
-# 7. JSON, TELEGRAM & CLEANUP
+# 5. JSON, TELEGRAM & PERMANENT CALL-CHAIN REPLY THREADING
 # ==============================================================================
 def load_json(path, default):
     if os.path.exists(path):
@@ -309,16 +280,18 @@ def save_json(path, data):
     try:
         with open(path, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2)
-    except Exception as e:
-        print(f"[SAVE JSON ERROR] {path}: {e}", flush=True)
+    except Exception:
+        pass
 
 
 def delete_telegram_msg(msg_id):
     if not TG_TOKEN or not TG_CHAT_ID:
         return False
-    url = f"https://api.telegram.org/bot{TG_TOKEN}/deleteMessage"
     try:
-        r = WEB_HTTP.post(url, json={"chat_id": TG_CHAT_ID, "message_id": msg_id}, timeout=10)
+        r = WEB_HTTP.post(
+            f"https://api.telegram.org/bot{TG_TOKEN}/deleteMessage",
+            json={"chat_id": TG_CHAT_ID, "message_id": msg_id}, timeout=10,
+        )
         return r.status_code == 200
     except Exception:
         return False
@@ -355,8 +328,10 @@ def send_telegram(text, msg_log=None, permanent=False, reply_to_msg_id=None):
             "disable_web_page_preview": True,
         }
         if idx == 0 and reply_to_msg_id:
-            payload["reply_to_message_id"] = reply_to_msg_id
-            payload["allow_sending_without_reply"] = True
+            payload["reply_parameters"] = {
+                "message_id": int(reply_to_msg_id),
+                "allow_sending_without_reply": True,
+            }
         for _ in range(3):
             try:
                 r = WEB_HTTP.post(url, json=payload, timeout=15)
@@ -373,7 +348,7 @@ def send_telegram(text, msg_log=None, permanent=False, reply_to_msg_id=None):
 
 
 # ==============================================================================
-# 8. LIVE MACRO & RELEVANT NEWS ENGINE
+# 6. MACRO & SAFE-HTML NEWS
 # ==============================================================================
 def get_macro_data():
     vix_val, dxy_val, usdinr_rate, fg_txt = "-", "-", 85.00, "-"
@@ -384,23 +359,13 @@ def get_macro_data():
         dxy_val = f"{float(macro_data['DX-Y.NYB']['Close'].iloc[-1]):.2f}"
     if "INR=X" in macro_data and not macro_data["INR=X"].empty:
         usdinr_rate = float(macro_data["INR=X"]["Close"].iloc[-1])
-
     try:
         fg = WEB_HTTP.get("https://api.alternative.me/fng/?limit=1", timeout=8).json()
-        if "data" in fg and len(fg["data"]) > 0:
+        if "data" in fg and fg["data"]:
             fg_txt = f"{fg['data'][0]['value']} ({fg['data'][0]['value_classification']})"
     except Exception:
         pass
     return vix_val, dxy_val, usdinr_rate, fg_txt
-
-
-def format_news_badge(title):
-    if not title:
-        return ""
-    low = title.lower()
-    if any(w in low for w in IMPACT_WORDS):
-        return f"\n🗞️🔥 <i>{title}</i>"
-    return f"\n📰 <i>{title}</i>"
 
 
 def get_latest_news_title(ticker, display_name=""):
@@ -410,27 +375,30 @@ def get_latest_news_title(ticker, display_name=""):
     found = ""
     try:
         q_name = NEWS_QUERY_MAP.get(key, display_name or ticker.replace(".NS", ""))
-        query = f"{q_name} when:1d"
-        is_indian = ticker.endswith(".NS") or ticker in ("^NSEI", "^NSEBANK", "^BSESN")
-        hl, gl, ceid = ("en-IN", "IN", "IN:en") if is_indian else ("en-US", "US", "US:en")
-        url = f"https://news.google.com/rss/search?q={quote(query, safe='')}&hl={hl}&gl={gl}&ceid={ceid}"
+        url = f"https://news.google.com/rss/search?q={quote(f'{q_name} when:1d', safe='')}&hl=en-IN&gl=IN&ceid=IN:en"
         r = WEB_HTTP.get(url, timeout=8)
         if r.status_code == 200:
             root = ET.fromstring(r.content)
             item = root.find(".//item")
             if item is not None:
-                title = item.findtext("title", "")
-                if title:
-                    title = title.split(" - ")[0].strip()
-                    found = title[:90] + ("..." if len(title) > 90 else "")
+                title = (item.findtext("title", "") or "").split(" - ")[0].strip()
+                found = title[:90] + ("..." if len(title) > 90 else "")
     except Exception:
         pass
     NEWS_CACHE[key] = found
     return found
 
 
+def format_news_badge(title):
+    if not title:
+        return ""
+    safe_t = html.escape(title)
+    icon = "🗞️🔥" if any(w in title.lower() for w in IMPACT_WORDS) else "📰"
+    return f"{icon} <i>{safe_t}</i>"
+
+
 # ==============================================================================
-# 9. QUANT TECHNICAL ENGINE (VWAP + RVOL + VCP + ANTI-CHASE + SAFE QTY)
+# 7. ULTRA-PREMIUM QUANT ENGINE (VWAP + RVOL + VCP + SQZ + SWEEP + DIP)
 # ==============================================================================
 def ema(s, n):
     return s.ewm(span=n, adjust=False).mean()
@@ -465,11 +433,8 @@ def adx(df, n=14):
 def calc_rolling_vwap(df, lb=24):
     tp = (df["High"] + df["Low"] + df["Close"]) / 3.0
     v = df["Volume"].replace(0, np.nan)
-    num = (tp * v).iloc[-lb:].sum()
     den = v.iloc[-lb:].sum()
-    if den and not np.isnan(den) and den > 0:
-        return float(num / den)
-    return float(df["Close"].iloc[-1])
+    return float((tp * v).iloc[-lb:].sum() / den) if (den and not np.isnan(den) and den > 0) else float(df["Close"].iloc[-1])
 
 
 def ttm_squeeze(df, n=20):
@@ -478,13 +443,13 @@ def ttm_squeeze(df, n=20):
     return bool(((b + 2.0 * std).iloc[-1] < (b + 1.5 * ka).iloc[-1]) and ((b - 2.0 * std).iloc[-1] > (b - 1.5 * ka).iloc[-1]))
 
 
-def detect_vcp(df, a14, vol, vol_ratio):
+def detect_vcp(a14, vol, rvol):
     if len(a14) < 12 or len(vol) < 12:
         return False
     vol_sma = vol.rolling(20).mean()
     atr_tight = float(a14.iloc[-2]) < (float(a14.iloc[-11]) * 0.90)
     vol_dry = float(vol_sma.iloc[-2]) < (float(vol_sma.iloc[-11]) * 0.90) if not np.isnan(vol_sma.iloc[-11]) else False
-    return bool(atr_tight and vol_dry and vol_ratio >= 1.2)
+    return bool(atr_tight and vol_dry and rvol >= 1.2)
 
 
 def liquidity_sweep(df, lb=15):
@@ -518,48 +483,40 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0):
         avg_vol = float(vol.iloc[-21:-1].mean()) if len(vol) > 21 else float(vol.mean())
         rvol = (float(vol.iloc[-1]) / avg_vol) if avg_vol > 0 else 1.0
         sqz = ttm_squeeze(df)
-        is_vcp = detect_vcp(df, a14, vol, rvol)
+        is_vcp = detect_vcp(a14, vol, rvol)
         sweep = liquidity_sweep(df)
         roc_10 = ((price / float(close.iloc[-11])) - 1) * 100 if len(close) > 11 else 0.0
 
-        # Anti-Chase Filter (Distance from 50 EMA)
         dist50_pct = (abs(price - ce50) / ce50 * 100.0) if ce50 > 0 else 0.0
         is_extended = dist50_pct > MAX_EXT_50EMA_PCT
-
-        # Long-Term Status (200 EMA & 50 EMA)
-        lt_status = "LT HOLD" if (price > ce200 and ce50 > ce200) else ("LT EXIT" if (price < ce200 and ce50 < ce200) else "LT WAIT")
+        is_dip_buy = (cur_rsi <= 42 and price >= ce200 * 0.98)
+        lt_status = "LONG TERM HOLD" if (price > ce200 and ce50 > ce200) else ("LONG TERM EXIT" if (price < ce200 and ce50 < ce200) else "SIDEWAYS")
 
         bull = (20 if ce9 > ce21 else 0) + (15 if ce21 > ce50 else 0) + (15 if price > ce200 else 0)
         bear = (20 if ce9 <= ce21 else 0) + (15 if ce21 <= ce50 else 0) + (15 if price <= ce200 else 0)
-
-        # VWAP Institutional Alignment Bonus
         if price > vwap_val:
             bull += 10
         elif price < vwap_val:
             bear += 10
-
         if 52 <= cur_rsi <= 74:
             bull += 15
         elif 26 <= cur_rsi <= 48:
             bear += 15
         if cur_adx >= 20:
-            if ce9 > ce21:
-                bull += 10
-            else:
-                bear += 10
+            bull += 10 if ce9 > ce21 else 0
+            bear += 10 if ce9 <= ce21 else 0
         if rvol >= 1.5:
-            if price >= float(df["Open"].iloc[-1]):
-                bull += 10
-            else:
-                bear += 10
+            bull += 10 if price >= float(df["Open"].iloc[-1]) else 0
+            bear += 10 if price < float(df["Open"].iloc[-1]) else 0
         if sweep == "BULL_SWEEP":
             bull += 15
         elif sweep == "BEAR_SWEEP":
             bear += 15
-        if roc_10 > 1.0:
+        if is_vcp:
+            bull += 5 if ce9 > ce21 else 0
+            bear += 5 if ce9 <= ce21 else 0
+        if is_dip_buy:
             bull += 5
-        elif roc_10 < -1.0:
-            bear += 5
 
         side, score = None, min(100, max(bull, bear))
         if not is_extended:
@@ -575,6 +532,8 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0):
             tags.append("SQZ")
         if sweep:
             tags.append("SWEEP")
+        if is_dip_buy and side == "BUY":
+            tags.append("DIP")
         if rvol >= 1.8:
             tags.append(f"RVOL {rvol:.1f}x")
         if abs(roc_10) >= 1.5:
@@ -588,35 +547,29 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0):
         if side == "BUY":
             sl = min(price - atr_mult * cur_atr, swing_low - 0.5 * cur_atr)
             risk = max(price - sl, 0.8 * cur_atr)
-            t1, t2, t3, t4, t5 = (
-                price + 0.8 * risk, price + 1.4 * risk, price + 2.0 * risk,
-                price + 2.8 * risk, price + 3.8 * risk,
-            )
+            t1, t2, t3, t4, t5 = price + 0.8*risk, price + 1.4*risk, price + 2.0*risk, price + 2.8*risk, price + 3.8*risk
             safe_qty = max(1, math.floor((CAPITAL_INR * (RISK_PCT / 100.0)) / max(risk, 0.01)))
         elif side == "SELL":
             sl = max(price + atr_mult * cur_atr, swing_high + 0.5 * cur_atr)
             risk = max(sl - price, 0.8 * cur_atr)
-            t1, t2, t3, t4, t5 = (
-                price - 0.8 * risk, price - 1.4 * risk, price - 2.0 * risk,
-                price - 2.8 * risk, price - 3.8 * risk,
-            )
+            t1, t2, t3, t4, t5 = price - 0.8*risk, price - 1.4*risk, price - 2.0*risk, price - 2.8*risk, price - 3.8*risk
             safe_qty = max(1, math.floor((CAPITAL_INR * (RISK_PCT / 100.0)) / max(risk, 0.01)))
         else:
             sl = t1 = t2 = t3 = t4 = t5 = 0.0
 
         return {
-            "name": name, "ticker": ticker, "price": price, "side": side,
-            "score": score, "tags": tags, "rsi": cur_rsi, "adx": cur_adx,
-            "vwap": vwap_val, "rvol": rvol, "dist50": dist50_pct,
-            "is_extended": is_extended, "lt_status": lt_status, "safe_qty": safe_qty,
-            "sl": sl, "t1": t1, "t2": t2, "t3": t3, "t4": t4, "t5": t5,
+            "name": name, "ticker": ticker, "price": price, "side": side, "score": score,
+            "tags": tags, "rsi": cur_rsi, "adx": cur_adx, "atr": cur_atr,
+            "vwap": vwap_val, "rvol": rvol, "ema50": ce50, "ema200": ce200,
+            "dist50": dist50_pct, "is_extended": is_extended, "lt_status": lt_status,
+            "safe_qty": safe_qty, "sl": sl, "t1": t1, "t2": t2, "t3": t3, "t4": t4, "t5": t5,
         }
     except Exception:
         return None
 
 
 # ==============================================================================
-# 10. CARDS & POSITION TRACKER (BOOK 25% -> HALF BOOK -> TRAIL -> PROFIT LOCK -> FULL CLOSE)
+# 8. ULTRA-PREMIUM TELEGRAM CARDS (FULL PRO DATA + EXPANDABLE REPORT)
 # ==============================================================================
 def get_pro_tag(side, score, is_extended=False):
     if is_extended and not side:
@@ -636,69 +589,87 @@ def calc_pnl_pct(side, entry, price):
 
 def next_target_info(pos, fmt_fn):
     for idx in range(1, 6):
-        if not pos.get(f"t{idx}_hit", False):
-            tv = pos.get(f"t{idx}")
-            if tv:
-                return f"T{idx}: {fmt_fn(tv)}"
+        if not pos.get(f"t{idx}_hit", False) and pos.get(f"t{idx}"):
+            return f"T{idx}: {fmt_fn(pos[f't{idx}'])}"
     return "T5 Done"
 
 
 def format_board_box(sym, r, ffn, pos=None, is_banned=False):
     ban_badge = " ⚠️ <b>F&O BAN</b>" if is_banned else ""
-    vwap_side = "↑VWAP" if r["price"] >= r["vwap"] else "↓VWAP"
-    news_txt = format_news_badge(get_latest_news_title(r["ticker"], sym))
+    vwap_tag = "↑VWAP" if r["price"] >= r["vwap"] else "↓VWAP"
+    setup_short = " • ".join(r["tags"][:2])
+    news_line = format_news_badge(get_latest_news_title(r["ticker"], sym))
+    news_part = f"\n{news_line}" if news_line else ""
+
     if pos and pos.get("side") in ("BUY", "SELL"):
         ps, entry = pos["side"], pos["entry"]
         pnl = calc_pnl_pct(ps, entry, r["price"])
         hold_badge = "🟦⏳" if ps == "BUY" else "🟪⏳"
         pnl_icon = "💚" if pnl >= 0 else "🧡"
-        nxt = next_target_info(pos, ffn)
         done_lvl = max([i for i in range(1, 6) if pos.get(f"t{i}_hit", False)], default=0)
         lvl_txt = f" | ⭐ T{done_lvl} Done" if done_lvl > 0 else ""
+        base_dt = f" | Call: {pos.get('entry_date', '')}" if pos.get("entry_date") else ""
         return (
             f"<blockquote>"
-            f"{hold_badge} <b>{sym} — HOLD {ps}</b>{ban_badge} ({pnl_icon} {pnl:+.2f}%{lvl_txt})\n"
-            f"📍 Entry: {ffn(entry)} → Now: <b>{ffn(r['price'])}</b> | {vwap_side}\n"
-            f"🛡️ SL: {ffn(pos['sl'])} | 🎯 Next {nxt}{news_txt}"
+            f"{hold_badge} <b>{sym} — HOLD {ps}</b>{ban_badge} ({pnl_icon} {pnl:+.2f}%{lvl_txt}{base_dt})\n"
+            f"📍 Entry: {ffn(entry)} → Now: <b>{ffn(r['price'])}</b> | {vwap_tag} | RVOL {r['rvol']:.1f}x\n"
+            f"🛡️ SL: {ffn(pos['sl'])} | 🎯 Next {next_target_info(pos, ffn)}{news_part}"
             f"</blockquote>"
         )
     tag = get_pro_tag(r["side"], r["score"], r.get("is_extended", False))
-    return f"<blockquote>{tag} • <b>{sym}</b>{ban_badge} {ffn(r['price'])} ({r['score']}/100 | {vwap_side}){news_txt}</blockquote>"
-
-
-def build_signal_card(s, cat_label, fmt_fn, is_banned=False):
-    tag = get_pro_tag(s["side"], s["score"])
-    ban_badge = " | ⚠️ <b>F&O BAN</b>" if is_banned else ""
-    setup = " • ".join(s["tags"])
-    qty_txt = f" | Qty: <b>{s['safe_qty']}</b> (1% Risk)" if cat_label == "NSE" and s.get("safe_qty", 0) > 0 else ""
-    vwap_side = "↑VWAP" if s["price"] >= s["vwap"] else "↓VWAP"
-    news_txt = format_news_badge(get_latest_news_title(s["ticker"], s["name"]))
     return (
         f"<blockquote>"
-        f"{tag} — <b>[{cat_label}] {s['name']}</b> ({s['score']}/100 | {setup}){ban_badge}\n"
-        f"📍 Entry: <b>{fmt_fn(s['price'])}</b> | 🛡️ SL: <b>{fmt_fn(s['sl'])}</b>{qty_txt}\n"
-        f"📊 {vwap_side} | RVOL: <b>{s['rvol']:.1f}x</b> | {s['lt_status']}\n"
-        f"🎯 T1: {fmt_fn(s['t1'])} | T2: {fmt_fn(s['t2'])} | T3: {fmt_fn(s['t3'])}\n"
-        f"🚀 T4: {fmt_fn(s['t4'])} | 🏆 T5: {fmt_fn(s['t5'])}{news_txt}"
+        f"{tag} • <b>{sym}</b>{ban_badge} {ffn(r['price'])} "
+        f"(<b>{r['score']}/100</b> | {setup_short} | {vwap_tag}){news_part}"
         f"</blockquote>"
     )
 
 
+def build_ultra_signal_card(s, cat_label, fmt_fn, call_date, is_banned=False):
+    tag = get_pro_tag(s["side"], s["score"])
+    ban_badge = " | ⚠️ <b>F&O BAN</b>" if is_banned else ""
+    setup = " • ".join(s["tags"])
+    qty_line = f" | Safe Qty: <b>{s['safe_qty']}</b> (1% Risk)" if cat_label == "NSE" and s.get("safe_qty", 0) > 0 else ""
+    vwap_side = "↑ ABOVE VWAP" if s["price"] >= s["vwap"] else "↓ BELOW VWAP"
+    ext_txt = "EXTENDED" if s["is_extended"] else "OK"
+    news_line = format_news_badge(get_latest_news_title(s["ticker"], s["name"]))
+
+    main_card = (
+        f"<blockquote>"
+        f"{tag} — <b>[{cat_label}] {s['name']}</b>{ban_badge}\n"
+        f"🏆 Score: <b>{s['score']}/100</b> | Setup: <b>{setup}</b>\n"
+        f"📅 Base Call: <b>{call_date}</b>\n"
+        f"📍 Entry: <b>{fmt_fn(s['price'])}</b> | 🛡️ SL: <b>{fmt_fn(s['sl'])}</b>{qty_line}\n"
+        f"🎯 T1: {fmt_fn(s['t1'])} | T2: {fmt_fn(s['t2'])} | T3: {fmt_fn(s['t3'])}\n"
+        f"🚀 T4: {fmt_fn(s['t4'])} | 🏆 T5: {fmt_fn(s['t5'])}"
+        f"</blockquote>"
+    )
+    pro_report = (
+        f"<blockquote expandable>"
+        f"🔬 <b>PRO QUANT DESK (Tap to Expand)</b>\n"
+        f"• VWAP: <b>{fmt_fn(s['vwap'])}</b> ({vwap_side})\n"
+        f"• RVOL: <b>{s['rvol']:.2f}x</b> | RSI(14): <b>{s['rsi']:.1f}</b> | ADX(14): <b>{s['adx']:.1f}</b>\n"
+        f"• EMA50: {fmt_fn(s['ema50'])} (Dist: {s['dist50']:.1f}% {ext_txt})\n"
+        f"• EMA200: {fmt_fn(s['ema200'])} | Trend: <b>{s['lt_status']}</b>\n"
+        f"• {news_line if news_line else 'No breaking headline in last 24h.'}"
+        f"</blockquote>"
+    )
+    return f"{main_card}\n{pro_report}"
+
+
 def update_position(positions, key, r, ffn):
-    """Updates open position SL/Targets; returns (pos_or_None, event_msg_or_None)."""
     now_ts = time.time()
     pos = positions.get(key)
 
     if pos and pos.get("cooldown_until", 0) > now_ts:
-        return None, None
+        return None, None, None, ""
 
     if pos and pos.get("side") in ("BUY", "SELL"):
-        side = pos["side"]
-        price = r["price"]
-        entry = pos["entry"]
+        side, price, entry = pos["side"], r["price"], pos["entry"]
         pnl = calc_pnl_pct(side, entry, price)
+        base_mid = pos.get("entry_msg_id")
+        base_date = pos.get("entry_date", "")
 
-        # 1. Stop Loss / Cost-to-Cost Exit
         sl_hit = (price <= pos["sl"]) if side == "BUY" else (price >= pos["sl"])
         if sl_hit:
             sl_label = "COST-TO-COST EXIT" if pos.get("t1_hit") else "SL HIT"
@@ -707,20 +678,19 @@ def update_position(positions, key, r, ffn):
                 f"Entry: {ffn(entry)} → Exit: <b>{ffn(price)}</b></blockquote>"
             )
             positions[key] = {"cooldown_until": now_ts + SL_COOLDOWN_SEC}
-            return None, msg
+            return None, msg, base_mid, base_date
 
-        # 2. Strong Signal Reversal -> Profit Lock / Full Close
         if r["side"] in ("BUY", "SELL") and r["side"] != side and r["score"] >= REVERSAL_MIN_SCORE:
             label = "CLOSE (PROFIT LOCK)" if pnl >= 0 else "EARLY EXIT (REVERSAL)"
             action = "Profit lock sathe FULL CLOSE karo." if pnl >= 0 else "Opposite strong signal — FULL CLOSE karo."
             msg = (
                 f"<blockquote>🛡️💙 <b>{label}: {r['name']}</b> ({pnl:+.2f}%)\n"
-                f"Entry ({side}): {ffn(entry)} → Have <b>{ffn(price)}</b> | {action}</blockquote>"
+                f"Entry ({side}): {ffn(entry)} → Have <b>{ffn(price)}</b> | Score: {r['score']}/100\n"
+                f"{action}</blockquote>"
             )
             positions[key] = {"cooldown_until": now_ts + SL_COOLDOWN_SEC}
-            return None, msg
+            return None, msg, base_mid, base_date
 
-        # 3. Target Ladder (T1 -> T5)
         events = []
         for i in range(1, 6):
             if pos.get(f"t{i}_hit", False):
@@ -731,63 +701,48 @@ def update_position(positions, key, r, ffn):
                 pos[f"t{i}_hit"] = True
                 if i == 1:
                     pos["sl"] = entry
-                    events.append(
-                        f"<blockquote>🎯 <b>T1 HIT — {r['name']}</b> ({pnl:+.2f}%)\n"
-                        f"Action: <b>Book 25% Profit</b> | 🛡️ SL moved to <b>Cost ({ffn(entry)})</b></blockquote>"
-                    )
+                    events.append(f"<blockquote>🎯 <b>T1 HIT — {r['name']}</b> ({pnl:+.2f}%)\nAction: <b>Book 25% Profit</b> | 🛡️ SL → <b>Cost ({ffn(entry)})</b></blockquote>")
                 elif i == 2:
                     pos["sl"] = pos["t1"]
-                    events.append(
-                        f"<blockquote>💰 <b>T2 HIT — {r['name']}</b> ({pnl:+.2f}%)\n"
-                        f"Action: <b>HALF BOOK (50%)</b> | 🛡️ Trail SL to <b>T1 ({ffn(pos['t1'])})</b></blockquote>"
-                    )
+                    events.append(f"<blockquote>💰 <b>T2 HIT — {r['name']}</b> ({pnl:+.2f}%)\nAction: <b>HALF BOOK (50%)</b> | 🛡️ Trail SL → <b>T1 ({ffn(pos['t1'])})</b></blockquote>")
                 elif i == 3:
                     pos["sl"] = pos["t2"]
-                    events.append(
-                        f"<blockquote>🚀 <b>T3 HIT — {r['name']}</b> ({pnl:+.2f}%)\n"
-                        f"Action: <b>Book 75%</b> | 🛡️ Trail SL to <b>T2 ({ffn(pos['t2'])})</b></blockquote>"
-                    )
+                    events.append(f"<blockquote>🚀 <b>T3 HIT — {r['name']}</b> ({pnl:+.2f}%)\nAction: <b>Book 75%</b> | 🛡️ Trail SL → <b>T2 ({ffn(pos['t2'])})</b></blockquote>")
                 elif i == 4:
                     pos["sl"] = pos["t3"]
-                    events.append(
-                        f"<blockquote>🔥 <b>T4 HIT — {r['name']}</b> ({pnl:+.2f}%)\n"
-                        f"Action: <b>Trail SL to T3 ({ffn(pos['t3'])})</b> | Hold for T5</blockquote>"
-                    )
+                    events.append(f"<blockquote>🔥 <b>T4 HIT — {r['name']}</b> ({pnl:+.2f}%)\nAction: <b>Trail SL → T3 ({ffn(pos['t3'])})</b> | Hold for T5</blockquote>")
                 elif i == 5:
                     positions[key] = {"cooldown_until": now_ts + SL_COOLDOWN_SEC}
                     return None, (
                         f"<blockquote>🏆 <b>T5 FULL HIT — {r['name']}</b> ({pnl:+.2f}%)\n"
                         f"Action: <b>FULL CLOSE (100% Book)</b> | Entry: {ffn(entry)} → Exit: <b>{ffn(price)}</b></blockquote>"
-                    )
+                    ), base_mid, base_date
         if events:
-            return pos, "\n".join(events)
-        return pos, None
+            return pos, "\n".join(events), base_mid, base_date
+        return pos, None, base_mid, base_date
 
-    # Open new position if fresh signal
     if r["side"] in ("BUY", "SELL"):
         new_pos = {
-            "side": r["side"],
-            "entry": r["price"],
-            "sl": r["sl"],
+            "side": r["side"], "entry": r["price"], "sl": r["sl"],
             "t1": r["t1"], "t2": r["t2"], "t3": r["t3"], "t4": r["t4"], "t5": r["t5"],
             "ts": now_ts,
         }
         positions[key] = new_pos
-        return new_pos, "NEW"
+        return new_pos, "NEW", None, ""
 
-    return None, None
+    return None, None, None, ""
 
 
 # ==============================================================================
-# 11. MAIN SCAN & LOOP
+# 9. MAIN SCAN & LOOP
 # ==============================================================================
 def run_scan(smart, positions, msg_log):
     NEWS_CACHE.clear()
     now_ist = get_ist_now()
     time_str = now_ist.strftime("%I:%M %p IST")
+    call_date = now_ist.strftime("%d %b %Y")
     open_cats = get_open_categories(now_ist)
     ban_set = get_nse_fo_ban_set()
-
     vix_val, dxy_val, usdinr_rate, fg_txt = get_macro_data()
 
     # ---------- INDIAN & MCX BOARD (₹) ----------
@@ -798,28 +753,27 @@ def run_scan(smart, positions, msg_log):
             f"📊 VIX: <b>{vix_val}</b> | 💵 USD/INR: <b>₹{usdinr_rate:.2f}</b>\n",
             "<b>MCX LIVE (₹)</b>",
         ]
-        fresh_cards = []
-        trade_updates = []
 
         for name, ticker in COMMODITIES.items():
             label, a_df = fetch_mcx_angel_df(smart, name)
             if a_df is not None and len(a_df) >= 60:
-                r = analyze_df(label, ticker, a_df)
-                ffn = fmt_inr
-                key = f"MCX_ANGEL:{name}"
+                r, ffn, key = analyze_df(label, ticker, a_df), fmt_inr, f"MCX_ANGEL:{name}"
             else:
                 r = analyze_df(name, ticker, mcx_fallback.get(ticker))
                 ffn = lambda v, nm=name: fmt_mcx_inr(nm, v, usdinr_rate)
                 key = f"MCX_YF:{name}"
-
             if not r:
                 continue
 
-            pos, ev = update_position(positions, key, r, ffn)
+            pos, ev, base_mid, base_date = update_position(positions, key, r, ffn)
             if ev == "NEW":
-                fresh_cards.append(build_signal_card(r, "MCX", ffn))
+                mid = send_telegram(build_ultra_signal_card(r, "MCX", ffn, call_date), msg_log=msg_log, permanent=True)
+                if key in positions and isinstance(positions[key], dict):
+                    positions[key]["entry_msg_id"] = mid
+                    positions[key]["entry_date"] = call_date
             elif ev:
-                trade_updates.append(ev)
+                hdr = f"↩️ <i>Base Call: {base_date}</i>\n" if base_date else ""
+                send_telegram(hdr + ev, msg_log=msg_log, permanent=True, reply_to_msg_id=base_mid)
             in_lines.append(format_board_box(r["name"], r, ffn, pos=pos))
 
         if "NSE" in open_cats:
@@ -830,21 +784,18 @@ def run_scan(smart, positions, msg_log):
                 if not r:
                     continue
                 is_banned = sym in ban_set
-                pos, ev = update_position(positions, f"NSE:{sym}", r, fmt_inr)
+                key = f"NSE:{sym}"
+                pos, ev, base_mid, base_date = update_position(positions, key, r, fmt_inr)
                 if ev == "NEW":
-                    fresh_cards.append(build_signal_card(r, "NSE", fmt_inr, is_banned=is_banned))
+                    mid = send_telegram(build_ultra_signal_card(r, "NSE", fmt_inr, call_date, is_banned=is_banned), msg_log=msg_log, permanent=True)
+                    if key in positions and isinstance(positions[key], dict):
+                        positions[key]["entry_msg_id"] = mid
+                        positions[key]["entry_date"] = call_date
                 elif ev:
-                    trade_updates.append(ev)
+                    hdr = f"↩️ <i>Base Call: {base_date}</i>\n" if base_date else ""
+                    send_telegram(hdr + ev, msg_log=msg_log, permanent=True, reply_to_msg_id=base_mid)
 
-        if trade_updates:
-            in_lines.append(f"\n🔔⚡ <b>TRADE UPDATES ({len(trade_updates)})</b>")
-            in_lines.extend(trade_updates)
-
-        if fresh_cards:
-            in_lines.append("\n✨ <b>FRESH SIGNALS</b>")
-            in_lines.extend(fresh_cards)
-
-        send_telegram("\n".join(in_lines), msg_log=msg_log)
+        send_telegram("\n".join(in_lines), msg_log=msg_log, permanent=False)
 
     # ---------- GLOBAL & CRYPTO BOARD ($) ----------
     last_global_ts = positions.get("_meta_last_global_ts", 0)
@@ -857,30 +808,24 @@ def run_scan(smart, positions, msg_log):
             f"💲 DXY: <b>{dxy_val}</b> | 🧭 Crypto F&G: <b>{fg_txt}</b>\n",
             "<b>COMMODITIES & CRYPTO</b>",
         ]
-        g_fresh = []
-        g_updates = []
-
         for name, ticker in {**COMMODITIES, **CRYPTO_MARKETS}.items():
             r = analyze_df(name, ticker, g_data.get(ticker))
             if not r:
                 continue
             ffn = lambda v, s=name: fmt_global(s, v)
-            pos, ev = update_position(positions, f"GLOBAL:{name}", r, ffn)
+            key = f"GLOBAL:{name}"
+            pos, ev, base_mid, base_date = update_position(positions, key, r, ffn)
             if ev == "NEW":
-                g_fresh.append(build_signal_card(r, "GLOBAL", ffn))
+                mid = send_telegram(build_ultra_signal_card(r, "GLOBAL", ffn, call_date), msg_log=msg_log, permanent=True)
+                if key in positions and isinstance(positions[key], dict):
+                    positions[key]["entry_msg_id"] = mid
+                    positions[key]["entry_date"] = call_date
             elif ev:
-                g_updates.append(ev)
+                hdr = f"↩️ <i>Base Call: {base_date}</i>\n" if base_date else ""
+                send_telegram(hdr + ev, msg_log=msg_log, permanent=True, reply_to_msg_id=base_mid)
             g_lines.append(format_board_box(name, r, ffn, pos=pos))
 
-        if g_updates:
-            g_lines.append(f"\n🔔⚡ <b>TRADE UPDATES ({len(g_updates)})</b>")
-            g_lines.extend(g_updates)
-
-        if g_fresh:
-            g_lines.append("\n✨ <b>FRESH SIGNALS</b>")
-            g_lines.extend(g_fresh)
-
-        send_telegram("\n".join(g_lines), msg_log=msg_log)
+        send_telegram("\n".join(g_lines), msg_log=msg_log, permanent=False)
 
 
 def main():
@@ -889,10 +834,7 @@ def main():
     msg_log = cleanup_old_messages(msg_log)
 
     smart = get_angel_session()
-    if smart:
-        print("[ANGEL ONE] Connected — live MCX contracts active!", flush=True)
-    else:
-        print("[ANGEL ONE] Not connected — using yfinance fallback.", flush=True)
+    print("[ANGEL ONE] Connected — live MCX active!" if smart else "[ANGEL ONE] Fallback to yfinance.", flush=True)
 
     for i in range(LOOP_CYCLES):
         print(f"[CYCLE {i + 1}/{LOOP_CYCLES}] Running scan...", flush=True)
