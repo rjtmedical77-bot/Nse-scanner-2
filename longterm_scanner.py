@@ -1,4 +1,5 @@
 import os
+import io
 import json
 import time
 import math
@@ -13,17 +14,33 @@ import requests
 
 warnings.filterwarnings("ignore")
 
+# ==============================================================================
+# 1. CONFIGURATION (LIVE WHOLE-NSE + GEMINI 3.5 FLASH-LITE + 1Y+ TRACKER)
+# ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 TG_CHAT_ID = (os.getenv("TG_CHAT_ID") or os.getenv("TELEGRAM_CHAT_ID") or "").strip()
+GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or "").strip()
+GEMINI_MODEL = "gemini-3.5-flash-lite"  # Verified active Dec 2026 replacement
+
 LT_POSITIONS_FILE = "longterm_positions.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 
 CAPITAL_INR = 100000.0
 LT_RISK_PCT = 2.0
-WEB_HTTP = requests.Session()
-WEB_HTTP.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"})
+MAX_LIVE_UNIVERSE = 2200        # Full NSE EQ universe (use 500 for ultra-fast ~2m run)
+CHUNK_SIZE = 25                 # Safe batch size for GitHub Actions shared IP
+MIN_AVG_VOLUME = 50000          # Liquidity guard against operator traps
 
-LONGTERM_LEADERS = [
+NSE_EQUITY_CSV_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
+WEB_HTTP = requests.Session()
+WEB_HTTP.headers.update({
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "Accept": "text/csv,application/json,*/*",
+    "Referer": "https://www.nseindia.com/",
+})
+
+# Priority Favorites (Always scanned first!)
+PRIORITY_LEADERS = [
     "FORCEMOT.NS", "RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "ICICIBANK.NS",
     "SBIN.NS", "LT.NS", "BHARTIARTL.NS", "INFY.NS", "TITAN.NS",
     "TRENT.NS", "HAL.NS", "BEL.NS", "DATAPATTNS.NS", "SUNPHARMA.NS",
@@ -31,12 +48,9 @@ LONGTERM_LEADERS = [
     "BAJFINANCE.NS", "NTPC.NS", "POWERGRID.NS", "COALINDIA.NS", "ONGC.NS",
     "SIEMENS.NS", "ABB.NS", "CGPOWER.NS", "TVSMOTOR.NS", "ZOMATO.NS",
     "IRCTC.NS", "DLF.NS", "HINDALCO.NS", "TATASTEEL.NS", "JSWSTEEL.NS",
-]
-
-PENNY_UNDER_50 = [
     "RPOWER.NS", "HCC.NS", "RENUKA.NS", "BAJAJHIND.NS", "SUBEXLTD.NS",
-    "UTKARSHBNK.NS", "SINDHUTRAD.NS", "AGL.NS", "IDEA.NS", "YESBANK.NS",
-    "SUZLON.NS", "UCOBANK.NS", "NHPC.NS", "SJVN.NS", "IRFC.NS",
+    "UTKARSHBNK.NS", "IDEA.NS", "YESBANK.NS", "SUZLON.NS", "UCOBANK.NS",
+    "NHPC.NS", "SJVN.NS", "IRFC.NS",
 ]
 
 
@@ -98,6 +112,65 @@ def fmt_mcap_cr(mcap):
     return f"₹{(mcap / 1e7):,.0f} Cr"
 
 
+# ==============================================================================
+# 2. GEMINI 3.5 FLASH-LITE INSTITUTIONAL VERDICT (DEC 2026 ACTIVE ENDPOINT)
+# ==============================================================================
+def get_ai_verdict(sym, r):
+    if not GEMINI_API_KEY:
+        return ""
+    f = r["fund"]
+    prompt = (
+        f"You are an Indian equity analyst. In 2 concise lines (simple English), "
+        f"give 1 bull reason and 1 key risk for long-term buying {sym} (NSE). "
+        f"Sector: {f['sector']}, MCap: {f['mcap_str']}, PE: {f['pe']}, ROE: {f['roe']}, "
+        f"Debt/Eq: {f['de']}, RevGrowth: {f['rev_growth']}, 6M Return: {r['stock_6m_ret']:.1f}% vs Nifty {r['nifty_6m_ret']:.1f}%."
+    )
+    try:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={GEMINI_API_KEY}"
+        payload = {"contents": [{"parts": [{"text": prompt}]}]}
+        res = WEB_HTTP.post(url, json=payload, timeout=12)
+        if res.status_code == 200:
+            data = res.json()
+            txt = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+            return html.escape(txt[:260])
+    except Exception:
+        pass
+    return ""
+
+
+# ==============================================================================
+# 3. LIVE OFFICIAL NSE MARKET UNIVERSE AUTO-LOADER (EQUITY_L.csv)
+# ==============================================================================
+def fetch_live_nse_universe(lt_positions):
+    universe = []
+    # Always keep active open positions tracked forever
+    for key, pos in lt_positions.items():
+        if isinstance(pos, dict) and pos.get("active", False) and key.startswith("LT:"):
+            sym = key.replace("LT:", "")
+            universe.append(f"{sym}.NS")
+
+    universe.extend(PRIORITY_LEADERS)
+
+    try:
+        r = WEB_HTTP.get(NSE_EQUITY_CSV_URL, timeout=15)
+        if r.status_code == 200 and "SYMBOL" in r.text[:200]:
+            df_eq = pd.read_csv(io.StringIO(r.text))
+            df_eq.columns = [c.strip().upper() for c in df_eq.columns]
+            if "SYMBOL" in df_eq.columns and "SERIES" in df_eq.columns:
+                eq_only = df_eq[df_eq["SERIES"].astype(str).str.strip() == "EQ"]
+                live_syms = [f"{str(s).strip()}.NS" for s in eq_only["SYMBOL"].dropna().tolist() if str(s).strip()]
+                print(f"[UNIVERSE] Loaded {len(live_syms)} live EQ stocks from NSE official CSV!", flush=True)
+                universe.extend(live_syms)
+    except Exception as e:
+        print(f"[UNIVERSE WARN] NSE CSV fallback to priority list: {e}", flush=True)
+
+    dedup = list(dict.fromkeys(universe))
+    return dedup[:MAX_LIVE_UNIVERSE]
+
+
+# ==============================================================================
+# 4. LIVE FUNDAMENTAL RESEARCH (FOR STAGE-2 WINNERS ONLY -> FAST & NO 429)
+# ==============================================================================
 def fetch_fundamentals(ticker):
     out = {
         "sector": "N/A", "industry": "N/A", "mcap_str": "N/A",
@@ -105,6 +178,7 @@ def fetch_fundamentals(ticker):
         "rev_growth": None, "summary": "", "fund_score": 0, "fund_verdict": "NEUTRAL",
     }
     try:
+        # Let yfinance manage its own curl_cffi session (no custom session arg!)
         info = yf.Ticker(ticker).info or {}
         out["sector"] = info.get("sector") or "N/A"
         out["industry"] = info.get("industry") or "N/A"
@@ -142,6 +216,9 @@ def fetch_fundamentals(ticker):
     return out
 
 
+# ==============================================================================
+# 5. TECHNICAL ENGINE (MINERVINI STAGE-2 + RS vs NIFTY 50 + MultiIndex SAFE)
+# ==============================================================================
 def sma(s, n):
     return s.rolling(n).mean()
 
@@ -161,17 +238,21 @@ def atr(df, n=14):
 
 def batch_download_daily(tickers, period="2y"):
     result = {}
-    for i in range(0, len(tickers), 15):
-        chunk = tickers[i:i + 15]
+    for i in range(0, len(tickers), CHUNK_SIZE):
+        chunk = tickers[i:i + CHUNK_SIZE]
         try:
             raw = yf.download(
                 tickers=chunk, period=period, interval="1d",
                 group_by="ticker", threads=False, progress=False, auto_adjust=True,
             )
             if raw is None or raw.empty:
+                time.sleep(1.0)
                 continue
             if len(chunk) == 1:
-                df = raw.dropna()
+                if isinstance(raw.columns, pd.MultiIndex):
+                    df = raw[chunk[0]].dropna() if chunk[0] in raw.columns.get_level_values(0) else raw.droplevel(0, axis=1).dropna()
+                else:
+                    df = raw.dropna()
                 if not df.empty:
                     result[chunk[0]] = df
             else:
@@ -183,13 +264,19 @@ def batch_download_daily(tickers, period="2y"):
                             result[t] = df
         except Exception as e:
             print(f"[LT DOWNLOAD ERROR] {e}", flush=True)
-        time.sleep(0.4)
+            time.sleep(2.0)
+        time.sleep(0.5)
     return result
 
 
-def analyze_longterm(sym, ticker, df, nifty_6m_ret=0.0, is_penny=False):
+def analyze_longterm(sym, ticker, df, nifty_6m_ret=0.0, is_active_pos=False):
     if df is None or len(df) < 225:
         return None
+    if isinstance(df.columns, pd.MultiIndex):
+        df = df.droplevel(0, axis=1)
+    if "Close" not in df.columns:
+        return None
+
     close, vol = df["Close"], df["Volume"]
     s50 = float(sma(close, 50).iloc[-1])
     s150 = float(sma(close, 150).iloc[-1])
@@ -204,8 +291,9 @@ def analyze_longterm(sym, ticker, df, nifty_6m_ret=0.0, is_penny=False):
     low_52w = float(df["Low"].iloc[-252:].min()) if len(df) >= 252 else float(df["Low"].min())
     avg_vol = float(vol.iloc[-21:-1].mean()) if len(vol) > 21 else float(vol.mean())
     rvol = (float(vol.iloc[-1]) / avg_vol) if avg_vol > 0 else 1.0
+    is_penny = price <= 50.0
 
-    if is_penny and avg_vol < 50000:
+    if not is_active_pos and avg_vol < MIN_AVG_VOLUME:
         return None
 
     ma_stack = (price > s50 > s150 > s200)
@@ -229,18 +317,21 @@ def analyze_longterm(sym, ticker, df, nifty_6m_ret=0.0, is_penny=False):
     if outperforms_nifty:
         tech_score += 10
 
-    fund = fetch_fundamentals(ticker) if tech_score >= 30 else {
+    if not is_active_pos and tech_score < 50:
+        return None
+
+    fund = fetch_fundamentals(ticker) if not is_active_pos else {
         "sector": "N/A", "industry": "N/A", "mcap_str": "N/A",
         "pe": None, "pb": None, "roe": None, "de": None,
-        "rev_growth": None, "summary": "", "fund_score": 0, "fund_verdict": "SKIPPED",
+        "rev_growth": None, "summary": "", "fund_score": 0, "fund_verdict": "HOLDING",
     }
 
     total_score = min(100, tech_score + fund["fund_score"])
     dip_bounce = (price >= s200 * 0.97 and 34 <= cur_rsi <= 52)
 
     signal = None
-    if fund["fund_verdict"] != "RISKY / HIGH DEBT":
-        if (ma_stack and s200_rising and total_score >= 70) or (dip_bounce and total_score >= 60):
+    if not is_active_pos and fund["fund_verdict"] != "RISKY / HIGH DEBT":
+        if (ma_stack and s200_rising and total_score >= 75) or (dip_bounce and total_score >= 68):
             signal = "LONGTERM BUY"
 
     tags = []
@@ -273,7 +364,7 @@ def analyze_longterm(sym, ticker, df, nifty_6m_ret=0.0, is_penny=False):
     }
 
 
-def build_lt_base_card(r, call_date):
+def build_lt_base_card(r, call_date, ai_note=""):
     f = r["fund"]
     cat = "💎🪙 PENNY GEM (<₹50)" if r["is_penny"] else "🏛️🚀 LONG-TERM LEADER"
     setup = " • ".join(r["tags"])
@@ -282,6 +373,7 @@ def build_lt_base_card(r, call_date):
     de_txt = f"{f['de']:.2f}" if f["de"] is not None else "N/A"
     rg_txt = f"{f['rev_growth']:+.1f}%" if f["rev_growth"] is not None else "N/A"
     biz_txt = html.escape(f["summary"]) if f["summary"] else f"{html.escape(f['sector'])} — {html.escape(f['industry'])}"
+    ai_block = f"\n• 🤖 <b>AI Note ({GEMINI_MODEL}):</b> <i>{ai_note}</i>" if ai_note else ""
 
     return (
         f"<blockquote>"
@@ -299,7 +391,7 @@ def build_lt_base_card(r, call_date):
         f"• Business: <i>{biz_txt}</i>\n"
         f"• 50/150/200 DMA: {fmt_inr(r['s50'])} / {fmt_inr(r['s150'])} / {fmt_inr(r['s200'])}\n"
         f"• 6M Return: <b>{r['stock_6m_ret']:+.1f}%</b> (Nifty 50: {r['nifty_6m_ret']:+.1f}%)\n"
-        f"• 52W High: {fmt_inr(r['high_52w'])} | 52W Low: {fmt_inr(r['low_52w'])} | RVOL: <b>{r['rvol']:.2f}x</b>"
+        f"• 52W High: {fmt_inr(r['high_52w'])} | 52W Low: {fmt_inr(r['low_52w'])} | RVOL: <b>{r['rvol']:.2f}x</b>{ai_block}"
         f"</blockquote>"
     )
 
@@ -366,7 +458,8 @@ def process_longterm_ticker(lt_positions, r, call_date):
         return
 
     if r["signal"] == "LONGTERM BUY":
-        mid = send_telegram(build_lt_base_card(r, call_date))
+        ai_note = get_ai_verdict(r["sym"], r)
+        mid = send_telegram(build_lt_base_card(r, call_date, ai_note=ai_note))
         lt_positions[key] = {
             "active": True, "entry": price, "sl": r["sl"],
             "t1": r["t1"], "t2": r["t2"], "t3": r["t3"], "t4": r["t4"], "t5": r["t5"],
@@ -380,27 +473,24 @@ def main():
 
     nifty_6m_ret = 0.0
     n_df = batch_download_daily(["^NSEI"], period="1y").get("^NSEI")
-    if n_df is not None and len(n_df) > 126:
+    if n_df is not None and isinstance(n_df.columns, pd.MultiIndex):
+        n_df = n_df.droplevel(0, axis=1)
+    if n_df is not None and "Close" in n_df.columns and len(n_df) > 126:
         nifty_6m_ret = ((float(n_df["Close"].iloc[-1]) / float(n_df["Close"].iloc[-126])) - 1.0) * 100.0
 
-    all_tickers = LONGTERM_LEADERS + PENNY_UNDER_50
-    print(f"[LONGTERM] Scanning {len(all_tickers)} stocks (Minervini Stage-2 + Fundamentals)...", flush=True)
-    data = batch_download_daily(all_tickers, period="2y")
+    universe = fetch_live_nse_universe(lt_positions)
+    print(f"[LONGTERM] Scanning {len(universe)} LIVE NSE stocks (Minervini Stage-2 + Fundamentals + AI)...", flush=True)
+    data = batch_download_daily(universe, period="2y")
 
-    for t in LONGTERM_LEADERS:
+    for t in universe:
         sym = t.replace(".NS", "")
-        r = analyze_longterm(sym, t, data.get(t), nifty_6m_ret=nifty_6m_ret, is_penny=False)
-        if r:
-            process_longterm_ticker(lt_positions, r, call_date)
-
-    for t in PENNY_UNDER_50:
-        sym = t.replace(".NS", "")
-        r = analyze_longterm(sym, t, data.get(t), nifty_6m_ret=nifty_6m_ret, is_penny=True)
+        is_active = bool(lt_positions.get(f"LT:{sym}", {}).get("active", False))
+        r = analyze_longterm(sym, t, data.get(t), nifty_6m_ret=nifty_6m_ret, is_active_pos=is_active)
         if r:
             process_longterm_ticker(lt_positions, r, call_date)
 
     save_json(LT_POSITIONS_FILE, lt_positions)
-    print("[LONGTERM] Scan complete & saved!", flush=True)
+    print("[LONGTERM] Full-market scan complete & saved!", flush=True)
 
 
 if __name__ == "__main__":
