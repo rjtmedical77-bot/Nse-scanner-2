@@ -178,7 +178,7 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true
   },
-  "_meta_last_global_ts": 1798056515.8444989,
+  "_meta_last_global_ts": 1798057247.4834886,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3622.699951171875,
@@ -200,23 +200,7 @@
     "entry_time": "01:15 AM IST"
   },
   "GLOBAL:CRUDEOIL": {
-    "side": "SELL",
-    "entry": 82.2699966430664,
-    "sl": 81.39891466231558,
-    "t1": 81.39891466231558,
-    "t2": 80.74560317675245,
-    "t3": 80.09229169118933,
-    "t4": 79.2212097104385,
-    "t5": 78.13235723449996,
-    "ts": 1798017406.8036706,
-    "entry_msg_id": 1261,
-    "entry_date": "23 Dec 2026",
-    "last_news_title": "Indigo Stock Price, HPCL Share Price Fall as Brent Crude Surges 4% to $94.20 Amid West Asi...",
-    "super_alerted": true,
-    "last_alert_price": 81.31999969482422,
-    "last_price_alert_ts": 1798055164.3994436,
-    "t1_hit": true,
-    "t2_hit": true
+    "cooldown_until": 1798059050.1369143
   },
   "GLOBAL:NATGAS": {
     "side": "SELL",
