@@ -49,7 +49,8 @@
     "t5": 3101.76,
     "entry_msg_id": 1550,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027362.4842563
+    "entry_ts": 1798027362.4842563,
+    "last_52w_alert_price": 2154.0
   },
   "LT:BAJFINANCE": {
     "active": true,
@@ -179,7 +180,8 @@
     "t5": 6699.815170390619,
     "entry_msg_id": 1559,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027369.0507321
+    "entry_ts": 1798027369.0507321,
+    "last_52w_alert_price": 4525.0
   },
   "LT:AEGISLOG": {
     "active": true,
@@ -192,7 +194,8 @@
     "t5": 2545.5179884635936,
     "entry_msg_id": 1560,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027369.6494052
+    "entry_ts": 1798027369.6494052,
+    "last_52w_alert_price": 1574.0999755859375
   },
   "LT:AEGISVOPAK": {
     "active": true,
@@ -205,7 +208,8 @@
     "t5": 491.5968818136499,
     "entry_msg_id": 1561,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027370.249465
+    "entry_ts": 1798027370.249465,
+    "last_52w_alert_price": 320.0
   },
   "LT:AEROENTER": {
     "active": true,
@@ -283,7 +287,8 @@
     "t5": 1210.089903934781,
     "entry_msg_id": 1566,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027374.330203
+    "entry_ts": 1798027374.330203,
+    "last_52w_alert_price": 748.9000244140625
   },
   "LT:AKUMS": {
     "active": true,
@@ -296,7 +301,8 @@
     "t5": 1426.5920703106274,
     "entry_msg_id": 1567,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027374.9787648
+    "entry_ts": 1798027374.9787648,
+    "last_52w_alert_price": 963.8499755859375
   },
   "LT:ALICON": {
     "active": true,
@@ -387,7 +393,8 @@
     "t5": 1812.8332039793486,
     "entry_msg_id": 1574,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027379.6620383
+    "entry_ts": 1798027379.6620383,
+    "last_52w_alert_price": 1198.9000244140625
   },
   "LT:APOLLOHOSP": {
     "active": true,
@@ -712,7 +719,8 @@
     "t5": 4948.910561074559,
     "entry_msg_id": 1599,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027395.7551744
+    "entry_ts": 1798027395.7551744,
+    "last_52w_alert_price": 3270.0
   },
   "LT:BSE": {
     "active": true,
@@ -751,7 +759,8 @@
     "t5": 9169.446135688577,
     "entry_msg_id": 1602,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027397.725238
+    "entry_ts": 1798027397.725238,
+    "last_52w_alert_price": 5445.7001953125
   },
   "LT:CHALET": {
     "active": true,
@@ -764,7 +773,8 @@
     "t5": 1351.151982421875,
     "entry_msg_id": 1603,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027398.33246
+    "entry_ts": 1798027398.33246,
+    "last_52w_alert_price": 938.2999877929688
   },
   "LT:CIPLA": {
     "active": true,
@@ -777,7 +787,8 @@
     "t5": 2252.88,
     "entry_msg_id": 1604,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027399.0089626
+    "entry_ts": 1798027399.0089626,
+    "last_52w_alert_price": 1564.5
   },
   "LT:COFORGE": {
     "active": true,
@@ -842,7 +853,8 @@
     "t5": 2324.2563659062375,
     "entry_msg_id": 1609,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027402.3850799
+    "entry_ts": 1798027402.3850799,
+    "last_52w_alert_price": 1523.0999755859375
   },
   "LT:CYIENTDLM": {
     "active": true,
@@ -933,7 +945,8 @@
     "t5": 18557.28,
     "entry_msg_id": 1615,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027406.6828616
+    "entry_ts": 1798027406.6828616,
+    "last_52w_alert_price": 12887.0
   },
   "LT:EICHERMOT": {
     "active": true,
@@ -946,7 +959,8 @@
     "t5": 12101.76,
     "entry_msg_id": 1616,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027407.4147637
+    "entry_ts": 1798027407.4147637,
+    "last_52w_alert_price": 8404.0
   },
   "LT:EMCURE": {
     "active": true,
@@ -985,7 +999,8 @@
     "t5": 591.12,
     "entry_msg_id": 1619,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027409.246616
+    "entry_ts": 1798027409.246616,
+    "last_52w_alert_price": 410.5
   },
   "LT:FAZE3Q": {
     "active": true,
@@ -1128,7 +1143,8 @@
     "t5": 4794.1920703125,
     "entry_msg_id": 1630,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027415.8894591
+    "entry_ts": 1798027415.8894591,
+    "last_52w_alert_price": 3329.300048828125
   },
   "LT:GMMPFAUDLR": {
     "active": true,
@@ -1141,7 +1157,8 @@
     "t5": 2737.991210284058,
     "entry_msg_id": 1631,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027416.5075955
+    "entry_ts": 1798027416.5075955,
+    "last_52w_alert_price": 1628.699951171875
   },
   "LT:GRAPHITE": {
     "active": true,
@@ -1245,7 +1262,8 @@
     "t5": 903.413227961489,
     "entry_msg_id": 1638,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027422.0404716
+    "entry_ts": 1798027422.0404716,
+    "last_52w_alert_price": 576.3499755859375
   },
   "LT:ICIL": {
     "active": true,
@@ -1284,7 +1302,8 @@
     "t5": 1043.49603515625,
     "entry_msg_id": 1641,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027424.0361676
+    "entry_ts": 1798027424.0361676,
+    "last_52w_alert_price": 724.6500244140625
   },
   "LT:INDHOTEL": {
     "active": true,
@@ -1531,7 +1550,8 @@
     "t5": 4234.608664192634,
     "entry_msg_id": 1660,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027436.5380082
+    "entry_ts": 1798027436.5380082,
+    "last_52w_alert_price": 2881.300048828125
   },
   "LT:LENSKART": {
     "active": true,
@@ -1570,7 +1590,8 @@
     "t5": 6759.504140625,
     "entry_msg_id": 1663,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027438.449177
+    "entry_ts": 1798027438.449177,
+    "last_52w_alert_price": 4694.10009765625
   },
   "LT:LUMAXTECH": {
     "active": true,
@@ -1583,7 +1604,8 @@
     "t5": 4147.740672225436,
     "entry_msg_id": 1664,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027439.0374167
+    "entry_ts": 1798027439.0374167,
+    "last_52w_alert_price": 2580.5
   },
   "LT:MACPOWER": {
     "active": true,
@@ -1635,7 +1657,8 @@
     "t5": 4089.6000000000004,
     "entry_msg_id": 1668,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027441.4704986
+    "entry_ts": 1798027441.4704986,
+    "last_52w_alert_price": 2840.0
   },
   "LT:MANOMAY": {
     "active": true,
@@ -1661,7 +1684,8 @@
     "t5": 1384.05603515625,
     "entry_msg_id": 1670,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027442.7215703
+    "entry_ts": 1798027442.7215703,
+    "last_52w_alert_price": 961.1500244140625
   },
   "LT:MARINE": {
     "active": true,
@@ -1752,7 +1776,8 @@
     "t5": 967.4827294278581,
     "entry_msg_id": 1677,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027447.2957225
+    "entry_ts": 1798027447.2957225,
+    "last_52w_alert_price": 662.0
   },
   "LT:MGEL": {
     "active": true,
@@ -1830,7 +1855,8 @@
     "t5": 1954.7341129485321,
     "entry_msg_id": 1682,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027451.644529
+    "entry_ts": 1798027451.644529,
+    "last_52w_alert_price": 1306.9000244140625
   },
   "LT:NAVINFLUOR": {
     "active": true,
@@ -1869,7 +1895,8 @@
     "t5": 88.71141259093272,
     "entry_msg_id": null,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027453.717515
+    "entry_ts": 1798027453.717515,
+    "last_52w_alert_price": 48.790000915527344
   },
   "LT:NITINSPIN": {
     "active": true,
@@ -2116,7 +2143,8 @@
     "t5": 399.3350207242283,
     "entry_msg_id": 1703,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027466.070991
+    "entry_ts": 1798027466.070991,
+    "last_52w_alert_price": 271.0899963378906
   },
   "LT:PRIVISCL": {
     "active": true,
@@ -2129,7 +2157,8 @@
     "t5": 5982.335859375,
     "entry_msg_id": 1704,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027466.9678805
+    "entry_ts": 1798027466.9678805,
+    "last_52w_alert_price": 4154.39990234375
   },
   "LT:PROTEAN": {
     "active": true,
@@ -2324,7 +2353,8 @@
     "t5": 3367.2119514551764,
     "entry_msg_id": 1719,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027476.8342981
+    "entry_ts": 1798027476.8342981,
+    "last_52w_alert_price": 2217.89990234375
   },
   "LT:SAKHTISUG": {
     "active": true,
@@ -2363,7 +2393,8 @@
     "t5": 1045.2738112686452,
     "entry_msg_id": 1721,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027478.7968206
+    "entry_ts": 1798027478.7968206,
+    "last_52w_alert_price": 637.9500122070312
   },
   "LT:SANGAMIND": {
     "active": true,
@@ -2454,7 +2485,8 @@
     "t5": 6048.832957014103,
     "entry_msg_id": 1728,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027483.233775
+    "entry_ts": 1798027483.233775,
+    "last_52w_alert_price": 3854.199951171875
   },
   "LT:SHARDAMOTR": {
     "active": true,
@@ -2597,7 +2629,8 @@
     "t5": 931.4907924698199,
     "entry_msg_id": 1738,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027490.7233844
+    "entry_ts": 1798027490.7233844,
+    "last_52w_alert_price": 635.9000244140625
   },
   "LT:STEELCAS": {
     "active": true,
@@ -2675,7 +2708,8 @@
     "t5": 60.17218772487096,
     "entry_msg_id": null,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027494.7193024
+    "entry_ts": 1798027494.7193024,
+    "last_52w_alert_price": 31.260000228881836
   },
   "LT:SYRMA": {
     "active": true,
@@ -2702,5 +2736,103 @@
     "entry_msg_id": null,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027496.8180084
+  },
+  "LT:CENTRUM": {
+    "active": true,
+    "side": "SELL",
+    "entry": 18.280000686645508,
+    "sl": 20.998705713368846,
+    "t1": 15.56129565992217,
+    "t2": 13.3863316385435,
+    "t3": 10.667626611820161,
+    "t4": 7.405180579752155,
+    "t5": 3.327123039667148,
+    "entry_msg_id": null,
+    "entry_date": "23 Dec 2026",
+    "entry_ts": 1798031592.6805353
+  },
+  "LT:CIFL": {
+    "active": true,
+    "side": "SELL",
+    "entry": 16.959999084472656,
+    "sl": 20.276893050585077,
+    "t1": 13.643105118360236,
+    "t2": 10.9895899454703,
+    "t3": 7.672695979357879,
+    "t4": 3.692423220022974,
+    "t5": 0.05,
+    "entry_msg_id": null,
+    "entry_date": "23 Dec 2026",
+    "entry_ts": 1798031594.034248
+  },
+  "LT:DAVANGERE": {
+    "active": true,
+    "side": "SELL",
+    "entry": 1.690000057220459,
+    "sl": 1.9061566096879385,
+    "t1": 1.4738435047529794,
+    "t2": 1.3009182627789957,
+    "t3": 1.0847617103115161,
+    "t4": 0.8253738473505408,
+    "t5": 0.5011390186493214,
+    "entry_msg_id": null,
+    "entry_date": "23 Dec 2026",
+    "entry_ts": 1798031597.349625
+  },
+  "LT:GMRP&UI": {
+    "active": true,
+    "side": "SELL",
+    "entry": 85.58000183105469,
+    "sl": 92.96522913380377,
+    "t1": 78.1947745283056,
+    "t2": 72.28659268610633,
+    "t3": 64.90136538335724,
+    "t4": 56.03909262005834,
+    "t5": 44.96125166593471,
+    "entry_msg_id": null,
+    "entry_date": "23 Dec 2026",
+    "entry_ts": 1798031608.2112858
+  },
+  "LT:NTPCGREEN": {
+    "active": true,
+    "side": "SELL",
+    "entry": 79.12000274658203,
+    "sl": 83.23901823539244,
+    "t1": 72.79040252685547,
+    "t2": 67.72672235107422,
+    "t3": 61.39712213134766,
+    "t4": 53.801601867675785,
+    "t5": 44.30720153808594,
+    "entry_msg_id": null,
+    "entry_date": "23 Dec 2026",
+    "entry_ts": 1798031635.7593994
+  },
+  "LT:RTNINDIA": {
+    "active": true,
+    "side": "SELL",
+    "entry": 23.239999771118164,
+    "sl": 25.521619516372592,
+    "t1": 20.958380025863736,
+    "t2": 19.13308422966019,
+    "t3": 16.851464484405767,
+    "t4": 14.113520790100452,
+    "t5": 10.69109117221881,
+    "entry_msg_id": null,
+    "entry_date": "23 Dec 2026",
+    "entry_ts": 1798031648.098057
+  },
+  "LT:TARC": {
+    "active": true,
+    "side": "SELL",
+    "entry": 115.62999725341797,
+    "sl": 131.11805936416366,
+    "t1": 100.14193514267228,
+    "t2": 87.75148545407573,
+    "t3": 72.26342334333005,
+    "t4": 53.67774881043522,
+    "t5": 30.445655644316687,
+    "entry_msg_id": null,
+    "entry_date": "23 Dec 2026",
+    "entry_ts": 1798031659.7435133
   }
 }
