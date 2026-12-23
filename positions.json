@@ -177,7 +177,7 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true
   },
-  "_meta_last_global_ts": 1798042128.2797282,
+  "_meta_last_global_ts": 1798042876.7254913,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3594.5,
@@ -209,8 +209,8 @@
     "entry_date": "23 Dec 2026",
     "last_news_title": "Indigo Stock Price, HPCL Share Price Fall as Brent Crude Surges 4% to $94.20 Amid West Asi...",
     "super_alerted": true,
-    "last_alert_price": 80.98999786376953,
-    "last_price_alert_ts": 1798038900.6925526,
+    "last_alert_price": 81.47000122070312,
+    "last_price_alert_ts": 1798042878.142658,
     "t1_hit": true
   },
   "GLOBAL:NATGAS": {
@@ -225,8 +225,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 3.190999984741211,
-    "last_price_alert_ts": 1798041530.8309321,
+    "last_alert_price": 3.2130000591278076,
+    "last_price_alert_ts": 1798042879.6658,
     "super_alerted": true
   },
   "GLOBAL:BTC": {
@@ -239,8 +239,8 @@
     "t4": 44932.31907135427,
     "t5": 44293.840670498656,
     "ts": 1798038248.4048505,
-    "last_alert_price": 46558.96875,
-    "last_price_alert_ts": 1798041532.216657,
+    "last_alert_price": 46735.94140625,
+    "last_price_alert_ts": 1798042883.143303,
     "super_alerted": false,
     "entry_msg_id": 1860,
     "entry_date": "23 Dec 2026",
@@ -273,8 +273,8 @@
     "t4": 55.46143741796682,
     "t5": 54.408379407450646,
     "ts": 1798036285.8878627,
-    "last_alert_price": 58.349998474121094,
-    "last_price_alert_ts": 1798041542.615144,
+    "last_alert_price": 58.560001373291016,
+    "last_price_alert_ts": 1798042887.2533855,
     "super_alerted": true,
     "entry_msg_id": 1847,
     "entry_date": "23 Dec 2026",
@@ -670,8 +670,8 @@
     "t4": 306.2685612105502,
     "t5": 309.4716187857467,
     "ts": 1798034481.160224,
-    "last_alert_price": 299.4,
-    "last_price_alert_ts": 1798041849.127858,
+    "last_alert_price": 298.3,
+    "last_price_alert_ts": 1798043051.724281,
     "super_alerted": true,
     "entry_msg_id": 1828,
     "entry_date": "23 Dec 2026",
