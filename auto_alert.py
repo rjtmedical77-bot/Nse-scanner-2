@@ -35,7 +35,7 @@ TOPICS = {
     "LONGTERM": 8,  # LONG TERM PENNY
 }
 
-# Per-chat safe pacing (Telegram 2026: ~1 msg/s private, 20 msg/min group)
+# Per-chat safe pacing (private ~1 msg/s, group ~20 msg/min)
 PERSONAL_MIN_GAP_SEC = 1.1
 GROUP_MIN_GAP_SEC = 3.1
 LAST_SENT_BY_CHAT = {}
@@ -660,7 +660,7 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0):
 
 
 # ==============================================================================
-# 8. TELEGRAM CARDS & LIVE TAG-FOLLOW EVENT ENGINE
+# 8. TELEGRAM CARDS & ULTRA-CLEAR LIVE TAG-FOLLOW EVENT ENGINE
 # ==============================================================================
 def get_pro_tag(side, score, is_extended=False):
     if is_extended and not side:
@@ -848,19 +848,22 @@ def update_position(positions, key, r, ffn, lot_size=0):
                 f"Now: <b>{ffn(price)}</b> ({pnl:+.2f}%)</blockquote>"
             )
 
-        # 6. LIVE PRICE-FOLLOW TAG (same Base Call replied when price moves >= 0.25%)
+        # 6. ULTRA-CLEAR LIVE PRICE-FOLLOW TAG (Entry + Prev + Δ vs Prev + Overall PnL)
         if ENABLE_LIVE_PRICE_FOLLOW and not events:
             last_alert_price = float(pos.get("last_alert_price", entry) or entry)
             last_alert_ts = float(pos.get("last_price_alert_ts", 0))
             move_pct = abs((price - last_alert_price) / last_alert_price * 100.0) if last_alert_price > 0 else 0.0
             if move_pct >= PRICE_FOLLOW_MIN_PCT and (now_ts - last_alert_ts) >= PRICE_FOLLOW_COOLDOWN_SEC:
+                delta_prev = price - last_alert_price
                 pos["last_alert_price"] = price
                 pos["last_price_alert_ts"] = now_ts
-                dir_icon = "📈" if price > last_alert_price else "📉"
+                dir_icon = "📈" if delta_prev > 0 else "📉"
+                pnl_icon = "💚" if pnl >= 0 else "🧡"
                 events.append(
                     f"<blockquote>{dir_icon} <b>LIVE UPDATE — {r['name']} ({side})</b>\n"
-                    f"Prev: {ffn(last_alert_price)} → Now: <b>{ffn(price)}</b> ({pnl:+.2f}%)\n"
-                    f"{pts_info} | SL: {ffn(pos['sl'])} | Next {next_target_info(pos, ffn)}</blockquote>"
+                    f"📍 Entry: <b>{ffn(entry)}</b> | Prev: {ffn(last_alert_price)} → Now: <b>{ffn(price)}</b> (Δ {delta_prev:+.2f})\n"
+                    f"{pnl_icon} Overall: <b>{pnl:+.2f}%</b> ({pts_info})\n"
+                    f"🛡️ SL: {ffn(pos['sl'])} | 🎯 Next {next_target_info(pos, ffn)}</blockquote>"
                 )
 
         if events:
