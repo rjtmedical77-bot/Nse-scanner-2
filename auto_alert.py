@@ -20,10 +20,20 @@ from contract_resolver import resolve_mcx_contract
 warnings.filterwarnings("ignore")
 
 # ==============================================================================
-# 1. CONFIGURATION & LIVE TAG-FOLLOW SETTINGS
+# 1. CONFIGURATION, AUTO TOPIC ROUTER & LIVE TAG-FOLLOW SETTINGS
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
-TG_CHAT_ID = (os.getenv("TG_CHAT_ID") or os.getenv("TELEGRAM_CHAT_ID") or "").strip()
+TG_CHAT_ID = "-1005626177574"       # DHAVAL SETUP Supergroup ID
+
+TOPICS = {
+    "MCX": 2,
+    "NSE": 4,
+    "INDEX": 4,
+    "GLOBAL": 6,
+    "CRYPTO": 6,
+    "LONGTERM": 8,
+}
+
 POSITIONS_FILE = "positions.json"
 MSG_LOG_FILE = "message_log.json"
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -36,19 +46,19 @@ REVERSAL_MIN_SCORE = 80
 SUPER_SCORE = 85
 
 # Live Tag-Follow Settings (reply_parameters to original Base Call)
-ENABLE_LIVE_PRICE_FOLLOW = True     # True = Tag original msg on meaningful price move
-PRICE_FOLLOW_MIN_PCT = 0.25         # Min % change from last alerted price (e.g. 0.25%)
-PRICE_FOLLOW_COOLDOWN_SEC = 600     # 10 min gap between price-move tags (no flood!)
+ENABLE_LIVE_PRICE_FOLLOW = True
+PRICE_FOLLOW_MIN_PCT = 0.25
+PRICE_FOLLOW_COOLDOWN_SEC = 600
 
 # Zero-Spam Summary Timing
 EVENT_ONLY_MODE = True
-SUMMARY_INTERVAL_SEC = 900          # 15 min clean summary board
-AUTO_DELETE_HOURS = 46              # Summary boards auto-delete; Base Calls = PERMANENT
-SL_COOLDOWN_SEC = 1800              # 30 min cooldown after SL / T5 / Exit
-GLOBAL_INTERVAL_SEC = 600           # 10 min scan gap for GLOBAL & CRYPTO ($)
+SUMMARY_INTERVAL_SEC = 900
+AUTO_DELETE_HOURS = 46
+SL_COOLDOWN_SEC = 1800
+GLOBAL_INTERVAL_SEC = 600
 LOOP_CYCLES = 2
 LOOP_SLEEP_SEC = 150
-API_CALL_GAP = 1.0                  # Safe gap under Angel One 3 req/sec cap
+API_CALL_GAP = 1.0
 NSE_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 
 WEB_HTTP = requests.Session()
@@ -280,7 +290,7 @@ def fmt_global(sym, val):
 
 
 # ==============================================================================
-# 5. JSON, TELEGRAM & PERMANENT CALL-CHAIN REPLY THREADING
+# 5. JSON, TELEGRAM & AUTO TOPIC ROUTER (+ 429 RETRY_AFTER AUTO-WAIT)
 # ==============================================================================
 def load_json(path, default):
     if os.path.exists(path):
@@ -328,7 +338,7 @@ def cleanup_old_messages(msg_log):
     return kept
 
 
-def send_telegram(text, msg_log=None, permanent=False, reply_to_msg_id=None):
+def send_telegram(text, msg_log=None, permanent=False, reply_to_msg_id=None, topic_id=None):
     if not TG_TOKEN or not TG_CHAT_ID:
         print(text, flush=True)
         return None
@@ -343,6 +353,8 @@ def send_telegram(text, msg_log=None, permanent=False, reply_to_msg_id=None):
             "parse_mode": "HTML",
             "disable_web_page_preview": True,
         }
+        if topic_id is not None:
+            payload["message_thread_id"] = int(topic_id)
         if idx == 0 and reply_to_msg_id:
             payload["reply_parameters"] = {
                 "message_id": int(reply_to_msg_id),
@@ -358,7 +370,15 @@ def send_telegram(text, msg_log=None, permanent=False, reply_to_msg_id=None):
                         if msg_log is not None:
                             msg_log.append({"id": mid, "ts": time.time(), "permanent": permanent})
                     break
-            except Exception:
+                elif r.status_code == 429:
+                    wait = r.json().get("parameters", {}).get("retry_after", 3)
+                    print(f"[TG 429] Waiting {wait}s...", flush=True)
+                    time.sleep(wait + 1)
+                else:
+                    print(f"[TG ERROR {r.status_code}] {r.text[:160]}", flush=True)
+                    break
+            except Exception as e:
+                print(f"[TG EXC] {e}", flush=True)
                 time.sleep(1.2)
     return last_mid
 
@@ -697,7 +717,6 @@ def update_position(positions, key, r, ffn, lot_size=0):
         base_time = pos.get("entry_time", "")
         base_stamp = f"{base_date} • {base_time}".strip(" •")
 
-        # 1. SL / Cost-to-Cost Exit
         sl_hit = (price <= pos["sl"]) if side == "BUY" else (price >= pos["sl"])
         if sl_hit:
             sl_label = "COST-TO-COST EXIT" if pos.get("t1_hit") else "SL HIT"
@@ -708,7 +727,6 @@ def update_position(positions, key, r, ffn, lot_size=0):
             positions[key] = {"cooldown_until": now_ts + SL_COOLDOWN_SEC}
             return None, msg, base_mid, base_stamp
 
-        # 2. Strong Opposite Reversal
         if r["side"] in ("BUY", "SELL") and r["side"] != side and r["score"] >= REVERSAL_MIN_SCORE:
             label = "CLOSE (PROFIT LOCK)" if pnl >= 0 else "EARLY EXIT (REVERSAL)"
             action = "Profit lock sathe FULL CLOSE karo." if pnl >= 0 else "Opposite strong signal — FULL CLOSE karo."
@@ -722,7 +740,6 @@ def update_position(positions, key, r, ffn, lot_size=0):
 
         events = []
 
-        # 3. SUPER TREND CONFIRMED (only when genuinely in profit >= 0.30%)
         if r["side"] == side and r["score"] >= SUPER_SCORE and pnl >= 0.30 and not pos.get("super_alerted", False):
             pos["super_alerted"] = True
             events.append(
@@ -730,7 +747,6 @@ def update_position(positions, key, r, ffn, lot_size=0):
                 f"Score: <b>{r['score']}/100</b> | Now: <b>{ffn(price)}</b> | {pts_info}</blockquote>"
             )
 
-        # 4. Target Laddering T1 -> T5
         for i in range(1, 6):
             if pos.get(f"t{i}_hit", False):
                 continue
@@ -769,7 +785,6 @@ def update_position(positions, key, r, ffn, lot_size=0):
                         f"{pts_info}\nAction: <b>FULL CLOSE (100% Book)</b> | Entry: {ffn(entry)} → Exit: <b>{ffn(price)}</b></blockquote>"
                     ), base_mid, base_stamp
 
-        # 5. Breaking News Tag
         news_title = get_latest_news_title(r["ticker"], r["name"])
         if is_breaking_news(news_title) and news_title != pos.get("last_news_title", ""):
             pos["last_news_title"] = news_title
@@ -779,7 +794,6 @@ def update_position(positions, key, r, ffn, lot_size=0):
                 f"Now: <b>{ffn(price)}</b> ({pnl:+.2f}%)</blockquote>"
             )
 
-        # 6. LIVE PRICE-FOLLOW TAG (same Base Call replied when price moves >= 0.25%)
         if ENABLE_LIVE_PRICE_FOLLOW and not events:
             last_alert_price = float(pos.get("last_alert_price", entry) or entry)
             last_alert_ts = float(pos.get("last_price_alert_ts", 0))
@@ -813,13 +827,14 @@ def update_position(positions, key, r, ffn, lot_size=0):
 
 
 # ==============================================================================
-# 9. MAIN SCAN & ZERO-SPAM DISPATCH
+# 9. MAIN SCAN & AUTO TOPIC DISPATCH (MCX=2 | NSE/BSE=4 | GLOBAL=6)
 # ==============================================================================
 def dispatch_event(positions, msg_log, key, cat_label, r, ffn, call_date, call_time, ev, base_mid, base_stamp, is_banned=False, lot_size=0):
+    topic_id = TOPICS.get(cat_label)
     if ev == "NEW":
         mid = send_telegram(
             build_ultra_signal_card(r, cat_label, ffn, call_date, call_time, is_banned=is_banned, lot_size=lot_size),
-            msg_log=msg_log, permanent=True,
+            msg_log=msg_log, permanent=True, topic_id=topic_id,
         )
         if key in positions and isinstance(positions[key], dict):
             positions[key]["entry_msg_id"] = mid
@@ -827,7 +842,7 @@ def dispatch_event(positions, msg_log, key, cat_label, r, ffn, call_date, call_t
             positions[key]["entry_time"] = call_time
     elif ev:
         hdr = f"↩️ <i>Base Call: {base_stamp}</i>\n" if base_stamp else ""
-        send_telegram(hdr + ev, msg_log=msg_log, permanent=True, reply_to_msg_id=base_mid)
+        send_telegram(hdr + ev, msg_log=msg_log, permanent=True, reply_to_msg_id=base_mid, topic_id=topic_id)
 
 
 def run_scan(smart, positions, msg_log):
@@ -841,9 +856,8 @@ def run_scan(smart, positions, msg_log):
 
     send_summary = (not EVENT_ONLY_MODE) or ((time.time() - positions.get("_meta_last_summary_ts", 0)) >= SUMMARY_INTERVAL_SEC)
 
-    if "MCX" in open_cats or "NSE" in open_cats:
-        in_boxes = []
-
+    if "MCX" in open_cats:
+        mcx_boxes = []
         for name, ticker in COMMODITIES.items():
             label, a_df = fetch_mcx_angel_df(smart, name)
             if a_df is not None and len(a_df) >= 60:
@@ -856,8 +870,18 @@ def run_scan(smart, positions, msg_log):
             lot_sz = MCX_LOT_SIZES.get(name.upper(), 0)
             pos, ev, base_mid, base_stamp = update_position(positions, key, r, ffn, lot_size=lot_sz)
             dispatch_event(positions, msg_log, key, "MCX", r, ffn, call_date, time_str, ev, base_mid, base_stamp, lot_size=lot_sz)
-            in_boxes.append(format_board_box(r["name"], r, ffn, pos=pos))
+            mcx_boxes.append(format_board_box(r["name"], r, ffn, pos=pos))
 
+        if send_summary and mcx_boxes:
+            mcx_summary = "\n".join([
+                f"🇮🇳 <b>INDIAN MCX SUMMARY (₹) • {time_str}</b>",
+                f"📊 VIX: <b>{vix_val}</b> | 💵 USD/INR: <b>₹{usdinr_rate:.2f}</b>\n",
+                *mcx_boxes,
+            ])
+            send_telegram(mcx_summary, msg_log=msg_log, permanent=False, topic_id=TOPICS["MCX"])
+
+    if "NSE" in open_cats or "INDIAN_INDICES" in open_cats:
+        nse_boxes = []
         if "INDIAN_INDICES" in open_cats:
             idx_data = batch_download(list(INDIAN_INDICES.values()), period="10d", interval="15m")
             for sym, ticker in INDIAN_INDICES.items():
@@ -867,6 +891,7 @@ def run_scan(smart, positions, msg_log):
                 key = f"IDX:{sym}"
                 pos, ev, base_mid, base_stamp = update_position(positions, key, r, fmt_inr)
                 dispatch_event(positions, msg_log, key, "INDEX", r, fmt_inr, call_date, time_str, ev, base_mid, base_stamp)
+                nse_boxes.append(format_board_box(sym, r, fmt_inr, pos=pos))
 
         if "NSE" in open_cats:
             nse_data = batch_download(NSE_STOCKS, period="10d", interval="15m")
@@ -879,14 +904,16 @@ def run_scan(smart, positions, msg_log):
                 key = f"NSE:{sym}"
                 pos, ev, base_mid, base_stamp = update_position(positions, key, r, fmt_inr)
                 dispatch_event(positions, msg_log, key, "NSE", r, fmt_inr, call_date, time_str, ev, base_mid, base_stamp, is_banned=is_banned)
+                if pos or r["side"]:
+                    nse_boxes.append(format_board_box(sym, r, fmt_inr, pos=pos, is_banned=is_banned))
 
-        if send_summary and in_boxes:
-            summary_msg = "\n".join([
-                f"🇮🇳 <b>INDIAN MCX SUMMARY (₹) • {time_str}</b>",
-                f"📊 VIX: <b>{vix_val}</b> | 💵 USD/INR: <b>₹{usdinr_rate:.2f}</b>\n",
-                *in_boxes,
+        if send_summary and nse_boxes:
+            nse_summary = "\n".join([
+                f"📈 <b>NSE / BSE SUMMARY (₹) • {time_str}</b>",
+                f"📊 VIX: <b>{vix_val}</b>\n",
+                *nse_boxes,
             ])
-            send_telegram(summary_msg, msg_log=msg_log, permanent=False)
+            send_telegram(nse_summary, msg_log=msg_log, permanent=False, topic_id=TOPICS["NSE"])
 
     last_global_ts = positions.get("_meta_last_global_ts", 0)
     if (time.time() - last_global_ts) >= GLOBAL_INTERVAL_SEC:
@@ -911,7 +938,7 @@ def run_scan(smart, positions, msg_log):
                 f"💲 DXY: <b>{dxy_val}</b> | 🧭 Crypto F&G: <b>{fg_txt}</b>\n",
                 *g_boxes,
             ])
-            send_telegram(g_summary, msg_log=msg_log, permanent=False)
+            send_telegram(g_summary, msg_log=msg_log, permanent=False, topic_id=TOPICS["GLOBAL"])
 
     if send_summary:
         positions["_meta_last_summary_ts"] = time.time()
@@ -923,7 +950,7 @@ def main():
     msg_log = cleanup_old_messages(msg_log)
 
     smart = get_angel_session()
-    print("[ANGEL ONE] Connected — Live Tag-Follow Engine Active!" if smart else "[ANGEL ONE] Not connected — MCX skipped safely.", flush=True)
+    print("[ANGEL ONE] Connected — Auto Topic Router Active!" if smart else "[ANGEL ONE] Not connected — MCX skipped safely.", flush=True)
 
     for i in range(LOOP_CYCLES):
         print(f"[CYCLE {i + 1}/{LOOP_CYCLES}] Running scan...", flush=True)
