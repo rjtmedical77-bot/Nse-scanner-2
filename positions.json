@@ -178,7 +178,7 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true
   },
-  "_meta_last_global_ts": 1798058610.4238443,
+  "_meta_last_global_ts": 1798059349.1477919,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3622.699951171875,
@@ -229,8 +229,8 @@
     "t4": 44932.31907135427,
     "t5": 44293.840670498656,
     "ts": 1798038248.4048505,
-    "last_alert_price": 47242.26171875,
-    "last_price_alert_ts": 1798058617.840634,
+    "last_alert_price": 47049.421875,
+    "last_price_alert_ts": 1798059353.2056868,
     "super_alerted": false,
     "entry_msg_id": 1860,
     "entry_date": "23 Dec 2026",
@@ -266,8 +266,8 @@
     "t4": 62.228691237123314,
     "t5": 63.21750986306998,
     "ts": 1798052478.587922,
-    "last_alert_price": 59.4900016784668,
-    "last_price_alert_ts": 1798058628.4751678,
+    "last_alert_price": 59.22999954223633,
+    "last_price_alert_ts": 1798059355.3363142,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1954,
@@ -609,7 +609,7 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST"
   },
-  "_meta_last_summary_ts": 1798058459.694897,
+  "_meta_last_summary_ts": 1798059509.4251194,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
