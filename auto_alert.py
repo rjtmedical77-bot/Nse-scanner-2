@@ -244,21 +244,6 @@ def fmt_inr(val):
     return f"₹{val:,.2f}"
 
 
-def fmt_mcx_inr(name, usd_val, usdinr_rate):
-    nm = (name or "").upper().strip()
-    if nm == "GOLD":
-        return f"₹{(usd_val * (usdinr_rate / 31.1035) * 10.0):,.0f}"
-    if nm == "SILVER":
-        return f"₹{(usd_val * 32.1507 * usdinr_rate):,.0f}"
-    if nm == "CRUDEOIL":
-        return f"₹{(usd_val * usdinr_rate):,.0f}"
-    if nm == "NATGAS":
-        return f"₹{(usd_val * usdinr_rate):,.2f}"
-    if nm == "COPPER":
-        return f"₹{(usd_val * (usdinr_rate / 0.4535)):,.2f}"
-    return f"₹{usd_val:,.2f}"
-
-
 def fmt_global(sym, val):
     return f"${val:,.2f}"
 
@@ -747,7 +732,6 @@ def run_scan(smart, positions, msg_log):
 
     # ---------- INDIAN & MCX BOARD (₹) ----------
     if "MCX" in open_cats or "NSE" in open_cats:
-        mcx_fallback = batch_download(list(COMMODITIES.values()), period="10d", interval="15m")
         in_lines = [
             f"🇮🇳 <b>INDIAN MARKET (₹) • {time_str}</b>",
             f"📊 VIX: <b>{vix_val}</b> | 💵 USD/INR: <b>₹{usdinr_rate:.2f}</b>\n",
@@ -759,9 +743,9 @@ def run_scan(smart, positions, msg_log):
             if a_df is not None and len(a_df) >= 60:
                 r, ffn, key = analyze_df(label, ticker, a_df), fmt_inr, f"MCX_ANGEL:{name}"
             else:
-                r = analyze_df(name, ticker, mcx_fallback.get(ticker))
-                ffn = lambda v, nm=name: fmt_mcx_inr(nm, v, usdinr_rate)
-                key = f"MCX_YF:{name}"
+                # Angel One temporary miss thay to yfinance ma duplicate call na open thay
+                continue
+
             if not r:
                 continue
 
@@ -834,7 +818,7 @@ def main():
     msg_log = cleanup_old_messages(msg_log)
 
     smart = get_angel_session()
-    print("[ANGEL ONE] Connected — live MCX active!" if smart else "[ANGEL ONE] Fallback to yfinance.", flush=True)
+    print("[ANGEL ONE] Connected — live MCX active!" if smart else "[ANGEL ONE] Not connected — MCX skipped safely.", flush=True)
 
     for i in range(LOOP_CYCLES):
         print(f"[CYCLE {i + 1}/{LOOP_CYCLES}] Running scan...", flush=True)
