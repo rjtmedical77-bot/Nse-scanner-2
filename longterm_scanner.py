@@ -15,11 +15,18 @@ import requests
 warnings.filterwarnings("ignore")
 
 # ==============================================================================
-# 1. CONFIGURATION (FULL NSE + PENNY + SMALLCAP + LEADER | TOPIC 8)
+# 1. CONFIGURATION (FULL NSE + PENNY + SMALLCAP + LEADER | DUAL-CHAT + TOPIC 8)
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
-TG_CHAT_ID = "-1005626177574"       # DHAVAL SETUP Supergroup ID
+PERSONAL_CHAT_ID = (os.getenv("TG_CHAT_ID") or os.getenv("TELEGRAM_CHAT_ID") or "").strip()  # Original 'my alert'
+GROUP_CHAT_ID = "-1005626177574"    # DHAVAL SETUP Supergroup ID
 TOPIC_LONGTERM = 8                  # LONG TERM PENNY Topic ID
+
+# Per-chat safe pacing (Telegram 2026: ~1 msg/s private, 20 msg/min group)
+PERSONAL_MIN_GAP_SEC = 1.1
+GROUP_MIN_GAP_SEC = 3.1
+LAST_SENT_BY_CHAT = {}
+
 GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or "").strip()
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 
@@ -77,39 +84,73 @@ def save_json(path, data):
         pass
 
 
-def send_telegram(text, reply_to_msg_id=None):
-    if not TG_TOKEN or not TG_CHAT_ID:
-        print(text, flush=True)
-        return None
-    url = f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage"
+def _send_single_chat(url, chat_id, text, reply_id=None, topic_id=None, min_gap=1.1, label="TG"):
+    last_ts = LAST_SENT_BY_CHAT.get(chat_id, 0.0)
+    elapsed = time.time() - last_ts
+    if elapsed < min_gap:
+        time.sleep(min_gap - elapsed)
+
     payload = {
-        "chat_id": TG_CHAT_ID,
-        "message_thread_id": TOPIC_LONGTERM,
+        "chat_id": chat_id,
         "text": text,
         "parse_mode": "HTML",
         "disable_web_page_preview": True,
     }
-    if reply_to_msg_id:
+    if topic_id is not None:
+        payload["message_thread_id"] = int(topic_id)
+    if reply_id:
         payload["reply_parameters"] = {
-            "message_id": int(reply_to_msg_id),
+            "message_id": int(reply_id),
             "allow_sending_without_reply": True,
         }
+
     for _ in range(3):
         try:
             r = WEB_HTTP.post(url, json=payload, timeout=15)
+            LAST_SENT_BY_CHAT[chat_id] = time.time()
             if r.status_code == 200:
                 return r.json().get("result", {}).get("message_id")
             elif r.status_code == 429:
                 wait = r.json().get("parameters", {}).get("retry_after", 3)
-                print(f"[TG 429] Waiting {wait}s...", flush=True)
+                print(f"[{label} 429] Waiting {wait}s...", flush=True)
                 time.sleep(wait + 1)
             else:
-                print(f"[TG ERROR {r.status_code}] {r.text[:160]}", flush=True)
-                break
+                print(f"[{label} ERROR {r.status_code}] {r.text[:160]}", flush=True)
+                return None
         except Exception as e:
-            print(f"[TG EXC] {e}", flush=True)
+            print(f"[{label} EXC] {e}", flush=True)
             time.sleep(1.5)
     return None
+
+
+def send_telegram(text, reply_to_msg_id=None):
+    if not TG_TOKEN:
+        print(text, flush=True)
+        return {"personal": None, "group": None}
+
+    url = f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage"
+    p_reply = reply_to_msg_id.get("personal") if isinstance(reply_to_msg_id, dict) else reply_to_msg_id
+    g_reply = reply_to_msg_id.get("group") if isinstance(reply_to_msg_id, dict) else None
+
+    result_ids = {"personal": None, "group": None}
+
+    # 1. ORIGINAL 'my alert' PERSONAL CHAT
+    if PERSONAL_CHAT_ID:
+        result_ids["personal"] = _send_single_chat(
+            url, PERSONAL_CHAT_ID, text,
+            reply_id=p_reply, topic_id=None,
+            min_gap=PERSONAL_MIN_GAP_SEC, label="LT_PERSONAL",
+        )
+
+    # 2. 'DHAVAL SETUP' GROUP -> TOPIC 8 (LONG TERM PENNY)
+    if GROUP_CHAT_ID and GROUP_CHAT_ID != PERSONAL_CHAT_ID:
+        result_ids["group"] = _send_single_chat(
+            url, GROUP_CHAT_ID, text,
+            reply_id=g_reply, topic_id=TOPIC_LONGTERM,
+            min_gap=GROUP_MIN_GAP_SEC, label="LT_GROUP",
+        )
+
+    return result_ids
 
 
 def fmt_inr(val):
@@ -510,11 +551,11 @@ def process_longterm_ticker(lt_positions, r, call_date):
 
     if r["signal"] in ("LONGTERM BUY", "LONGTERM SELL"):
         ai_note = get_ai_verdict(r["sym"], r)
-        mid = send_telegram(build_lt_base_card(r, call_date, ai_note=ai_note))
+        mids = send_telegram(build_lt_base_card(r, call_date, ai_note=ai_note))
         lt_positions[key] = {
             "active": True, "side": r["side"], "entry": price, "sl": r["sl"],
             "t1": r["t1"], "t2": r["t2"], "t3": r["t3"], "t4": r["t4"], "t5": r["t5"],
-            "entry_msg_id": mid, "entry_date": call_date, "entry_ts": time.time(),
+            "entry_msg_id": mids, "entry_date": call_date, "entry_ts": time.time(),
         }
 
 
@@ -530,7 +571,7 @@ def main():
         nifty_6m_ret = ((float(n_df["Close"].iloc[-1]) / float(n_df["Close"].iloc[-126])) - 1.0) * 100.0
 
     universe = fetch_live_nse_universe(lt_positions)
-    print(f"[LONGTERM] Scanning FULL {len(universe)} LIVE NSE stocks → Topic {TOPIC_LONGTERM}...", flush=True)
+    print(f"[LONGTERM] Scanning FULL {len(universe)} LIVE NSE stocks → Personal + Topic {TOPIC_LONGTERM}...", flush=True)
     data = batch_download_daily(universe, period="2y")
 
     sent_count = 0
@@ -547,7 +588,7 @@ def main():
             sent_count += 1
 
     save_json(LT_POSITIONS_FILE, lt_positions)
-    print(f"[LONGTERM] Complete! New >=90 signals sent to Topic {TOPIC_LONGTERM}: {sent_count}", flush=True)
+    print(f"[LONGTERM] Complete! New >=90 signals sent to Dual-Chat: {sent_count}", flush=True)
 
 
 if __name__ == "__main__":
