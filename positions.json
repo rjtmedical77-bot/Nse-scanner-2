@@ -230,7 +230,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798119369.211015,
+  "_meta_last_global_ts": 1798119972.94954,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -302,8 +302,8 @@
     "t4": 49792.60753958844,
     "t5": 50248.6239041736,
     "ts": 1798118050.168744,
-    "last_alert_price": 48515.76171875,
-    "last_price_alert_ts": 1798118050.168744,
+    "last_alert_price": 48668.5,
+    "last_price_alert_ts": 1798119975.9626517,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 3448,
@@ -393,8 +393,8 @@
     "entry_date": "23 Dec 2026",
     "last_news_title": "Indigo Stock Price, HPCL Share Price Fall as Brent Crude Surges 4% to $94.20 Amid West Asi...",
     "super_alerted": true,
-    "last_alert_price": 7508.0,
-    "last_price_alert_ts": 1798118037.937232,
+    "last_alert_price": 7487.0,
+    "last_price_alert_ts": 1798119966.8838065,
     "t1_hit": true
   },
   "NSE:SUNPHARMA": {
@@ -882,8 +882,8 @@
     "t4": 1646.77827988708,
     "t5": 1673.977667304899,
     "ts": 1798103798.8310833,
-    "last_alert_price": 1566.3299560546875,
-    "last_price_alert_ts": 1798118051.3450654,
+    "last_alert_price": 1571.280029296875,
+    "last_price_alert_ts": 1798119977.1906643,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 3233,
@@ -902,7 +902,7 @@
     "t4": 154751.6588349641,
     "t5": 157302.2512760227,
     "ts": 1798046159.2564933,
-    "last_alert_price": 150670.0,
+    "last_alert_price": 150563.0,
     "last_price_alert_ts": 1798119068.667327,
     "super_alerted": true,
     "entry_msg_id": {
@@ -911,7 +911,7 @@
     },
     "entry_date": "23 Dec 2026",
     "entry_time": "10:45 PM IST",
-    "last_news_title": "MCX Gold prices at Rs 1.25 lakh; silver gains Rs 2,000/kg despite rate hike bets after US ...",
+    "last_news_title": "Gold, silver prices today, 24 December: Check retail rates of 24K, 22K gold, 999 silver in...",
     "t1_hit": true
   },
   "GLOBAL:SILVER": {
