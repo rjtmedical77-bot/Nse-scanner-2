@@ -21,25 +21,7 @@
     "t1_hit": true
   },
   "MCX_ANGEL:COPPER": {
-    "side": "BUY",
-    "entry": 1154.65,
-    "sl": 1150.898679863469,
-    "t1": 1157.651056109225,
-    "t2": 1159.9018481911437,
-    "t3": 1162.1526402730624,
-    "t4": 1165.1536963822873,
-    "t5": 1168.9050165188185,
-    "ts": 1798098295.4169285,
-    "last_alert_price": 1154.15,
-    "last_price_alert_ts": 1798098295.4169285,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 2934,
-      "group": 1115
-    },
-    "entry_date": "24 Dec 2026",
-    "entry_time": "01:14 PM IST",
-    "last_news_title": "Fed Rate Hikes and a Strong Dollar Converge, Keeping Pressure on Shanghai Copper Valuation..."
+    "cooldown_until": 1798138435.7035847
   },
   "NSE:TCS": {
     "side": "SELL",
