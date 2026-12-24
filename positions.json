@@ -230,7 +230,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798133030.2784963,
+  "_meta_last_global_ts": 1798133642.4952435,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -261,8 +261,8 @@
     "t4": 79.74871360494697,
     "t5": 79.33753934747128,
     "ts": 1798130175.8652365,
-    "last_alert_price": 80.9000015258789,
-    "last_price_alert_ts": 1798130175.8652365,
+    "last_alert_price": 81.18000030517578,
+    "last_price_alert_ts": 1798133643.8139994,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 3548,
@@ -318,8 +318,8 @@
     "t4": 477.2720046957682,
     "t5": 481.75843799601466,
     "ts": 1798127345.0049286,
-    "last_alert_price": 468.55999755859375,
-    "last_price_alert_ts": 1798127345.0049286,
+    "last_alert_price": 467.0400085449219,
+    "last_price_alert_ts": 1798133649.3137686,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3527,
@@ -339,8 +339,8 @@
     "t4": 62.228691237123314,
     "t5": 63.21750986306998,
     "ts": 1798052478.587922,
-    "last_alert_price": 61.31999969482422,
-    "last_price_alert_ts": 1798133034.251103,
+    "last_alert_price": 61.150001525878906,
+    "last_price_alert_ts": 1798133652.9893167,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1954,
@@ -861,8 +861,8 @@
     "t4": 1646.77827988708,
     "t5": 1673.977667304899,
     "ts": 1798103798.8310833,
-    "last_alert_price": 1582.530029296875,
-    "last_price_alert_ts": 1798130780.9941788,
+    "last_alert_price": 1577.8900146484375,
+    "last_price_alert_ts": 1798133646.16518,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3233,
