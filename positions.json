@@ -44,7 +44,7 @@
   "NSE:TCS": {
     "side": "SELL",
     "entry": 2499.0,
-    "sl": 2485.8938647374703,
+    "sl": 2476.0642632905733,
     "t1": 2485.8938647374703,
     "t2": 2476.0642632905733,
     "t3": 2466.234661843676,
@@ -55,10 +55,11 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true,
     "last_news_title": "TCS Q3 results, dividend announcement date and time: Quarterly earnings schedule declared ...",
-    "last_alert_price": 2472.800048828125,
+    "last_alert_price": 2462.39990234375,
     "last_price_alert_ts": 1798092467.2982018,
     "t1_hit": true,
-    "t2_hit": true
+    "t2_hit": true,
+    "t3_hit": true
   },
   "NSE:INFY": {
     "side": "SELL",
@@ -74,8 +75,8 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true,
     "t1_hit": true,
-    "last_alert_price": 1085.0999755859375,
-    "last_price_alert_ts": 1798087414.8673866,
+    "last_alert_price": 1080.800048828125,
+    "last_price_alert_ts": 1798093484.738359,
     "t2_hit": true,
     "t3_hit": true,
     "t4_hit": true
@@ -190,8 +191,8 @@
     "t4": 399.14254338366595,
     "t5": 391.7648846660578,
     "ts": 1798089373.3375962,
-    "last_alert_price": 421.0,
-    "last_price_alert_ts": 1798091675.9301493,
+    "last_alert_price": 419.45001220703125,
+    "last_price_alert_ts": 1798093270.305869,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2468,
@@ -202,12 +203,29 @@
     "last_news_title": "BEL shares in focus after securing additional orders worth Rs 1,035 crore in 2 weeks"
   },
   "NSE:ADANIENT": {
-    "cooldown_until": 1798085829.8741648
+    "side": "BUY",
+    "entry": 2284.39990234375,
+    "sl": 2264.0528770736955,
+    "t1": 2300.6775225597935,
+    "t2": 2312.8857377218264,
+    "t3": 2325.093952883859,
+    "t4": 2341.3715730999024,
+    "t5": 2361.718598369957,
+    "ts": 1798093275.0798483,
+    "last_alert_price": 2284.39990234375,
+    "last_price_alert_ts": 1798093275.0798483,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 2700,
+      "group": 881
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "11:49 AM IST"
   },
   "NSE:LTF": {
     "cooldown_until": 1798091182.7007458
   },
-  "_meta_last_global_ts": 1798092741.6222818,
+  "_meta_last_global_ts": 1798093509.3728683,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -271,14 +289,14 @@
   "GLOBAL:BTC": {
     "side": "BUY",
     "entry": 47083.3984375,
-    "sl": 47359.68544354877,
+    "sl": 47566.90069808535,
     "t1": 47359.68544354877,
     "t2": 47566.90069808535,
     "t3": 47774.11595262193,
     "t4": 48050.4029586707,
     "t5": 48395.76171623166,
     "ts": 1798074658.9943497,
-    "last_alert_price": 47718.140625,
+    "last_alert_price": 47893.05078125,
     "last_price_alert_ts": 1798085113.9356651,
     "super_alerted": true,
     "entry_msg_id": {
@@ -288,7 +306,8 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "06:40 AM IST",
     "t1_hit": true,
-    "t2_hit": true
+    "t2_hit": true,
+    "t3_hit": true
   },
   "GLOBAL:BNB": {
     "side": "BUY",
@@ -321,8 +340,8 @@
     "t4": 62.228691237123314,
     "t5": 63.21750986306998,
     "ts": 1798052478.587922,
-    "last_alert_price": 59.470001220703125,
-    "last_price_alert_ts": 1798085929.0692434,
+    "last_alert_price": 59.689998626708984,
+    "last_price_alert_ts": 1798093516.7889912,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1954,
@@ -424,8 +443,8 @@
     "t4": 1103.6464182954512,
     "t5": 1111.9129962581123,
     "ts": 1798092728.571092,
-    "last_alert_price": 1080.5,
-    "last_price_alert_ts": 1798092728.571092,
+    "last_alert_price": 1076.4000244140625,
+    "last_price_alert_ts": 1798093491.4074836,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2663,
@@ -444,8 +463,8 @@
     "t4": 13024.575744841735,
     "t5": 12897.281367999498,
     "ts": 1798085897.8935695,
-    "last_alert_price": 13362.0,
-    "last_price_alert_ts": 1798091686.2432084,
+    "last_alert_price": 13328.0,
+    "last_price_alert_ts": 1798093279.3260005,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2253,
@@ -464,8 +483,8 @@
     "t4": 3406.1293326132013,
     "t5": 3384.9969339650143,
     "ts": 1798092729.7061136,
-    "last_alert_price": 3465.300048828125,
-    "last_price_alert_ts": 1798092729.7061136,
+    "last_alert_price": 3483.300048828125,
+    "last_price_alert_ts": 1798093492.7805953,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2664,
@@ -475,21 +494,7 @@
     "entry_time": "11:40 AM IST"
   },
   "NSE:COALINDIA": {
-    "side": "SELL",
-    "entry": 380.3500061035156,
-    "sl": 383.89760934915034,
-    "t1": 377.51192350700785,
-    "t2": 375.383361559627,
-    "t3": 373.2547996122462,
-    "t4": 370.4167170157384,
-    "t5": 366.8691137701037,
-    "ts": 1798019800.778344,
-    "super_alerted": true,
-    "entry_msg_id": 1305,
-    "entry_date": "23 Dec 2026",
-    "entry_time": "03:25 PM IST",
-    "last_alert_price": 382.95001220703125,
-    "last_price_alert_ts": 1798087216.7162647
+    "cooldown_until": 1798095082.791437
   },
   "NSE:WIPRO": {
     "cooldown_until": 1798094292.815773
@@ -582,7 +587,25 @@
     "cooldown_until": 1798093492.3310502
   },
   "NSE:INDUSINDBK": {
-    "cooldown_until": 1798092812.1190774
+    "side": "BUY",
+    "entry": 1020.9500122070312,
+    "sl": 1000.371035675178,
+    "t1": 1037.413193432514,
+    "t2": 1049.760579351626,
+    "t3": 1062.1079652707379,
+    "t4": 1078.5711464962205,
+    "t5": 1099.1501230280737,
+    "ts": 1798093286.868944,
+    "last_alert_price": 1018.9500122070312,
+    "last_price_alert_ts": 1798093286.868944,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 2703,
+      "group": 884
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "11:49 AM IST",
+    "last_news_title": "State Bank of India climbs Wednesday, outperforms competitors"
   },
   "NSE:BANKBARODA": {
     "side": "BUY",
@@ -613,9 +636,9 @@
     "t4": 149.4928217152136,
     "t5": 151.65811780072517,
     "ts": 1798090178.2186399,
-    "last_alert_price": 143.42999267578125,
+    "last_alert_price": 144.13999938964844,
     "last_price_alert_ts": 1798090178.2186399,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 2535,
       "group": 716
@@ -679,7 +702,7 @@
     "last_price_alert_ts": 1798089620.468381,
     "t1_hit": true
   },
-  "_meta_last_summary_ts": 1798092509.534599,
+  "_meta_last_summary_ts": 1798093523.6037447,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -714,8 +737,8 @@
     "t4": 284.0396380208375,
     "t5": 279.94665159970805,
     "ts": 1798049941.1265934,
-    "last_alert_price": 297.0,
-    "last_price_alert_ts": 1798091649.9878795,
+    "last_alert_price": 295.0,
+    "last_price_alert_ts": 1798093249.6234736,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 1941,
@@ -776,8 +799,8 @@
     "t4": 1552.0727524978752,
     "t5": 1566.5844707448841,
     "ts": 1798051105.313046,
-    "last_alert_price": 1542.7900390625,
-    "last_price_alert_ts": 1798090483.872273,
+    "last_alert_price": 1548.4100341796875,
+    "last_price_alert_ts": 1798093513.0128622,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1948,
@@ -800,8 +823,8 @@
     "t4": 154751.6588349641,
     "t5": 157302.2512760227,
     "ts": 1798046159.2564933,
-    "last_alert_price": 149716.0,
-    "last_price_alert_ts": 1798090101.0402899,
+    "last_alert_price": 150560.0,
+    "last_price_alert_ts": 1798093464.342401,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1907,
@@ -886,8 +909,8 @@
     "t4": 5717.1538060276325,
     "t5": 5860.673092220537,
     "ts": 1798084026.4418445,
-    "last_alert_price": 5246.2001953125,
-    "last_price_alert_ts": 1798092483.8119354,
+    "last_alert_price": 5223.39990234375,
+    "last_price_alert_ts": 1798093271.8854167,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2106,
