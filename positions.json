@@ -230,30 +230,9 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798127330.8737578,
+  "_meta_last_global_ts": 1798128091.969411,
   "GLOBAL:GOLD": {
-    "side": "BUY",
-    "entry": 3628.199951171875,
-    "sl": 3650.7845623482117,
-    "t1": 3637.23379564241,
-    "t2": 3644.009178995311,
-    "t3": 3650.7845623482117,
-    "t4": 3659.8184068187466,
-    "t5": 3671.110712406915,
-    "ts": 1798075257.555113,
-    "last_alert_price": 3661.10009765625,
-    "last_price_alert_ts": 1798075257.555113,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 2032,
-      "group": 213
-    },
-    "entry_date": "24 Dec 2026",
-    "entry_time": "06:50 AM IST",
-    "t1_hit": true,
-    "t2_hit": true,
-    "t3_hit": true,
-    "t4_hit": true
+    "cooldown_until": 1798129893.9477046
   },
   "GLOBAL:CRUDEOIL": {
     "cooldown_until": 1798129133.7526367
@@ -288,9 +267,9 @@
     "t4": 477.2720046957682,
     "t5": 481.75843799601466,
     "ts": 1798127345.0049286,
-    "last_alert_price": 464.7099914550781,
+    "last_alert_price": 467.0,
     "last_price_alert_ts": 1798127345.0049286,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 3527,
       "group": 1708
@@ -308,8 +287,8 @@
     "t4": 62.228691237123314,
     "t5": 63.21750986306998,
     "ts": 1798052478.587922,
-    "last_alert_price": 61.02000045776367,
-    "last_price_alert_ts": 1798127348.4179306,
+    "last_alert_price": 61.40999984741211,
+    "last_price_alert_ts": 1798128106.2178183,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1954,
@@ -730,7 +709,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "02:44 PM IST"
   },
-  "_meta_last_summary_ts": 1798127031.135492,
+  "_meta_last_summary_ts": 1798128113.070479,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -792,7 +771,24 @@
     "t1_hit": true
   },
   "MCX_ANGEL:NATGAS": {
-    "cooldown_until": 1798128094.8230612
+    "side": "SELL",
+    "entry": 288.3,
+    "sl": 291.10795859631287,
+    "t1": 286.05363312294975,
+    "t2": 284.368857965162,
+    "t3": 282.6840828073743,
+    "t4": 280.43771593032403,
+    "t5": 277.6297573340112,
+    "ts": 1798128274.0647328,
+    "last_alert_price": 288.3,
+    "last_price_alert_ts": 1798128274.0647328,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 3536,
+      "group": 1717
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "09:34 PM IST"
   },
   "NSE:JSWSTEEL": {
     "cooldown_until": 1798107796.2123957
@@ -830,8 +826,8 @@
     "t4": 1646.77827988708,
     "t5": 1673.977667304899,
     "ts": 1798103798.8310833,
-    "last_alert_price": 1570.3199462890625,
-    "last_price_alert_ts": 1798127341.524184,
+    "last_alert_price": 1577.8699951171875,
+    "last_price_alert_ts": 1798128099.7428968,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3233,
@@ -872,8 +868,8 @@
     "t4": 44.274292254887754,
     "t5": 45.12582542104465,
     "ts": 1798049056.735308,
-    "last_alert_price": 42.91999816894531,
-    "last_price_alert_ts": 1798125377.0115306,
+    "last_alert_price": 42.7599983215332,
+    "last_price_alert_ts": 1798128095.8037803,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1933,
