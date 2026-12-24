@@ -230,7 +230,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798113858.9148722,
+  "_meta_last_global_ts": 1798114458.993419,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -325,8 +325,8 @@
     "t4": 463.5100093950566,
     "t5": 467.2243036963045,
     "ts": 1798055168.9402666,
-    "last_alert_price": 461.5400085449219,
-    "last_price_alert_ts": 1798107963.8910046,
+    "last_alert_price": 462.7300109863281,
+    "last_price_alert_ts": 1798114461.1852381,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1965,
@@ -349,8 +349,8 @@
     "t4": 62.228691237123314,
     "t5": 63.21750986306998,
     "ts": 1798052478.587922,
-    "last_alert_price": 60.29999923706055,
-    "last_price_alert_ts": 1798109244.2955446,
+    "last_alert_price": 60.54999923706055,
+    "last_price_alert_ts": 1798114462.822967,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1954,
@@ -396,8 +396,8 @@
     "entry_date": "23 Dec 2026",
     "last_news_title": "Indigo Stock Price, HPCL Share Price Fall as Brent Crude Surges 4% to $94.20 Amid West Asi...",
     "super_alerted": true,
-    "last_alert_price": 7570.0,
-    "last_price_alert_ts": 1798110865.2814784,
+    "last_alert_price": 7551.0,
+    "last_price_alert_ts": 1798114444.6193316,
     "t1_hit": true
   },
   "NSE:SUNPHARMA": {
@@ -769,7 +769,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "02:44 PM IST"
   },
-  "_meta_last_summary_ts": 1798113258.6827655,
+  "_meta_last_summary_ts": 1798114286.1067648,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
