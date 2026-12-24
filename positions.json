@@ -212,7 +212,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798153421.0663958,
+  "_meta_last_global_ts": 1798154152.8287807,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -293,7 +293,24 @@
     "entry_time": "09:55 PM IST"
   },
   "GLOBAL:BNB": {
-    "cooldown_until": 1798153255.2182481
+    "side": "BUY",
+    "entry": 462.7300109863281,
+    "sl": 457.4496660005344,
+    "t1": 466.9542869749631,
+    "t2": 470.1224939664393,
+    "t3": 473.29070095791553,
+    "t4": 477.5149769465505,
+    "t5": 482.7953219323442,
+    "ts": 1798154156.5122228,
+    "last_alert_price": 462.7300109863281,
+    "last_price_alert_ts": 1798154156.5122228,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 3622,
+      "group": 1803
+    },
+    "entry_date": "25 Dec 2026",
+    "entry_time": "04:45 AM IST"
   },
   "GLOBAL:SOL": {
     "side": "BUY",
