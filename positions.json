@@ -20,7 +20,25 @@
     "entry_time": "09:33 AM IST"
   },
   "MCX_ANGEL:COPPER": {
-    "cooldown_until": 1798097981.042859
+    "side": "BUY",
+    "entry": 1154.65,
+    "sl": 1150.898679863469,
+    "t1": 1157.651056109225,
+    "t2": 1159.9018481911437,
+    "t3": 1162.1526402730624,
+    "t4": 1165.1536963822873,
+    "t5": 1168.9050165188185,
+    "ts": 1798098295.4169285,
+    "last_alert_price": 1155.05,
+    "last_price_alert_ts": 1798098295.4169285,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 2934,
+      "group": 1115
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "01:14 PM IST",
+    "last_news_title": "Fed Rate Hike Plus Stronger Dollar Pushes SHFE Copper to Second Bottom Near 86,500 Yuan, W..."
   },
   "NSE:TCS": {
     "side": "SELL",
@@ -208,7 +226,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798091182.7007458
   },
-  "_meta_last_global_ts": 1798097892.1592197,
+  "_meta_last_global_ts": 1798098546.6407516,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -386,8 +404,8 @@
     "t4": 5852.6055448805355,
     "t5": 5896.036096623584,
     "ts": 1798089375.4618022,
-    "last_alert_price": 5731.0,
-    "last_price_alert_ts": 1798089375.4618022,
+    "last_alert_price": 5706.0,
+    "last_price_alert_ts": 1798098314.1287162,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2469,
@@ -410,8 +428,8 @@
     "entry_msg_id": 1294,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_news_title": "ICICI Bank faces \u20b917.16 crore tax demand from West Bengal revenue department",
-    "last_alert_price": 1634.5,
+    "last_news_title": "ICICI Bank Limited (ICICIBANK.NS) stock price, news, quote and history",
+    "last_alert_price": 1638.0,
     "last_price_alert_ts": 1798091667.20891
   },
   "NSE:DRREDDY": {
@@ -440,14 +458,14 @@
   "NSE:MARUTI": {
     "side": "SELL",
     "entry": 13381.0,
-    "sl": 13508.294376842237,
+    "sl": 13381.0,
     "t1": 13279.16449852621,
     "t2": 13202.787872420868,
     "t3": 13126.411246315525,
     "t4": 13024.575744841735,
     "t5": 12897.281367999498,
     "ts": 1798085897.8935695,
-    "last_alert_price": 13328.0,
+    "last_alert_price": 13278.0,
     "last_price_alert_ts": 1798093279.3260005,
     "super_alerted": true,
     "entry_msg_id": {
@@ -455,7 +473,8 @@
       "group": 434
     },
     "entry_date": "24 Dec 2026",
-    "entry_time": "09:46 AM IST"
+    "entry_time": "09:46 AM IST",
+    "t1_hit": true
   },
   "NSE:M&M": {
     "side": "SELL",
@@ -507,8 +526,8 @@
     "t4": 176.67531022268568,
     "t5": 174.65577750541104,
     "ts": 1798094832.4094932,
-    "last_alert_price": 181.42999267578125,
-    "last_price_alert_ts": 1798096200.4642224,
+    "last_alert_price": 182.02999877929688,
+    "last_price_alert_ts": 1798098320.8273644,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2779,
@@ -540,26 +559,7 @@
     "t4_hit": true
   },
   "NSE:TECHM": {
-    "side": "SELL",
-    "entry": 921.3499755859375,
-    "sl": 905.5465879004132,
-    "t1": 915.0286205117278,
-    "t2": 910.2876042060705,
-    "t3": 905.5465879004132,
-    "t4": 899.2252328262035,
-    "t5": 891.3235389834414,
-    "ts": 1798019802.5412865,
-    "super_alerted": true,
-    "entry_msg_id": 1308,
-    "entry_date": "23 Dec 2026",
-    "entry_time": "03:25 PM IST",
-    "last_news_title": "Sensex erases losses to end higher, Nifty below 25,500; TechM falls 3%",
-    "last_alert_price": 891.8499755859375,
-    "last_price_alert_ts": 1798097673.6973963,
-    "t1_hit": true,
-    "t2_hit": true,
-    "t3_hit": true,
-    "t4_hit": true
+    "cooldown_until": 1798100341.9117172
   },
   "NSE:ULTRACEMCO": {
     "side": "SELL",
@@ -876,7 +876,7 @@
     "t4": 154751.6588349641,
     "t5": 157302.2512760227,
     "ts": 1798046159.2564933,
-    "last_alert_price": 150144.0,
+    "last_alert_price": 150136.0,
     "last_price_alert_ts": 1798095558.3075547,
     "super_alerted": true,
     "entry_msg_id": {
@@ -1002,8 +1002,8 @@
     "t4": 296.2803863887978,
     "t5": 289.9876694217669,
     "ts": 1798096929.3200445,
-    "last_alert_price": 313.8999938964844,
-    "last_price_alert_ts": 1798096929.3200445,
+    "last_alert_price": 314.79998779296875,
+    "last_price_alert_ts": 1798098535.6733222,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2876,
@@ -1022,8 +1022,8 @@
     "t4": 283.56618561476057,
     "t5": 288.30411340825765,
     "ts": 1798084807.7320054,
-    "last_alert_price": 266.25,
-    "last_price_alert_ts": 1798095788.6432815,
+    "last_alert_price": 267.20001220703125,
+    "last_price_alert_ts": 1798098536.6242888,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2171,
@@ -1146,9 +1146,9 @@
     "t4": 732.2254942771322,
     "t5": 714.6988894500477,
     "ts": 1798089623.2820082,
-    "last_alert_price": 778.5999755859375,
+    "last_alert_price": 777.7999877929688,
     "last_price_alert_ts": 1798096209.951689,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 2481,
       "group": 662
