@@ -9,8 +9,8 @@
     "t4": 128607.07592733687,
     "t5": 129841.74590138576,
     "ts": 1798085012.3925838,
-    "last_alert_price": 125469.0,
-    "last_price_alert_ts": 1798086664.177916,
+    "last_alert_price": 125787.0,
+    "last_price_alert_ts": 1798092386.745936,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2183,
@@ -44,7 +44,7 @@
   "NSE:TCS": {
     "side": "SELL",
     "entry": 2499.0,
-    "sl": 2499.0,
+    "sl": 2485.8938647374703,
     "t1": 2485.8938647374703,
     "t2": 2476.0642632905733,
     "t3": 2466.234661843676,
@@ -55,14 +55,15 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true,
     "last_news_title": "TCS Q3 results, dividend announcement date and time: Quarterly earnings schedule declared ...",
-    "last_alert_price": 2491.5,
-    "last_price_alert_ts": 1798090998.790628,
-    "t1_hit": true
+    "last_alert_price": 2472.800048828125,
+    "last_price_alert_ts": 1798092467.2982018,
+    "t1_hit": true,
+    "t2_hit": true
   },
   "NSE:INFY": {
     "side": "SELL",
     "entry": 1104.0999755859375,
-    "sl": 1095.4988989961437,
+    "sl": 1091.8127233148034,
     "t1": 1099.185074677484,
     "t2": 1095.4988989961437,
     "t3": 1091.8127233148034,
@@ -73,10 +74,11 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true,
     "t1_hit": true,
-    "last_alert_price": 1091.199951171875,
+    "last_alert_price": 1085.0999755859375,
     "last_price_alert_ts": 1798087414.8673866,
     "t2_hit": true,
-    "t3_hit": true
+    "t3_hit": true,
+    "t4_hit": true
   },
   "NSE:ITC": {
     "side": "SELL",
@@ -88,8 +90,8 @@
     "t4": 282.6184231779794,
     "t5": 276.42856995331806,
     "ts": 1798086473.7460027,
-    "last_alert_price": 299.25,
-    "last_price_alert_ts": 1798091213.0492358,
+    "last_alert_price": 298.45001220703125,
+    "last_price_alert_ts": 1798092723.4737868,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2297,
@@ -120,7 +122,24 @@
     "last_news_title": "Lt Gen Pratik Sharma Visits Zorawar Training Academy, Interacts With NCC Cadets in Udhampu..."
   },
   "NSE:KOTAKBANK": {
-    "cooldown_until": 1798086584.2348037
+    "side": "SELL",
+    "entry": 510.0,
+    "sl": 515.2594002059257,
+    "t1": 505.7924798352595,
+    "t2": 502.63683971170406,
+    "t3": 499.4811995881487,
+    "t4": 495.27367942340817,
+    "t5": 490.0142792174825,
+    "ts": 1798092479.705521,
+    "last_alert_price": 510.0,
+    "last_price_alert_ts": 1798092479.705521,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 2653,
+      "group": 834
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "11:36 AM IST"
   },
   "NSE:TATASTEEL": {
     "side": "SELL",
@@ -188,7 +207,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798091182.7007458
   },
-  "_meta_last_global_ts": 1798091921.3186083,
+  "_meta_last_global_ts": 1798092741.6222818,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -314,12 +333,29 @@
     "last_news_title": "SOL Strategies has sold 35% of its Solana tokens since September to keep its lenders paid"
   },
   "NSE:RELIANCE": {
-    "cooldown_until": 1798086579.4586673
+    "side": "SELL",
+    "entry": 1227.199951171875,
+    "sl": 1233.9543633905917,
+    "t1": 1221.7964213969017,
+    "t2": 1217.7437740656717,
+    "t3": 1213.6911267344417,
+    "t4": 1208.2875969594684,
+    "t5": 1201.5331847407517,
+    "ts": 1798092717.6437974,
+    "last_alert_price": 1227.199951171875,
+    "last_price_alert_ts": 1798092717.6437974,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 2660,
+      "group": 841
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "11:40 AM IST"
   },
   "MCX_ANGEL:CRUDEOIL": {
     "side": "SELL",
     "entry": 7608.0,
-    "sl": 7742.907127218961,
+    "sl": 7608.0,
     "t1": 7500.074298224831,
     "t2": 7419.130021893454,
     "t3": 7338.1857455620775,
@@ -330,8 +366,9 @@
     "entry_date": "23 Dec 2026",
     "last_news_title": "Indigo Stock Price, HPCL Share Price Fall as Brent Crude Surges 4% to $94.20 Amid West Asi...",
     "super_alerted": true,
-    "last_alert_price": 7525.0,
-    "last_price_alert_ts": 1798085042.6656046
+    "last_alert_price": 7497.0,
+    "last_price_alert_ts": 1798085042.6656046,
+    "t1_hit": true
   },
   "NSE:SUNPHARMA": {
     "cooldown_until": 1798089947.809162
@@ -378,7 +415,24 @@
     "cooldown_until": 1798088277.4982047
   },
   "NSE:BAJFINANCE": {
-    "cooldown_until": 1798091953.3936076
+    "side": "BUY",
+    "entry": 1080.5,
+    "sl": 1072.2334220373389,
+    "t1": 1087.113262370129,
+    "t2": 1092.0732091477255,
+    "t3": 1097.0331559253223,
+    "t4": 1103.6464182954512,
+    "t5": 1111.9129962581123,
+    "ts": 1798092728.571092,
+    "last_alert_price": 1080.5,
+    "last_price_alert_ts": 1798092728.571092,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 2663,
+      "group": 844
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "11:40 AM IST"
   },
   "NSE:MARUTI": {
     "side": "SELL",
@@ -401,7 +455,24 @@
     "entry_time": "09:46 AM IST"
   },
   "NSE:M&M": {
-    "cooldown_until": 1798091957.173157
+    "side": "SELL",
+    "entry": 3465.300048828125,
+    "sl": 3486.432447476312,
+    "t1": 3448.3941299095754,
+    "t2": 3435.714690720663,
+    "t3": 3423.035251531751,
+    "t4": 3406.1293326132013,
+    "t5": 3384.9969339650143,
+    "ts": 1798092729.7061136,
+    "last_alert_price": 3465.300048828125,
+    "last_price_alert_ts": 1798092729.7061136,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 2664,
+      "group": 845
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "11:40 AM IST"
   },
   "NSE:COALINDIA": {
     "side": "SELL",
@@ -421,30 +492,12 @@
     "last_price_alert_ts": 1798087216.7162647
   },
   "NSE:WIPRO": {
-    "side": "SELL",
-    "entry": 186.1999969482422,
-    "sl": 184.25572643967416,
-    "t1": 185.42228874481498,
-    "t2": 184.83900759224457,
-    "t3": 184.25572643967416,
-    "t4": 183.47801823624695,
-    "t5": 182.50588298196294,
-    "ts": 1798019801.3630908,
-    "super_alerted": true,
-    "entry_msg_id": 1306,
-    "entry_date": "23 Dec 2026",
-    "entry_time": "03:25 PM IST",
-    "last_alert_price": 183.07000732421875,
-    "last_price_alert_ts": 1798089605.0195336,
-    "t1_hit": true,
-    "t2_hit": true,
-    "t3_hit": true,
-    "t4_hit": true
+    "cooldown_until": 1798094292.815773
   },
   "NSE:HCLTECH": {
     "side": "SELL",
     "entry": 1419.5,
-    "sl": 1412.4906255946078,
+    "sl": 1401.9765639865195,
     "t1": 1412.4906255946078,
     "t2": 1407.2335947905638,
     "t3": 1401.9765639865195,
@@ -456,15 +509,17 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
     "last_news_title": "TCS, Infosys, HCLTech, Wipro: IT Stocks Face A Tough Q3, ICICI Securities Prefers Mphasis,...",
-    "last_alert_price": 1407.0,
+    "last_alert_price": 1394.5999755859375,
     "last_price_alert_ts": 1798085902.634471,
     "t1_hit": true,
-    "t2_hit": true
+    "t2_hit": true,
+    "t3_hit": true,
+    "t4_hit": true
   },
   "NSE:TECHM": {
     "side": "SELL",
     "entry": 921.3499755859375,
-    "sl": 910.2876042060705,
+    "sl": 905.5465879004132,
     "t1": 915.0286205117278,
     "t2": 910.2876042060705,
     "t3": 905.5465879004132,
@@ -476,11 +531,12 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
     "last_news_title": "Sensex erases losses to end higher, Nifty below 25,500; TechM falls 3%",
-    "last_alert_price": 901.3499755859375,
+    "last_alert_price": 897.7000122070312,
     "last_price_alert_ts": 1798090170.8135614,
     "t1_hit": true,
     "t2_hit": true,
-    "t3_hit": true
+    "t3_hit": true,
+    "t4_hit": true
   },
   "NSE:ULTRACEMCO": {
     "side": "SELL",
@@ -623,7 +679,7 @@
     "last_price_alert_ts": 1798089620.468381,
     "t1_hit": true
   },
-  "_meta_last_summary_ts": 1798091239.3918087,
+  "_meta_last_summary_ts": 1798092509.534599,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -638,8 +694,9 @@
     "entry_msg_id": 1321,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:29 PM IST",
-    "last_alert_price": 1090.5999755859375,
-    "last_price_alert_ts": 1798091211.627846
+    "last_alert_price": 1090.199951171875,
+    "last_price_alert_ts": 1798091211.627846,
+    "last_news_title": "Key facts: SBIN board rules may change under proposed bill; plans \u20b9100 billion bond raise"
   },
   "NSE:HINDALCO": {
     "cooldown_until": 1798093717.4777203
@@ -829,8 +886,8 @@
     "t4": 5717.1538060276325,
     "t5": 5860.673092220537,
     "ts": 1798084026.4418445,
-    "last_alert_price": 5229.39990234375,
-    "last_price_alert_ts": 1798091679.3811343,
+    "last_alert_price": 5246.2001953125,
+    "last_price_alert_ts": 1798092483.8119354,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2106,
@@ -840,7 +897,24 @@
     "entry_time": "09:15 AM IST"
   },
   "NSE:ONGC": {
-    "cooldown_until": 1798091961.1377342
+    "side": "SELL",
+    "entry": 215.57000732421875,
+    "sl": 217.42851147010788,
+    "t1": 214.08320400750745,
+    "t2": 212.96810151997397,
+    "t3": 211.8529990324405,
+    "t4": 210.3661957157292,
+    "t5": 208.50769156984006,
+    "ts": 1798092490.8018696,
+    "last_alert_price": 215.57000732421875,
+    "last_price_alert_ts": 1798092490.8018696,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 2656,
+      "group": 837
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "11:36 AM IST"
   },
   "NSE:NTPC": {
     "side": "BUY",
@@ -893,7 +967,7 @@
     "t4": 834.0306740280333,
     "t5": 825.255923471639,
     "ts": 1798085075.0988057,
-    "last_alert_price": 858.25,
+    "last_alert_price": 860.0,
     "last_price_alert_ts": 1798090999.9870248,
     "super_alerted": true,
     "entry_msg_id": {
@@ -902,7 +976,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "09:33 AM IST",
-    "last_news_title": "Emkay\u2019s top stock picks for 2027: HDFC Bank, Adani Ports, 9 others with up to 37% upside p..."
+    "last_news_title": "Bank holiday today: Are SBI, HDFC Bank and ICICI Bank open today on Christmas Eve?"
   },
   "NSE:ADANIPORTS": {
     "side": "SELL",
@@ -914,8 +988,8 @@
     "t4": 1664.367402637766,
     "t5": 1618.6771718554949,
     "ts": 1798087932.266816,
-    "last_alert_price": 1791.0999755859375,
-    "last_price_alert_ts": 1798091682.4727619,
+    "last_alert_price": 1797.0,
+    "last_price_alert_ts": 1798092485.6687717,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2398,
