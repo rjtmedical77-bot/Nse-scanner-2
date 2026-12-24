@@ -208,7 +208,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798091182.7007458
   },
-  "_meta_last_global_ts": 1798097134.9487188,
+  "_meta_last_global_ts": 1798097892.1592197,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -295,14 +295,14 @@
   "GLOBAL:BNB": {
     "side": "BUY",
     "entry": 453.1099853515625,
-    "sl": 453.1099853515625,
+    "sl": 456.08142079256083,
     "t1": 456.08142079256083,
     "t2": 458.30999737330956,
     "t3": 460.5385739540583,
     "t4": 463.5100093950566,
     "t5": 467.2243036963045,
     "ts": 1798055168.9402666,
-    "last_alert_price": 456.95001220703125,
+    "last_alert_price": 459.010009765625,
     "last_price_alert_ts": 1798090487.3507743,
     "super_alerted": true,
     "entry_msg_id": {
@@ -311,7 +311,8 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "01:15 AM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "GLOBAL:SOL": {
     "side": "BUY",
@@ -410,7 +411,7 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
     "last_news_title": "ICICI Bank faces \u20b917.16 crore tax demand from West Bengal revenue department",
-    "last_alert_price": 1629.699951171875,
+    "last_alert_price": 1634.5,
     "last_price_alert_ts": 1798091667.20891
   },
   "NSE:DRREDDY": {
@@ -466,8 +467,8 @@
     "t4": 3382.2130377643657,
     "t5": 3351.967728986014,
     "ts": 1798096197.8984003,
-    "last_alert_price": 3466.89990234375,
-    "last_price_alert_ts": 1798096197.8984003,
+    "last_alert_price": 3458.0,
+    "last_price_alert_ts": 1798097668.4801738,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2839,
@@ -553,8 +554,8 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
     "last_news_title": "Sensex erases losses to end higher, Nifty below 25,500; TechM falls 3%",
-    "last_alert_price": 897.7000122070312,
-    "last_price_alert_ts": 1798090170.8135614,
+    "last_alert_price": 891.8499755859375,
+    "last_price_alert_ts": 1798097673.6973963,
     "t1_hit": true,
     "t2_hit": true,
     "t3_hit": true,
@@ -590,8 +591,8 @@
     "t4": 2372.7842052032097,
     "t5": 2331.9928499186417,
     "ts": 1798090174.5286808,
-    "last_alert_price": 2487.0,
-    "last_price_alert_ts": 1798090174.5286808,
+    "last_alert_price": 2479.0,
+    "last_price_alert_ts": 1798097888.9298964,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2534,
@@ -736,7 +737,7 @@
     "last_price_alert_ts": 1798089620.468381,
     "t1_hit": true
   },
-  "_meta_last_summary_ts": 1798096224.900022,
+  "_meta_last_summary_ts": 1798097689.8756425,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -766,8 +767,8 @@
     "t4": 940.7225614677368,
     "t5": 947.4806234944397,
     "ts": 1798094054.0564725,
-    "last_alert_price": 918.5,
-    "last_price_alert_ts": 1798095120.6153812,
+    "last_alert_price": 921.4000244140625,
+    "last_price_alert_ts": 1798097670.580951,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2743,
@@ -875,7 +876,7 @@
     "t4": 154751.6588349641,
     "t5": 157302.2512760227,
     "ts": 1798046159.2564933,
-    "last_alert_price": 150056.0,
+    "last_alert_price": 150144.0,
     "last_price_alert_ts": 1798095558.3075547,
     "super_alerted": true,
     "entry_msg_id": {
@@ -884,7 +885,7 @@
     },
     "entry_date": "23 Dec 2026",
     "entry_time": "10:45 PM IST",
-    "last_news_title": "MCX Gold prices at Rs 1.25 lakh; silver gains Rs 2,000/kg despite rate hike bets after US ...",
+    "last_news_title": "Gold, silver prices today, 24 December: Check retail rates of 24K, 22K gold, 999 silver in...",
     "t1_hit": true
   },
   "GLOBAL:SILVER": {
@@ -906,7 +907,7 @@
     },
     "entry_date": "23 Dec 2026",
     "entry_time": "11:34 PM IST",
-    "last_news_title": "MCX Gold prices at Rs 1.25 lakh; silver gains Rs 2,000/kg despite rate hike bets after US ..."
+    "last_news_title": "Gold, silver prices today, 24 December: Check retail rates of 24K, 22K gold, 999 silver in..."
   },
   "NSE:IRCTC": {
     "side": "SELL",
@@ -1104,8 +1105,8 @@
     "t4": 1343.9966260349202,
     "t5": 1327.174001195271,
     "ts": 1798087925.5601976,
-    "last_alert_price": 1394.4000244140625,
-    "last_price_alert_ts": 1798087925.5601976,
+    "last_alert_price": 1399.5,
+    "last_price_alert_ts": 1798097881.9559236,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2396,
