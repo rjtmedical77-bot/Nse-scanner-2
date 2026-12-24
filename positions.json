@@ -29,7 +29,7 @@
     "t4": 1158.5132427411713,
     "t5": 1162.7322580058753,
     "ts": 1798035231.7618775,
-    "last_alert_price": 1158.85,
+    "last_alert_price": 1157.05,
     "last_price_alert_ts": 1798047967.8326569,
     "super_alerted": true,
     "entry_msg_id": 1833,
@@ -37,7 +37,7 @@
     "entry_time": "07:43 PM IST",
     "t1_hit": true,
     "t2_hit": true,
-    "last_news_title": "Fed Rate Hike Plus Stronger Dollar Pushes SHFE Copper to Second Bottom Near 86,500 Yuan, W...",
+    "last_news_title": "Fed Rate Hikes and a Strong Dollar Converge, Keeping Pressure on Shanghai Copper Valuation...",
     "t3_hit": true,
     "t4_hit": true
   },
@@ -226,7 +226,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798091182.7007458
   },
-  "_meta_last_global_ts": 1798095127.168421,
+  "_meta_last_global_ts": 1798095794.2008696,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -341,8 +341,8 @@
     "t4": 62.228691237123314,
     "t5": 63.21750986306998,
     "ts": 1798052478.587922,
-    "last_alert_price": 59.400001525878906,
-    "last_price_alert_ts": 1798095135.6018996,
+    "last_alert_price": 59.54999923706055,
+    "last_price_alert_ts": 1798095797.3615713,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1954,
@@ -362,8 +362,8 @@
     "t4": 1208.2875969594684,
     "t5": 1201.5331847407517,
     "ts": 1798092717.6437974,
-    "last_alert_price": 1227.199951171875,
-    "last_price_alert_ts": 1798092717.6437974,
+    "last_alert_price": 1224.0999755859375,
+    "last_price_alert_ts": 1798095781.4014156,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2660,
@@ -735,9 +735,9 @@
     "entry_msg_id": 1321,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:29 PM IST",
-    "last_alert_price": 1089.5999755859375,
+    "last_alert_price": 1091.0,
     "last_price_alert_ts": 1798091211.627846,
-    "last_news_title": "Key facts: SBIN board rules may change under proposed bill; plans \u20b9100 billion bond raise"
+    "last_news_title": "State Bank of India Market Cap \u2013 NSE:SBIN"
   },
   "NSE:HINDALCO": {
     "side": "BUY",
@@ -772,8 +772,8 @@
     "t4": 284.0396380208375,
     "t5": 279.94665159970805,
     "ts": 1798049941.1265934,
-    "last_alert_price": 294.0,
-    "last_price_alert_ts": 1798094266.9534228,
+    "last_alert_price": 295.3,
+    "last_price_alert_ts": 1798095564.3661146,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 1941,
@@ -858,8 +858,8 @@
     "t4": 154751.6588349641,
     "t5": 157302.2512760227,
     "ts": 1798046159.2564933,
-    "last_alert_price": 150560.0,
-    "last_price_alert_ts": 1798093464.342401,
+    "last_alert_price": 150056.0,
+    "last_price_alert_ts": 1798095558.3075547,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1907,
@@ -944,8 +944,8 @@
     "t4": 5717.1538060276325,
     "t5": 5860.673092220537,
     "ts": 1798084026.4418445,
-    "last_alert_price": 5207.0,
-    "last_price_alert_ts": 1798094048.272237,
+    "last_alert_price": 5224.39990234375,
+    "last_price_alert_ts": 1798095583.916752,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2106,
@@ -987,8 +987,8 @@
     "t4": 283.56618561476057,
     "t5": 288.30411340825765,
     "ts": 1798084807.7320054,
-    "last_alert_price": 267.6000061035156,
-    "last_price_alert_ts": 1798088891.5680833,
+    "last_alert_price": 266.25,
+    "last_price_alert_ts": 1798095788.6432815,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2171,
@@ -1091,8 +1091,8 @@
     "t4": 4099.328717274708,
     "t5": 4047.553328912996,
     "ts": 1798088657.2076392,
-    "last_alert_price": 4267.39990234375,
-    "last_price_alert_ts": 1798091700.8592668,
+    "last_alert_price": 4256.2998046875,
+    "last_price_alert_ts": 1798095590.2457304,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2445,
