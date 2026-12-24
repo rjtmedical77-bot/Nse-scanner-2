@@ -55,8 +55,8 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true,
     "last_news_title": "TCS Q3 results, dividend announcement date and time: Quarterly earnings schedule declared ...",
-    "last_alert_price": 2462.39990234375,
-    "last_price_alert_ts": 1798092467.2982018,
+    "last_alert_price": 2469.39990234375,
+    "last_price_alert_ts": 1798094280.8121195,
     "t1_hit": true,
     "t2_hit": true,
     "t3_hit": true
@@ -75,8 +75,8 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true,
     "t1_hit": true,
-    "last_alert_price": 1080.800048828125,
-    "last_price_alert_ts": 1798093484.738359,
+    "last_alert_price": 1085.5,
+    "last_price_alert_ts": 1798094282.4701703,
     "t2_hit": true,
     "t3_hit": true,
     "t4_hit": true
@@ -132,7 +132,7 @@
     "t4": 495.27367942340817,
     "t5": 490.0142792174825,
     "ts": 1798092479.705521,
-    "last_alert_price": 510.0,
+    "last_alert_price": 510.20001220703125,
     "last_price_alert_ts": 1798092479.705521,
     "super_alerted": false,
     "entry_msg_id": {
@@ -140,7 +140,8 @@
       "group": 834
     },
     "entry_date": "24 Dec 2026",
-    "entry_time": "11:36 AM IST"
+    "entry_time": "11:36 AM IST",
+    "last_news_title": "Kotak Mahindra Bank Limited Market Cap \u2013 NSE:KOTAKBANK"
   },
   "NSE:TATASTEEL": {
     "side": "SELL",
@@ -171,8 +172,8 @@
     "t4": 3362.3068161566443,
     "t5": 3415.309285375535,
     "ts": 1798091005.702136,
-    "last_alert_price": 3213.89990234375,
-    "last_price_alert_ts": 1798091005.702136,
+    "last_alert_price": 3202.199951171875,
+    "last_price_alert_ts": 1798094041.6016192,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2577,
@@ -191,8 +192,8 @@
     "t4": 399.14254338366595,
     "t5": 391.7648846660578,
     "ts": 1798089373.3375962,
-    "last_alert_price": 419.45001220703125,
-    "last_price_alert_ts": 1798093270.305869,
+    "last_alert_price": 414.6000061035156,
+    "last_price_alert_ts": 1798094044.4627452,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2468,
@@ -225,7 +226,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798091182.7007458
   },
-  "_meta_last_global_ts": 1798093509.3728683,
+  "_meta_last_global_ts": 1798094294.953504,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -296,8 +297,8 @@
     "t4": 48050.4029586707,
     "t5": 48395.76171623166,
     "ts": 1798074658.9943497,
-    "last_alert_price": 47893.05078125,
-    "last_price_alert_ts": 1798085113.9356651,
+    "last_alert_price": 47741.83984375,
+    "last_price_alert_ts": 1798094297.2077212,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2030,
@@ -474,24 +475,7 @@
     "entry_time": "09:46 AM IST"
   },
   "NSE:M&M": {
-    "side": "SELL",
-    "entry": 3465.300048828125,
-    "sl": 3486.432447476312,
-    "t1": 3448.3941299095754,
-    "t2": 3435.714690720663,
-    "t3": 3423.035251531751,
-    "t4": 3406.1293326132013,
-    "t5": 3384.9969339650143,
-    "ts": 1798092729.7061136,
-    "last_alert_price": 3483.300048828125,
-    "last_price_alert_ts": 1798093492.7805953,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 2664,
-      "group": 845
-    },
-    "entry_date": "24 Dec 2026",
-    "entry_time": "11:40 AM IST"
+    "cooldown_until": 1798096089.8710873
   },
   "NSE:COALINDIA": {
     "cooldown_until": 1798095082.791437
@@ -596,8 +580,8 @@
     "t4": 1078.5711464962205,
     "t5": 1099.1501230280737,
     "ts": 1798093286.868944,
-    "last_alert_price": 1018.9500122070312,
-    "last_price_alert_ts": 1798093286.868944,
+    "last_alert_price": 1021.5999755859375,
+    "last_price_alert_ts": 1798094056.2334375,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2703,
@@ -636,8 +620,8 @@
     "t4": 149.4928217152136,
     "t5": 151.65811780072517,
     "ts": 1798090178.2186399,
-    "last_alert_price": 144.13999938964844,
-    "last_price_alert_ts": 1798090178.2186399,
+    "last_alert_price": 143.49000549316406,
+    "last_price_alert_ts": 1798094058.5632293,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2535,
@@ -673,8 +657,8 @@
     "t4": 3493.986610574767,
     "t5": 3412.696079474237,
     "ts": 1798090184.8788722,
-    "last_alert_price": 3731.0,
-    "last_price_alert_ts": 1798091696.937362,
+    "last_alert_price": 3720.5,
+    "last_price_alert_ts": 1798094061.9528446,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2537,
@@ -722,7 +706,24 @@
     "last_news_title": "Key facts: SBIN board rules may change under proposed bill; plans \u20b9100 billion bond raise"
   },
   "NSE:HINDALCO": {
-    "cooldown_until": 1798093717.4777203
+    "side": "BUY",
+    "entry": 921.7999877929688,
+    "sl": 915.0419257662659,
+    "t1": 927.206437414331,
+    "t2": 931.2612746303528,
+    "t3": 935.3161118463745,
+    "t4": 940.7225614677368,
+    "t5": 947.4806234944397,
+    "ts": 1798094054.0564725,
+    "last_alert_price": 921.7999877929688,
+    "last_price_alert_ts": 1798094054.0564725,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 2743,
+      "group": 924
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "12:03 PM IST"
   },
   "NSE:DLF": {
     "cooldown_until": 1798091981.269673
@@ -737,8 +738,8 @@
     "t4": 284.0396380208375,
     "t5": 279.94665159970805,
     "ts": 1798049941.1265934,
-    "last_alert_price": 295.0,
-    "last_price_alert_ts": 1798093249.6234736,
+    "last_alert_price": 294.0,
+    "last_price_alert_ts": 1798094266.9534228,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 1941,
@@ -799,8 +800,8 @@
     "t4": 1552.0727524978752,
     "t5": 1566.5844707448841,
     "ts": 1798051105.313046,
-    "last_alert_price": 1548.4100341796875,
-    "last_price_alert_ts": 1798093513.0128622,
+    "last_alert_price": 1544.010009765625,
+    "last_price_alert_ts": 1798094298.2576122,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1948,
@@ -909,8 +910,8 @@
     "t4": 5717.1538060276325,
     "t5": 5860.673092220537,
     "ts": 1798084026.4418445,
-    "last_alert_price": 5223.39990234375,
-    "last_price_alert_ts": 1798093271.8854167,
+    "last_alert_price": 5207.0,
+    "last_price_alert_ts": 1798094048.272237,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2106,
