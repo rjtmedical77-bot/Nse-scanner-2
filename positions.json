@@ -178,7 +178,7 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true
   },
-  "_meta_last_global_ts": 1798075858.2409256,
+  "_meta_last_global_ts": 1798076605.7531219,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -628,7 +628,7 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST"
   },
-  "_meta_last_summary_ts": 1798075420.320694,
+  "_meta_last_summary_ts": 1798076454.6238322,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -720,7 +720,7 @@
     "t4": 5.584690186951635,
     "t5": 5.627436627795829,
     "ts": 1798048440.6818914,
-    "last_alert_price": 5.494500160217285,
+    "last_alert_price": 5.489999771118164,
     "last_price_alert_ts": 1798075263.1828868,
     "super_alerted": true,
     "entry_msg_id": {
@@ -730,7 +730,7 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "11:23 PM IST",
     "t1_hit": true,
-    "last_news_title": "Gold futures slipped to $3,595 as hike pricing held firm."
+    "last_news_title": "Fed Rate Hike Plus Stronger Dollar Pushes SHFE Copper to Second Bottom Near 86,500 Yuan, W..."
   },
   "GLOBAL:ETH": {
     "side": "BUY",
