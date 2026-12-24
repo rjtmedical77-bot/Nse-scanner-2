@@ -837,8 +837,8 @@
     "t4": 282.70131091431904,
     "t5": 279.7017790980044,
     "ts": 1798116570.07935,
-    "last_alert_price": 289.8,
-    "last_price_alert_ts": 1798118467.332078,
+    "last_alert_price": 290.7,
+    "last_price_alert_ts": 1798119078.9596472,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3438,
@@ -902,8 +902,8 @@
     "t4": 154751.6588349641,
     "t5": 157302.2512760227,
     "ts": 1798046159.2564933,
-    "last_alert_price": 150175.0,
-    "last_price_alert_ts": 1798108473.504254,
+    "last_alert_price": 150670.0,
+    "last_price_alert_ts": 1798119068.667327,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1907,
