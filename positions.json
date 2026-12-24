@@ -217,8 +217,8 @@
     "t4": 2341.3715730999024,
     "t5": 2361.718598369957,
     "ts": 1798093275.0798483,
-    "last_alert_price": 2281.300048828125,
-    "last_price_alert_ts": 1798101295.7905922,
+    "last_alert_price": 2290.89990234375,
+    "last_price_alert_ts": 1798105761.0207386,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2700,
@@ -237,9 +237,9 @@
     "t4": 267.8051073752782,
     "t5": 270.1997864009077,
     "ts": 1798099263.350918,
-    "last_alert_price": 261.1000061035156,
-    "last_price_alert_ts": 1798099263.350918,
-    "super_alerted": false,
+    "last_alert_price": 261.8999938964844,
+    "last_price_alert_ts": 1798105762.242828,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 2981,
       "group": 1162
@@ -247,7 +247,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798105298.627567,
+  "_meta_last_global_ts": 1798106004.8220966,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -318,8 +318,8 @@
     "t4": 48050.4029586707,
     "t5": 48395.76171623166,
     "ts": 1798074658.9943497,
-    "last_alert_price": 48127.359375,
-    "last_price_alert_ts": 1798104543.7367382,
+    "last_alert_price": 48280.859375,
+    "last_price_alert_ts": 1798106006.8023796,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2030,
@@ -366,8 +366,8 @@
     "t4": 62.228691237123314,
     "t5": 63.21750986306998,
     "ts": 1798052478.587922,
-    "last_alert_price": 60.29999923706055,
-    "last_price_alert_ts": 1798103800.1970546,
+    "last_alert_price": 60.459999084472656,
+    "last_price_alert_ts": 1798106008.571466,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1954,
@@ -558,7 +558,8 @@
       "group": 1058
     },
     "entry_date": "24 Dec 2026",
-    "entry_time": "12:50 PM IST"
+    "entry_time": "12:50 PM IST",
+    "last_news_title": "Calcutta HC orders preservation of evidence in Chinakuri mine disaster case"
   },
   "NSE:WIPRO": {
     "side": "SELL",
@@ -675,8 +676,8 @@
     "t4": 1078.5711464962205,
     "t5": 1099.1501230280737,
     "ts": 1798093286.868944,
-    "last_alert_price": 1014.0999755859375,
-    "last_price_alert_ts": 1798104297.2829533,
+    "last_alert_price": 1011.0,
+    "last_price_alert_ts": 1798105998.6303334,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2703,
@@ -784,7 +785,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "02:44 PM IST"
   },
-  "_meta_last_summary_ts": 1798104320.791023,
+  "_meta_last_summary_ts": 1798105787.5836034,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -799,9 +800,9 @@
     "entry_msg_id": 1321,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:29 PM IST",
-    "last_alert_price": 1092.5999755859375,
+    "last_alert_price": 1093.5,
     "last_price_alert_ts": 1798099798.9932234,
-    "last_news_title": "State Bank of India Market Cap \u2013 NSE:SBIN",
+    "last_news_title": "Key facts: SBIN board rules may change under proposed bill; plans \u20b9100 billion bond raise",
     "t1_hit": true
   },
   "NSE:HINDALCO": {
@@ -868,24 +869,7 @@
     "t2_hit": true
   },
   "NSE:JSWSTEEL": {
-    "side": "BUY",
-    "entry": 1314.5999755859375,
-    "sl": 1294.6273509611383,
-    "t1": 1330.5780752857768,
-    "t2": 1342.5616500606563,
-    "t3": 1354.545224835536,
-    "t4": 1370.5233245353752,
-    "t5": 1390.4959491601744,
-    "ts": 1798086707.3956828,
-    "last_alert_price": 1302.0999755859375,
-    "last_price_alert_ts": 1798105054.450321,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 2311,
-      "group": 492
-    },
-    "entry_date": "24 Dec 2026",
-    "entry_time": "10:00 AM IST"
+    "cooldown_until": 1798107796.2123957
   },
   "GLOBAL:COPPER": {
     "side": "BUY",
@@ -1067,8 +1051,8 @@
     "t4": 296.2803863887978,
     "t5": 289.9876694217669,
     "ts": 1798096929.3200445,
-    "last_alert_price": 314.79998779296875,
-    "last_price_alert_ts": 1798098535.6733222,
+    "last_alert_price": 313.95001220703125,
+    "last_price_alert_ts": 1798105766.8025756,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2876,
@@ -1150,8 +1134,8 @@
     "t4": 161.7216778393158,
     "t5": 164.3008484962143,
     "ts": 1798085643.7887511,
-    "last_alert_price": 153.36000061035156,
-    "last_price_alert_ts": 1798105049.6898463,
+    "last_alert_price": 152.7100067138672,
+    "last_price_alert_ts": 1798105990.696244,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2242,
@@ -1170,7 +1154,7 @@
     "t4": 1343.9966260349202,
     "t5": 1327.174001195271,
     "ts": 1798087925.5601976,
-    "last_alert_price": 1395.5999755859375,
+    "last_alert_price": 1394.0999755859375,
     "last_price_alert_ts": 1798100053.0836706,
     "super_alerted": false,
     "entry_msg_id": {
@@ -1179,7 +1163,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "10:20 AM IST",
-    "last_news_title": "AXISBANK Share Price Today"
+    "last_news_title": "Axis Bank Share Price"
   },
   "NSE:TVSMOTOR": {
     "side": "SELL",
@@ -1211,8 +1195,8 @@
     "t4": 732.2254942771322,
     "t5": 714.6988894500477,
     "ts": 1798089623.2820082,
-    "last_alert_price": 776.5499877929688,
-    "last_price_alert_ts": 1798096209.951689,
+    "last_alert_price": 774.5,
+    "last_price_alert_ts": 1798106002.3615904,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2481,
