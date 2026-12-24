@@ -230,7 +230,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798123428.209075,
+  "_meta_last_global_ts": 1798124030.118111,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -288,22 +288,22 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 3.075000047683716,
-    "last_price_alert_ts": 1798123431.171961,
+    "last_alert_price": 3.062999963760376,
+    "last_price_alert_ts": 1798124033.5529299,
     "super_alerted": true,
     "last_news_title": "US Natural Gas Futures Drop 5% as Warmer Weather Outlook Curbs Heating Demand"
   },
   "GLOBAL:BTC": {
     "side": "BUY",
     "entry": 48515.76171875,
-    "sl": 48059.74535416484,
+    "sl": 48515.76171875,
     "t1": 48880.574810418126,
     "t2": 49154.18462916922,
     "t3": 49427.794447920314,
     "t4": 49792.60753958844,
     "t5": 50248.6239041736,
     "ts": 1798118050.168744,
-    "last_alert_price": 48410.19921875,
+    "last_alert_price": 48909.87890625,
     "last_price_alert_ts": 1798123434.5658288,
     "super_alerted": false,
     "entry_msg_id": {
@@ -311,7 +311,8 @@
       "group": 1629
     },
     "entry_date": "24 Dec 2026",
-    "entry_time": "06:43 PM IST"
+    "entry_time": "06:43 PM IST",
+    "t1_hit": true
   },
   "GLOBAL:BNB": {
     "side": "BUY",
@@ -323,8 +324,8 @@
     "t4": 463.5100093950566,
     "t5": 467.2243036963045,
     "ts": 1798055168.9402666,
-    "last_alert_price": 462.4599914550781,
-    "last_price_alert_ts": 1798122691.5080225,
+    "last_alert_price": 465.2099914550781,
+    "last_price_alert_ts": 1798124047.5014663,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1965,
@@ -340,14 +341,14 @@
   "GLOBAL:SOL": {
     "side": "BUY",
     "entry": 59.459999084472656,
-    "sl": 59.459999084472656,
+    "sl": 60.25105398522999,
     "t1": 60.25105398522999,
     "t2": 60.844345160797985,
     "t3": 61.43763633636598,
     "t4": 62.228691237123314,
     "t5": 63.21750986306998,
     "ts": 1798052478.587922,
-    "last_alert_price": 60.33000183105469,
+    "last_alert_price": 61.04999923706055,
     "last_price_alert_ts": 1798122695.1381211,
     "super_alerted": true,
     "entry_msg_id": {
@@ -357,7 +358,8 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "12:31 AM IST",
     "last_news_title": "SOL Strategies has sold 35% of its Solana tokens since September to keep its lenders paid",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "NSE:RELIANCE": {
     "side": "SELL",
@@ -767,7 +769,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "02:44 PM IST"
   },
-  "_meta_last_summary_ts": 1798122864.5463274,
+  "_meta_last_summary_ts": 1798123867.0200088,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -856,14 +858,14 @@
   "GLOBAL:COPPER": {
     "side": "BUY",
     "entry": 5.465000152587891,
-    "sl": 5.465000152587891,
+    "sl": 5.499197305263246,
     "t1": 5.499197305263246,
     "t2": 5.524845169769763,
     "t3": 5.550493034276279,
     "t4": 5.584690186951635,
     "t5": 5.627436627795829,
     "ts": 1798048440.6818914,
-    "last_alert_price": 5.512499809265137,
+    "last_alert_price": 5.5254998207092285,
     "last_price_alert_ts": 1798079300.8197672,
     "super_alerted": true,
     "entry_msg_id": {
@@ -873,7 +875,8 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "11:23 PM IST",
     "t1_hit": true,
-    "last_news_title": "Fed Rate Hikes and a Strong Dollar Converge, Keeping Pressure on Shanghai Copper Valuation..."
+    "last_news_title": "Fed Rate Hikes and a Strong Dollar Converge, Keeping Pressure on Shanghai Copper Valuation...",
+    "t2_hit": true
   },
   "GLOBAL:ETH": {
     "side": "BUY",
@@ -885,9 +888,9 @@
     "t4": 1646.77827988708,
     "t5": 1673.977667304899,
     "ts": 1798103798.8310833,
-    "last_alert_price": 1562.3399658203125,
+    "last_alert_price": 1575.8399658203125,
     "last_price_alert_ts": 1798122688.063682,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 3233,
       "group": 1414
@@ -920,14 +923,14 @@
   "GLOBAL:SILVER": {
     "side": "BUY",
     "entry": 41.88999938964844,
-    "sl": 41.03846622349154,
+    "sl": 41.88999938964844,
     "t1": 42.57122592257396,
     "t2": 43.082145822268096,
     "t3": 43.59306572196223,
     "t4": 44.274292254887754,
     "t5": 45.12582542104465,
     "ts": 1798049056.735308,
-    "last_alert_price": 42.470001220703125,
+    "last_alert_price": 42.61000061035156,
     "last_price_alert_ts": 1798087433.423665,
     "super_alerted": true,
     "entry_msg_id": {
@@ -936,7 +939,8 @@
     },
     "entry_date": "23 Dec 2026",
     "entry_time": "11:34 PM IST",
-    "last_news_title": "MCX Gold prices at Rs 1.25 lakh; silver gains Rs 2,000/kg despite rate hike bets after US ..."
+    "last_news_title": "MCX Gold prices at Rs 1.25 lakh; silver gains Rs 2,000/kg despite rate hike bets after US ...",
+    "t1_hit": true
   },
   "NSE:IRCTC": {
     "side": "SELL",
