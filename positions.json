@@ -230,7 +230,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798133642.4952435,
+  "_meta_last_global_ts": 1798134368.063594,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -283,8 +283,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 3.115000009536743,
-    "last_price_alert_ts": 1798132271.898835,
+    "last_alert_price": 3.127000093460083,
+    "last_price_alert_ts": 1798134370.2675972,
     "super_alerted": true,
     "last_news_title": "Natural Gas News: January Outlook Turns Warmer as Inventory Surplus Grows"
   },
@@ -881,8 +881,8 @@
     "t4": 154751.6588349641,
     "t5": 157302.2512760227,
     "ts": 1798046159.2564933,
-    "last_alert_price": 150700.0,
-    "last_price_alert_ts": 1798126288.677332,
+    "last_alert_price": 150323.0,
+    "last_price_alert_ts": 1798134528.9720132,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1907,
