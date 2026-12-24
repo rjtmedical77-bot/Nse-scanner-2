@@ -35,7 +35,9 @@
     "ts": 1798017396.4289567,
     "entry_msg_id": 1248,
     "entry_date": "23 Dec 2026",
-    "super_alerted": true
+    "super_alerted": true,
+    "last_news_title": "TCS Q3 results, dividend announcement date and time: Quarterly earnings schedule declared ...",
+    "last_alert_price": 2497.0
   },
   "NSE:INFY": {
     "side": "SELL",
@@ -187,7 +189,7 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true
   },
-  "_meta_last_global_ts": 1798082751.199647,
+  "_meta_last_global_ts": 1798083706.8616233,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -256,8 +258,8 @@
     "t4": 48050.4029586707,
     "t5": 48395.76171623166,
     "ts": 1798074658.9943497,
-    "last_alert_price": 47083.3984375,
-    "last_price_alert_ts": 1798074658.9943497,
+    "last_alert_price": 46964.8203125,
+    "last_price_alert_ts": 1798083709.3862212,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2030,
@@ -276,8 +278,8 @@
     "t4": 463.5100093950566,
     "t5": 467.2243036963045,
     "ts": 1798055168.9402666,
-    "last_alert_price": 453.3299865722656,
-    "last_price_alert_ts": 1798075266.5243068,
+    "last_alert_price": 452.1499938964844,
+    "last_price_alert_ts": 1798083711.2326152,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1965,
@@ -567,7 +569,7 @@
     "entry_msg_id": 1312,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_news_title": "State Bank of India climbs Wednesday, outperforms competitors",
+    "last_news_title": "IndusInd Bank Ltd. Market Cap \u2013 NSE:INDUSINDBK",
     "last_alert_price": 989.25
   },
   "NSE:BANKBARODA": {
@@ -653,7 +655,7 @@
     "last_news_title": "An Binh Commercial Joint Stock Bank Market Cap \u2013 UPCOM:ABB",
     "last_alert_price": 7553.0
   },
-  "_meta_last_summary_ts": 1798082454.0224228,
+  "_meta_last_summary_ts": 1798083717.911561,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
