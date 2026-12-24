@@ -230,7 +230,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798135730.2064323,
+  "_meta_last_global_ts": 1798136341.3866918,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -299,8 +299,8 @@
     "t4": 54629.359930495906,
     "t5": 56382.10566460158,
     "ts": 1798129570.4733655,
-    "last_alert_price": 49292.390625,
-    "last_price_alert_ts": 1798135733.263627,
+    "last_alert_price": 48954.55859375,
+    "last_price_alert_ts": 1798136344.2267017,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3542,
@@ -310,49 +310,10 @@
     "entry_time": "09:55 PM IST"
   },
   "GLOBAL:BNB": {
-    "side": "BUY",
-    "entry": 464.7099914550781,
-    "sl": 464.7099914550781,
-    "t1": 468.2991380952753,
-    "t2": 470.9909980754232,
-    "t3": 473.68285805557105,
-    "t4": 477.2720046957682,
-    "t5": 481.75843799601466,
-    "ts": 1798127345.0049286,
-    "last_alert_price": 465.1199951171875,
-    "last_price_alert_ts": 1798135736.7059586,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 3527,
-      "group": 1708
-    },
-    "entry_date": "24 Dec 2026",
-    "entry_time": "09:18 PM IST",
-    "t1_hit": true
+    "cooldown_until": 1798138148.891273
   },
   "GLOBAL:SOL": {
-    "side": "BUY",
-    "entry": 59.459999084472656,
-    "sl": 60.844345160797985,
-    "t1": 60.25105398522999,
-    "t2": 60.844345160797985,
-    "t3": 61.43763633636598,
-    "t4": 62.228691237123314,
-    "t5": 63.21750986306998,
-    "ts": 1798052478.587922,
-    "last_alert_price": 60.97999954223633,
-    "last_price_alert_ts": 1798135131.9654782,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 1954,
-      "group": 135
-    },
-    "entry_date": "24 Dec 2026",
-    "entry_time": "12:31 AM IST",
-    "last_news_title": "SOL Strategies has sold 35% of its Solana tokens since September to keep its lenders paid",
-    "t1_hit": true,
-    "t2_hit": true,
-    "t3_hit": true
+    "cooldown_until": 1798138152.337997
   },
   "NSE:RELIANCE": {
     "side": "SELL",
@@ -762,7 +723,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "02:44 PM IST"
   },
-  "_meta_last_summary_ts": 1798135291.8414323,
+  "_meta_last_summary_ts": 1798136359.2016182,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -862,8 +823,8 @@
     "t4": 1646.77827988708,
     "t5": 1673.977667304899,
     "ts": 1798103798.8310833,
-    "last_alert_price": 1571.3599853515625,
-    "last_price_alert_ts": 1798135128.2425208,
+    "last_alert_price": 1558.199951171875,
+    "last_price_alert_ts": 1798136345.453702,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3233,
