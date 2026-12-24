@@ -230,18 +230,18 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798124667.6793387,
+  "_meta_last_global_ts": 1798125373.9354565,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
-    "sl": 3644.009178995311,
+    "sl": 3650.7845623482117,
     "t1": 3637.23379564241,
     "t2": 3644.009178995311,
     "t3": 3650.7845623482117,
     "t4": 3659.8184068187466,
     "t5": 3671.110712406915,
     "ts": 1798075257.555113,
-    "last_alert_price": 3653.699951171875,
+    "last_alert_price": 3661.10009765625,
     "last_price_alert_ts": 1798075257.555113,
     "super_alerted": true,
     "entry_msg_id": {
@@ -252,7 +252,8 @@
     "entry_time": "06:50 AM IST",
     "t1_hit": true,
     "t2_hit": true,
-    "t3_hit": true
+    "t3_hit": true,
+    "t4_hit": true
   },
   "GLOBAL:CRUDEOIL": {
     "side": "SELL",
@@ -288,8 +289,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 3.062999963760376,
-    "last_price_alert_ts": 1798124033.5529299,
+    "last_alert_price": 3.072000026702881,
+    "last_price_alert_ts": 1798125380.432383,
     "super_alerted": true,
     "last_news_title": "US Natural Gas Futures Drop 5% as Warmer Weather Outlook Curbs Heating Demand"
   },
@@ -303,9 +304,9 @@
     "t4": 49792.60753958844,
     "t5": 50248.6239041736,
     "ts": 1798118050.168744,
-    "last_alert_price": 49215.359375,
+    "last_alert_price": 49374.3984375,
     "last_price_alert_ts": 1798123434.5658288,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 3448,
       "group": 1629
@@ -316,40 +317,19 @@
     "t2_hit": true
   },
   "GLOBAL:BNB": {
-    "side": "BUY",
-    "entry": 453.1099853515625,
-    "sl": 460.5385739540583,
-    "t1": 456.08142079256083,
-    "t2": 458.30999737330956,
-    "t3": 460.5385739540583,
-    "t4": 463.5100093950566,
-    "t5": 467.2243036963045,
-    "ts": 1798055168.9402666,
-    "last_alert_price": 466.7099914550781,
-    "last_price_alert_ts": 1798124671.2240279,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 1965,
-      "group": 146
-    },
-    "entry_date": "24 Dec 2026",
-    "entry_time": "01:15 AM IST",
-    "t1_hit": true,
-    "t2_hit": true,
-    "t3_hit": true,
-    "t4_hit": true
+    "cooldown_until": 1798127194.127436
   },
   "GLOBAL:SOL": {
     "side": "BUY",
     "entry": 59.459999084472656,
-    "sl": 60.25105398522999,
+    "sl": 60.844345160797985,
     "t1": 60.25105398522999,
     "t2": 60.844345160797985,
     "t3": 61.43763633636598,
     "t4": 62.228691237123314,
     "t5": 63.21750986306998,
     "ts": 1798052478.587922,
-    "last_alert_price": 61.290000915527344,
+    "last_alert_price": 61.59000015258789,
     "last_price_alert_ts": 1798124674.4462163,
     "super_alerted": true,
     "entry_msg_id": {
@@ -360,7 +340,8 @@
     "entry_time": "12:31 AM IST",
     "last_news_title": "SOL Strategies has sold 35% of its Solana tokens since September to keep its lenders paid",
     "t1_hit": true,
-    "t2_hit": true
+    "t2_hit": true,
+    "t3_hit": true
   },
   "NSE:RELIANCE": {
     "side": "SELL",
@@ -866,8 +847,8 @@
     "t4": 5.584690186951635,
     "t5": 5.627436627795829,
     "ts": 1798048440.6818914,
-    "last_alert_price": 5.5254998207092285,
-    "last_price_alert_ts": 1798079300.8197672,
+    "last_alert_price": 5.5395002365112305,
+    "last_price_alert_ts": 1798125383.88155,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1930,
@@ -889,8 +870,8 @@
     "t4": 1646.77827988708,
     "t5": 1673.977667304899,
     "ts": 1798103798.8310833,
-    "last_alert_price": 1575.8399658203125,
-    "last_price_alert_ts": 1798122688.063682,
+    "last_alert_price": 1581.72998046875,
+    "last_price_alert_ts": 1798125390.702532,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3233,
@@ -931,8 +912,8 @@
     "t4": 44.274292254887754,
     "t5": 45.12582542104465,
     "ts": 1798049056.735308,
-    "last_alert_price": 42.61000061035156,
-    "last_price_alert_ts": 1798087433.423665,
+    "last_alert_price": 42.91999816894531,
+    "last_price_alert_ts": 1798125377.0115306,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1933,
