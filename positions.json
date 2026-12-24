@@ -2,14 +2,14 @@
   "MCX_ANGEL:GOLD": {
     "side": "BUY",
     "entry": 125150.0,
-    "sl": 123915.33002595112,
+    "sl": 125150.0,
     "t1": 126137.7359792391,
     "t2": 126878.53796366844,
     "t3": 127619.33994809777,
     "t4": 128607.07592733687,
     "t5": 129841.74590138576,
     "ts": 1798085012.3925838,
-    "last_alert_price": 125787.0,
+    "last_alert_price": 126234.0,
     "last_price_alert_ts": 1798092386.745936,
     "super_alerted": true,
     "entry_msg_id": {
@@ -17,7 +17,8 @@
       "group": 364
     },
     "entry_date": "24 Dec 2026",
-    "entry_time": "09:33 AM IST"
+    "entry_time": "09:33 AM IST",
+    "t1_hit": true
   },
   "MCX_ANGEL:COPPER": {
     "side": "BUY",
@@ -131,8 +132,8 @@
     "t4": 495.27367942340817,
     "t5": 490.0142792174825,
     "ts": 1798092479.705521,
-    "last_alert_price": 510.20001220703125,
-    "last_price_alert_ts": 1798092479.705521,
+    "last_alert_price": 508.8999938964844,
+    "last_price_alert_ts": 1798103520.1070335,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2653,
@@ -173,8 +174,8 @@
     "t4": 3362.3068161566443,
     "t5": 3415.309285375535,
     "ts": 1798091005.702136,
-    "last_alert_price": 3202.199951171875,
-    "last_price_alert_ts": 1798094041.6016192,
+    "last_alert_price": 3212.10009765625,
+    "last_price_alert_ts": 1798103523.371258,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2577,
@@ -193,8 +194,8 @@
     "t4": 399.14254338366595,
     "t5": 391.7648846660578,
     "ts": 1798089373.3375962,
-    "last_alert_price": 409.04998779296875,
-    "last_price_alert_ts": 1798099804.0469434,
+    "last_alert_price": 410.29998779296875,
+    "last_price_alert_ts": 1798103779.9725907,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2468,
@@ -246,7 +247,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798103037.423058,
+  "_meta_last_global_ts": 1798103796.1462595,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -365,8 +366,8 @@
     "t4": 62.228691237123314,
     "t5": 63.21750986306998,
     "ts": 1798052478.587922,
-    "last_alert_price": 60.11000061035156,
-    "last_price_alert_ts": 1798102284.9908211,
+    "last_alert_price": 60.29999923706055,
+    "last_price_alert_ts": 1798103800.1970546,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1954,
@@ -387,8 +388,8 @@
     "t4": 1208.2875969594684,
     "t5": 1201.5331847407517,
     "ts": 1798092717.6437974,
-    "last_alert_price": 1224.4000244140625,
-    "last_price_alert_ts": 1798095781.4014156,
+    "last_alert_price": 1227.699951171875,
+    "last_price_alert_ts": 1798103514.120744,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2660,
@@ -511,8 +512,8 @@
     "t4": 3382.2130377643657,
     "t5": 3351.967728986014,
     "ts": 1798096197.8984003,
-    "last_alert_price": 3449.60009765625,
-    "last_price_alert_ts": 1798102049.3765795,
+    "last_alert_price": 3459.0,
+    "last_price_alert_ts": 1798103784.9339652,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2839,
@@ -594,8 +595,8 @@
     "t4": 865.0713124987518,
     "t5": 855.4896296718551,
     "ts": 1798100567.175741,
-    "last_alert_price": 891.9000244140625,
-    "last_price_alert_ts": 1798100567.175741,
+    "last_alert_price": 889.4500122070312,
+    "last_price_alert_ts": 1798103530.5269473,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 3084,
@@ -687,7 +688,25 @@
     "last_news_title": "State Bank of India climbs Wednesday, outperforms competitors"
   },
   "NSE:BANKBARODA": {
-    "cooldown_until": 1798103102.3459153
+    "side": "BUY",
+    "entry": 293.45001220703125,
+    "sl": 291.5258194252312,
+    "t1": 294.9893664324713,
+    "t2": 296.14388210155136,
+    "t3": 297.29839777063137,
+    "t4": 298.8377519960714,
+    "t5": 300.76194477787146,
+    "ts": 1798103532.1085093,
+    "last_alert_price": 292.8999938964844,
+    "last_price_alert_ts": 1798103532.1085093,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 3224,
+      "group": 1405
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "02:40 PM IST",
+    "last_news_title": "Indian banks seek to expand cyber insurance as AI risks mount"
   },
   "NSE:PNB": {
     "side": "BUY",
@@ -736,8 +755,8 @@
     "t4": 3493.986610574767,
     "t5": 3412.696079474237,
     "ts": 1798090184.8788722,
-    "last_alert_price": 3711.0,
-    "last_price_alert_ts": 1798101514.075337,
+    "last_alert_price": 3724.89990234375,
+    "last_price_alert_ts": 1798103535.4153116,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2537,
@@ -747,7 +766,24 @@
     "entry_time": "10:58 AM IST"
   },
   "NSE:ABB": {
-    "cooldown_until": 1798101644.2181017
+    "side": "BUY",
+    "entry": 7561.0,
+    "sl": 7525.47075693867,
+    "t1": 7589.423394449064,
+    "t2": 7610.740940285862,
+    "t3": 7632.05848612266,
+    "t4": 7660.481880571724,
+    "t5": 7696.011123633054,
+    "ts": 1798103793.080835,
+    "last_alert_price": 7561.0,
+    "last_price_alert_ts": 1798103793.080835,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 3232,
+      "group": 1413
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "02:44 PM IST"
   },
   "_meta_last_summary_ts": 1798102812.4384046,
   "NSE:SBIN": {
@@ -764,7 +800,7 @@
     "entry_msg_id": 1321,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:29 PM IST",
-    "last_alert_price": 1093.300048828125,
+    "last_alert_price": 1093.199951171875,
     "last_price_alert_ts": 1798099798.9932234,
     "last_news_title": "State Bank of India Market Cap \u2013 NSE:SBIN",
     "t1_hit": true
@@ -874,7 +910,24 @@
     "last_news_title": "Fed Rate Hikes and a Strong Dollar Converge, Keeping Pressure on Shanghai Copper Valuation..."
   },
   "GLOBAL:ETH": {
-    "cooldown_until": 1798103327.5729105
+    "side": "BUY",
+    "entry": 1570.6199951171875,
+    "sl": 1543.4206076993687,
+    "t1": 1592.3795050514425,
+    "t2": 1608.699137502134,
+    "t3": 1625.018769952825,
+    "t4": 1646.77827988708,
+    "t5": 1673.977667304899,
+    "ts": 1798103798.8310833,
+    "last_alert_price": 1570.6199951171875,
+    "last_price_alert_ts": 1798103798.8310833,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 3233,
+      "group": 1414
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "02:44 PM IST"
   },
   "MCX_ANGEL:SILVER": {
     "side": "BUY",
@@ -1054,7 +1107,7 @@
     "t4": 834.0306740280333,
     "t5": 825.255923471639,
     "ts": 1798085075.0988057,
-    "last_alert_price": 860.0499877929688,
+    "last_alert_price": 859.9000244140625,
     "last_price_alert_ts": 1798090999.9870248,
     "super_alerted": true,
     "entry_msg_id": {
@@ -1063,7 +1116,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "09:33 AM IST",
-    "last_news_title": "Bank holiday today: Are SBI, HDFC Bank and ICICI Bank open today on Christmas Eve?"
+    "last_news_title": "Emkay\u2019s top stock picks for 2027: HDFC Bank, Adani Ports, 9 others with up to 37% upside p..."
   },
   "NSE:ADANIPORTS": {
     "side": "SELL",
@@ -1096,8 +1149,8 @@
     "t4": 161.7216778393158,
     "t5": 164.3008484962143,
     "ts": 1798085643.7887511,
-    "last_alert_price": 153.25999450683594,
-    "last_price_alert_ts": 1798102784.0628183,
+    "last_alert_price": 152.8699951171875,
+    "last_price_alert_ts": 1798103781.836157,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2242,
