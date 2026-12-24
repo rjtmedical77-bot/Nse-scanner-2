@@ -137,8 +137,8 @@
     "entry_msg_id": 1253,
     "entry_date": "23 Dec 2026",
     "super_alerted": true,
-    "last_alert_price": 159.13999938964844,
-    "last_price_alert_ts": 1798091672.3044763
+    "last_alert_price": 158.72000122070312,
+    "last_price_alert_ts": 1798096919.5161102
   },
   "NSE:TITAN": {
     "cooldown_until": 1798089729.229496
@@ -166,14 +166,14 @@
   "NSE:BEL": {
     "side": "SELL",
     "entry": 419.79998779296875,
-    "sl": 427.1776465105769,
+    "sl": 419.79998779296875,
     "t1": 413.89786081888224,
     "t2": 409.47126558831735,
     "t3": 405.04467035775247,
     "t4": 399.14254338366595,
     "t5": 391.7648846660578,
     "ts": 1798089373.3375962,
-    "last_alert_price": 414.6000061035156,
+    "last_alert_price": 413.75,
     "last_price_alert_ts": 1798094044.4627452,
     "super_alerted": true,
     "entry_msg_id": {
@@ -182,7 +182,8 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "10:44 AM IST",
-    "last_news_title": "BEL shares in focus after securing additional orders worth Rs 1,035 crore in 2 weeks"
+    "last_news_title": "BEL shares in focus after securing additional orders worth Rs 1,035 crore in 2 weeks",
+    "t1_hit": true
   },
   "NSE:ADANIENT": {
     "side": "BUY",
@@ -207,7 +208,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798091182.7007458
   },
-  "_meta_last_global_ts": 1798096433.183902,
+  "_meta_last_global_ts": 1798097134.9487188,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -278,8 +279,8 @@
     "t4": 48050.4029586707,
     "t5": 48395.76171623166,
     "ts": 1798074658.9943497,
-    "last_alert_price": 47570.6484375,
-    "last_price_alert_ts": 1798095130.6413074,
+    "last_alert_price": 47749.37109375,
+    "last_price_alert_ts": 1798097138.051777,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2030,
@@ -322,8 +323,8 @@
     "t4": 62.228691237123314,
     "t5": 63.21750986306998,
     "ts": 1798052478.587922,
-    "last_alert_price": 59.54999923706055,
-    "last_price_alert_ts": 1798095797.3615713,
+    "last_alert_price": 59.720001220703125,
+    "last_price_alert_ts": 1798097142.9521208,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1954,
@@ -476,7 +477,24 @@
     "entry_time": "12:38 PM IST"
   },
   "NSE:COALINDIA": {
-    "cooldown_until": 1798095082.791437
+    "side": "SELL",
+    "entry": 381.6000061035156,
+    "sl": 384.5245476097336,
+    "t1": 379.2603728985413,
+    "t2": 377.5056479948105,
+    "t3": 375.7509230910797,
+    "t4": 373.41128988610535,
+    "t5": 370.4867483798874,
+    "ts": 1798096932.2830005,
+    "last_alert_price": 381.6000061035156,
+    "last_price_alert_ts": 1798096932.2830005,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 2877,
+      "group": 1058
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "12:50 PM IST"
   },
   "NSE:WIPRO": {
     "side": "SELL",
@@ -513,8 +531,8 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
     "last_news_title": "TCS, Infosys, HCLTech, Wipro: IT Stocks Face A Tough Q3, ICICI Securities Prefers Mphasis,...",
-    "last_alert_price": 1394.300048828125,
-    "last_price_alert_ts": 1798085902.634471,
+    "last_alert_price": 1390.800048828125,
+    "last_price_alert_ts": 1798097128.147264,
     "t1_hit": true,
     "t2_hit": true,
     "t3_hit": true,
@@ -592,8 +610,8 @@
     "t4": 1260.1783430062326,
     "t5": 1250.8134567891505,
     "ts": 1798094840.084898,
-    "last_alert_price": 1286.4000244140625,
-    "last_price_alert_ts": 1798094840.084898,
+    "last_alert_price": 1282.9000244140625,
+    "last_price_alert_ts": 1798097129.8564217,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2781,
@@ -652,8 +670,8 @@
     "t4": 149.4928217152136,
     "t5": 151.65811780072517,
     "ts": 1798090178.2186399,
-    "last_alert_price": 143.49000549316406,
-    "last_price_alert_ts": 1798094058.5632293,
+    "last_alert_price": 143.1300048828125,
+    "last_price_alert_ts": 1798096937.8089168,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2535,
@@ -729,11 +747,11 @@
     "t4": 1106.936502125972,
     "t5": 1114.0923870230827,
     "ts": 1798019998.3583722,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": 1321,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:29 PM IST",
-    "last_alert_price": 1092.800048828125,
+    "last_alert_price": 1093.199951171875,
     "last_price_alert_ts": 1798091211.627846,
     "last_news_title": "Key facts: SBIN board rules may change under proposed bill; plans \u20b9100 billion bond raise",
     "t1_hit": true
@@ -771,9 +789,9 @@
     "t4": 284.0396380208375,
     "t5": 279.94665159970805,
     "ts": 1798049941.1265934,
-    "last_alert_price": 293.9,
+    "last_alert_price": 292.6,
     "last_price_alert_ts": 1798096177.3105586,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 1941,
       "group": 122
@@ -833,8 +851,8 @@
     "t4": 1552.0727524978752,
     "t5": 1566.5844707448841,
     "ts": 1798051105.313046,
-    "last_alert_price": 1539.3199462890625,
-    "last_price_alert_ts": 1798095131.811493,
+    "last_alert_price": 1548.739990234375,
+    "last_price_alert_ts": 1798097139.232626,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1948,
@@ -974,7 +992,24 @@
     "entry_time": "11:36 AM IST"
   },
   "NSE:NTPC": {
-    "cooldown_until": 1798096919.2848647
+    "side": "SELL",
+    "entry": 313.8999938964844,
+    "sl": 320.1927108635153,
+    "t1": 308.86582032285963,
+    "t2": 305.0901901426411,
+    "t3": 301.31455996242255,
+    "t4": 296.2803863887978,
+    "t5": 289.9876694217669,
+    "ts": 1798096929.3200445,
+    "last_alert_price": 313.8999938964844,
+    "last_price_alert_ts": 1798096929.3200445,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 2876,
+      "group": 1057
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "12:50 PM IST"
   },
   "NSE:POWERGRID": {
     "side": "BUY",
@@ -1049,8 +1084,8 @@
     "t4": 161.7216778393158,
     "t5": 164.3008484962143,
     "ts": 1798085643.7887511,
-    "last_alert_price": 154.6300048828125,
-    "last_price_alert_ts": 1798094823.9498422,
+    "last_alert_price": 153.7899932861328,
+    "last_price_alert_ts": 1798096926.0927246,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2242,
