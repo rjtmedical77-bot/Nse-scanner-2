@@ -106,8 +106,8 @@
     "t4": 4076.680769545848,
     "t5": 4021.6025078323114,
     "ts": 1798087209.010464,
-    "last_alert_price": 4230.89990234375,
-    "last_price_alert_ts": 1798087209.010464,
+    "last_alert_price": 4218.7001953125,
+    "last_price_alert_ts": 1798088887.425387,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2344,
@@ -160,10 +160,10 @@
     "entry_msg_id": 1258,
     "entry_date": "23 Dec 2026",
     "super_alerted": true,
-    "last_alert_price": 258.6000061035156,
-    "last_price_alert_ts": 1798084797.4893813
+    "last_alert_price": 259.3500061035156,
+    "last_price_alert_ts": 1798088644.4869506
   },
-  "_meta_last_global_ts": 1798088160.7229145,
+  "_meta_last_global_ts": 1798088897.7559302,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -470,7 +470,7 @@
   "NSE:NESTLEIND": {
     "side": "SELL",
     "entry": 1287.4000244140625,
-    "sl": 1297.0659433706285,
+    "sl": 1287.4000244140625,
     "t1": 1279.6672892488098,
     "t2": 1273.86773787487,
     "t3": 1268.0681865009306,
@@ -481,8 +481,9 @@
     "entry_msg_id": 1311,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_alert_price": 1280.0,
-    "last_price_alert_ts": 1798087959.3308222
+    "last_alert_price": 1283.0999755859375,
+    "last_price_alert_ts": 1798088894.628369,
+    "t1_hit": true
   },
   "NSE:INDUSINDBK": {
     "side": "BUY",
@@ -567,7 +568,7 @@
     "last_price_alert_ts": 1798087428.7719336,
     "t1_hit": true
   },
-  "_meta_last_summary_ts": 1798087235.0764885,
+  "_meta_last_summary_ts": 1798088669.2072647,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -631,8 +632,8 @@
     "t4": 284.0396380208375,
     "t5": 279.94665159970805,
     "ts": 1798049941.1265934,
-    "last_alert_price": 294.6,
-    "last_price_alert_ts": 1798083076.707473,
+    "last_alert_price": 295.7,
+    "last_price_alert_ts": 1798088620.3164103,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 1941,
@@ -709,14 +710,14 @@
   "MCX_ANGEL:SILVER": {
     "side": "BUY",
     "entry": 147610.0,
-    "sl": 145059.4075589414,
+    "sl": 147610.0,
     "t1": 149650.4739528469,
     "t2": 151180.82941748205,
     "t3": 152711.1848821172,
     "t4": 154751.6588349641,
     "t5": 157302.2512760227,
     "ts": 1798046159.2564933,
-    "last_alert_price": 149361.0,
+    "last_alert_price": 149699.0,
     "last_price_alert_ts": 1798086427.7533383,
     "super_alerted": true,
     "entry_msg_id": {
@@ -725,7 +726,8 @@
     },
     "entry_date": "23 Dec 2026",
     "entry_time": "10:45 PM IST",
-    "last_news_title": "Silver Price Forecast: XAG/USD hovers around $42.00 despite facing Fed rate hike pressure"
+    "last_news_title": "Silver Price Forecast: XAG/USD hovers around $42.00 despite facing Fed rate hike pressure",
+    "t1_hit": true
   },
   "GLOBAL:SILVER": {
     "side": "BUY",
@@ -819,8 +821,8 @@
     "t4": 219.67336746602686,
     "t5": 220.6959995758244,
     "ts": 1798084047.0572062,
-    "last_alert_price": 216.80999755859375,
-    "last_price_alert_ts": 1798084047.0572062,
+    "last_alert_price": 216.25,
+    "last_price_alert_ts": 1798088649.4502323,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2112,
@@ -839,8 +841,8 @@
     "t4": 334.83436056353924,
     "t5": 339.8644893362318,
     "ts": 1798084804.326234,
-    "last_alert_price": 319.6000061035156,
-    "last_price_alert_ts": 1798087942.525149,
+    "last_alert_price": 318.6000061035156,
+    "last_price_alert_ts": 1798088646.82564,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2170,
@@ -859,8 +861,8 @@
     "t4": 283.56618561476057,
     "t5": 288.30411340825765,
     "ts": 1798084807.7320054,
-    "last_alert_price": 268.5,
-    "last_price_alert_ts": 1798086704.2755985,
+    "last_alert_price": 267.6000061035156,
+    "last_price_alert_ts": 1798088891.5680833,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2171,
@@ -880,8 +882,8 @@
     "t4": 834.0306740280333,
     "t5": 825.255923471639,
     "ts": 1798085075.0988057,
-    "last_alert_price": 855.0999755859375,
-    "last_price_alert_ts": 1798087911.6411226,
+    "last_alert_price": 857.4500122070312,
+    "last_price_alert_ts": 1798088639.6506279,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2185,
@@ -951,5 +953,25 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "10:20 AM IST",
     "last_news_title": "AXISBANK Share Price Today"
+  },
+  "NSE:TVSMOTOR": {
+    "side": "SELL",
+    "entry": 4244.2998046875,
+    "sl": 4296.0751930492115,
+    "t1": 4202.879493998131,
+    "t2": 4171.814260981104,
+    "t3": 4140.749027964077,
+    "t4": 4099.328717274708,
+    "t5": 4047.553328912996,
+    "ts": 1798088657.2076392,
+    "last_alert_price": 4244.2998046875,
+    "last_price_alert_ts": 1798088657.2076392,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 2445,
+      "group": 626
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "10:33 AM IST"
   }
 }
