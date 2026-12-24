@@ -178,28 +178,9 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true
   },
-  "_meta_last_global_ts": 1798072096.700071,
+  "_meta_last_global_ts": 1798072697.5088353,
   "GLOBAL:GOLD": {
-    "side": "BUY",
-    "entry": 3622.699951171875,
-    "sl": 3632.704076936385,
-    "t1": 3632.704076936385,
-    "t2": 3640.207171259767,
-    "t3": 3647.7102655831495,
-    "t4": 3657.7143913476593,
-    "t5": 3670.2195485532966,
-    "ts": 1798055162.4878192,
-    "last_alert_price": 3641.39990234375,
-    "last_price_alert_ts": 1798055162.4878192,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 1963,
-      "group": 144
-    },
-    "entry_date": "24 Dec 2026",
-    "entry_time": "01:15 AM IST",
-    "t1_hit": true,
-    "t2_hit": true
+    "cooldown_until": 1798074500.3314273
   },
   "GLOBAL:CRUDEOIL": {
     "side": "SELL",
@@ -705,7 +686,7 @@
     "t4": 5.584690186951635,
     "t5": 5.627436627795829,
     "ts": 1798048440.6818914,
-    "last_alert_price": 5.502500057220459,
+    "last_alert_price": 5.494999885559082,
     "last_price_alert_ts": 1798048440.6818914,
     "super_alerted": true,
     "entry_msg_id": {
@@ -714,7 +695,8 @@
     },
     "entry_date": "23 Dec 2026",
     "entry_time": "11:23 PM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "last_news_title": "Gold futures slipped to $3,595 as hike pricing held firm."
   },
   "GLOBAL:ETH": {
     "side": "BUY",
