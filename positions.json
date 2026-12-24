@@ -766,7 +766,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "02:44 PM IST"
   },
-  "_meta_last_summary_ts": 1798118636.373847,
+  "_meta_last_summary_ts": 1798119675.0162454,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -837,8 +837,8 @@
     "t4": 282.70131091431904,
     "t5": 279.7017790980044,
     "ts": 1798116570.07935,
-    "last_alert_price": 290.7,
-    "last_price_alert_ts": 1798119078.9596472,
+    "last_alert_price": 291.9,
+    "last_price_alert_ts": 1798119836.5193937,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3438,
