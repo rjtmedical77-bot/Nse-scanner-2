@@ -75,8 +75,8 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true,
     "t1_hit": true,
-    "last_alert_price": 1085.5,
-    "last_price_alert_ts": 1798094282.4701703,
+    "last_alert_price": 1082.300048828125,
+    "last_price_alert_ts": 1798104279.5601568,
     "t2_hit": true,
     "t3_hit": true,
     "t4_hit": true
@@ -194,8 +194,8 @@
     "t4": 399.14254338366595,
     "t5": 391.7648846660578,
     "ts": 1798089373.3375962,
-    "last_alert_price": 410.29998779296875,
-    "last_price_alert_ts": 1798103779.9725907,
+    "last_alert_price": 411.3999938964844,
+    "last_price_alert_ts": 1798104526.2997324,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2468,
@@ -247,7 +247,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798103796.1462595,
+  "_meta_last_global_ts": 1798104540.7760408,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -318,8 +318,8 @@
     "t4": 48050.4029586707,
     "t5": 48395.76171623166,
     "ts": 1798074658.9943497,
-    "last_alert_price": 47975.58984375,
-    "last_price_alert_ts": 1798102278.5475109,
+    "last_alert_price": 48127.359375,
+    "last_price_alert_ts": 1798104543.7367382,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2030,
@@ -635,8 +635,8 @@
     "t4": 2372.7842052032097,
     "t5": 2331.9928499186417,
     "ts": 1798090174.5286808,
-    "last_alert_price": 2465.89990234375,
-    "last_price_alert_ts": 1798099833.5575643,
+    "last_alert_price": 2473.699951171875,
+    "last_price_alert_ts": 1798104293.0329232,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2534,
@@ -646,25 +646,7 @@
     "entry_time": "10:58 AM IST"
   },
   "NSE:NESTLEIND": {
-    "side": "SELL",
-    "entry": 1286.4000244140625,
-    "sl": 1286.4000244140625,
-    "t1": 1278.9081154403968,
-    "t2": 1273.2891837101474,
-    "t3": 1267.6702519798982,
-    "t4": 1260.1783430062326,
-    "t5": 1250.8134567891505,
-    "ts": 1798094840.084898,
-    "last_alert_price": 1283.199951171875,
-    "last_price_alert_ts": 1798103033.4463143,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 2781,
-      "group": 962
-    },
-    "entry_date": "24 Dec 2026",
-    "entry_time": "12:15 PM IST",
-    "t1_hit": true
+    "cooldown_until": 1798106093.8556757
   },
   "NSE:INDUSINDBK": {
     "side": "BUY",
@@ -676,8 +658,8 @@
     "t4": 1078.5711464962205,
     "t5": 1099.1501230280737,
     "ts": 1798093286.868944,
-    "last_alert_price": 1019.5,
-    "last_price_alert_ts": 1798102797.676601,
+    "last_alert_price": 1014.0999755859375,
+    "last_price_alert_ts": 1798104297.2829533,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2703,
@@ -718,8 +700,8 @@
     "t4": 149.4928217152136,
     "t5": 151.65811780072517,
     "ts": 1798090178.2186399,
-    "last_alert_price": 142.5500030517578,
-    "last_price_alert_ts": 1798099278.8760571,
+    "last_alert_price": 142.1199951171875,
+    "last_price_alert_ts": 1798104301.0513005,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2535,
@@ -785,7 +767,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "02:44 PM IST"
   },
-  "_meta_last_summary_ts": 1798102812.4384046,
+  "_meta_last_summary_ts": 1798104320.791023,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -800,7 +782,7 @@
     "entry_msg_id": 1321,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:29 PM IST",
-    "last_alert_price": 1093.199951171875,
+    "last_alert_price": 1092.5999755859375,
     "last_price_alert_ts": 1798099798.9932234,
     "last_news_title": "State Bank of India Market Cap \u2013 NSE:SBIN",
     "t1_hit": true
@@ -835,8 +817,8 @@
     "t4": 767.8194628095655,
     "t5": 762.4335479508165,
     "ts": 1798099017.9161427,
-    "last_alert_price": 782.9500122070312,
-    "last_price_alert_ts": 1798101303.4476655,
+    "last_alert_price": 780.5999755859375,
+    "last_price_alert_ts": 1798104535.732938,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2974,
@@ -975,14 +957,14 @@
   "NSE:IRCTC": {
     "side": "SELL",
     "entry": 430.25,
-    "sl": 428.3140493134732,
+    "sl": 426.8620862985781,
     "t1": 428.3140493134732,
     "t2": 426.8620862985781,
     "t3": 425.410123283683,
     "t4": 423.4741725971562,
     "t5": 421.0542342389977,
     "ts": 1798083127.759002,
-    "last_alert_price": 425.5,
+    "last_alert_price": 425.25,
     "last_price_alert_ts": 1798100062.991083,
     "super_alerted": true,
     "entry_msg_id": {
@@ -993,7 +975,8 @@
     "entry_time": "09:00 AM IST",
     "t1_hit": true,
     "t2_hit": true,
-    "last_news_title": "IRCTC dividend 2026: Board meeting soon to announce cash reward for shareholders; record d..."
+    "last_news_title": "IRCTC dividend 2026: Board meeting soon to announce cash reward for shareholders; record d...",
+    "t3_hit": true
   },
   "NSE:BHARTIARTL": {
     "side": "SELL",
@@ -1026,8 +1009,8 @@
     "t4": 5717.1538060276325,
     "t5": 5860.673092220537,
     "ts": 1798084026.4418445,
-    "last_alert_price": 5260.5,
-    "last_price_alert_ts": 1798103025.1020107,
+    "last_alert_price": 5245.0,
+    "last_price_alert_ts": 1798104527.3814049,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2106,
@@ -1107,7 +1090,7 @@
     "t4": 834.0306740280333,
     "t5": 825.255923471639,
     "ts": 1798085075.0988057,
-    "last_alert_price": 859.9000244140625,
+    "last_alert_price": 860.1500244140625,
     "last_price_alert_ts": 1798090999.9870248,
     "super_alerted": true,
     "entry_msg_id": {
@@ -1116,7 +1099,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "09:33 AM IST",
-    "last_news_title": "Emkay\u2019s top stock picks for 2027: HDFC Bank, Adani Ports, 9 others with up to 37% upside p..."
+    "last_news_title": "Bank holiday today: Are SBI, HDFC Bank and ICICI Bank open today on Christmas Eve?"
   },
   "NSE:ADANIPORTS": {
     "side": "SELL",
@@ -1210,7 +1193,7 @@
     "t4": 732.2254942771322,
     "t5": 714.6988894500477,
     "ts": 1798089623.2820082,
-    "last_alert_price": 777.7999877929688,
+    "last_alert_price": 776.5499877929688,
     "last_price_alert_ts": 1798096209.951689,
     "super_alerted": true,
     "entry_msg_id": {
@@ -1218,7 +1201,8 @@
       "group": 662
     },
     "entry_date": "24 Dec 2026",
-    "entry_time": "10:49 AM IST"
+    "entry_time": "10:49 AM IST",
+    "last_news_title": "CG Power Q1FY27 profit surges 27% to \u20b9364 crore; auditor resigns"
   },
   "IDX:BANKNIFTY": {
     "side": "BUY",
