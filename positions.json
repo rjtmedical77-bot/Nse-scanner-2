@@ -1,39 +1,27 @@
 {
   "MCX_ANGEL:GOLD": {
-    "side": "SELL",
-    "entry": 123396.0,
-    "sl": 124495.43872358253,
-    "t1": 122516.44902113397,
-    "t2": 121856.78578698446,
-    "t3": 121197.12255283495,
-    "t4": 120317.57157396892,
-    "t5": 119218.13285038639,
-    "ts": 1798034636.8846354,
-    "last_alert_price": 124190.0,
-    "last_price_alert_ts": 1798046623.906934,
-    "super_alerted": true,
-    "entry_msg_id": 1829,
-    "entry_date": "23 Dec 2026",
-    "entry_time": "07:33 PM IST",
-    "last_news_title": "India gold price December 23: MCX gold rate in \u20b91.23 lakh to \u20b91.27 lakh range; should you ..."
+    "cooldown_until": 1798084865.8452744
   },
   "MCX_ANGEL:COPPER": {
     "side": "BUY",
     "entry": 1146.7,
-    "sl": 1146.7,
+    "sl": 1152.6066213705856,
     "t1": 1150.0752122117633,
     "t2": 1152.6066213705856,
     "t3": 1155.138030529408,
     "t4": 1158.5132427411713,
     "t5": 1162.7322580058753,
     "ts": 1798035231.7618775,
-    "last_alert_price": 1150.5,
+    "last_alert_price": 1155.65,
     "last_price_alert_ts": 1798047967.8326569,
     "super_alerted": true,
     "entry_msg_id": 1833,
     "entry_date": "23 Dec 2026",
     "entry_time": "07:43 PM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true,
+    "last_news_title": "Fed Rate Hike Plus Stronger Dollar Pushes SHFE Copper to Second Bottom Near 86,500 Yuan, W...",
+    "t3_hit": true
   },
   "NSE:TCS": {
     "side": "SELL",
@@ -75,10 +63,29 @@
     "ts": 1798017397.8141418,
     "entry_msg_id": 1250,
     "entry_date": "23 Dec 2026",
-    "last_news_title": "ITC Hotels shares up 45% from 52-week low; Nomura hikes target price by 17% on valuation c..."
+    "last_news_title": "ITC Hotels shares up 45% from 52-week low; Nomura hikes target price by 17% on valuation c...",
+    "last_alert_price": 302.70001220703125,
+    "last_price_alert_ts": 1798083099.1216257
   },
   "NSE:LT": {
-    "cooldown_until": 1798020913.671584
+    "side": "BUY",
+    "entry": 4267.0,
+    "sl": 4245.702360728302,
+    "t1": 4284.038111417359,
+    "t2": 4296.816694980377,
+    "t3": 4309.5952785433965,
+    "t4": 4326.633389960755,
+    "t5": 4347.9310292324535,
+    "ts": 1798083101.747653,
+    "last_alert_price": 4267.0,
+    "last_price_alert_ts": 1798083101.747653,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 2062,
+      "group": 243
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "09:00 AM IST"
   },
   "NSE:KOTAKBANK": {
     "side": "SELL",
@@ -149,7 +156,9 @@
     "ts": 1798017401.8785396,
     "entry_msg_id": 1256,
     "entry_date": "23 Dec 2026",
-    "last_news_title": "BEL Secures Rs 440 Cr Navy Warfare Systems Order"
+    "last_news_title": "BEL Secures Rs 440 Cr Navy Warfare Systems Order",
+    "last_alert_price": 422.0,
+    "last_price_alert_ts": 1798083107.0361898
   },
   "NSE:ADANIENT": {
     "side": "SELL",
@@ -309,7 +318,9 @@
     "ts": 1798018304.0253587,
     "entry_msg_id": 1273,
     "entry_date": "23 Dec 2026",
-    "last_news_title": "Delhi court rules ED\u2019s arrest of Anil Ambani\u2019s Reliance Group ex-MD illegal in money laund..."
+    "last_news_title": "Delhi court rules ED\u2019s arrest of Anil Ambani\u2019s Reliance Group ex-MD illegal in money laund...",
+    "last_alert_price": 1230.0,
+    "last_price_alert_ts": 1798083093.3507283
   },
   "MCX_ANGEL:CRUDEOIL": {
     "side": "SELL",
@@ -325,8 +336,8 @@
     "entry_date": "23 Dec 2026",
     "last_news_title": "Indigo Stock Price, HPCL Share Price Fall as Brent Crude Surges 4% to $94.20 Amid West Asi...",
     "super_alerted": true,
-    "last_alert_price": 7573.0,
-    "last_price_alert_ts": 1798048885.0357282
+    "last_alert_price": 7545.0,
+    "last_price_alert_ts": 1798083073.2033932
   },
   "NSE:SUNPHARMA": {
     "side": "BUY",
@@ -369,7 +380,8 @@
     "entry_msg_id": 1294,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_news_title": "ICICI Bank faces \u20b917.16 crore GST demand from West Bengal tax authorities"
+    "last_news_title": "Bank holiday today: Are SBI, HDFC Bank and ICICI Bank open today on Christmas Eve?",
+    "last_alert_price": 1635.0
   },
   "NSE:DRREDDY": {
     "side": "BUY",
@@ -507,7 +519,9 @@
     "entry_msg_id": 1309,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_news_title": "UltraTech Cement Limited Market Cap \u2013 NSE:ULTRACEMCO"
+    "last_news_title": "UltraTech Cement Limited Market Cap \u2013 NSE:ULTRACEMCO",
+    "last_alert_price": 11867.0,
+    "last_price_alert_ts": 1798083112.204742
   },
   "NSE:ASIANPAINT": {
     "side": "BUY",
@@ -553,7 +567,8 @@
     "entry_msg_id": 1312,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_news_title": "Kotak Mahindra Bank slides Tuesday, underperforms competitors"
+    "last_news_title": "State Bank of India climbs Wednesday, outperforms competitors",
+    "last_alert_price": 989.25
   },
   "NSE:BANKBARODA": {
     "side": "BUY",
@@ -568,7 +583,9 @@
     "super_alerted": true,
     "entry_msg_id": 1313,
     "entry_date": "23 Dec 2026",
-    "entry_time": "03:25 PM IST"
+    "entry_time": "03:25 PM IST",
+    "last_news_title": "Bank of Baroda Market Cap \u2013 NSE:BANKBARODA",
+    "last_alert_price": 292.20001220703125
   },
   "NSE:PNB": {
     "side": "BUY",
@@ -583,7 +600,9 @@
     "super_alerted": true,
     "entry_msg_id": 1314,
     "entry_date": "23 Dec 2026",
-    "entry_time": "03:25 PM IST"
+    "entry_time": "03:25 PM IST",
+    "last_news_title": "PNB inaugurates its new branch at Marble Market",
+    "last_alert_price": 142.25
   },
   "NSE:VEDL": {
     "side": "SELL",
@@ -598,7 +617,9 @@
     "super_alerted": true,
     "entry_msg_id": 1315,
     "entry_date": "23 Dec 2026",
-    "entry_time": "03:25 PM IST"
+    "entry_time": "03:25 PM IST",
+    "last_alert_price": 223.14999389648438,
+    "last_price_alert_ts": 1798083123.9840107
   },
   "NSE:SIEMENS": {
     "side": "BUY",
@@ -628,7 +649,9 @@
     "super_alerted": true,
     "entry_msg_id": 1317,
     "entry_date": "23 Dec 2026",
-    "entry_time": "03:25 PM IST"
+    "entry_time": "03:25 PM IST",
+    "last_news_title": "An Binh Commercial Joint Stock Bank Market Cap \u2013 UPCOM:ABB",
+    "last_alert_price": 7553.0
   },
   "_meta_last_summary_ts": 1798082454.0224228,
   "NSE:SBIN": {
@@ -687,8 +710,8 @@
     "t4": 284.0396380208375,
     "t5": 279.94665159970805,
     "ts": 1798049941.1265934,
-    "last_alert_price": 295.5,
-    "last_price_alert_ts": 1798049941.1265934,
+    "last_alert_price": 294.6,
+    "last_price_alert_ts": 1798083076.707473,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 1941,
@@ -767,7 +790,7 @@
     "t4": 154751.6588349641,
     "t5": 157302.2512760227,
     "ts": 1798046159.2564933,
-    "last_alert_price": 147610.0,
+    "last_alert_price": 148929.0,
     "last_price_alert_ts": 1798046159.2564933,
     "super_alerted": false,
     "entry_msg_id": {
@@ -775,7 +798,8 @@
       "group": 88
     },
     "entry_date": "23 Dec 2026",
-    "entry_time": "10:45 PM IST"
+    "entry_time": "10:45 PM IST",
+    "last_news_title": "Silver Price Forecast: XAG/USD hovers around $42.00 despite facing Fed rate hike pressure"
   },
   "GLOBAL:SILVER": {
     "side": "BUY",
@@ -797,5 +821,25 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "11:34 PM IST",
     "last_news_title": "Silver Price Forecast: XAG/USD hovers around $42.00 despite facing Fed rate hike pressure"
+  },
+  "NSE:IRCTC": {
+    "side": "SELL",
+    "entry": 430.25,
+    "sl": 432.6699383581585,
+    "t1": 428.3140493134732,
+    "t2": 426.8620862985781,
+    "t3": 425.410123283683,
+    "t4": 423.4741725971562,
+    "t5": 421.0542342389977,
+    "ts": 1798083127.759002,
+    "last_alert_price": 430.25,
+    "last_price_alert_ts": 1798083127.759002,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 2069,
+      "group": 250
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "09:00 AM IST"
   }
 }
