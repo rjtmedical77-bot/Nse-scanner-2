@@ -29,7 +29,7 @@
     "t4": 1165.1536963822873,
     "t5": 1168.9050165188185,
     "ts": 1798098295.4169285,
-    "last_alert_price": 1155.05,
+    "last_alert_price": 1155.5,
     "last_price_alert_ts": 1798098295.4169285,
     "super_alerted": true,
     "entry_msg_id": {
@@ -38,7 +38,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "01:14 PM IST",
-    "last_news_title": "Fed Rate Hike Plus Stronger Dollar Pushes SHFE Copper to Second Bottom Near 86,500 Yuan, W..."
+    "last_news_title": "Fed Rate Hikes and a Strong Dollar Converge, Keeping Pressure on Shanghai Copper Valuation..."
   },
   "NSE:TCS": {
     "side": "SELL",
@@ -90,8 +90,8 @@
     "t4": 282.6184231779794,
     "t5": 276.42856995331806,
     "ts": 1798086473.7460027,
-    "last_alert_price": 298.45001220703125,
-    "last_price_alert_ts": 1798092723.4737868,
+    "last_alert_price": 297.54998779296875,
+    "last_price_alert_ts": 1798099256.9418957,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2297,
@@ -145,7 +145,7 @@
   "NSE:TATASTEEL": {
     "side": "SELL",
     "entry": 159.39999389648438,
-    "sl": 160.4189319164073,
+    "sl": 159.39999389648438,
     "t1": 158.58484348054603,
     "t2": 157.9734806685923,
     "t3": 157.36211785663852,
@@ -155,8 +155,9 @@
     "entry_msg_id": 1253,
     "entry_date": "23 Dec 2026",
     "super_alerted": true,
-    "last_alert_price": 158.72000122070312,
-    "last_price_alert_ts": 1798096919.5161102
+    "last_alert_price": 158.4499969482422,
+    "last_price_alert_ts": 1798096919.5161102,
+    "t1_hit": true
   },
   "NSE:TITAN": {
     "cooldown_until": 1798089729.229496
@@ -224,9 +225,26 @@
     "entry_time": "11:49 AM IST"
   },
   "NSE:LTF": {
-    "cooldown_until": 1798091182.7007458
+    "side": "BUY",
+    "entry": 261.1000061035156,
+    "sl": 258.7053270778861,
+    "t1": 263.0157493240192,
+    "t2": 264.4525567393969,
+    "t3": 265.8893641547746,
+    "t4": 267.8051073752782,
+    "t5": 270.1997864009077,
+    "ts": 1798099263.350918,
+    "last_alert_price": 261.1000061035156,
+    "last_price_alert_ts": 1798099263.350918,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 2981,
+      "group": 1162
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798098546.6407516,
+  "_meta_last_global_ts": 1798099283.527706,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -445,8 +463,8 @@
     "t4": 1103.6464182954512,
     "t5": 1111.9129962581123,
     "ts": 1798092728.571092,
-    "last_alert_price": 1076.4000244140625,
-    "last_price_alert_ts": 1798093491.4074836,
+    "last_alert_price": 1072.4000244140625,
+    "last_price_alert_ts": 1798099265.5132313,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2663,
@@ -486,8 +504,8 @@
     "t4": 3382.2130377643657,
     "t5": 3351.967728986014,
     "ts": 1798096197.8984003,
-    "last_alert_price": 3458.0,
-    "last_price_alert_ts": 1798097668.4801738,
+    "last_alert_price": 3448.0,
+    "last_price_alert_ts": 1798099269.0232923,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2839,
@@ -571,8 +589,8 @@
     "t4": 11201.70819151968,
     "t5": 11011.246831348137,
     "ts": 1798089609.647682,
-    "last_alert_price": 11735.0,
-    "last_price_alert_ts": 1798089609.647682,
+    "last_alert_price": 11771.0,
+    "last_price_alert_ts": 1798099013.000884,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2477,
@@ -631,8 +649,8 @@
     "t4": 1078.5711464962205,
     "t5": 1099.1501230280737,
     "ts": 1798093286.868944,
-    "last_alert_price": 1024.800048828125,
-    "last_price_alert_ts": 1798094842.8926516,
+    "last_alert_price": 1021.6500244140625,
+    "last_price_alert_ts": 1798099014.2912793,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2703,
@@ -671,8 +689,8 @@
     "t4": 149.4928217152136,
     "t5": 151.65811780072517,
     "ts": 1798090178.2186399,
-    "last_alert_price": 143.1300048828125,
-    "last_price_alert_ts": 1798096937.8089168,
+    "last_alert_price": 142.5500030517578,
+    "last_price_alert_ts": 1798099278.8760571,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2535,
@@ -737,7 +755,7 @@
     "last_price_alert_ts": 1798089620.468381,
     "t1_hit": true
   },
-  "_meta_last_summary_ts": 1798097689.8756425,
+  "_meta_last_summary_ts": 1798099037.94102,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -778,7 +796,24 @@
     "entry_time": "12:03 PM IST"
   },
   "NSE:DLF": {
-    "cooldown_until": 1798091981.269673
+    "side": "SELL",
+    "entry": 782.9000244140625,
+    "sl": 788.2859392728114,
+    "t1": 778.5912925270634,
+    "t2": 775.359743611814,
+    "t3": 772.1281946965646,
+    "t4": 767.8194628095655,
+    "t5": 762.4335479508165,
+    "ts": 1798099017.9161427,
+    "last_alert_price": 782.9000244140625,
+    "last_price_alert_ts": 1798099017.9161427,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 2974,
+      "group": 1155
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "01:25 PM IST"
   },
   "MCX_ANGEL:NATGAS": {
     "side": "SELL",
@@ -830,7 +865,7 @@
     "t4": 5.584690186951635,
     "t5": 5.627436627795829,
     "ts": 1798048440.6818914,
-    "last_alert_price": 5.504000186920166,
+    "last_alert_price": 5.512499809265137,
     "last_price_alert_ts": 1798079300.8197672,
     "super_alerted": true,
     "entry_msg_id": {
@@ -840,19 +875,19 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "11:23 PM IST",
     "t1_hit": true,
-    "last_news_title": "Fed Rate Hike Plus Stronger Dollar Pushes SHFE Copper to Second Bottom Near 86,500 Yuan, W..."
+    "last_news_title": "Fed Rate Hikes and a Strong Dollar Converge, Keeping Pressure on Shanghai Copper Valuation..."
   },
   "GLOBAL:ETH": {
     "side": "BUY",
     "entry": 1511.43994140625,
-    "sl": 1531.7563469520626,
+    "sl": 1540.463377900268,
     "t1": 1523.0493160038573,
     "t2": 1531.7563469520626,
     "t3": 1540.463377900268,
     "t4": 1552.0727524978752,
     "t5": 1566.5844707448841,
     "ts": 1798051105.313046,
-    "last_alert_price": 1548.739990234375,
+    "last_alert_price": 1553.510009765625,
     "last_price_alert_ts": 1798097139.232626,
     "super_alerted": true,
     "entry_msg_id": {
@@ -864,7 +899,8 @@
     "t1_hit": true,
     "last_news_title": "Ethereum Price Analysis: Will ETH Crack $1.6K or Flush Toward $1.30K?",
     "t2_hit": true,
-    "t3_hit": true
+    "t3_hit": true,
+    "t4_hit": true
   },
   "MCX_ANGEL:SILVER": {
     "side": "BUY",
@@ -876,7 +912,7 @@
     "t4": 154751.6588349641,
     "t5": 157302.2512760227,
     "ts": 1798046159.2564933,
-    "last_alert_price": 150136.0,
+    "last_alert_price": 150263.0,
     "last_price_alert_ts": 1798095558.3075547,
     "super_alerted": true,
     "entry_msg_id": {
@@ -885,7 +921,7 @@
     },
     "entry_date": "23 Dec 2026",
     "entry_time": "10:45 PM IST",
-    "last_news_title": "Gold, silver prices today, 24 December: Check retail rates of 24K, 22K gold, 999 silver in...",
+    "last_news_title": "MCX Gold prices at Rs 1.25 lakh; silver gains Rs 2,000/kg despite rate hike bets after US ...",
     "t1_hit": true
   },
   "GLOBAL:SILVER": {
@@ -907,7 +943,7 @@
     },
     "entry_date": "23 Dec 2026",
     "entry_time": "11:34 PM IST",
-    "last_news_title": "Gold, silver prices today, 24 December: Check retail rates of 24K, 22K gold, 999 silver in..."
+    "last_news_title": "MCX Gold prices at Rs 1.25 lakh; silver gains Rs 2,000/kg despite rate hike bets after US ..."
   },
   "NSE:IRCTC": {
     "side": "SELL",
@@ -919,7 +955,7 @@
     "t4": 423.4741725971562,
     "t5": 421.0542342389977,
     "ts": 1798083127.759002,
-    "last_alert_price": 426.70001220703125,
+    "last_alert_price": 426.79998779296875,
     "last_price_alert_ts": 1798083127.759002,
     "super_alerted": true,
     "entry_msg_id": {
@@ -929,7 +965,8 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "09:00 AM IST",
     "t1_hit": true,
-    "t2_hit": true
+    "t2_hit": true,
+    "last_news_title": "IRCTC dividend 2026: Board meeting soon to announce cash reward for shareholders; record d..."
   },
   "NSE:BHARTIARTL": {
     "side": "SELL",
@@ -941,8 +978,8 @@
     "t4": 1874.65412638409,
     "t5": 1842.6734746741668,
     "ts": 1798084009.2765775,
-    "last_alert_price": 1933.0999755859375,
-    "last_price_alert_ts": 1798094817.226799,
+    "last_alert_price": 1938.0999755859375,
+    "last_price_alert_ts": 1798099004.8380532,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2101,
@@ -962,8 +999,8 @@
     "t4": 5717.1538060276325,
     "t5": 5860.673092220537,
     "ts": 1798084026.4418445,
-    "last_alert_price": 5224.39990234375,
-    "last_price_alert_ts": 1798095583.916752,
+    "last_alert_price": 5238.0,
+    "last_price_alert_ts": 1798099008.4876375,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2106,
@@ -982,8 +1019,8 @@
     "t4": 210.3661957157292,
     "t5": 208.50769156984006,
     "ts": 1798092490.8018696,
-    "last_alert_price": 215.57000732421875,
-    "last_price_alert_ts": 1798092490.8018696,
+    "last_alert_price": 215.02000427246094,
+    "last_price_alert_ts": 1798099273.278102,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2656,
@@ -1126,8 +1163,8 @@
     "t4": 4099.328717274708,
     "t5": 4047.553328912996,
     "ts": 1798088657.2076392,
-    "last_alert_price": 4256.2998046875,
-    "last_price_alert_ts": 1798095590.2457304,
+    "last_alert_price": 4243.10009765625,
+    "last_price_alert_ts": 1798099282.0606763,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2445,
@@ -1155,5 +1192,26 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "10:49 AM IST"
+  },
+  "IDX:BANKNIFTY": {
+    "side": "BUY",
+    "entry": 63161.75,
+    "sl": 62848.086157485144,
+    "t1": 63412.68107401188,
+    "t2": 63600.8793795208,
+    "t3": 63789.07768502971,
+    "t4": 64040.00875904159,
+    "t5": 64353.67260155645,
+    "ts": 1798098989.7910848,
+    "last_alert_price": 63066.25,
+    "last_price_alert_ts": 1798098989.7910848,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 2969,
+      "group": 1150
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "01:25 PM IST",
+    "last_news_title": "Trading Plan: Will Nifty 50, Bank Nifty extend recovery for another session?"
   }
 }
