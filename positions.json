@@ -54,7 +54,8 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true,
     "last_news_title": "TCS Q3 results, dividend announcement date and time: Quarterly earnings schedule declared ...",
-    "last_alert_price": 2497.0
+    "last_alert_price": 2488.800048828125,
+    "last_price_alert_ts": 1798085882.2815363
   },
   "NSE:INFY": {
     "side": "SELL",
@@ -92,8 +93,8 @@
     "entry_msg_id": 1253,
     "entry_date": "23 Dec 2026",
     "super_alerted": true,
-    "last_alert_price": 159.9499969482422,
-    "last_price_alert_ts": 1798084787.2875838
+    "last_alert_price": 159.5500030517578,
+    "last_price_alert_ts": 1798085631.4322398
   },
   "NSE:TITAN": {
     "side": "BUY",
@@ -112,21 +113,7 @@
     "last_price_alert_ts": 1798085080.2825115
   },
   "NSE:TRENT": {
-    "side": "SELL",
-    "entry": 3190.0,
-    "sl": 3190.0,
-    "t1": 3173.61161387857,
-    "t2": 3161.3203242874974,
-    "t3": 3149.029034696425,
-    "t4": 3132.640648574995,
-    "t5": 3112.1551659232073,
-    "ts": 1798017401.1256177,
-    "entry_msg_id": 1255,
-    "entry_date": "23 Dec 2026",
-    "super_alerted": true,
-    "last_alert_price": 3171.699951171875,
-    "last_price_alert_ts": 1798084292.3410227,
-    "t1_hit": true
+    "cooldown_until": 1798087434.3371234
   },
   "NSE:BEL": {
     "cooldown_until": 1798085820.0472784
@@ -150,7 +137,7 @@
     "last_alert_price": 258.6000061035156,
     "last_price_alert_ts": 1798084797.4893813
   },
-  "_meta_last_global_ts": 1798085111.5502696,
+  "_meta_last_global_ts": 1798085924.0364711,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -183,8 +170,8 @@
     "t4": 79.9708935978311,
     "t5": 79.52478373251965,
     "ts": 1798062205.101874,
-    "last_alert_price": 81.22000122070312,
-    "last_price_alert_ts": 1798062205.101874,
+    "last_alert_price": 80.91000366210938,
+    "last_price_alert_ts": 1798085926.3612583,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 1986,
@@ -259,8 +246,8 @@
     "t4": 62.228691237123314,
     "t5": 63.21750986306998,
     "ts": 1798052478.587922,
-    "last_alert_price": 58.939998626708984,
-    "last_price_alert_ts": 1798082151.455521,
+    "last_alert_price": 59.130001068115234,
+    "last_price_alert_ts": 1798085929.0692434,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1954,
@@ -300,24 +287,12 @@
     "t5": 2191.7502668702746,
     "ts": 1798019497.924547,
     "entry_msg_id": 1287,
-    "entry_date": "23 Dec 2026"
+    "entry_date": "23 Dec 2026",
+    "last_alert_price": 2149.0,
+    "last_price_alert_ts": 1798085887.1936035
   },
   "NSE:HAL": {
-    "side": "BUY",
-    "entry": 5709.5,
-    "sl": 5709.5,
-    "t1": 5732.530090301745,
-    "t2": 5749.802658028054,
-    "t3": 5767.075225754363,
-    "t4": 5790.105316056108,
-    "t5": 5818.892928933289,
-    "ts": 1798019669.1956553,
-    "entry_msg_id": 1289,
-    "entry_date": "23 Dec 2026",
-    "super_alerted": true,
-    "t1_hit": true,
-    "last_alert_price": 5720.5,
-    "last_price_alert_ts": 1798085086.3890557
+    "cooldown_until": 1798087436.7843015
   },
   "NSE:ICICIBANK": {
     "side": "BUY",
@@ -351,8 +326,8 @@
     "entry_msg_id": 1298,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_alert_price": 1339.199951171875,
-    "last_price_alert_ts": 1798084790.9549074
+    "last_alert_price": 1335.0,
+    "last_price_alert_ts": 1798085890.2728262
   },
   "NSE:BAJFINANCE": {
     "side": "BUY",
@@ -367,10 +342,29 @@
     "super_alerted": true,
     "entry_msg_id": 1302,
     "entry_date": "23 Dec 2026",
-    "entry_time": "03:25 PM IST"
+    "entry_time": "03:25 PM IST",
+    "last_alert_price": 1078.9000244140625,
+    "last_price_alert_ts": 1798085647.000761
   },
   "NSE:MARUTI": {
-    "cooldown_until": 1798085836.956302
+    "side": "SELL",
+    "entry": 13381.0,
+    "sl": 13508.294376842237,
+    "t1": 13279.16449852621,
+    "t2": 13202.787872420868,
+    "t3": 13126.411246315525,
+    "t4": 13024.575744841735,
+    "t5": 12897.281367999498,
+    "ts": 1798085897.8935695,
+    "last_alert_price": 13381.0,
+    "last_price_alert_ts": 1798085897.8935695,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 2253,
+      "group": 434
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "09:46 AM IST"
   },
   "NSE:M&M": {
     "side": "BUY",
@@ -439,8 +433,8 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
     "last_news_title": "TCS, Infosys, HCLTech, Wipro: IT Stocks Face A Tough Q3, ICICI Securities Prefers Mphasis,...",
-    "last_alert_price": 1419.9000244140625,
-    "last_price_alert_ts": 1798084821.354556
+    "last_alert_price": 1416.0999755859375,
+    "last_price_alert_ts": 1798085902.634471
   },
   "NSE:TECHM": {
     "side": "SELL",
@@ -478,8 +472,8 @@
     "entry_msg_id": 1310,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_alert_price": 2503.5,
-    "last_price_alert_ts": 1798085100.0007915
+    "last_alert_price": 2495.5,
+    "last_price_alert_ts": 1798085904.1213174
   },
   "NSE:NESTLEIND": {
     "side": "SELL",
@@ -535,8 +529,8 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
     "last_news_title": "Bank of Baroda Market Cap \u2013 NSE:BANKBARODA",
-    "last_alert_price": 294.95001220703125,
-    "last_price_alert_ts": 1798084060.8564944,
+    "last_alert_price": 293.1000061035156,
+    "last_price_alert_ts": 1798085907.7424653,
     "t1_hit": true
   },
   "NSE:PNB": {
@@ -591,14 +585,14 @@
     "entry_msg_id": 1316,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_alert_price": 3792.0,
-    "last_price_alert_ts": 1798084065.2446952,
+    "last_alert_price": 3780.0,
+    "last_price_alert_ts": 1798085661.196915,
     "t1_hit": true
   },
   "NSE:ABB": {
     "side": "BUY",
     "entry": 7547.0,
-    "sl": 7500.114570449798,
+    "sl": 7547.0,
     "t1": 7584.508343640162,
     "t2": 7612.639601370283,
     "t3": 7640.770859100405,
@@ -610,10 +604,11 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
     "last_news_title": "An Binh Commercial Joint Stock Bank Market Cap \u2013 UPCOM:ABB",
-    "last_alert_price": 7575.0,
-    "last_price_alert_ts": 1798084068.18226
+    "last_alert_price": 7593.5,
+    "last_price_alert_ts": 1798084068.18226,
+    "t1_hit": true
   },
-  "_meta_last_summary_ts": 1798084855.3407829,
+  "_meta_last_summary_ts": 1798085934.5984051,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -664,7 +659,8 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:29 PM IST",
     "t1_hit": true,
-    "last_alert_price": 790.5
+    "last_alert_price": 787.75,
+    "last_price_alert_ts": 1798085910.9921303
   },
   "MCX_ANGEL:NATGAS": {
     "side": "SELL",
@@ -806,8 +802,8 @@
     "t4": 1874.65412638409,
     "t5": 1842.6734746741668,
     "ts": 1798084009.2765775,
-    "last_alert_price": 1958.9000244140625,
-    "last_price_alert_ts": 1798084781.7328022,
+    "last_alert_price": 1952.4000244140625,
+    "last_price_alert_ts": 1798085884.6594992,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2101,
@@ -826,8 +822,8 @@
     "t4": 5717.1538060276325,
     "t5": 5860.673092220537,
     "ts": 1798084026.4418445,
-    "last_alert_price": 5295.39990234375,
-    "last_price_alert_ts": 1798084795.165015,
+    "last_alert_price": 5270.5,
+    "last_price_alert_ts": 1798085894.0812829,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2106,
@@ -866,8 +862,8 @@
     "t4": 334.83436056353924,
     "t5": 339.8644893362318,
     "ts": 1798084804.326234,
-    "last_alert_price": 320.75,
-    "last_price_alert_ts": 1798084804.326234,
+    "last_alert_price": 319.25,
+    "last_price_alert_ts": 1798085650.7311916,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2170,
@@ -886,8 +882,8 @@
     "t4": 283.56618561476057,
     "t5": 288.30411340825765,
     "ts": 1798084807.7320054,
-    "last_alert_price": 269.95001220703125,
-    "last_price_alert_ts": 1798084807.7320054,
+    "last_alert_price": 269.25,
+    "last_price_alert_ts": 1798085653.790411,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2171,
@@ -907,7 +903,7 @@
     "t4": 834.0306740280333,
     "t5": 825.255923471639,
     "ts": 1798085075.0988057,
-    "last_alert_price": 858.5999755859375,
+    "last_alert_price": 858.8499755859375,
     "last_price_alert_ts": 1798085075.0988057,
     "super_alerted": false,
     "entry_msg_id": {
@@ -915,26 +911,30 @@
       "group": 366
     },
     "entry_date": "24 Dec 2026",
-    "entry_time": "09:33 AM IST"
+    "entry_time": "09:33 AM IST",
+    "last_news_title": "Bank holiday today: Are SBI, HDFC Bank and ICICI Bank open today on Christmas Eve?"
   },
   "NSE:ADANIPORTS": {
+    "cooldown_until": 1798087440.383721
+  },
+  "NSE:SAIL": {
     "side": "BUY",
-    "entry": 1831.0,
-    "sl": 1808.5951310528494,
-    "t1": 1848.9238951577204,
-    "t2": 1862.3668165260108,
-    "t3": 1875.8097378943012,
-    "t4": 1893.7336330520216,
-    "t5": 1916.1385019991721,
-    "ts": 1798085090.0022595,
-    "last_alert_price": 1831.0,
-    "last_price_alert_ts": 1798085090.0022595,
+    "entry": 154.5,
+    "sl": 151.9208293431015,
+    "t1": 156.5633365255188,
+    "t2": 158.1108389196579,
+    "t3": 159.658341313797,
+    "t4": 161.7216778393158,
+    "t5": 164.3008484962143,
+    "ts": 1798085643.7887511,
+    "last_alert_price": 154.5,
+    "last_price_alert_ts": 1798085643.7887511,
     "super_alerted": false,
     "entry_msg_id": {
-      "personal": 2190,
-      "group": 371
+      "personal": 2242,
+      "group": 423
     },
     "entry_date": "24 Dec 2026",
-    "entry_time": "09:33 AM IST"
+    "entry_time": "09:42 AM IST"
   }
 }
