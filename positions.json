@@ -145,7 +145,7 @@
   "NSE:TATASTEEL": {
     "side": "SELL",
     "entry": 159.39999389648438,
-    "sl": 159.39999389648438,
+    "sl": 158.58484348054603,
     "t1": 158.58484348054603,
     "t2": 157.9734806685923,
     "t3": 157.36211785663852,
@@ -155,9 +155,10 @@
     "entry_msg_id": 1253,
     "entry_date": "23 Dec 2026",
     "super_alerted": true,
-    "last_alert_price": 158.4499969482422,
+    "last_alert_price": 157.8699951171875,
     "last_price_alert_ts": 1798096919.5161102,
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "NSE:TITAN": {
     "cooldown_until": 1798089729.229496
@@ -245,7 +246,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798102275.6228774,
+  "_meta_last_global_ts": 1798103037.423058,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -449,8 +450,8 @@
     "t4": 1363.8404474457664,
     "t5": 1371.9977501049686,
     "ts": 1798101292.2880528,
-    "last_alert_price": 1341.0,
-    "last_price_alert_ts": 1798101292.2880528,
+    "last_alert_price": 1337.199951171875,
+    "last_price_alert_ts": 1798102781.5586178,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 3119,
@@ -531,8 +532,8 @@
     "t4": 373.41128988610535,
     "t5": 370.4867483798874,
     "ts": 1798096932.2830005,
-    "last_alert_price": 382.8500061035156,
-    "last_price_alert_ts": 1798102053.3858209,
+    "last_alert_price": 381.8500061035156,
+    "last_price_alert_ts": 1798102789.2580476,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2877,
@@ -653,8 +654,8 @@
     "t4": 1260.1783430062326,
     "t5": 1250.8134567891505,
     "ts": 1798094840.084898,
-    "last_alert_price": 1279.9000244140625,
-    "last_price_alert_ts": 1798100568.5002465,
+    "last_alert_price": 1283.199951171875,
+    "last_price_alert_ts": 1798103033.4463143,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2781,
@@ -674,8 +675,8 @@
     "t4": 1078.5711464962205,
     "t5": 1099.1501230280737,
     "ts": 1798093286.868944,
-    "last_alert_price": 1022.6500244140625,
-    "last_price_alert_ts": 1798101512.2696059,
+    "last_alert_price": 1019.5,
+    "last_price_alert_ts": 1798102797.676601,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2703,
@@ -748,7 +749,7 @@
   "NSE:ABB": {
     "cooldown_until": 1798101644.2181017
   },
-  "_meta_last_summary_ts": 1798101320.0929844,
+  "_meta_last_summary_ts": 1798102812.4384046,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -763,9 +764,9 @@
     "entry_msg_id": 1321,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:29 PM IST",
-    "last_alert_price": 1092.9000244140625,
+    "last_alert_price": 1093.300048828125,
     "last_price_alert_ts": 1798099798.9932234,
-    "last_news_title": "Key facts: SBIN board rules may change under proposed bill; plans \u20b9100 billion bond raise",
+    "last_news_title": "State Bank of India Market Cap \u2013 NSE:SBIN",
     "t1_hit": true
   },
   "NSE:HINDALCO": {
@@ -778,8 +779,8 @@
     "t4": 940.7225614677368,
     "t5": 947.4806234944397,
     "ts": 1798094054.0564725,
-    "last_alert_price": 921.4000244140625,
-    "last_price_alert_ts": 1798097670.580951,
+    "last_alert_price": 917.2999877929688,
+    "last_price_alert_ts": 1798102792.9448483,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2743,
@@ -818,8 +819,8 @@
     "t4": 284.0396380208375,
     "t5": 279.94665159970805,
     "ts": 1798049941.1265934,
-    "last_alert_price": 288.9,
-    "last_price_alert_ts": 1798101489.7012875,
+    "last_alert_price": 289.8,
+    "last_price_alert_ts": 1798102758.8471282,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1941,
@@ -972,8 +973,8 @@
     "t4": 5717.1538060276325,
     "t5": 5860.673092220537,
     "ts": 1798084026.4418445,
-    "last_alert_price": 5238.0,
-    "last_price_alert_ts": 1798099008.4876375,
+    "last_alert_price": 5260.5,
+    "last_price_alert_ts": 1798103025.1020107,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2106,
@@ -992,8 +993,8 @@
     "t4": 210.3661957157292,
     "t5": 208.50769156984006,
     "ts": 1798092490.8018696,
-    "last_alert_price": 215.02000427246094,
-    "last_price_alert_ts": 1798099273.278102,
+    "last_alert_price": 215.55999755859375,
+    "last_price_alert_ts": 1798103030.5032535,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2656,
@@ -1032,8 +1033,8 @@
     "t4": 283.56618561476057,
     "t5": 288.30411340825765,
     "ts": 1798084807.7320054,
-    "last_alert_price": 266.1499938964844,
-    "last_price_alert_ts": 1798099823.2258236,
+    "last_alert_price": 266.95001220703125,
+    "last_price_alert_ts": 1798102786.993957,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2171,
@@ -1053,7 +1054,7 @@
     "t4": 834.0306740280333,
     "t5": 825.255923471639,
     "ts": 1798085075.0988057,
-    "last_alert_price": 861.0,
+    "last_alert_price": 860.0499877929688,
     "last_price_alert_ts": 1798090999.9870248,
     "super_alerted": true,
     "entry_msg_id": {
@@ -1062,7 +1063,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "09:33 AM IST",
-    "last_news_title": "Emkay\u2019s top stock picks for 2027: HDFC Bank, Adani Ports, 9 others with up to 37% upside p..."
+    "last_news_title": "Bank holiday today: Are SBI, HDFC Bank and ICICI Bank open today on Christmas Eve?"
   },
   "NSE:ADANIPORTS": {
     "side": "SELL",
@@ -1095,8 +1096,8 @@
     "t4": 161.7216778393158,
     "t5": 164.3008484962143,
     "ts": 1798085643.7887511,
-    "last_alert_price": 153.7899932861328,
-    "last_price_alert_ts": 1798096926.0927246,
+    "last_alert_price": 153.25999450683594,
+    "last_price_alert_ts": 1798102784.0628183,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2242,
