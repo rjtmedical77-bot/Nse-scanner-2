@@ -29,7 +29,7 @@
     "t4": 1165.1536963822873,
     "t5": 1168.9050165188185,
     "ts": 1798098295.4169285,
-    "last_alert_price": 1155.5,
+    "last_alert_price": 1155.0,
     "last_price_alert_ts": 1798098295.4169285,
     "super_alerted": true,
     "entry_msg_id": {
@@ -38,7 +38,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "01:14 PM IST",
-    "last_news_title": "Fed Rate Hikes and a Strong Dollar Converge, Keeping Pressure on Shanghai Copper Valuation..."
+    "last_news_title": "Fed Rate Hike Plus Stronger Dollar Pushes SHFE Copper to Second Bottom Near 86,500 Yuan, W..."
   },
   "NSE:TCS": {
     "side": "SELL",
@@ -192,8 +192,8 @@
     "t4": 399.14254338366595,
     "t5": 391.7648846660578,
     "ts": 1798089373.3375962,
-    "last_alert_price": 413.75,
-    "last_price_alert_ts": 1798094044.4627452,
+    "last_alert_price": 410.3500061035156,
+    "last_price_alert_ts": 1798099804.0469434,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2468,
@@ -214,8 +214,8 @@
     "t4": 2341.3715730999024,
     "t5": 2361.718598369957,
     "ts": 1798093275.0798483,
-    "last_alert_price": 2284.39990234375,
-    "last_price_alert_ts": 1798093275.0798483,
+    "last_alert_price": 2275.39990234375,
+    "last_price_alert_ts": 1798099809.1992533,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2700,
@@ -244,7 +244,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798099283.527706,
+  "_meta_last_global_ts": 1798100078.3696277,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -315,8 +315,8 @@
     "t4": 48050.4029586707,
     "t5": 48395.76171623166,
     "ts": 1798074658.9943497,
-    "last_alert_price": 47749.37109375,
-    "last_price_alert_ts": 1798097138.051777,
+    "last_alert_price": 47901.25,
+    "last_price_alert_ts": 1798100085.473469,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2030,
@@ -331,14 +331,14 @@
   "GLOBAL:BNB": {
     "side": "BUY",
     "entry": 453.1099853515625,
-    "sl": 456.08142079256083,
+    "sl": 458.30999737330956,
     "t1": 456.08142079256083,
     "t2": 458.30999737330956,
     "t3": 460.5385739540583,
     "t4": 463.5100093950566,
     "t5": 467.2243036963045,
     "ts": 1798055168.9402666,
-    "last_alert_price": 459.010009765625,
+    "last_alert_price": 460.6400146484375,
     "last_price_alert_ts": 1798090487.3507743,
     "super_alerted": true,
     "entry_msg_id": {
@@ -348,7 +348,8 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:15 AM IST",
     "t1_hit": true,
-    "t2_hit": true
+    "t2_hit": true,
+    "t3_hit": true
   },
   "GLOBAL:SOL": {
     "side": "BUY",
@@ -360,8 +361,8 @@
     "t4": 62.228691237123314,
     "t5": 63.21750986306998,
     "ts": 1798052478.587922,
-    "last_alert_price": 59.720001220703125,
-    "last_price_alert_ts": 1798097142.9521208,
+    "last_alert_price": 59.91999816894531,
+    "last_price_alert_ts": 1798100096.0516093,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1954,
@@ -405,32 +406,15 @@
     "entry_date": "23 Dec 2026",
     "last_news_title": "Indigo Stock Price, HPCL Share Price Fall as Brent Crude Surges 4% to $94.20 Amid West Asi...",
     "super_alerted": true,
-    "last_alert_price": 7519.0,
-    "last_price_alert_ts": 1798094794.7032292,
+    "last_alert_price": 7538.0,
+    "last_price_alert_ts": 1798100015.2132723,
     "t1_hit": true
   },
   "NSE:SUNPHARMA": {
     "cooldown_until": 1798089947.809162
   },
   "NSE:HAL": {
-    "side": "BUY",
-    "entry": 5731.0,
-    "sl": 5687.569448256952,
-    "t1": 5765.744441394439,
-    "t2": 5791.802772440268,
-    "t3": 5817.861103486097,
-    "t4": 5852.6055448805355,
-    "t5": 5896.036096623584,
-    "ts": 1798089375.4618022,
-    "last_alert_price": 5706.0,
-    "last_price_alert_ts": 1798098314.1287162,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 2469,
-      "group": 650
-    },
-    "entry_date": "24 Dec 2026",
-    "entry_time": "10:44 AM IST"
+    "cooldown_until": 1798101605.5835714
   },
   "NSE:ICICIBANK": {
     "side": "BUY",
@@ -446,32 +430,15 @@
     "entry_msg_id": 1294,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_news_title": "ICICI Bank Limited (ICICIBANK.NS) stock price, news, quote and history",
-    "last_alert_price": 1638.0,
+    "last_news_title": "ICICI Bank faces \u20b917.16 crore tax demand from West Bengal revenue department",
+    "last_alert_price": 1634.4000244140625,
     "last_price_alert_ts": 1798091667.20891
   },
   "NSE:DRREDDY": {
     "cooldown_until": 1798088277.4982047
   },
   "NSE:BAJFINANCE": {
-    "side": "BUY",
-    "entry": 1080.5,
-    "sl": 1072.2334220373389,
-    "t1": 1087.113262370129,
-    "t2": 1092.0732091477255,
-    "t3": 1097.0331559253223,
-    "t4": 1103.6464182954512,
-    "t5": 1111.9129962581123,
-    "ts": 1798092728.571092,
-    "last_alert_price": 1072.4000244140625,
-    "last_price_alert_ts": 1798099265.5132313,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 2663,
-      "group": 844
-    },
-    "entry_date": "24 Dec 2026",
-    "entry_time": "11:40 AM IST"
+    "cooldown_until": 1798101613.2328658
   },
   "NSE:MARUTI": {
     "side": "SELL",
@@ -483,8 +450,8 @@
     "t4": 13024.575744841735,
     "t5": 12897.281367999498,
     "ts": 1798085897.8935695,
-    "last_alert_price": 13278.0,
-    "last_price_alert_ts": 1798093279.3260005,
+    "last_alert_price": 13215.0,
+    "last_price_alert_ts": 1798099815.9932768,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2253,
@@ -497,14 +464,14 @@
   "NSE:M&M": {
     "side": "SELL",
     "entry": 3466.89990234375,
-    "sl": 3497.1452111221015,
+    "sl": 3466.89990234375,
     "t1": 3442.7036553210687,
     "t2": 3424.556470054058,
     "t3": 3406.409284787047,
     "t4": 3382.2130377643657,
     "t5": 3351.967728986014,
     "ts": 1798096197.8984003,
-    "last_alert_price": 3448.0,
+    "last_alert_price": 3436.5,
     "last_price_alert_ts": 1798099269.0232923,
     "super_alerted": true,
     "entry_msg_id": {
@@ -512,7 +479,8 @@
       "group": 1020
     },
     "entry_date": "24 Dec 2026",
-    "entry_time": "12:38 PM IST"
+    "entry_time": "12:38 PM IST",
+    "t1_hit": true
   },
   "NSE:COALINDIA": {
     "side": "SELL",
@@ -569,8 +537,8 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
     "last_news_title": "TCS, Infosys, HCLTech, Wipro: IT Stocks Face A Tough Q3, ICICI Securities Prefers Mphasis,...",
-    "last_alert_price": 1390.800048828125,
-    "last_price_alert_ts": 1798097128.147264,
+    "last_alert_price": 1386.5,
+    "last_price_alert_ts": 1798099830.1492465,
     "t1_hit": true,
     "t2_hit": true,
     "t3_hit": true,
@@ -609,8 +577,8 @@
     "t4": 2372.7842052032097,
     "t5": 2331.9928499186417,
     "ts": 1798090174.5286808,
-    "last_alert_price": 2479.0,
-    "last_price_alert_ts": 1798097888.9298964,
+    "last_alert_price": 2465.89990234375,
+    "last_price_alert_ts": 1798099833.5575643,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2534,
@@ -649,8 +617,8 @@
     "t4": 1078.5711464962205,
     "t5": 1099.1501230280737,
     "ts": 1798093286.868944,
-    "last_alert_price": 1021.6500244140625,
-    "last_price_alert_ts": 1798099014.2912793,
+    "last_alert_price": 1018.5999755859375,
+    "last_price_alert_ts": 1798100060.7670703,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2703,
@@ -674,8 +642,8 @@
     "entry_msg_id": 1313,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_news_title": "Bank hacks, data leaks and Rs 92-crore fraud: How cyberattacks hit India\u2019s lenders in 2026",
-    "last_alert_price": 294.0,
+    "last_news_title": "Indian banks seek to expand cyber insurance as AI risks mount",
+    "last_alert_price": 293.70001220703125,
     "last_price_alert_ts": 1798091693.067729,
     "t1_hit": true
   },
@@ -737,25 +705,9 @@
     "entry_time": "10:58 AM IST"
   },
   "NSE:ABB": {
-    "side": "BUY",
-    "entry": 7547.0,
-    "sl": 7547.0,
-    "t1": 7584.508343640162,
-    "t2": 7612.639601370283,
-    "t3": 7640.770859100405,
-    "t4": 7678.279202740567,
-    "t5": 7725.164632290769,
-    "ts": 1798019807.2836373,
-    "super_alerted": true,
-    "entry_msg_id": 1317,
-    "entry_date": "23 Dec 2026",
-    "entry_time": "03:25 PM IST",
-    "last_news_title": "ABB India secures INR 271 crore order to supply traction systems for 153 Indian Railways l...",
-    "last_alert_price": 7555.0,
-    "last_price_alert_ts": 1798089620.468381,
-    "t1_hit": true
+    "cooldown_until": 1798101644.2181017
   },
-  "_meta_last_summary_ts": 1798099037.94102,
+  "_meta_last_summary_ts": 1798100103.0364192,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -770,9 +722,9 @@
     "entry_msg_id": 1321,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:29 PM IST",
-    "last_alert_price": 1093.199951171875,
-    "last_price_alert_ts": 1798091211.627846,
-    "last_news_title": "Key facts: SBIN board rules may change under proposed bill; plans \u20b9100 billion bond raise",
+    "last_alert_price": 1089.800048828125,
+    "last_price_alert_ts": 1798099798.9932234,
+    "last_news_title": "State Bank of India Market Cap \u2013 NSE:SBIN",
     "t1_hit": true
   },
   "NSE:HINDALCO": {
@@ -805,8 +757,8 @@
     "t4": 767.8194628095655,
     "t5": 762.4335479508165,
     "ts": 1798099017.9161427,
-    "last_alert_price": 782.9000244140625,
-    "last_price_alert_ts": 1798099017.9161427,
+    "last_alert_price": 780.7000122070312,
+    "last_price_alert_ts": 1798099840.587187,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2974,
@@ -818,14 +770,14 @@
   "MCX_ANGEL:NATGAS": {
     "side": "SELL",
     "entry": 295.5,
-    "sl": 299.59298642112947,
+    "sl": 295.5,
     "t1": 292.22561086309645,
     "t2": 289.76981901041876,
     "t3": 287.31402715774107,
     "t4": 284.0396380208375,
     "t5": 279.94665159970805,
     "ts": 1798049941.1265934,
-    "last_alert_price": 292.6,
+    "last_alert_price": 291.7,
     "last_price_alert_ts": 1798096177.3105586,
     "super_alerted": true,
     "entry_msg_id": {
@@ -833,7 +785,8 @@
       "group": 122
     },
     "entry_date": "23 Dec 2026",
-    "entry_time": "11:48 PM IST"
+    "entry_time": "11:48 PM IST",
+    "t1_hit": true
   },
   "NSE:JSWSTEEL": {
     "side": "BUY",
@@ -845,8 +798,8 @@
     "t4": 1370.5233245353752,
     "t5": 1390.4959491601744,
     "ts": 1798086707.3956828,
-    "last_alert_price": 1306.0,
-    "last_price_alert_ts": 1798096428.497918,
+    "last_alert_price": 1301.9000244140625,
+    "last_price_alert_ts": 1798099827.150969,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2311,
@@ -875,7 +828,7 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "11:23 PM IST",
     "t1_hit": true,
-    "last_news_title": "Fed Rate Hikes and a Strong Dollar Converge, Keeping Pressure on Shanghai Copper Valuation..."
+    "last_news_title": "Fed Rate Hike Plus Stronger Dollar Pushes SHFE Copper to Second Bottom Near 86,500 Yuan, W..."
   },
   "GLOBAL:ETH": {
     "side": "BUY",
@@ -887,8 +840,8 @@
     "t4": 1552.0727524978752,
     "t5": 1566.5844707448841,
     "ts": 1798051105.313046,
-    "last_alert_price": 1553.510009765625,
-    "last_price_alert_ts": 1798097139.232626,
+    "last_alert_price": 1559.780029296875,
+    "last_price_alert_ts": 1798100088.9435236,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1948,
@@ -912,7 +865,7 @@
     "t4": 154751.6588349641,
     "t5": 157302.2512760227,
     "ts": 1798046159.2564933,
-    "last_alert_price": 150263.0,
+    "last_alert_price": 150335.0,
     "last_price_alert_ts": 1798095558.3075547,
     "super_alerted": true,
     "entry_msg_id": {
@@ -921,7 +874,7 @@
     },
     "entry_date": "23 Dec 2026",
     "entry_time": "10:45 PM IST",
-    "last_news_title": "MCX Gold prices at Rs 1.25 lakh; silver gains Rs 2,000/kg despite rate hike bets after US ...",
+    "last_news_title": "Gold, silver prices today, 24 December: Check retail rates of 24K, 22K gold, 999 silver in...",
     "t1_hit": true
   },
   "GLOBAL:SILVER": {
@@ -943,7 +896,7 @@
     },
     "entry_date": "23 Dec 2026",
     "entry_time": "11:34 PM IST",
-    "last_news_title": "MCX Gold prices at Rs 1.25 lakh; silver gains Rs 2,000/kg despite rate hike bets after US ..."
+    "last_news_title": "Gold, silver prices today, 24 December: Check retail rates of 24K, 22K gold, 999 silver in..."
   },
   "NSE:IRCTC": {
     "side": "SELL",
@@ -955,8 +908,8 @@
     "t4": 423.4741725971562,
     "t5": 421.0542342389977,
     "ts": 1798083127.759002,
-    "last_alert_price": 426.79998779296875,
-    "last_price_alert_ts": 1798083127.759002,
+    "last_alert_price": 425.5,
+    "last_price_alert_ts": 1798100062.991083,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2069,
@@ -1059,8 +1012,8 @@
     "t4": 283.56618561476057,
     "t5": 288.30411340825765,
     "ts": 1798084807.7320054,
-    "last_alert_price": 267.20001220703125,
-    "last_price_alert_ts": 1798098536.6242888,
+    "last_alert_price": 266.1499938964844,
+    "last_price_alert_ts": 1798099823.2258236,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2171,
@@ -1142,8 +1095,8 @@
     "t4": 1343.9966260349202,
     "t5": 1327.174001195271,
     "ts": 1798087925.5601976,
-    "last_alert_price": 1399.5,
-    "last_price_alert_ts": 1798097881.9559236,
+    "last_alert_price": 1395.5999755859375,
+    "last_price_alert_ts": 1798100053.0836706,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2396,
