@@ -29,7 +29,7 @@
     "t4": 1165.1536963822873,
     "t5": 1168.9050165188185,
     "ts": 1798098295.4169285,
-    "last_alert_price": 1155.0,
+    "last_alert_price": 1155.55,
     "last_price_alert_ts": 1798098295.4169285,
     "super_alerted": true,
     "entry_msg_id": {
@@ -244,7 +244,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798100078.3696277,
+  "_meta_last_global_ts": 1798100775.0121844,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -315,8 +315,8 @@
     "t4": 48050.4029586707,
     "t5": 48395.76171623166,
     "ts": 1798074658.9943497,
-    "last_alert_price": 47901.25,
-    "last_price_alert_ts": 1798100085.473469,
+    "last_alert_price": 48050.21875,
+    "last_price_alert_ts": 1798100778.2617934,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2030,
@@ -338,8 +338,8 @@
     "t4": 463.5100093950566,
     "t5": 467.2243036963045,
     "ts": 1798055168.9402666,
-    "last_alert_price": 460.6400146484375,
-    "last_price_alert_ts": 1798090487.3507743,
+    "last_alert_price": 462.75,
+    "last_price_alert_ts": 1798100781.854999,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1965,
@@ -361,8 +361,8 @@
     "t4": 62.228691237123314,
     "t5": 63.21750986306998,
     "ts": 1798052478.587922,
-    "last_alert_price": 59.91999816894531,
-    "last_price_alert_ts": 1798100096.0516093,
+    "last_alert_price": 60.16999816894531,
+    "last_price_alert_ts": 1798100784.8493638,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1954,
@@ -382,7 +382,7 @@
     "t4": 1208.2875969594684,
     "t5": 1201.5331847407517,
     "ts": 1798092717.6437974,
-    "last_alert_price": 1224.0999755859375,
+    "last_alert_price": 1224.4000244140625,
     "last_price_alert_ts": 1798095781.4014156,
     "super_alerted": false,
     "entry_msg_id": {
@@ -390,7 +390,8 @@
       "group": 841
     },
     "entry_date": "24 Dec 2026",
-    "entry_time": "11:40 AM IST"
+    "entry_time": "11:40 AM IST",
+    "last_news_title": "iPhone 17 Pro At Rs 49,990? Check Reliance Digital Christmas Offer, Bank Discount And Exch..."
   },
   "MCX_ANGEL:CRUDEOIL": {
     "side": "SELL",
@@ -430,8 +431,8 @@
     "entry_msg_id": 1294,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_news_title": "ICICI Bank faces \u20b917.16 crore tax demand from West Bengal revenue department",
-    "last_alert_price": 1634.4000244140625,
+    "last_news_title": "ICICI Bank Limited (ICICIBANK.NS) stock price, news, quote and history",
+    "last_alert_price": 1635.0999755859375,
     "last_price_alert_ts": 1798091667.20891
   },
   "NSE:DRREDDY": {
@@ -512,9 +513,9 @@
     "t4": 176.67531022268568,
     "t5": 174.65577750541104,
     "ts": 1798094832.4094932,
-    "last_alert_price": 182.02999877929688,
+    "last_alert_price": 181.75999450683594,
     "last_price_alert_ts": 1798098320.8273644,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 2779,
       "group": 960
@@ -545,7 +546,24 @@
     "t4_hit": true
   },
   "NSE:TECHM": {
-    "cooldown_until": 1798100341.9117172
+    "side": "SELL",
+    "entry": 891.9000244140625,
+    "sl": 901.4817072409592,
+    "t1": 884.2346781525451,
+    "t2": 878.4856684564072,
+    "t3": 872.7366587602692,
+    "t4": 865.0713124987518,
+    "t5": 855.4896296718551,
+    "ts": 1798100567.175741,
+    "last_alert_price": 891.9000244140625,
+    "last_price_alert_ts": 1798100567.175741,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 3084,
+      "group": 1265
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "01:51 PM IST"
   },
   "NSE:ULTRACEMCO": {
     "side": "SELL",
@@ -590,22 +608,23 @@
   "NSE:NESTLEIND": {
     "side": "SELL",
     "entry": 1286.4000244140625,
-    "sl": 1295.7649106311446,
+    "sl": 1286.4000244140625,
     "t1": 1278.9081154403968,
     "t2": 1273.2891837101474,
     "t3": 1267.6702519798982,
     "t4": 1260.1783430062326,
     "t5": 1250.8134567891505,
     "ts": 1798094840.084898,
-    "last_alert_price": 1282.9000244140625,
-    "last_price_alert_ts": 1798097129.8564217,
+    "last_alert_price": 1278.800048828125,
+    "last_price_alert_ts": 1798100568.5002465,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2781,
       "group": 962
     },
     "entry_date": "24 Dec 2026",
-    "entry_time": "12:15 PM IST"
+    "entry_time": "12:15 PM IST",
+    "t1_hit": true
   },
   "NSE:INDUSINDBK": {
     "side": "BUY",
@@ -643,8 +662,8 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
     "last_news_title": "Indian banks seek to expand cyber insurance as AI risks mount",
-    "last_alert_price": 293.70001220703125,
-    "last_price_alert_ts": 1798091693.067729,
+    "last_alert_price": 292.8500061035156,
+    "last_price_alert_ts": 1798100769.872445,
     "t1_hit": true
   },
   "NSE:PNB": {
@@ -722,9 +741,9 @@
     "entry_msg_id": 1321,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:29 PM IST",
-    "last_alert_price": 1089.800048828125,
+    "last_alert_price": 1091.300048828125,
     "last_price_alert_ts": 1798099798.9932234,
-    "last_news_title": "State Bank of India Market Cap \u2013 NSE:SBIN",
+    "last_news_title": "Key facts: SBIN board rules may change under proposed bill; plans \u20b9100 billion bond raise",
     "t1_hit": true
   },
   "NSE:HINDALCO": {
@@ -777,8 +796,8 @@
     "t4": 284.0396380208375,
     "t5": 279.94665159970805,
     "ts": 1798049941.1265934,
-    "last_alert_price": 291.7,
-    "last_price_alert_ts": 1798096177.3105586,
+    "last_alert_price": 290.3,
+    "last_price_alert_ts": 1798100537.1696396,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1941,
@@ -865,7 +884,7 @@
     "t4": 154751.6588349641,
     "t5": 157302.2512760227,
     "ts": 1798046159.2564933,
-    "last_alert_price": 150335.0,
+    "last_alert_price": 150555.0,
     "last_price_alert_ts": 1798095558.3075547,
     "super_alerted": true,
     "entry_msg_id": {
@@ -874,7 +893,7 @@
     },
     "entry_date": "23 Dec 2026",
     "entry_time": "10:45 PM IST",
-    "last_news_title": "Gold, silver prices today, 24 December: Check retail rates of 24K, 22K gold, 999 silver in...",
+    "last_news_title": "MCX Gold prices at Rs 1.25 lakh; silver gains Rs 2,000/kg despite rate hike bets after US ...",
     "t1_hit": true
   },
   "GLOBAL:SILVER": {
@@ -896,7 +915,7 @@
     },
     "entry_date": "23 Dec 2026",
     "entry_time": "11:34 PM IST",
-    "last_news_title": "Gold, silver prices today, 24 December: Check retail rates of 24K, 22K gold, 999 silver in..."
+    "last_news_title": "MCX Gold prices at Rs 1.25 lakh; silver gains Rs 2,000/kg despite rate hike bets after US ..."
   },
   "NSE:IRCTC": {
     "side": "SELL",
