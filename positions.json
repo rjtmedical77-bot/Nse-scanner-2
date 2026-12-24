@@ -230,7 +230,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798130778.506628,
+  "_meta_last_global_ts": 1798131529.4854288,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -283,8 +283,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 3.0829999446868896,
-    "last_price_alert_ts": 1798126733.9390316,
+    "last_alert_price": 3.0929999351501465,
+    "last_price_alert_ts": 1798131531.4175627,
     "super_alerted": true,
     "last_news_title": "US Natural Gas Futures Drop 5% as Warmer Weather Outlook Curbs Heating Demand"
   },
