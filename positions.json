@@ -396,8 +396,8 @@
     "entry_date": "23 Dec 2026",
     "last_news_title": "Indigo Stock Price, HPCL Share Price Fall as Brent Crude Surges 4% to $94.20 Amid West Asi...",
     "super_alerted": true,
-    "last_alert_price": 7546.0,
-    "last_price_alert_ts": 1798107690.6584167,
+    "last_alert_price": 7570.0,
+    "last_price_alert_ts": 1798108477.3478084,
     "t1_hit": true
   },
   "NSE:SUNPHARMA": {
@@ -907,8 +907,8 @@
     "t4": 154751.6588349641,
     "t5": 157302.2512760227,
     "ts": 1798046159.2564933,
-    "last_alert_price": 150686.0,
-    "last_price_alert_ts": 1798095558.3075547,
+    "last_alert_price": 150175.0,
+    "last_price_alert_ts": 1798108473.504254,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1907,
