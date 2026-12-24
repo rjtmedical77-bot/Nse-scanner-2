@@ -71,7 +71,8 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true,
     "t1_hit": true,
-    "last_alert_price": 1098.800048828125
+    "last_alert_price": 1095.5,
+    "last_price_alert_ts": 1798087414.8673866
   },
   "NSE:ITC": {
     "side": "SELL",
@@ -94,7 +95,24 @@
     "entry_time": "09:56 AM IST"
   },
   "NSE:LT": {
-    "cooldown_until": 1798086877.2884648
+    "side": "SELL",
+    "entry": 4230.89990234375,
+    "sl": 4285.978164057286,
+    "t1": 4186.837292972921,
+    "t2": 4153.790335944799,
+    "t3": 4120.743378916677,
+    "t4": 4076.680769545848,
+    "t5": 4021.6025078323114,
+    "ts": 1798087209.010464,
+    "last_alert_price": 4230.89990234375,
+    "last_price_alert_ts": 1798087209.010464,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 2344,
+      "group": 525
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "10:08 AM IST"
   },
   "NSE:KOTAKBANK": {
     "cooldown_until": 1798086584.2348037
@@ -112,8 +130,8 @@
     "entry_msg_id": 1253,
     "entry_date": "23 Dec 2026",
     "super_alerted": true,
-    "last_alert_price": 159.5500030517578,
-    "last_price_alert_ts": 1798085631.4322398
+    "last_alert_price": 159.07000732421875,
+    "last_price_alert_ts": 1798087210.6288917
   },
   "NSE:TITAN": {
     "side": "BUY",
@@ -156,7 +174,7 @@
     "last_alert_price": 258.6000061035156,
     "last_price_alert_ts": 1798084797.4893813
   },
-  "_meta_last_global_ts": 1798086712.5492096,
+  "_meta_last_global_ts": 1798087432.0971777,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -183,14 +201,14 @@
   "GLOBAL:CRUDEOIL": {
     "side": "SELL",
     "entry": 81.22000122070312,
-    "sl": 81.66611108601457,
+    "sl": 81.22000122070312,
     "t1": 80.86311332845398,
     "t2": 80.59544740926711,
     "t3": 80.32778149008024,
     "t4": 79.9708935978311,
     "t5": 79.52478373251965,
     "ts": 1798062205.101874,
-    "last_alert_price": 80.91000366210938,
+    "last_alert_price": 80.80999755859375,
     "last_price_alert_ts": 1798085926.3612583,
     "super_alerted": false,
     "entry_msg_id": {
@@ -198,7 +216,8 @@
       "group": 167
     },
     "entry_date": "24 Dec 2026",
-    "entry_time": "03:13 AM IST"
+    "entry_time": "03:13 AM IST",
+    "t1_hit": true
   },
   "GLOBAL:NATGAS": {
     "side": "SELL",
@@ -403,8 +422,8 @@
     "entry_msg_id": 1305,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_alert_price": 381.8999938964844,
-    "last_price_alert_ts": 1798084043.6229088
+    "last_alert_price": 382.95001220703125,
+    "last_price_alert_ts": 1798087216.7162647
   },
   "NSE:WIPRO": {
     "side": "SELL",
@@ -497,8 +516,8 @@
     "entry_msg_id": 1311,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_alert_price": 1282.800048828125,
-    "last_price_alert_ts": 1798085103.3995628
+    "last_alert_price": 1286.199951171875,
+    "last_price_alert_ts": 1798087219.3478084
   },
   "NSE:INDUSINDBK": {
     "side": "BUY",
@@ -514,8 +533,8 @@
     "entry_msg_id": 1312,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_news_title": "IndusInd Bank Ltd. Market Cap \u2013 NSE:INDUSINDBK",
-    "last_alert_price": 1005.9500122070312,
+    "last_news_title": "State Bank of India climbs Wednesday, outperforms competitors",
+    "last_alert_price": 1006.3499755859375,
     "t1_hit": true,
     "t2_hit": true,
     "t3_hit": true,
@@ -556,8 +575,8 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
     "last_news_title": "PNB inaugurates its new branch at Marble Market",
-    "last_alert_price": 144.2100067138672,
-    "last_price_alert_ts": 1798084305.4586818,
+    "last_alert_price": 143.77999877929688,
+    "last_price_alert_ts": 1798087426.283227,
     "t1_hit": true,
     "t2_hit": true,
     "t3_hit": true
@@ -597,11 +616,11 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
     "last_news_title": "An Binh Commercial Joint Stock Bank Market Cap \u2013 UPCOM:ABB",
-    "last_alert_price": 7557.0,
-    "last_price_alert_ts": 1798086497.71918,
+    "last_alert_price": 7591.0,
+    "last_price_alert_ts": 1798087428.7719336,
     "t1_hit": true
   },
-  "_meta_last_summary_ts": 1798085934.5984051,
+  "_meta_last_summary_ts": 1798087235.0764885,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -616,8 +635,8 @@
     "entry_msg_id": 1321,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:29 PM IST",
-    "last_alert_price": 1090.4000244140625,
-    "last_price_alert_ts": 1798084006.136401
+    "last_alert_price": 1087.4000244140625,
+    "last_price_alert_ts": 1798087416.1020498
   },
   "NSE:HINDALCO": {
     "side": "SELL",
@@ -685,8 +704,8 @@
     "t4": 1370.5233245353752,
     "t5": 1390.4959491601744,
     "ts": 1798086707.3956828,
-    "last_alert_price": 1314.5999755859375,
-    "last_price_alert_ts": 1798086707.3956828,
+    "last_alert_price": 1319.9000244140625,
+    "last_price_alert_ts": 1798087423.9852462,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2311,
@@ -771,8 +790,8 @@
     "t4": 44.274292254887754,
     "t5": 45.12582542104465,
     "ts": 1798049056.735308,
-    "last_alert_price": 42.32500076293945,
-    "last_price_alert_ts": 1798082753.263617,
+    "last_alert_price": 42.45000076293945,
+    "last_price_alert_ts": 1798087433.423665,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1933,
