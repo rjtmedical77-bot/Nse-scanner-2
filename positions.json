@@ -178,9 +178,26 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true
   },
-  "_meta_last_global_ts": 1798074651.3424573,
+  "_meta_last_global_ts": 1798075255.70575,
   "GLOBAL:GOLD": {
-    "cooldown_until": 1798074500.3314273
+    "side": "BUY",
+    "entry": 3628.199951171875,
+    "sl": 3616.9076455837067,
+    "t1": 3637.23379564241,
+    "t2": 3644.009178995311,
+    "t3": 3650.7845623482117,
+    "t4": 3659.8184068187466,
+    "t5": 3671.110712406915,
+    "ts": 1798075257.555113,
+    "last_alert_price": 3628.199951171875,
+    "last_price_alert_ts": 1798075257.555113,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 2032,
+      "group": 213
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "06:50 AM IST"
   },
   "GLOBAL:CRUDEOIL": {
     "side": "SELL",
@@ -248,8 +265,8 @@
     "t4": 463.5100093950566,
     "t5": 467.2243036963045,
     "ts": 1798055168.9402666,
-    "last_alert_price": 452.0,
-    "last_price_alert_ts": 1798073918.3313072,
+    "last_alert_price": 453.3299865722656,
+    "last_price_alert_ts": 1798075266.5243068,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1965,
@@ -611,7 +628,7 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST"
   },
-  "_meta_last_summary_ts": 1798074493.215264,
+  "_meta_last_summary_ts": 1798075420.320694,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -703,8 +720,8 @@
     "t4": 5.584690186951635,
     "t5": 5.627436627795829,
     "ts": 1798048440.6818914,
-    "last_alert_price": 5.479499816894531,
-    "last_price_alert_ts": 1798074656.287034,
+    "last_alert_price": 5.494500160217285,
+    "last_price_alert_ts": 1798075263.1828868,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1930,
@@ -766,8 +783,8 @@
     "t4": 44.274292254887754,
     "t5": 45.12582542104465,
     "ts": 1798049056.735308,
-    "last_alert_price": 41.88999938964844,
-    "last_price_alert_ts": 1798074654.0641992,
+    "last_alert_price": 42.099998474121094,
+    "last_price_alert_ts": 1798075258.9154894,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1933,
