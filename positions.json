@@ -185,14 +185,14 @@
   "NSE:BEL": {
     "side": "SELL",
     "entry": 419.79998779296875,
-    "sl": 419.79998779296875,
+    "sl": 413.89786081888224,
     "t1": 413.89786081888224,
     "t2": 409.47126558831735,
     "t3": 405.04467035775247,
     "t4": 399.14254338366595,
     "t5": 391.7648846660578,
     "ts": 1798089373.3375962,
-    "last_alert_price": 410.3500061035156,
+    "last_alert_price": 409.04998779296875,
     "last_price_alert_ts": 1798099804.0469434,
     "super_alerted": true,
     "entry_msg_id": {
@@ -202,7 +202,8 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "10:44 AM IST",
     "last_news_title": "BEL shares in focus after securing additional orders worth Rs 1,035 crore in 2 weeks",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "NSE:ADANIENT": {
     "side": "BUY",
@@ -244,7 +245,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798101517.6280937,
+  "_meta_last_global_ts": 1798102275.6228774,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -315,8 +316,8 @@
     "t4": 48050.4029586707,
     "t5": 48395.76171623166,
     "ts": 1798074658.9943497,
-    "last_alert_price": 48173.53125,
-    "last_price_alert_ts": 1798100778.2617934,
+    "last_alert_price": 47975.58984375,
+    "last_price_alert_ts": 1798102278.5475109,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2030,
@@ -339,8 +340,8 @@
     "t4": 463.5100093950566,
     "t5": 467.2243036963045,
     "ts": 1798055168.9402666,
-    "last_alert_price": 464.3999938964844,
-    "last_price_alert_ts": 1798100781.854999,
+    "last_alert_price": 462.82000732421875,
+    "last_price_alert_ts": 1798102281.6065972,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1965,
@@ -363,8 +364,8 @@
     "t4": 62.228691237123314,
     "t5": 63.21750986306998,
     "ts": 1798052478.587922,
-    "last_alert_price": 60.33000183105469,
-    "last_price_alert_ts": 1798100784.8493638,
+    "last_alert_price": 60.11000061035156,
+    "last_price_alert_ts": 1798102284.9908211,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1954,
@@ -434,8 +435,8 @@
     "entry_msg_id": 1294,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_news_title": "ICICI Bank faces \u20b917.16 crore tax demand from West Bengal revenue department",
-    "last_alert_price": 1633.5,
+    "last_news_title": "ICICI Bank Limited (ICICIBANK.NS) stock price, news, quote and history",
+    "last_alert_price": 1636.0999755859375,
     "last_price_alert_ts": 1798091667.20891
   },
   "NSE:DRREDDY": {
@@ -459,7 +460,24 @@
     "entry_time": "02:03 PM IST"
   },
   "NSE:BAJFINANCE": {
-    "cooldown_until": 1798101613.2328658
+    "side": "SELL",
+    "entry": 1071.199951171875,
+    "sl": 1079.4620995742807,
+    "t1": 1064.5902324499505,
+    "t2": 1059.632943408507,
+    "t3": 1054.6756543670635,
+    "t4": 1048.065935645139,
+    "t5": 1039.8037872427333,
+    "ts": 1798102043.6511846,
+    "last_alert_price": 1071.199951171875,
+    "last_price_alert_ts": 1798102043.6511846,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 3155,
+      "group": 1336
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "02:15 PM IST"
   },
   "NSE:MARUTI": {
     "side": "SELL",
@@ -471,8 +489,8 @@
     "t4": 13024.575744841735,
     "t5": 12897.281367999498,
     "ts": 1798085897.8935695,
-    "last_alert_price": 13215.0,
-    "last_price_alert_ts": 1798099815.9932768,
+    "last_alert_price": 13253.0,
+    "last_price_alert_ts": 1798102045.9639304,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2253,
@@ -492,8 +510,8 @@
     "t4": 3382.2130377643657,
     "t5": 3351.967728986014,
     "ts": 1798096197.8984003,
-    "last_alert_price": 3436.5,
-    "last_price_alert_ts": 1798099269.0232923,
+    "last_alert_price": 3449.60009765625,
+    "last_price_alert_ts": 1798102049.3765795,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2839,
@@ -513,8 +531,8 @@
     "t4": 373.41128988610535,
     "t5": 370.4867483798874,
     "ts": 1798096932.2830005,
-    "last_alert_price": 381.6000061035156,
-    "last_price_alert_ts": 1798096932.2830005,
+    "last_alert_price": 382.8500061035156,
+    "last_price_alert_ts": 1798102053.3858209,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2877,
@@ -533,8 +551,8 @@
     "t4": 176.67531022268568,
     "t5": 174.65577750541104,
     "ts": 1798094832.4094932,
-    "last_alert_price": 181.75999450683594,
-    "last_price_alert_ts": 1798098320.8273644,
+    "last_alert_price": 182.25,
+    "last_price_alert_ts": 1798102059.7558525,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2779,
@@ -635,9 +653,9 @@
     "t4": 1260.1783430062326,
     "t5": 1250.8134567891505,
     "ts": 1798094840.084898,
-    "last_alert_price": 1278.800048828125,
+    "last_alert_price": 1279.9000244140625,
     "last_price_alert_ts": 1798100568.5002465,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 2781,
       "group": 962
@@ -745,7 +763,7 @@
     "entry_msg_id": 1321,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:29 PM IST",
-    "last_alert_price": 1091.300048828125,
+    "last_alert_price": 1092.9000244140625,
     "last_price_alert_ts": 1798099798.9932234,
     "last_news_title": "Key facts: SBIN board rules may change under proposed bill; plans \u20b9100 billion bond raise",
     "t1_hit": true
@@ -822,8 +840,8 @@
     "t4": 1370.5233245353752,
     "t5": 1390.4959491601744,
     "ts": 1798086707.3956828,
-    "last_alert_price": 1301.9000244140625,
-    "last_price_alert_ts": 1798099827.150969,
+    "last_alert_price": 1305.5,
+    "last_price_alert_ts": 1798102056.8694494,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2311,
@@ -867,7 +885,7 @@
     "t4": 154751.6588349641,
     "t5": 157302.2512760227,
     "ts": 1798046159.2564933,
-    "last_alert_price": 150575.0,
+    "last_alert_price": 150686.0,
     "last_price_alert_ts": 1798095558.3075547,
     "super_alerted": true,
     "entry_msg_id": {
@@ -876,7 +894,7 @@
     },
     "entry_date": "23 Dec 2026",
     "entry_time": "10:45 PM IST",
-    "last_news_title": "Gold, silver prices today, 24 December: Check retail rates of 24K, 22K gold, 999 silver in...",
+    "last_news_title": "MCX Gold prices at Rs 1.25 lakh; silver gains Rs 2,000/kg despite rate hike bets after US ...",
     "t1_hit": true
   },
   "GLOBAL:SILVER": {
@@ -898,7 +916,7 @@
     },
     "entry_date": "23 Dec 2026",
     "entry_time": "11:34 PM IST",
-    "last_news_title": "Gold, silver prices today, 24 December: Check retail rates of 24K, 22K gold, 999 silver in..."
+    "last_news_title": "MCX Gold prices at Rs 1.25 lakh; silver gains Rs 2,000/kg despite rate hike bets after US ..."
   },
   "NSE:IRCTC": {
     "side": "SELL",
@@ -1035,7 +1053,7 @@
     "t4": 834.0306740280333,
     "t5": 825.255923471639,
     "ts": 1798085075.0988057,
-    "last_alert_price": 860.0,
+    "last_alert_price": 861.0,
     "last_price_alert_ts": 1798090999.9870248,
     "super_alerted": true,
     "entry_msg_id": {
@@ -1044,7 +1062,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "09:33 AM IST",
-    "last_news_title": "Bank holiday today: Are SBI, HDFC Bank and ICICI Bank open today on Christmas Eve?"
+    "last_news_title": "Emkay\u2019s top stock picks for 2027: HDFC Bank, Adani Ports, 9 others with up to 37% upside p..."
   },
   "NSE:ADANIPORTS": {
     "side": "SELL",
