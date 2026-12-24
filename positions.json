@@ -230,7 +230,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798106653.6551208,
+  "_meta_last_global_ts": 1798107295.4116485,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -579,8 +579,8 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
     "last_news_title": "TCS, Infosys, HCLTech, Wipro: IT Stocks Face A Tough Q3, ICICI Securities Prefers Mphasis,...",
-    "last_alert_price": 1386.5,
-    "last_price_alert_ts": 1798099830.1492465,
+    "last_alert_price": 1390.4000244140625,
+    "last_price_alert_ts": 1798107097.14243,
     "t1_hit": true,
     "t2_hit": true,
     "t3_hit": true,
@@ -616,7 +616,7 @@
     "t4": 11201.70819151968,
     "t5": 11011.246831348137,
     "ts": 1798089609.647682,
-    "last_alert_price": 11771.0,
+    "last_alert_price": 11784.0,
     "last_price_alert_ts": 1798099013.000884,
     "super_alerted": false,
     "entry_msg_id": {
@@ -624,7 +624,8 @@
       "group": 658
     },
     "entry_date": "24 Dec 2026",
-    "entry_time": "10:49 AM IST"
+    "entry_time": "10:49 AM IST",
+    "last_news_title": "UltraTech Cement ULTRACEMCO Lost Share Certificate Notice Dec 2026"
   },
   "NSE:ASIANPAINT": {
     "side": "SELL",
@@ -768,7 +769,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "02:44 PM IST"
   },
-  "_meta_last_summary_ts": 1798105787.5836034,
+  "_meta_last_summary_ts": 1798107116.4257832,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -1034,8 +1035,8 @@
     "t4": 296.2803863887978,
     "t5": 289.9876694217669,
     "ts": 1798096929.3200445,
-    "last_alert_price": 313.95001220703125,
-    "last_price_alert_ts": 1798105766.8025756,
+    "last_alert_price": 315.6000061035156,
+    "last_price_alert_ts": 1798107094.6948812,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2876,
