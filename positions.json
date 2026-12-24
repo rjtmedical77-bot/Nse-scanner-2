@@ -230,7 +230,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798122684.2450848,
+  "_meta_last_global_ts": 1798123428.209075,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -257,23 +257,24 @@
   "GLOBAL:CRUDEOIL": {
     "side": "SELL",
     "entry": 81.22000122070312,
-    "sl": 81.22000122070312,
+    "sl": 80.86311332845398,
     "t1": 80.86311332845398,
     "t2": 80.59544740926711,
     "t3": 80.32778149008024,
     "t4": 79.9708935978311,
     "t5": 79.52478373251965,
     "ts": 1798062205.101874,
-    "last_alert_price": 80.80999755859375,
+    "last_alert_price": 80.52999877929688,
     "last_price_alert_ts": 1798085926.3612583,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 1986,
       "group": 167
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "03:13 AM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "GLOBAL:NATGAS": {
     "side": "SELL",
@@ -287,8 +288,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 3.1540000438690186,
-    "last_price_alert_ts": 1798084316.06254,
+    "last_alert_price": 3.075000047683716,
+    "last_price_alert_ts": 1798123431.171961,
     "super_alerted": true,
     "last_news_title": "US Natural Gas Futures Drop 5% as Warmer Weather Outlook Curbs Heating Demand"
   },
@@ -302,8 +303,8 @@
     "t4": 49792.60753958844,
     "t5": 50248.6239041736,
     "ts": 1798118050.168744,
-    "last_alert_price": 48246.4609375,
-    "last_price_alert_ts": 1798122686.7767146,
+    "last_alert_price": 48410.19921875,
+    "last_price_alert_ts": 1798123434.5658288,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 3448,
@@ -830,14 +831,14 @@
   "MCX_ANGEL:NATGAS": {
     "side": "SELL",
     "entry": 291.1,
-    "sl": 291.1,
+    "sl": 288.7003745469483,
     "t1": 288.7003745469483,
     "t2": 286.90065545715953,
     "t3": 285.10093636737076,
     "t4": 282.70131091431904,
     "t5": 279.7017790980044,
     "ts": 1798116570.07935,
-    "last_alert_price": 287.5,
+    "last_alert_price": 286.9,
     "last_price_alert_ts": 1798122237.370793,
     "super_alerted": true,
     "entry_msg_id": {
@@ -846,7 +847,8 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "06:19 PM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "NSE:JSWSTEEL": {
     "cooldown_until": 1798107796.2123957
