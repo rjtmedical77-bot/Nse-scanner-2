@@ -62,7 +62,7 @@
   "NSE:INFY": {
     "side": "SELL",
     "entry": 1104.0999755859375,
-    "sl": 1099.185074677484,
+    "sl": 1095.4988989961437,
     "t1": 1099.185074677484,
     "t2": 1095.4988989961437,
     "t3": 1091.8127233148034,
@@ -73,9 +73,10 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true,
     "t1_hit": true,
-    "last_alert_price": 1095.0,
+    "last_alert_price": 1091.199951171875,
     "last_price_alert_ts": 1798087414.8673866,
-    "t2_hit": true
+    "t2_hit": true,
+    "t3_hit": true
   },
   "NSE:ITC": {
     "side": "SELL",
@@ -107,8 +108,8 @@
     "t4": 4076.680769545848,
     "t5": 4021.6025078323114,
     "ts": 1798087209.010464,
-    "last_alert_price": 4209.60009765625,
-    "last_price_alert_ts": 1798088887.425387,
+    "last_alert_price": 4229.0,
+    "last_price_alert_ts": 1798091669.7309978,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2344,
@@ -134,8 +135,8 @@
     "entry_msg_id": 1253,
     "entry_date": "23 Dec 2026",
     "super_alerted": true,
-    "last_alert_price": 158.60000610351562,
-    "last_price_alert_ts": 1798090139.6951725
+    "last_alert_price": 159.13999938964844,
+    "last_price_alert_ts": 1798091672.3044763
   },
   "NSE:TITAN": {
     "cooldown_until": 1798089729.229496
@@ -170,8 +171,8 @@
     "t4": 399.14254338366595,
     "t5": 391.7648846660578,
     "ts": 1798089373.3375962,
-    "last_alert_price": 419.6499938964844,
-    "last_price_alert_ts": 1798089373.3375962,
+    "last_alert_price": 421.0,
+    "last_price_alert_ts": 1798091675.9301493,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2468,
@@ -187,7 +188,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798091182.7007458
   },
-  "_meta_last_global_ts": 1798091232.178745,
+  "_meta_last_global_ts": 1798091921.3186083,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -251,14 +252,14 @@
   "GLOBAL:BTC": {
     "side": "BUY",
     "entry": 47083.3984375,
-    "sl": 47083.3984375,
+    "sl": 47359.68544354877,
     "t1": 47359.68544354877,
     "t2": 47566.90069808535,
     "t3": 47774.11595262193,
     "t4": 48050.4029586707,
     "t5": 48395.76171623166,
     "ts": 1798074658.9943497,
-    "last_alert_price": 47487.2109375,
+    "last_alert_price": 47718.140625,
     "last_price_alert_ts": 1798085113.9356651,
     "super_alerted": true,
     "entry_msg_id": {
@@ -267,19 +268,20 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "06:40 AM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "GLOBAL:BNB": {
     "side": "BUY",
     "entry": 453.1099853515625,
-    "sl": 449.3956910503146,
+    "sl": 453.1099853515625,
     "t1": 456.08142079256083,
     "t2": 458.30999737330956,
     "t3": 460.5385739540583,
     "t4": 463.5100093950566,
     "t5": 467.2243036963045,
     "ts": 1798055168.9402666,
-    "last_alert_price": 455.9100036621094,
+    "last_alert_price": 456.95001220703125,
     "last_price_alert_ts": 1798090487.3507743,
     "super_alerted": true,
     "entry_msg_id": {
@@ -287,7 +289,8 @@
       "group": 146
     },
     "entry_date": "24 Dec 2026",
-    "entry_time": "01:15 AM IST"
+    "entry_time": "01:15 AM IST",
+    "t1_hit": true
   },
   "GLOBAL:SOL": {
     "side": "BUY",
@@ -368,8 +371,8 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
     "last_news_title": "ICICI Bank faces \u20b917.16 crore tax demand from West Bengal revenue department",
-    "last_alert_price": 1625.4000244140625,
-    "last_price_alert_ts": 1798084004.409025
+    "last_alert_price": 1629.699951171875,
+    "last_price_alert_ts": 1798091667.20891
   },
   "NSE:DRREDDY": {
     "cooldown_until": 1798088277.4982047
@@ -387,8 +390,8 @@
     "t4": 13024.575744841735,
     "t5": 12897.281367999498,
     "ts": 1798085897.8935695,
-    "last_alert_price": 13318.0,
-    "last_price_alert_ts": 1798085897.8935695,
+    "last_alert_price": 13362.0,
+    "last_price_alert_ts": 1798091686.2432084,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2253,
@@ -520,22 +523,7 @@
     "entry_time": "10:58 AM IST"
   },
   "NSE:NESTLEIND": {
-    "side": "SELL",
-    "entry": 1287.4000244140625,
-    "sl": 1287.4000244140625,
-    "t1": 1279.6672892488098,
-    "t2": 1273.86773787487,
-    "t3": 1268.0681865009306,
-    "t4": 1260.3354513356778,
-    "t5": 1250.6695323791118,
-    "ts": 1798019804.0562594,
-    "super_alerted": true,
-    "entry_msg_id": 1311,
-    "entry_date": "23 Dec 2026",
-    "entry_time": "03:25 PM IST",
-    "last_alert_price": 1282.4000244140625,
-    "last_price_alert_ts": 1798091011.2594872,
-    "t1_hit": true
+    "cooldown_until": 1798093492.3310502
   },
   "NSE:INDUSINDBK": {
     "cooldown_until": 1798092812.1190774
@@ -555,8 +543,8 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
     "last_news_title": "Bank of Baroda Market Cap \u2013 NSE:BANKBARODA",
-    "last_alert_price": 293.1000061035156,
-    "last_price_alert_ts": 1798085907.7424653,
+    "last_alert_price": 293.8999938964844,
+    "last_price_alert_ts": 1798091693.067729,
     "t1_hit": true
   },
   "NSE:PNB": {
@@ -606,8 +594,8 @@
     "t4": 3493.986610574767,
     "t5": 3412.696079474237,
     "ts": 1798090184.8788722,
-    "last_alert_price": 3721.60009765625,
-    "last_price_alert_ts": 1798090184.8788722,
+    "last_alert_price": 3731.0,
+    "last_price_alert_ts": 1798091696.937362,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2537,
@@ -654,22 +642,7 @@
     "last_price_alert_ts": 1798091211.627846
   },
   "NSE:HINDALCO": {
-    "side": "SELL",
-    "entry": 916.2999877929688,
-    "sl": 920.7312116566345,
-    "t1": 912.7550087020361,
-    "t2": 910.0962743838367,
-    "t3": 907.4375400656372,
-    "t4": 903.8925609747046,
-    "t5": 899.4613371110388,
-    "ts": 1798020004.3330271,
-    "super_alerted": true,
-    "entry_msg_id": 1325,
-    "entry_date": "23 Dec 2026",
-    "entry_time": "03:29 PM IST",
-    "last_news_title": "Hindalco plans INR 500 billion spend to boost primary aluminium production",
-    "last_alert_price": 918.5999755859375,
-    "last_price_alert_ts": 1798091220.2720768
+    "cooldown_until": 1798093717.4777203
   },
   "NSE:DLF": {
     "cooldown_until": 1798091981.269673
@@ -684,8 +657,8 @@
     "t4": 284.0396380208375,
     "t5": 279.94665159970805,
     "ts": 1798049941.1265934,
-    "last_alert_price": 296.0,
-    "last_price_alert_ts": 1798090973.4935708,
+    "last_alert_price": 297.0,
+    "last_price_alert_ts": 1798091649.9878795,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 1941,
@@ -739,14 +712,14 @@
   "GLOBAL:ETH": {
     "side": "BUY",
     "entry": 1511.43994140625,
-    "sl": 1523.0493160038573,
+    "sl": 1531.7563469520626,
     "t1": 1523.0493160038573,
     "t2": 1531.7563469520626,
     "t3": 1540.463377900268,
     "t4": 1552.0727524978752,
     "t5": 1566.5844707448841,
     "ts": 1798051105.313046,
-    "last_alert_price": 1539.3599853515625,
+    "last_alert_price": 1542.7900390625,
     "last_price_alert_ts": 1798090483.872273,
     "super_alerted": true,
     "entry_msg_id": {
@@ -757,7 +730,8 @@
     "entry_time": "12:08 AM IST",
     "t1_hit": true,
     "last_news_title": "Ethereum Price Analysis: Will ETH Crack $1.6K or Flush Toward $1.30K?",
-    "t2_hit": true
+    "t2_hit": true,
+    "t3_hit": true
   },
   "MCX_ANGEL:SILVER": {
     "side": "BUY",
@@ -855,8 +829,8 @@
     "t4": 5717.1538060276325,
     "t5": 5860.673092220537,
     "ts": 1798084026.4418445,
-    "last_alert_price": 5212.2001953125,
-    "last_price_alert_ts": 1798090143.23672,
+    "last_alert_price": 5229.39990234375,
+    "last_price_alert_ts": 1798091679.3811343,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2106,
@@ -940,8 +914,8 @@
     "t4": 1664.367402637766,
     "t5": 1618.6771718554949,
     "ts": 1798087932.266816,
-    "last_alert_price": 1785.199951171875,
-    "last_price_alert_ts": 1798087932.266816,
+    "last_alert_price": 1791.0999755859375,
+    "last_price_alert_ts": 1798091682.4727619,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2398,
@@ -1002,8 +976,8 @@
     "t4": 4099.328717274708,
     "t5": 4047.553328912996,
     "ts": 1798088657.2076392,
-    "last_alert_price": 4244.2998046875,
-    "last_price_alert_ts": 1798088657.2076392,
+    "last_alert_price": 4267.39990234375,
+    "last_price_alert_ts": 1798091700.8592668,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2445,
