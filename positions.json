@@ -142,28 +142,33 @@
     "cooldown_until": 1798087434.3371234
   },
   "NSE:BEL": {
-    "cooldown_until": 1798085820.0472784
+    "side": "SELL",
+    "entry": 419.79998779296875,
+    "sl": 427.1776465105769,
+    "t1": 413.89786081888224,
+    "t2": 409.47126558831735,
+    "t3": 405.04467035775247,
+    "t4": 399.14254338366595,
+    "t5": 391.7648846660578,
+    "ts": 1798089373.3375962,
+    "last_alert_price": 419.6499938964844,
+    "last_price_alert_ts": 1798089373.3375962,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 2468,
+      "group": 649
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "10:44 AM IST",
+    "last_news_title": "BEL shares in focus after securing additional orders worth Rs 1,035 crore in 2 weeks"
   },
   "NSE:ADANIENT": {
     "cooldown_until": 1798085829.8741648
   },
   "NSE:LTF": {
-    "side": "SELL",
-    "entry": 256.1000061035156,
-    "sl": 259.4542037174183,
-    "t1": 253.4166480123935,
-    "t2": 251.40412944405188,
-    "t3": 249.39161087571028,
-    "t4": 246.70825278458815,
-    "t5": 243.35405517068548,
-    "ts": 1798017403.1398487,
-    "entry_msg_id": 1258,
-    "entry_date": "23 Dec 2026",
-    "super_alerted": true,
-    "last_alert_price": 259.3500061035156,
-    "last_price_alert_ts": 1798088644.4869506
+    "cooldown_until": 1798091182.7007458
   },
-  "_meta_last_global_ts": 1798088897.7559302,
+  "_meta_last_global_ts": 1798089627.2082705,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -234,9 +239,9 @@
     "t4": 48050.4029586707,
     "t5": 48395.76171623166,
     "ts": 1798074658.9943497,
-    "last_alert_price": 47112.921875,
+    "last_alert_price": 47229.8203125,
     "last_price_alert_ts": 1798085113.9356651,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 2030,
       "group": 211
@@ -308,7 +313,24 @@
     "cooldown_until": 1798089947.809162
   },
   "NSE:HAL": {
-    "cooldown_until": 1798087436.7843015
+    "side": "BUY",
+    "entry": 5731.0,
+    "sl": 5687.569448256952,
+    "t1": 5765.744441394439,
+    "t2": 5791.802772440268,
+    "t3": 5817.861103486097,
+    "t4": 5852.6055448805355,
+    "t5": 5896.036096623584,
+    "ts": 1798089375.4618022,
+    "last_alert_price": 5731.0,
+    "last_price_alert_ts": 1798089375.4618022,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 2469,
+      "group": 650
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "10:44 AM IST"
   },
   "NSE:ICICIBANK": {
     "side": "BUY",
@@ -345,8 +367,8 @@
     "entry_msg_id": 1302,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_alert_price": 1074.5,
-    "last_price_alert_ts": 1798087936.0448627
+    "last_alert_price": 1077.4000244140625,
+    "last_price_alert_ts": 1798089386.2010987
   },
   "NSE:MARUTI": {
     "side": "SELL",
@@ -382,8 +404,8 @@
     "entry_msg_id": 1304,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_alert_price": 3477.39990234375,
-    "last_price_alert_ts": 1798084801.1351562
+    "last_alert_price": 3468.5,
+    "last_price_alert_ts": 1798089389.5785239
   },
   "NSE:COALINDIA": {
     "side": "SELL",
@@ -416,8 +438,8 @@
     "entry_msg_id": 1306,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_alert_price": 184.10000610351562,
-    "last_price_alert_ts": 1798084051.0658271,
+    "last_alert_price": 183.5399932861328,
+    "last_price_alert_ts": 1798089605.0195336,
     "t1_hit": true,
     "t2_hit": true,
     "t3_hit": true
@@ -444,7 +466,7 @@
   "NSE:TECHM": {
     "side": "SELL",
     "entry": 921.3499755859375,
-    "sl": 915.0286205117278,
+    "sl": 910.2876042060705,
     "t1": 915.0286205117278,
     "t2": 910.2876042060705,
     "t3": 905.5465879004132,
@@ -456,13 +478,31 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
     "last_news_title": "Sensex erases losses to end higher, Nifty below 25,500; TechM falls 3%",
-    "last_alert_price": 907.5999755859375,
+    "last_alert_price": 905.1500244140625,
     "last_price_alert_ts": 1798087952.5403907,
     "t1_hit": true,
-    "t2_hit": true
+    "t2_hit": true,
+    "t3_hit": true
   },
   "NSE:ULTRACEMCO": {
-    "cooldown_until": 1798086101.277986
+    "side": "SELL",
+    "entry": 11735.0,
+    "sl": 11925.461360171543,
+    "t1": 11582.630911862765,
+    "t2": 11468.35409575984,
+    "t3": 11354.077279656914,
+    "t4": 11201.70819151968,
+    "t5": 11011.246831348137,
+    "ts": 1798089609.647682,
+    "last_alert_price": 11735.0,
+    "last_price_alert_ts": 1798089609.647682,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 2477,
+      "group": 658
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "10:49 AM IST"
   },
   "NSE:ASIANPAINT": {
     "cooldown_until": 1798089755.9355712
@@ -481,8 +521,8 @@
     "entry_msg_id": 1311,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_alert_price": 1283.0999755859375,
-    "last_price_alert_ts": 1798088894.628369,
+    "last_alert_price": 1278.9000244140625,
+    "last_price_alert_ts": 1798089613.067035,
     "t1_hit": true
   },
   "NSE:INDUSINDBK": {
@@ -500,12 +540,12 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
     "last_news_title": "State Bank of India climbs Wednesday, outperforms competitors",
-    "last_alert_price": 1006.3499755859375,
+    "last_alert_price": 1012.8499755859375,
     "t1_hit": true,
     "t2_hit": true,
     "t3_hit": true,
     "t4_hit": true,
-    "last_price_alert_ts": 1798086491.1972055
+    "last_price_alert_ts": 1798089616.4707458
   },
   "NSE:BANKBARODA": {
     "side": "BUY",
@@ -564,8 +604,8 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
     "last_news_title": "An Binh Commercial Joint Stock Bank Market Cap \u2013 UPCOM:ABB",
-    "last_alert_price": 7591.0,
-    "last_price_alert_ts": 1798087428.7719336,
+    "last_alert_price": 7562.5,
+    "last_price_alert_ts": 1798089620.468381,
     "t1_hit": true
   },
   "_meta_last_summary_ts": 1798088669.2072647,
@@ -632,8 +672,8 @@
     "t4": 284.0396380208375,
     "t5": 279.94665159970805,
     "ts": 1798049941.1265934,
-    "last_alert_price": 295.7,
-    "last_price_alert_ts": 1798088620.3164103,
+    "last_alert_price": 296.8,
+    "last_price_alert_ts": 1798089342.430734,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 1941,
@@ -694,8 +734,8 @@
     "t4": 1552.0727524978752,
     "t5": 1566.5844707448841,
     "ts": 1798051105.313046,
-    "last_alert_price": 1528.56005859375,
-    "last_price_alert_ts": 1798082755.9644232,
+    "last_alert_price": 1533.02001953125,
+    "last_price_alert_ts": 1798089630.9676232,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1948,
@@ -774,14 +814,14 @@
   "NSE:BHARTIARTL": {
     "side": "SELL",
     "entry": 1964.199951171875,
-    "sl": 1996.1806028817982,
+    "sl": 1964.199951171875,
     "t1": 1938.6154298039364,
     "t2": 1919.4270387779825,
     "t3": 1900.2386477520286,
     "t4": 1874.65412638409,
     "t5": 1842.6734746741668,
     "ts": 1798084009.2765775,
-    "last_alert_price": 1939.0,
+    "last_alert_price": 1938.0,
     "last_price_alert_ts": 1798087918.7116034,
     "super_alerted": true,
     "entry_msg_id": {
@@ -789,7 +829,8 @@
       "group": 282
     },
     "entry_date": "24 Dec 2026",
-    "entry_time": "09:15 AM IST"
+    "entry_time": "09:15 AM IST",
+    "t1_hit": true
   },
   "NSE:DATAPATTNS": {
     "side": "BUY",
@@ -801,8 +842,8 @@
     "t4": 5717.1538060276325,
     "t5": 5860.673092220537,
     "ts": 1798084026.4418445,
-    "last_alert_price": 5249.60009765625,
-    "last_price_alert_ts": 1798086699.2197618,
+    "last_alert_price": 5229.89990234375,
+    "last_price_alert_ts": 1798089378.8519454,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2106,
@@ -882,7 +923,7 @@
     "t4": 834.0306740280333,
     "t5": 825.255923471639,
     "ts": 1798085075.0988057,
-    "last_alert_price": 857.4500122070312,
+    "last_alert_price": 856.75,
     "last_price_alert_ts": 1798088639.6506279,
     "super_alerted": false,
     "entry_msg_id": {
@@ -891,7 +932,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "09:33 AM IST",
-    "last_news_title": "Bank holiday today: Are SBI, HDFC Bank and ICICI Bank open today on Christmas Eve?"
+    "last_news_title": "Emkay\u2019s top stock picks for 2027: HDFC Bank, Adani Ports, 9 others with up to 37% upside p..."
   },
   "NSE:ADANIPORTS": {
     "side": "SELL",
@@ -973,5 +1014,25 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "10:33 AM IST"
+  },
+  "NSE:CGPOWER": {
+    "side": "SELL",
+    "entry": 781.2999877929688,
+    "sl": 798.8265926200532,
+    "t1": 767.2787039313012,
+    "t2": 756.7627410350505,
+    "t3": 746.2467781387998,
+    "t4": 732.2254942771322,
+    "t5": 714.6988894500477,
+    "ts": 1798089623.2820082,
+    "last_alert_price": 781.2999877929688,
+    "last_price_alert_ts": 1798089623.2820082,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 2481,
+      "group": 662
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "10:49 AM IST"
   }
 }
