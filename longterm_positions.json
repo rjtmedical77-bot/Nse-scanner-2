@@ -248,7 +248,8 @@
     "t5": 3102.021977609875,
     "entry_msg_id": 1564,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027372.4776611
+    "entry_ts": 1798027372.4776611,
+    "last_52w_alert_price": 2084.800048828125
   },
   "LT:AGARWALEYE": {
     "active": true,
@@ -709,7 +710,7 @@
     "entry_ts": 1798027395.114641
   },
   "LT:BOSCHLTD": {
-    "active": true,
+    "active": false,
     "entry": 3270.0,
     "sl": 2964.74353435008,
     "t1": 3575.25646564992,
@@ -1210,7 +1211,8 @@
     "t5": 777.0700058221447,
     "entry_msg_id": 1635,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027418.9662027
+    "entry_ts": 1798027418.9662027,
+    "last_52w_alert_price": 509.79998779296875
   },
   "LT:HCLTECH": {
     "active": true,
@@ -1459,7 +1461,8 @@
     "t5": 1239.3827725126098,
     "entry_msg_id": 1653,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027431.8237057
+    "entry_ts": 1798027431.8237057,
+    "last_52w_alert_price": 762.0
   },
   "LT:KOPRAN": {
     "active": true,
@@ -1869,7 +1872,8 @@
     "t5": 16960.32,
     "entry_msg_id": 1683,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027452.3892512
+    "entry_ts": 1798027452.3892512,
+    "last_52w_alert_price": 12005.0
   },
   "LT:NELCAST": {
     "active": true,
@@ -2420,7 +2424,8 @@
     "t5": 8102.537694423724,
     "entry_msg_id": 1723,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798027480.0361712
+    "entry_ts": 1798027480.0361712,
+    "last_52w_alert_price": 5393.2001953125
   },
   "LT:SAREGAMA": {
     "active": true,
@@ -2449,7 +2454,7 @@
     "entry_ts": 1798027481.2580283
   },
   "LT:SBCL": {
-    "active": true,
+    "active": false,
     "entry": 1165.4000244140625,
     "sl": 967.368004882682,
     "t1": 1363.432043945443,
@@ -2791,7 +2796,8 @@
     "t5": 44.96125166593471,
     "entry_msg_id": null,
     "entry_date": "23 Dec 2026",
-    "entry_ts": 1798031608.2112858
+    "entry_ts": 1798031608.2112858,
+    "last_52w_low_price": 85.2699966430664
   },
   "LT:NTPCGREEN": {
     "active": true,
@@ -2835,5 +2841,73 @@
     "entry_msg_id": null,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798031659.7435133
+  },
+  "LT:ENTERO": {
+    "active": true,
+    "side": "BUY",
+    "entry": 1746.199951171875,
+    "sl": 1546.7942695899687,
+    "t1": 1945.6056327537813,
+    "t2": 2105.130178019306,
+    "t3": 2304.5358596012125,
+    "t4": 2543.8226774995,
+    "t5": 2842.9311998723597,
+    "entry_msg_id": {
+      "personal": 3421,
+      "group": 1602
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_ts": 1798111063.477774
+  },
+  "LT:LEXUS": {
+    "active": true,
+    "side": "SELL",
+    "entry": 6.849999904632568,
+    "sl": 9.460937663924376,
+    "t1": 4.23906214534076,
+    "t2": 2.150311937907314,
+    "t3": 0.05,
+    "t4": 0.05,
+    "t5": 0.05,
+    "entry_msg_id": {
+      "personal": null,
+      "group": null
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_ts": 1798111081.7674737
+  },
+  "LT:PENINLAND": {
+    "active": true,
+    "side": "SELL",
+    "entry": 13.899999618530273,
+    "sl": 16.39873804464377,
+    "t1": 11.401261192416776,
+    "t2": 9.402270451525977,
+    "t3": 6.90353202541248,
+    "t4": 3.9050459140762825,
+    "t5": 0.15693827490603596,
+    "entry_msg_id": {
+      "personal": null,
+      "group": null
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_ts": 1798111090.7916815
+  },
+  "LT:SPANDANA": {
+    "active": true,
+    "side": "SELL",
+    "entry": 153.10000610351562,
+    "sl": 167.53695896562303,
+    "t1": 138.66305324140822,
+    "t2": 127.1134909517223,
+    "t3": 112.6765380896149,
+    "t4": 95.35219465508601,
+    "t5": 73.6967653619249,
+    "entry_msg_id": {
+      "personal": null,
+      "group": null
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_ts": 1798111102.9110327
   }
 }
