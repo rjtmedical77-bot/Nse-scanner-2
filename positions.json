@@ -20,26 +20,7 @@
     "entry_time": "09:33 AM IST"
   },
   "MCX_ANGEL:COPPER": {
-    "side": "BUY",
-    "entry": 1146.7,
-    "sl": 1155.138030529408,
-    "t1": 1150.0752122117633,
-    "t2": 1152.6066213705856,
-    "t3": 1155.138030529408,
-    "t4": 1158.5132427411713,
-    "t5": 1162.7322580058753,
-    "ts": 1798035231.7618775,
-    "last_alert_price": 1157.05,
-    "last_price_alert_ts": 1798047967.8326569,
-    "super_alerted": true,
-    "entry_msg_id": 1833,
-    "entry_date": "23 Dec 2026",
-    "entry_time": "07:43 PM IST",
-    "t1_hit": true,
-    "t2_hit": true,
-    "last_news_title": "Fed Rate Hikes and a Strong Dollar Converge, Keeping Pressure on Shanghai Copper Valuation...",
-    "t3_hit": true,
-    "t4_hit": true
+    "cooldown_until": 1798097981.042859
   },
   "NSE:TCS": {
     "side": "SELL",
@@ -226,7 +207,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798091182.7007458
   },
-  "_meta_last_global_ts": 1798095794.2008696,
+  "_meta_last_global_ts": 1798096433.183902,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3628.199951171875,
@@ -475,7 +456,24 @@
     "entry_time": "09:46 AM IST"
   },
   "NSE:M&M": {
-    "cooldown_until": 1798096089.8710873
+    "side": "SELL",
+    "entry": 3466.89990234375,
+    "sl": 3497.1452111221015,
+    "t1": 3442.7036553210687,
+    "t2": 3424.556470054058,
+    "t3": 3406.409284787047,
+    "t4": 3382.2130377643657,
+    "t5": 3351.967728986014,
+    "ts": 1798096197.8984003,
+    "last_alert_price": 3466.89990234375,
+    "last_price_alert_ts": 1798096197.8984003,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 2839,
+      "group": 1020
+    },
+    "entry_date": "24 Dec 2026",
+    "entry_time": "12:38 PM IST"
   },
   "NSE:COALINDIA": {
     "cooldown_until": 1798095082.791437
@@ -490,8 +488,8 @@
     "t4": 176.67531022268568,
     "t5": 174.65577750541104,
     "ts": 1798094832.4094932,
-    "last_alert_price": 182.3300018310547,
-    "last_price_alert_ts": 1798094832.4094932,
+    "last_alert_price": 181.42999267578125,
+    "last_price_alert_ts": 1798096200.4642224,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2779,
@@ -639,8 +637,8 @@
     "entry_msg_id": 1313,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_news_title": "Bank of Baroda Market Cap \u2013 NSE:BANKBARODA",
-    "last_alert_price": 293.8999938964844,
+    "last_news_title": "Bank hacks, data leaks and Rs 92-crore fraud: How cyberattacks hit India\u2019s lenders in 2026",
+    "last_alert_price": 294.0,
     "last_price_alert_ts": 1798091693.067729,
     "t1_hit": true
   },
@@ -715,16 +713,16 @@
     "entry_msg_id": 1317,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_news_title": "An Binh Commercial Joint Stock Bank Market Cap \u2013 UPCOM:ABB",
-    "last_alert_price": 7562.5,
+    "last_news_title": "ABB India secures INR 271 crore order to supply traction systems for 153 Indian Railways l...",
+    "last_alert_price": 7555.0,
     "last_price_alert_ts": 1798089620.468381,
     "t1_hit": true
   },
-  "_meta_last_summary_ts": 1798094856.2109358,
+  "_meta_last_summary_ts": 1798096224.900022,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
-    "sl": 1079.744139516952,
+    "sl": 1086.9000244140625,
     "t1": 1092.624732331751,
     "t2": 1096.9182632700174,
     "t3": 1101.2117942082837,
@@ -735,9 +733,10 @@
     "entry_msg_id": 1321,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:29 PM IST",
-    "last_alert_price": 1091.0,
+    "last_alert_price": 1092.800048828125,
     "last_price_alert_ts": 1798091211.627846,
-    "last_news_title": "State Bank of India Market Cap \u2013 NSE:SBIN"
+    "last_news_title": "Key facts: SBIN board rules may change under proposed bill; plans \u20b9100 billion bond raise",
+    "t1_hit": true
   },
   "NSE:HINDALCO": {
     "side": "BUY",
@@ -772,8 +771,8 @@
     "t4": 284.0396380208375,
     "t5": 279.94665159970805,
     "ts": 1798049941.1265934,
-    "last_alert_price": 295.3,
-    "last_price_alert_ts": 1798095564.3661146,
+    "last_alert_price": 293.9,
+    "last_price_alert_ts": 1798096177.3105586,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 1941,
@@ -792,8 +791,8 @@
     "t4": 1370.5233245353752,
     "t5": 1390.4959491601744,
     "ts": 1798086707.3956828,
-    "last_alert_price": 1309.9000244140625,
-    "last_price_alert_ts": 1798094829.765058,
+    "last_alert_price": 1306.0,
+    "last_price_alert_ts": 1798096428.497918,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2311,
@@ -1029,8 +1028,8 @@
     "t4": 1664.367402637766,
     "t5": 1618.6771718554949,
     "ts": 1798087932.266816,
-    "last_alert_price": 1797.0,
-    "last_price_alert_ts": 1798092485.6687717,
+    "last_alert_price": 1802.9000244140625,
+    "last_price_alert_ts": 1798096425.4788651,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2398,
@@ -1111,8 +1110,8 @@
     "t4": 732.2254942771322,
     "t5": 714.6988894500477,
     "ts": 1798089623.2820082,
-    "last_alert_price": 781.2999877929688,
-    "last_price_alert_ts": 1798089623.2820082,
+    "last_alert_price": 778.5999755859375,
+    "last_price_alert_ts": 1798096209.951689,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2481,
