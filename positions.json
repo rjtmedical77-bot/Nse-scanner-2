@@ -9,7 +9,7 @@
     "t4": 128607.07592733687,
     "t5": 129841.74590138576,
     "ts": 1798085012.3925838,
-    "last_alert_price": 125485.0,
+    "last_alert_price": 125400.0,
     "last_price_alert_ts": 1798116559.9439638,
     "super_alerted": true,
     "entry_msg_id": {
@@ -18,7 +18,8 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "09:33 AM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "last_news_title": "MCX gold rate today in India down nearly 30% from record high: Experts unveil this strateg..."
   },
   "MCX_ANGEL:COPPER": {
     "cooldown_until": 1798138435.7035847
@@ -230,7 +231,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798173407.6259336,
+  "_meta_last_global_ts": 1798174356.074964,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -241,7 +242,7 @@
     "t4": 3686.779588052152,
     "t5": 3700.6294409279208,
     "ts": 1798130171.4066544,
-    "last_alert_price": 3648.0,
+    "last_alert_price": 3644.800048828125,
     "last_price_alert_ts": 1798130171.4066544,
     "super_alerted": false,
     "entry_msg_id": {
@@ -249,7 +250,8 @@
       "group": 1727
     },
     "entry_date": "24 Dec 2026",
-    "entry_time": "10:05 PM IST"
+    "entry_time": "10:05 PM IST",
+    "last_news_title": "MCX gold rate today in India down nearly 30% from record high: Experts unveil this strateg..."
   },
   "GLOBAL:CRUDEOIL": {
     "side": "SELL",
