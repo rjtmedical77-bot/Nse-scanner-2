@@ -232,7 +232,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798237121.1092327,
+  "_meta_last_global_ts": 1798237866.4078884,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -303,8 +303,8 @@
     "t4": 52849.00362826012,
     "t5": 53816.122781210164,
     "ts": 1798236553.9125466,
-    "last_alert_price": 50173.22,
-    "last_price_alert_ts": 1798236553.9125466,
+    "last_alert_price": 49925.31,
+    "last_price_alert_ts": 1798237870.7621312,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4017,
@@ -324,8 +324,8 @@
     "t4": 488.44866824338175,
     "t5": 495.18033547316094,
     "ts": 1798237131.481129,
-    "last_alert_price": 469.6,
-    "last_price_alert_ts": 1798237131.481129,
+    "last_alert_price": 468.1,
+    "last_price_alert_ts": 1798237875.6213605,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4021,
@@ -344,8 +344,8 @@
     "t4": 64.93306863830425,
     "t5": 66.05559315198434,
     "ts": 1798237134.942918,
-    "last_alert_price": 61.79,
-    "last_price_alert_ts": 1798237134.942918,
+    "last_alert_price": 61.47,
+    "last_price_alert_ts": 1798237879.0202951,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4022,
@@ -882,7 +882,7 @@
     "t4": 1688.556604586745,
     "t5": 1719.9768205105825,
     "ts": 1798237128.0268645,
-    "last_alert_price": 1600.58,
+    "last_alert_price": 1592.38,
     "last_price_alert_ts": 1798237128.0268645,
     "super_alerted": true,
     "entry_msg_id": {
@@ -890,7 +890,8 @@
       "group": 2201
     },
     "entry_date": "26 Dec 2026",
-    "entry_time": "03:48 AM IST"
+    "entry_time": "03:48 AM IST",
+    "last_news_title": "Ethereum Price Prediction: Will Another $1.6K Rejection Send ETH Crashing to $1.3K?"
   },
   "MCX_ANGEL:SILVER": {
     "side": "BUY",
