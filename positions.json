@@ -230,7 +230,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798170922.4118774,
+  "_meta_last_global_ts": 1798171547.0462024,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -761,7 +761,7 @@
     "entry_time": "02:44 PM IST",
     "last_news_title": "ABB wins INR 2.71 billion traction equipment order for Indian Railways"
   },
-  "_meta_last_summary_ts": 1798170137.919275,
+  "_meta_last_summary_ts": 1798171356.0567782,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -1141,7 +1141,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "10:20 AM IST",
-    "last_news_title": "Axis Bank slips Thursday, underperforms competitors"
+    "last_news_title": "8th Pay Commission fitment factor analysis: Axis Bank estimates \u20b93.8 lakh crore payout; Mo..."
   },
   "NSE:TVSMOTOR": {
     "side": "SELL",
@@ -1194,7 +1194,7 @@
     "t4": 64040.00875904159,
     "t5": 64353.67260155645,
     "ts": 1798098989.7910848,
-    "last_alert_price": 63066.25,
+    "last_alert_price": 62913.94921875,
     "last_price_alert_ts": 1798098989.7910848,
     "super_alerted": false,
     "entry_msg_id": {
@@ -1203,7 +1203,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "01:25 PM IST",
-    "last_news_title": "Trading Plan: Will Nifty 50, Bank Nifty extend recovery for another session?"
+    "last_news_title": "NSE:BANKNIFTY Chartbild von TradeZone_The_Right_choice"
   },
   "IDX:SENSEX": {
     "side": "SELL",
