@@ -232,7 +232,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798233807.60955,
+  "_meta_last_global_ts": 1798234418.7321615,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -294,25 +294,7 @@
     "last_news_title": "Natural Gas News: January Outlook Turns Warmer as Inventory Surplus Grows"
   },
   "GLOBAL:BTC": {
-    "side": "SELL",
-    "entry": 49399.98,
-    "sl": 49769.91412607188,
-    "t1": 49104.0326991425,
-    "t2": 48882.072223499374,
-    "t3": 48660.111747856245,
-    "t4": 48364.164446998744,
-    "t5": 47994.230320926865,
-    "ts": 1798222562.9522724,
-    "last_alert_price": 49410.51,
-    "last_price_alert_ts": 1798231556.0330448,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 3997,
-      "group": 2178
-    },
-    "entry_date": "25 Dec 2026",
-    "entry_time": "11:45 PM IST",
-    "last_news_title": "BTC price news: Bitcoin zooms above $50,000 in Christmas rally"
+    "cooldown_until": 1798236221.8440986
   },
   "GLOBAL:BNB": {
     "side": "SELL",
@@ -324,8 +306,8 @@
     "t4": 443.3835356319195,
     "t5": 436.1633676063494,
     "ts": 1798213714.6554165,
-    "last_alert_price": 464.95001220703125,
-    "last_price_alert_ts": 1798219126.1275787,
+    "last_alert_price": 467.2,
+    "last_price_alert_ts": 1798234427.1238172,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 3988,
@@ -344,8 +326,8 @@
     "t4": 58.101846230647716,
     "t5": 57.09179120403055,
     "ts": 1798213109.3470666,
-    "last_alert_price": 60.89,
-    "last_price_alert_ts": 1798226013.667074,
+    "last_alert_price": 61.24,
+    "last_price_alert_ts": 1798234430.7475643,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 3986,
@@ -882,8 +864,8 @@
     "t4": 1535.4280172847452,
     "t5": 1520.798732511998,
     "ts": 1798216419.2306106,
-    "last_alert_price": 1576.21,
-    "last_price_alert_ts": 1798223309.4469821,
+    "last_alert_price": 1585.7,
+    "last_price_alert_ts": 1798234423.4818635,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 3992,
