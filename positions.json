@@ -212,7 +212,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798161504.1196802,
+  "_meta_last_global_ts": 1798162265.99625,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -302,8 +302,8 @@
     "t4": 477.5149769465505,
     "t5": 482.7953219323442,
     "ts": 1798154156.5122228,
-    "last_alert_price": 464.4700012207031,
-    "last_price_alert_ts": 1798154156.5122228,
+    "last_alert_price": 463.0799865722656,
+    "last_price_alert_ts": 1798162270.6644025,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3622,
@@ -322,8 +322,8 @@
     "t4": 64.23900787892877,
     "t5": 65.38508255736875,
     "ts": 1798152803.4714088,
-    "last_alert_price": 61.41999816894531,
-    "last_price_alert_ts": 1798161509.581741,
+    "last_alert_price": 61.189998626708984,
+    "last_price_alert_ts": 1798162274.103475,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3620,
@@ -831,24 +831,7 @@
     "t2_hit": true
   },
   "GLOBAL:ETH": {
-    "side": "SELL",
-    "entry": 1533.239990234375,
-    "sl": 1584.0920805313306,
-    "t1": 1492.5583179968105,
-    "t2": 1462.0470638186373,
-    "t3": 1431.5358096404639,
-    "t4": 1390.8541374028994,
-    "t5": 1340.0020471059438,
-    "ts": 1798141400.7373443,
-    "last_alert_price": 1563.56005859375,
-    "last_price_alert_ts": 1798160898.4719396,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 3595,
-      "group": 1776
-    },
-    "entry_date": "25 Dec 2026",
-    "entry_time": "01:13 AM IST"
+    "cooldown_until": 1798164069.9181328
   },
   "MCX_ANGEL:SILVER": {
     "side": "BUY",
