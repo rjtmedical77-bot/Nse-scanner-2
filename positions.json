@@ -231,7 +231,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798176409.1028845,
+  "_meta_last_global_ts": 1798177330.405342,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -315,14 +315,14 @@
   "GLOBAL:BNB": {
     "side": "BUY",
     "entry": 462.7300109863281,
-    "sl": 457.4496660005344,
+    "sl": 462.7300109863281,
     "t1": 466.9542869749631,
     "t2": 470.1224939664393,
     "t3": 473.29070095791553,
     "t4": 477.5149769465505,
     "t5": 482.7953219323442,
     "ts": 1798154156.5122228,
-    "last_alert_price": 466.1499938964844,
+    "last_alert_price": 467.0199890136719,
     "last_price_alert_ts": 1798175809.8170173,
     "super_alerted": true,
     "entry_msg_id": {
@@ -330,7 +330,8 @@
       "group": 1803
     },
     "entry_date": "25 Dec 2026",
-    "entry_time": "04:45 AM IST"
+    "entry_time": "04:45 AM IST",
+    "t1_hit": true
   },
   "GLOBAL:SOL": {
     "side": "BUY",
@@ -342,8 +343,8 @@
     "t4": 64.23900787892877,
     "t5": 65.38508255736875,
     "ts": 1798152803.4714088,
-    "last_alert_price": 61.38999938964844,
-    "last_price_alert_ts": 1798170925.3635094,
+    "last_alert_price": 61.61000061035156,
+    "last_price_alert_ts": 1798177337.603726,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3620,
@@ -763,7 +764,7 @@
     "entry_time": "02:44 PM IST",
     "last_news_title": "ABB wins INR 2.71 billion traction equipment order for Indian Railways"
   },
-  "_meta_last_summary_ts": 1798176017.2743723,
+  "_meta_last_summary_ts": 1798177344.6051385,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -880,8 +881,8 @@
     "t4": 1609.651380180218,
     "t5": 1624.7054445302958,
     "ts": 1798164219.2394252,
-    "last_alert_price": 1568.8199462890625,
-    "last_price_alert_ts": 1798175806.4072878,
+    "last_alert_price": 1573.699951171875,
+    "last_price_alert_ts": 1798177332.4245803,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3642,
