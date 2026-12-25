@@ -210,7 +210,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "11:49 AM IST",
-    "last_news_title": "Half Yearly Results, Half yearly Earnings for Allcargo Global"
+    "last_news_title": "Allcargo Global Nine Monthly Results, Nine Monthly Earnings for Allcargo Global"
   },
   "NSE:LTF": {
     "side": "BUY",
@@ -232,7 +232,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798183019.1187809,
+  "_meta_last_global_ts": 1798183766.6855555,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -303,8 +303,8 @@
     "t4": 54629.359930495906,
     "t5": 56382.10566460158,
     "ts": 1798129570.4733655,
-    "last_alert_price": 49718.03125,
-    "last_price_alert_ts": 1798178830.7820826,
+    "last_alert_price": 49458.12109375,
+    "last_price_alert_ts": 1798183769.904482,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3542,
@@ -324,8 +324,8 @@
     "t4": 477.5149769465505,
     "t5": 482.7953219323442,
     "ts": 1798154156.5122228,
-    "last_alert_price": 467.0199890136719,
-    "last_price_alert_ts": 1798175809.8170173,
+    "last_alert_price": 465.3900146484375,
+    "last_price_alert_ts": 1798183776.6216545,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3622,
@@ -345,8 +345,8 @@
     "t4": 64.23900787892877,
     "t5": 65.38508255736875,
     "ts": 1798152803.4714088,
-    "last_alert_price": 61.79999923706055,
-    "last_price_alert_ts": 1798178832.8065944,
+    "last_alert_price": 61.38999938964844,
+    "last_price_alert_ts": 1798183780.227181,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3620,
@@ -883,8 +883,8 @@
     "t4": 1609.651380180218,
     "t5": 1624.7054445302958,
     "ts": 1798164219.2394252,
-    "last_alert_price": 1573.699951171875,
-    "last_price_alert_ts": 1798177332.4245803,
+    "last_alert_price": 1566.699951171875,
+    "last_price_alert_ts": 1798183772.9791312,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3642,
@@ -925,7 +925,7 @@
     "t4": 44.274292254887754,
     "t5": 45.12582542104465,
     "ts": 1798049056.735308,
-    "last_alert_price": 42.685001373291016,
+    "last_alert_price": 42.64500045776367,
     "last_price_alert_ts": 1798135119.8468056,
     "super_alerted": true,
     "entry_msg_id": {
@@ -934,7 +934,7 @@
     },
     "entry_date": "23 Dec 2026",
     "entry_time": "11:34 PM IST",
-    "last_news_title": "Gold, silver prices today, 24 December: Check retail rates of 24K, 22K gold, 999 silver in...",
+    "last_news_title": "Gold, silver prices today 25 December, Friday: 24K, 22K gold rates, 999 silver in Delhi, M...",
     "t1_hit": true
   },
   "NSE:IRCTC": {
@@ -1230,6 +1230,6 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "03:33 PM IST",
-    "last_news_title": "Sensex jumps 1,502 points, Nifty surges to 25,819 on foreign fund inflows, lower crude oil"
+    "last_news_title": "Sensex, Nifty fall nearly 2 percent amid US\u2013Iran war"
   }
 }
