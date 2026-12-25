@@ -44,7 +44,24 @@
     "t3_hit": true
   },
   "NSE:INFY": {
-    "cooldown_until": 1798108244.155157
+    "side": "SELL",
+    "entry": 1080.0,
+    "sl": 1088.2591178611158,
+    "t1": 1073.3927057111073,
+    "t2": 1068.4372349944379,
+    "t3": 1063.4817642777684,
+    "t4": 1056.8744699888757,
+    "t5": 1048.61535212776,
+    "ts": 1798169499.60338,
+    "last_alert_price": 1080.0,
+    "last_price_alert_ts": 1798169499.60338,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 3649,
+      "group": 1830
+    },
+    "entry_date": "25 Dec 2026",
+    "entry_time": "09:01 AM IST"
   },
   "NSE:ITC": {
     "side": "SELL",
@@ -97,7 +114,7 @@
     "t4": 495.27367942340817,
     "t5": 490.0142792174825,
     "ts": 1798092479.705521,
-    "last_alert_price": 508.8999938964844,
+    "last_alert_price": 509.5,
     "last_price_alert_ts": 1798103520.1070335,
     "super_alerted": false,
     "entry_msg_id": {
@@ -106,7 +123,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "11:36 AM IST",
-    "last_news_title": "Kotak Mahindra Bank Limited Market Cap \u2013 NSE:KOTAKBANK"
+    "last_news_title": "Kotak Mahindra Bank KOTAKBANK Trading Window Closure Jan 2027"
   },
   "NSE:TATASTEEL": {
     "side": "SELL",
@@ -121,10 +138,11 @@
     "entry_msg_id": 1253,
     "entry_date": "23 Dec 2026",
     "super_alerted": true,
-    "last_alert_price": 157.8699951171875,
+    "last_alert_price": 158.08999633789062,
     "last_price_alert_ts": 1798096919.5161102,
     "t1_hit": true,
-    "t2_hit": true
+    "t2_hit": true,
+    "last_news_title": "Buy, Sell Or Hold: Aster DM, Havells, Tata Steel, Indian Overseas Bank, Lenskart, Trent \u2014 ..."
   },
   "NSE:TITAN": {
     "cooldown_until": 1798089729.229496
@@ -365,7 +383,7 @@
     "ts": 1798018896.7441323,
     "entry_msg_id": 1280,
     "entry_date": "23 Dec 2026",
-    "last_news_title": "Indigo Stock Price, HPCL Share Price Fall as Brent Crude Surges 4% to $94.20 Amid West Asi...",
+    "last_news_title": "Indian equities extend losses as Brent crude hits six-month high",
     "super_alerted": true,
     "last_alert_price": 7529.0,
     "last_price_alert_ts": 1798136761.2310894,
@@ -408,8 +426,8 @@
     "entry_msg_id": 1294,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_news_title": "ICICI Bank Limited (ICICIBANK.NS) stock price, news, quote and history",
-    "last_alert_price": 1630.800048828125,
+    "last_news_title": "Christmas bank holiday on December 25, 2026: Are SBI, HDFC Bank, ICICI Bank and other bank...",
+    "last_alert_price": 1630.0,
     "last_price_alert_ts": 1798105038.5886884
   },
   "NSE:DRREDDY": {
@@ -504,7 +522,7 @@
     "t4": 373.41128988610535,
     "t5": 370.4867483798874,
     "ts": 1798096932.2830005,
-    "last_alert_price": 381.8500061035156,
+    "last_alert_price": 382.1000061035156,
     "last_price_alert_ts": 1798102789.2580476,
     "super_alerted": false,
     "entry_msg_id": {
@@ -513,7 +531,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "12:50 PM IST",
-    "last_news_title": "Calcutta HC orders preservation of evidence in Chinakuri mine disaster case"
+    "last_news_title": "Coal India production, dispatch set to accelerate as monsoon weakens"
   },
   "NSE:WIPRO": {
     "side": "SELL",
@@ -697,8 +715,9 @@
     "entry_msg_id": 1315,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_alert_price": 222.19000244140625,
-    "last_price_alert_ts": 1798087966.373523
+    "last_alert_price": 222.14999389648438,
+    "last_price_alert_ts": 1798087966.373523,
+    "last_news_title": "Vedanta Dividend History 2026: Amount, Record Dates and Yield"
   },
   "NSE:SIEMENS": {
     "side": "SELL",
@@ -730,7 +749,7 @@
     "t4": 7660.481880571724,
     "t5": 7696.011123633054,
     "ts": 1798103793.080835,
-    "last_alert_price": 7561.0,
+    "last_alert_price": 7575.0,
     "last_price_alert_ts": 1798103793.080835,
     "super_alerted": false,
     "entry_msg_id": {
@@ -738,7 +757,8 @@
       "group": 1413
     },
     "entry_date": "24 Dec 2026",
-    "entry_time": "02:44 PM IST"
+    "entry_time": "02:44 PM IST",
+    "last_news_title": "ABB wins INR 2.71 billion traction equipment order for Indian Railways"
   },
   "_meta_last_summary_ts": 1798169014.0505521,
   "NSE:SBIN": {
@@ -805,7 +825,24 @@
     "cooldown_until": 1798134235.766682
   },
   "NSE:JSWSTEEL": {
-    "cooldown_until": 1798107796.2123957
+    "side": "SELL",
+    "entry": 1303.9000244140625,
+    "sl": 1311.679864047731,
+    "t1": 1297.6761527071278,
+    "t2": 1293.0082489269266,
+    "t3": 1288.3403451467257,
+    "t4": 1282.116473439791,
+    "t5": 1274.3366338061226,
+    "ts": 1798169531.3450792,
+    "last_alert_price": 1303.9000244140625,
+    "last_price_alert_ts": 1798169531.3450792,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 3658,
+      "group": 1839
+    },
+    "entry_date": "25 Dec 2026",
+    "entry_time": "09:01 AM IST"
   },
   "GLOBAL:COPPER": {
     "side": "BUY",
@@ -928,7 +965,7 @@
     "t4": 1874.65412638409,
     "t5": 1842.6734746741668,
     "ts": 1798084009.2765775,
-    "last_alert_price": 1938.0999755859375,
+    "last_alert_price": 1937.300048828125,
     "last_price_alert_ts": 1798099004.8380532,
     "super_alerted": true,
     "entry_msg_id": {
@@ -937,7 +974,8 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "09:15 AM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "last_news_title": "Key facts: Bharti Airtel adds 10.51 lakh; Axis sees ~11x value, hikes could lift ARPU"
   },
   "NSE:DATAPATTNS": {
     "side": "BUY",
@@ -969,7 +1007,7 @@
     "t4": 210.3661957157292,
     "t5": 208.50769156984006,
     "ts": 1798092490.8018696,
-    "last_alert_price": 215.55999755859375,
+    "last_alert_price": 215.9499969482422,
     "last_price_alert_ts": 1798103030.5032535,
     "super_alerted": true,
     "entry_msg_id": {
@@ -977,7 +1015,8 @@
       "group": 837
     },
     "entry_date": "24 Dec 2026",
-    "entry_time": "11:36 AM IST"
+    "entry_time": "11:36 AM IST",
+    "last_news_title": "ONGC Wins Golden Peacock Award for Risk Management 2026 in Oil Production Sector"
   },
   "NSE:NTPC": {
     "side": "SELL",
@@ -1009,7 +1048,7 @@
     "t4": 283.56618561476057,
     "t5": 288.30411340825765,
     "ts": 1798084807.7320054,
-    "last_alert_price": 266.95001220703125,
+    "last_alert_price": 266.70001220703125,
     "last_price_alert_ts": 1798102786.993957,
     "super_alerted": true,
     "entry_msg_id": {
@@ -1018,7 +1057,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "09:28 AM IST",
-    "last_news_title": "POWERGRID Inaugurates 14 MW Sovereign Data Centre in Manesar, Haryana"
+    "last_news_title": "Power Grid Co. of Bangladesh Ltd. Market Cap \u2013 DSEBD:POWERGRID"
   },
   "NSE:HDFCBANK": {
     "side": "SELL",
@@ -1030,7 +1069,7 @@
     "t4": 834.0306740280333,
     "t5": 825.255923471639,
     "ts": 1798085075.0988057,
-    "last_alert_price": 857.5,
+    "last_alert_price": 857.4000244140625,
     "last_price_alert_ts": 1798106443.2534618,
     "super_alerted": true,
     "entry_msg_id": {
@@ -1039,7 +1078,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "09:33 AM IST",
-    "last_news_title": "Emkay\u2019s top stock picks for 2027: HDFC Bank, Adani Ports, 9 others with up to 37% upside p..."
+    "last_news_title": "Christmas bank holiday on December 25, 2026: Are SBI, HDFC Bank, ICICI Bank and other bank..."
   },
   "NSE:ADANIPORTS": {
     "side": "SELL",
@@ -1063,7 +1102,24 @@
     "last_news_title": "Emkay\u2019s top stock picks for 2027: HDFC Bank, Adani Ports, 9 others with up to 37% upside p..."
   },
   "NSE:SAIL": {
-    "cooldown_until": 1798108254.5836716
+    "side": "SELL",
+    "entry": 152.9499969482422,
+    "sl": 154.10509246449124,
+    "t1": 152.02592053524296,
+    "t2": 151.33286322549353,
+    "t3": 150.6398059157441,
+    "t4": 149.71572950274486,
+    "t5": 148.56063398649582,
+    "ts": 1798169519.0345204,
+    "last_alert_price": 152.9499969482422,
+    "last_price_alert_ts": 1798169519.0345204,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 3654,
+      "group": 1835
+    },
+    "entry_date": "25 Dec 2026",
+    "entry_time": "09:01 AM IST"
   },
   "NSE:AXISBANK": {
     "side": "SELL",
@@ -1084,7 +1140,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "10:20 AM IST",
-    "last_news_title": "AXISBANK Share Price Today"
+    "last_news_title": "8th Pay Commission fitment factor analysis: Axis Bank estimates \u20b93.8 lakh crore payout; Mo..."
   },
   "NSE:TVSMOTOR": {
     "side": "SELL",
@@ -1158,7 +1214,7 @@
     "t4": 79578.0727697602,
     "t5": 78663.59541074598,
     "ts": 1798106633.9549193,
-    "last_alert_price": 82138.609375,
+    "last_alert_price": 82141.1875,
     "last_price_alert_ts": 1798106633.9549193,
     "super_alerted": false,
     "entry_msg_id": {
@@ -1166,6 +1222,7 @@
       "group": 1547
     },
     "entry_date": "24 Dec 2026",
-    "entry_time": "03:33 PM IST"
+    "entry_time": "03:33 PM IST",
+    "last_news_title": "Sensex jumps 1,502 points, Nifty surges to 25,819 on foreign fund inflows, lower crude oil"
   }
 }
