@@ -177,7 +177,7 @@
     "t4": 399.14254338366595,
     "t5": 391.7648846660578,
     "ts": 1798089373.3375962,
-    "last_alert_price": 411.3999938964844,
+    "last_alert_price": 411.25,
     "last_price_alert_ts": 1798104526.2997324,
     "super_alerted": true,
     "entry_msg_id": {
@@ -186,7 +186,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "10:44 AM IST",
-    "last_news_title": "BEL shares in focus after securing additional orders worth Rs 1,035 crore in 2 weeks",
+    "last_news_title": "MoD Signs Rs 440 Crore Contract with BEL for Two Shakti Electronic Warfare Systems for Nav...",
     "t1_hit": true,
     "t2_hit": true
   },
@@ -230,7 +230,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798169151.8077722,
+  "_meta_last_global_ts": 1798170130.9382684,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -300,8 +300,8 @@
     "t4": 54629.359930495906,
     "t5": 56382.10566460158,
     "ts": 1798129570.4733655,
-    "last_alert_price": 49235.87890625,
-    "last_price_alert_ts": 1798167827.321517,
+    "last_alert_price": 49392.01953125,
+    "last_price_alert_ts": 1798170133.2049026,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3542,
@@ -501,7 +501,7 @@
     "t4": 3382.2130377643657,
     "t5": 3351.967728986014,
     "ts": 1798096197.8984003,
-    "last_alert_price": 3459.0,
+    "last_alert_price": 3457.0,
     "last_price_alert_ts": 1798103784.9339652,
     "super_alerted": true,
     "entry_msg_id": {
@@ -510,7 +510,8 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "12:38 PM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "last_news_title": "Sonalika, M&M, John Deere drive 30% surge in India\u2019s tractor exports"
   },
   "NSE:COALINDIA": {
     "side": "SELL",
@@ -760,7 +761,7 @@
     "entry_time": "02:44 PM IST",
     "last_news_title": "ABB wins INR 2.71 billion traction equipment order for Indian Railways"
   },
-  "_meta_last_summary_ts": 1798169014.0505521,
+  "_meta_last_summary_ts": 1798170137.919275,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
