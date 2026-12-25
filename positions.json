@@ -212,7 +212,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798163613.4031959,
+  "_meta_last_global_ts": 1798164215.4199696,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -740,7 +740,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "02:44 PM IST"
   },
-  "_meta_last_summary_ts": 1798162997.084516,
+  "_meta_last_summary_ts": 1798164064.4024215,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -831,7 +831,24 @@
     "t2_hit": true
   },
   "GLOBAL:ETH": {
-    "cooldown_until": 1798164069.9181328
+    "side": "BUY",
+    "entry": 1567.5,
+    "sl": 1552.4459356499221,
+    "t1": 1579.5432514800623,
+    "t2": 1588.575690090109,
+    "t3": 1597.6081287001557,
+    "t4": 1609.651380180218,
+    "t5": 1624.7054445302958,
+    "ts": 1798164219.2394252,
+    "last_alert_price": 1567.5,
+    "last_price_alert_ts": 1798164219.2394252,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 3642,
+      "group": 1823
+    },
+    "entry_date": "25 Dec 2026",
+    "entry_time": "07:33 AM IST"
   },
   "MCX_ANGEL:SILVER": {
     "side": "BUY",
