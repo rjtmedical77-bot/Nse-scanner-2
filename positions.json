@@ -676,7 +676,7 @@
     "t4": 298.8377519960714,
     "t5": 300.76194477787146,
     "ts": 1798103532.1085093,
-    "last_alert_price": 292.6499938964844,
+    "last_alert_price": 292.6000061035156,
     "last_price_alert_ts": 1798103532.1085093,
     "super_alerted": true,
     "entry_msg_id": {
@@ -685,7 +685,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "02:40 PM IST",
-    "last_news_title": "Bank hacks, data leaks and Rs 92-crore fraud: How cyberattacks hit India\u2019s lenders in 2026"
+    "last_news_title": "Indian banks seek to expand cyber insurance as AI risks mount"
   },
   "NSE:PNB": {
     "side": "BUY",
