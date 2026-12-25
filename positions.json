@@ -232,7 +232,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798236519.242166,
+  "_meta_last_global_ts": 1798237121.1092327,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -303,7 +303,7 @@
     "t4": 52849.00362826012,
     "t5": 53816.122781210164,
     "ts": 1798236553.9125466,
-    "last_alert_price": 50141.07,
+    "last_alert_price": 50173.22,
     "last_price_alert_ts": 1798236553.9125466,
     "super_alerted": true,
     "entry_msg_id": {
@@ -311,13 +311,48 @@
       "group": 2198
     },
     "entry_date": "26 Dec 2026",
-    "entry_time": "03:38 AM IST"
+    "entry_time": "03:38 AM IST",
+    "last_news_title": "BTC price news: Bitcoin zooms above $50,000 in Christmas rally"
   },
   "GLOBAL:BNB": {
-    "cooldown_until": 1798236965.3131042
+    "side": "BUY",
+    "entry": 469.6,
+    "sl": 462.86833277022083,
+    "t1": 474.98533378382336,
+    "t2": 479.0243341216909,
+    "t3": 483.0633344595584,
+    "t4": 488.44866824338175,
+    "t5": 495.18033547316094,
+    "ts": 1798237131.481129,
+    "last_alert_price": 469.6,
+    "last_price_alert_ts": 1798237131.481129,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 4021,
+      "group": 2202
+    },
+    "entry_date": "26 Dec 2026",
+    "entry_time": "03:48 AM IST"
   },
   "GLOBAL:SOL": {
-    "cooldown_until": 1798236968.7667658
+    "side": "BUY",
+    "entry": 61.79,
+    "sl": 60.66747548631991,
+    "t1": 62.688019610944075,
+    "t2": 63.36153431915213,
+    "t3": 64.03504902736017,
+    "t4": 64.93306863830425,
+    "t5": 66.05559315198434,
+    "ts": 1798237134.942918,
+    "last_alert_price": 61.79,
+    "last_price_alert_ts": 1798237134.942918,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 4022,
+      "group": 2203
+    },
+    "entry_date": "26 Dec 2026",
+    "entry_time": "03:48 AM IST"
   },
   "NSE:RELIANCE": {
     "side": "SELL",
@@ -838,7 +873,24 @@
     "t2_hit": true
   },
   "GLOBAL:ETH": {
-    "cooldown_until": 1798236964.2650003
+    "side": "BUY",
+    "entry": 1600.58,
+    "sl": 1569.1597840761624,
+    "t1": 1625.7161727390699,
+    "t2": 1644.5683022933724,
+    "t3": 1663.420431847675,
+    "t4": 1688.556604586745,
+    "t5": 1719.9768205105825,
+    "ts": 1798237128.0268645,
+    "last_alert_price": 1600.58,
+    "last_price_alert_ts": 1798237128.0268645,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 4020,
+      "group": 2201
+    },
+    "entry_date": "26 Dec 2026",
+    "entry_time": "03:48 AM IST"
   },
   "MCX_ANGEL:SILVER": {
     "side": "BUY",
@@ -881,7 +933,7 @@
     },
     "entry_date": "23 Dec 2026",
     "entry_time": "11:34 PM IST",
-    "last_news_title": "Silver Rate Today in Jharsuguda (26 Dec 2026)",
+    "last_news_title": "Gold, silver prices | AI bubble burst: Where are MCX gold, silver rates in India headed in...",
     "t1_hit": true
   },
   "NSE:IRCTC": {
