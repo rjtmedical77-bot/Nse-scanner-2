@@ -232,7 +232,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798187731.24748,
+  "_meta_last_global_ts": 1798188745.9844174,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -303,8 +303,8 @@
     "t4": 54629.359930495906,
     "t5": 56382.10566460158,
     "ts": 1798129570.4733655,
-    "last_alert_price": 49674.03125,
-    "last_price_alert_ts": 1798187110.952286,
+    "last_alert_price": 50007.3984375,
+    "last_price_alert_ts": 1798188749.7537258,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3542,
@@ -317,14 +317,14 @@
   "GLOBAL:BNB": {
     "side": "BUY",
     "entry": 462.7300109863281,
-    "sl": 462.7300109863281,
+    "sl": 466.9542869749631,
     "t1": 466.9542869749631,
     "t2": 470.1224939664393,
     "t3": 473.29070095791553,
     "t4": 477.5149769465505,
     "t5": 482.7953219323442,
     "ts": 1798154156.5122228,
-    "last_alert_price": 468.8699951171875,
+    "last_alert_price": 470.7900085449219,
     "last_price_alert_ts": 1798186338.0949335,
     "super_alerted": true,
     "entry_msg_id": {
@@ -333,19 +333,20 @@
     },
     "entry_date": "25 Dec 2026",
     "entry_time": "04:45 AM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "GLOBAL:SOL": {
     "side": "BUY",
     "entry": 61.029998779296875,
-    "sl": 59.88392410085691,
+    "sl": 61.029998779296875,
     "t1": 61.94685852204885,
     "t2": 62.634503329112825,
     "t3": 63.32214813617681,
     "t4": 64.23900787892877,
     "t5": 65.38508255736875,
     "ts": 1798152803.4714088,
-    "last_alert_price": 61.68000030517578,
+    "last_alert_price": 62.02000045776367,
     "last_price_alert_ts": 1798187112.564286,
     "super_alerted": true,
     "entry_msg_id": {
@@ -353,7 +354,8 @@
       "group": 1801
     },
     "entry_date": "25 Dec 2026",
-    "entry_time": "04:23 AM IST"
+    "entry_time": "04:23 AM IST",
+    "t1_hit": true
   },
   "NSE:RELIANCE": {
     "side": "SELL",
@@ -431,7 +433,7 @@
     "entry_msg_id": 1294,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_news_title": "ICICI Bank Limited (ICICIBANK.BO) Stock Price, News, Quote & History",
+    "last_news_title": "Best 10 bank stocks to buy: SBI, ICICI Bank, IDFC First Bank to Yes Bank \u2014 experts see up ...",
     "last_alert_price": 1630.0,
     "last_price_alert_ts": 1798105038.5886884
   },
@@ -766,7 +768,7 @@
     "entry_time": "02:44 PM IST",
     "last_news_title": "ABB wins INR 2.71 billion traction equipment order for Indian Railways"
   },
-  "_meta_last_summary_ts": 1798187524.034652,
+  "_meta_last_summary_ts": 1798188767.0470927,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -860,7 +862,7 @@
     "t4": 5.584690186951635,
     "t5": 5.627436627795829,
     "ts": 1798048440.6818914,
-    "last_alert_price": 5.521500110626221,
+    "last_alert_price": 5.507999897003174,
     "last_price_alert_ts": 1798127334.9981601,
     "super_alerted": true,
     "entry_msg_id": {
@@ -870,20 +872,20 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "11:23 PM IST",
     "t1_hit": true,
-    "last_news_title": "Fed Rate Hikes and a Strong Dollar Converge, Keeping Pressure on Shanghai Copper Valuation...",
+    "last_news_title": "Copper faces $332B mining investment gap as prices retreat from record highs",
     "t2_hit": true
   },
   "GLOBAL:ETH": {
     "side": "BUY",
     "entry": 1567.5,
-    "sl": 1567.5,
+    "sl": 1579.5432514800623,
     "t1": 1579.5432514800623,
     "t2": 1588.575690090109,
     "t3": 1597.6081287001557,
     "t4": 1609.651380180218,
     "t5": 1624.7054445302958,
     "ts": 1798164219.2394252,
-    "last_alert_price": 1583.6600341796875,
+    "last_alert_price": 1591.18994140625,
     "last_price_alert_ts": 1798187734.469088,
     "super_alerted": true,
     "entry_msg_id": {
@@ -892,7 +894,8 @@
     },
     "entry_date": "25 Dec 2026",
     "entry_time": "07:33 AM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "MCX_ANGEL:SILVER": {
     "side": "BUY",
