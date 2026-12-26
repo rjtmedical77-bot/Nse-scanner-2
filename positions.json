@@ -232,7 +232,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798289911.3069186,
+  "_meta_last_global_ts": 1798290654.450793,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -294,7 +294,24 @@
     "last_news_title": "Nat-Gas Prices Retreat as Warm US Temps Curb Heating Demand"
   },
   "GLOBAL:BTC": {
-    "cooldown_until": 1798285115.694924
+    "side": "BUY",
+    "entry": 49405.99,
+    "sl": 49119.87050231377,
+    "t1": 49634.885598148976,
+    "t2": 49806.557296760715,
+    "t3": 49978.22899537245,
+    "t4": 50207.124593521425,
+    "t5": 50493.24409120765,
+    "ts": 1798290658.2172022,
+    "last_alert_price": 49405.99,
+    "last_price_alert_ts": 1798290658.2172022,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 4115,
+      "group": 2294
+    },
+    "entry_date": "26 Dec 2026",
+    "entry_time": "06:40 PM IST"
   },
   "GLOBAL:BNB": {
     "side": "BUY",
@@ -306,8 +323,8 @@
     "t4": 480.59266830788494,
     "t5": 485.66147841784385,
     "ts": 1798282709.2207863,
-    "last_alert_price": 466.4,
-    "last_price_alert_ts": 1798282709.2207863,
+    "last_alert_price": 467.6,
+    "last_price_alert_ts": 1798290663.0983255,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4110,
@@ -747,7 +764,7 @@
     "entry_time": "02:44 PM IST",
     "last_news_title": "ABB wins INR 2.71 billion traction equipment order for Indian Railways"
   },
-  "_meta_last_summary_ts": 1798289760.4884605,
+  "_meta_last_summary_ts": 1798290818.0641441,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -855,7 +872,24 @@
     "t2_hit": true
   },
   "GLOBAL:ETH": {
-    "cooldown_until": 1798284505.7383447
+    "side": "BUY",
+    "entry": 1580.03,
+    "sl": 1568.6170906402174,
+    "t1": 1589.160327487826,
+    "t2": 1596.0080731036956,
+    "t3": 1602.8558187195651,
+    "t4": 1611.9861462073911,
+    "t5": 1623.3990555671737,
+    "ts": 1798290659.6852155,
+    "last_alert_price": 1580.03,
+    "last_price_alert_ts": 1798290659.6852155,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 4116,
+      "group": 2295
+    },
+    "entry_date": "26 Dec 2026",
+    "entry_time": "06:40 PM IST"
   },
   "MCX_ANGEL:SILVER": {
     "side": "BUY",
