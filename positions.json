@@ -232,7 +232,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798323511.3574247,
+  "_meta_last_global_ts": 1798324263.9016736,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -303,8 +303,8 @@
     "t4": 47930.410436676684,
     "t5": 47496.98559263264,
     "ts": 1798320821.1075647,
-    "last_alert_price": 49383.83,
-    "last_price_alert_ts": 1798322914.4078946,
+    "last_alert_price": 49071.19,
+    "last_price_alert_ts": 1798324268.8511817,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4142,
@@ -314,24 +314,7 @@
     "entry_time": "03:03 AM IST"
   },
   "GLOBAL:BNB": {
-    "side": "BUY",
-    "entry": 466.4,
-    "sl": 461.33118989004106,
-    "t1": 470.4550480879671,
-    "t2": 473.4963341539425,
-    "t3": 476.5376202199178,
-    "t4": 480.59266830788494,
-    "t5": 485.66147841784385,
-    "ts": 1798282709.2207863,
-    "last_alert_price": 465.9,
-    "last_price_alert_ts": 1798322165.789902,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 4110,
-      "group": 2289
-    },
-    "entry_date": "26 Dec 2026",
-    "entry_time": "04:28 PM IST"
+    "cooldown_until": 1798326073.7710834
   },
   "GLOBAL:SOL": {
     "side": "SELL",
@@ -343,8 +326,8 @@
     "t4": 57.25596938499115,
     "t5": 56.090244165345126,
     "ts": 1798255612.1433914,
-    "last_alert_price": 60.09,
-    "last_price_alert_ts": 1798322919.6438134,
+    "last_alert_price": 59.77,
+    "last_price_alert_ts": 1798324277.1875036,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4054,
@@ -765,7 +748,7 @@
     "entry_time": "02:44 PM IST",
     "last_news_title": "ABB wins INR 2.71 billion traction equipment order for Indian Railways"
   },
-  "_meta_last_summary_ts": 1798323360.6035779,
+  "_meta_last_summary_ts": 1798324283.8881836,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -882,8 +865,8 @@
     "t4": 1546.9069673450717,
     "t5": 1537.348741396883,
     "ts": 1798322164.1292238,
-    "last_alert_price": 1579.08,
-    "last_price_alert_ts": 1798322915.8336382,
+    "last_alert_price": 1569.34,
+    "last_price_alert_ts": 1798324270.342121,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4145,
