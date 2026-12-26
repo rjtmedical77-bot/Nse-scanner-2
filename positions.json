@@ -232,7 +232,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798273864.7596126,
+  "_meta_last_global_ts": 1798274607.6860592,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -291,7 +291,7 @@
     "last_alert_price": 3.121000051498413,
     "last_price_alert_ts": 1798134370.2675972,
     "super_alerted": true,
-    "last_news_title": "Natural Gas Price Forecast \u2014 NG1! ($3.57) $3.70 Upside Target on Record LNG Feedgas vs Sto..."
+    "last_news_title": "Nat-Gas Prices Retreat as Warm US Temps Curb Heating Demand"
   },
   "GLOBAL:BTC": {
     "side": "SELL",
@@ -344,8 +344,8 @@
     "t4": 57.25596938499115,
     "t5": 56.090244165345126,
     "ts": 1798255612.1433914,
-    "last_alert_price": 59.79,
-    "last_price_alert_ts": 1798270421.8063743,
+    "last_alert_price": 59.95,
+    "last_price_alert_ts": 1798274613.999225,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4054,
@@ -765,7 +765,7 @@
     "entry_time": "02:44 PM IST",
     "last_news_title": "ABB wins INR 2.71 billion traction equipment order for Indian Railways"
   },
-  "_meta_last_summary_ts": 1798273702.573556,
+  "_meta_last_summary_ts": 1798274618.9327207,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
