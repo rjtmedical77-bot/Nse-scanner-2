@@ -232,7 +232,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798253459.5855422,
+  "_meta_last_global_ts": 1798254074.221419,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -315,24 +315,7 @@
     "last_news_title": "BTC price news: Bitcoin zooms above $50,000 in Christmas rally"
   },
   "GLOBAL:BNB": {
-    "side": "BUY",
-    "entry": 469.6,
-    "sl": 462.86833277022083,
-    "t1": 474.98533378382336,
-    "t2": 479.0243341216909,
-    "t3": 483.0633344595584,
-    "t4": 488.44866824338175,
-    "t5": 495.18033547316094,
-    "ts": 1798237131.481129,
-    "last_alert_price": 464.8,
-    "last_price_alert_ts": 1798253468.561182,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 4021,
-      "group": 2202
-    },
-    "entry_date": "26 Dec 2026",
-    "entry_time": "03:48 AM IST"
+    "cooldown_until": 1798255879.7913735
   },
   "GLOBAL:SOL": {
     "cooldown_until": 1798255272.0354218
@@ -865,8 +848,8 @@
     "t4": 1688.556604586745,
     "t5": 1719.9768205105825,
     "ts": 1798237128.0268645,
-    "last_alert_price": 1580.64,
-    "last_price_alert_ts": 1798253465.1175518,
+    "last_alert_price": 1572.04,
+    "last_price_alert_ts": 1798254078.1067657,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4020,
