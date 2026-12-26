@@ -232,7 +232,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798278654.150255,
+  "_meta_last_global_ts": 1798279268.5776753,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -315,24 +315,7 @@
     "last_news_title": "BTC price news: Bitcoin zooms above $50,000 in Christmas rally"
   },
   "GLOBAL:BNB": {
-    "side": "BUY",
-    "entry": 465.0,
-    "sl": 460.94120758152053,
-    "t1": 468.2470339347836,
-    "t2": 470.68230938587124,
-    "t3": 473.11758483695894,
-    "t4": 476.3646187717425,
-    "t5": 480.423411190222,
-    "ts": 1798272506.8265843,
-    "last_alert_price": 462.8,
-    "last_price_alert_ts": 1798278662.8691816,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 4088,
-      "group": 2267
-    },
-    "entry_date": "26 Dec 2026",
-    "entry_time": "01:38 PM IST"
+    "cooldown_until": 1798281076.1683466
   },
   "GLOBAL:SOL": {
     "side": "SELL",
@@ -344,8 +327,8 @@
     "t4": 57.25596938499115,
     "t5": 56.090244165345126,
     "ts": 1798255612.1433914,
-    "last_alert_price": 59.95,
-    "last_price_alert_ts": 1798274613.999225,
+    "last_alert_price": 59.75,
+    "last_price_alert_ts": 1798279279.6567676,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4054,
@@ -873,7 +856,24 @@
     "t2_hit": true
   },
   "GLOBAL:ETH": {
-    "cooldown_until": 1798279101.7118688
+    "side": "SELL",
+    "entry": 1559.8,
+    "sl": 1573.071469980552,
+    "t1": 1549.1828240155585,
+    "t2": 1541.2199420272273,
+    "t3": 1533.257060038896,
+    "t4": 1522.6398840544546,
+    "t5": 1509.3684140739026,
+    "ts": 1798279274.3883746,
+    "last_alert_price": 1559.8,
+    "last_price_alert_ts": 1798279274.3883746,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 4100,
+      "group": 2279
+    },
+    "entry_date": "26 Dec 2026",
+    "entry_time": "03:31 PM IST"
   },
   "MCX_ANGEL:SILVER": {
     "side": "BUY",
@@ -916,7 +916,7 @@
     },
     "entry_date": "23 Dec 2026",
     "entry_time": "11:34 PM IST",
-    "last_news_title": "Silver Rate Today in Jharsuguda (26 Dec 2026)",
+    "last_news_title": "Silver Rate Today in Bhilwara (25 Dec 2026)",
     "t1_hit": true
   },
   "NSE:IRCTC": {
