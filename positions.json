@@ -232,7 +232,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798338207.8654683,
+  "_meta_last_global_ts": 1798338832.236764,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -323,8 +323,8 @@
     "t4": 477.67699801215116,
     "t5": 481.45449730220514,
     "ts": 1798329838.2011323,
-    "last_alert_price": 467.1,
-    "last_price_alert_ts": 1798329838.2011323,
+    "last_alert_price": 465.6,
+    "last_price_alert_ts": 1798338838.1892247,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4162,
@@ -336,14 +336,14 @@
   "GLOBAL:SOL": {
     "side": "SELL",
     "entry": 60.52,
-    "sl": 61.685725219646024,
+    "sl": 60.52,
     "t1": 59.58741982428319,
     "t2": 58.88798469249557,
     "t3": 58.18854956070796,
     "t4": 57.25596938499115,
     "t5": 56.090244165345126,
     "ts": 1798255612.1433914,
-    "last_alert_price": 59.66,
+    "last_alert_price": 59.55,
     "last_price_alert_ts": 1798337608.9080567,
     "super_alerted": true,
     "entry_msg_id": {
@@ -352,7 +352,8 @@
     },
     "entry_date": "26 Dec 2026",
     "entry_time": "08:56 AM IST",
-    "last_news_title": "XRP or Solana: Which Has Benefited More From ETF Demand Since Launch?"
+    "last_news_title": "XRP or Solana: Which Has Benefited More From ETF Demand Since Launch?",
+    "t1_hit": true
   },
   "NSE:RELIANCE": {
     "side": "SELL",
@@ -882,8 +883,8 @@
     "t4": 1610.2789375101406,
     "t5": 1620.649986620905,
     "ts": 1798332055.6590693,
-    "last_alert_price": 1581.24,
-    "last_price_alert_ts": 1798332055.6590693,
+    "last_alert_price": 1576.24,
+    "last_price_alert_ts": 1798338836.357186,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4165,
