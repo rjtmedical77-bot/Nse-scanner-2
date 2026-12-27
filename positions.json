@@ -232,7 +232,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798404512.627762,
+  "_meta_last_global_ts": 1798405269.6282039,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -336,25 +336,7 @@
     "last_news_title": "Bitcoin to USD (BTC/USD) Today | 1 BTC to USD Live Rate & Calculator"
   },
   "GLOBAL:SOL": {
-    "side": "BUY",
-    "entry": 60.52,
-    "sl": 59.56446188743861,
-    "t1": 61.28443049004912,
-    "t2": 61.85775335758595,
-    "t3": 62.43107622512279,
-    "t4": 63.1955067151719,
-    "t5": 64.15104482773329,
-    "ts": 1798382037.019003,
-    "last_alert_price": 60.67,
-    "last_price_alert_ts": 1798404527.7931764,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 4256,
-      "group": 2435
-    },
-    "entry_date": "27 Dec 2026",
-    "entry_time": "08:03 PM IST",
-    "last_news_title": "Solana Price Climbs To $60.65 As Broad Crypto Market Rally"
+    "cooldown_until": 1798407077.3867922
   },
   "NSE:RELIANCE": {
     "side": "SELL",
@@ -884,8 +866,8 @@
     "t4": 1689.5236315958603,
     "t5": 1722.7499285943818,
     "ts": 1798382031.8560207,
-    "last_alert_price": 1597.37,
-    "last_price_alert_ts": 1798404520.2907228,
+    "last_alert_price": 1592.29,
+    "last_price_alert_ts": 1798405275.4483902,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4254,
@@ -935,7 +917,7 @@
     },
     "entry_date": "23 Dec 2026",
     "entry_time": "11:34 PM IST",
-    "last_news_title": "Gold, silver to remain volatile amid thin holiday trade; investors eye Fed minutes: Analys...",
+    "last_news_title": "Silver Rate Today in Jharsuguda (27 Dec 2026)",
     "t1_hit": true
   },
   "NSE:IRCTC": {
