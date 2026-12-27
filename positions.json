@@ -232,7 +232,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798403907.2434738,
+  "_meta_last_global_ts": 1798404512.627762,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -303,8 +303,8 @@
     "t4": 51735.93029493817,
     "t5": 52413.10540027323,
     "ts": 1798380674.2723937,
-    "last_alert_price": 50128.66,
-    "last_price_alert_ts": 1798394474.0955794,
+    "last_alert_price": 49942.76,
+    "last_price_alert_ts": 1798404518.0198486,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4252,
@@ -324,8 +324,8 @@
     "t4": 490.3220693845827,
     "t5": 497.4370941647908,
     "ts": 1798382033.5537717,
-    "last_alert_price": 470.7,
-    "last_price_alert_ts": 1798401959.1776166,
+    "last_alert_price": 469.3,
+    "last_price_alert_ts": 1798404524.2272756,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4255,
@@ -345,8 +345,8 @@
     "t4": 63.1955067151719,
     "t5": 64.15104482773329,
     "ts": 1798382037.019003,
-    "last_alert_price": 60.96,
-    "last_price_alert_ts": 1798401962.8103023,
+    "last_alert_price": 60.67,
+    "last_price_alert_ts": 1798404527.7931764,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4256,
@@ -884,8 +884,8 @@
     "t4": 1689.5236315958603,
     "t5": 1722.7499285943818,
     "ts": 1798382031.8560207,
-    "last_alert_price": 1604.72,
-    "last_price_alert_ts": 1798401957.1388488,
+    "last_alert_price": 1597.37,
+    "last_price_alert_ts": 1798404520.2907228,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4254,
@@ -935,7 +935,7 @@
     },
     "entry_date": "23 Dec 2026",
     "entry_time": "11:34 PM IST",
-    "last_news_title": "Silver Rate Today in Jharsuguda (27 Dec 2026)",
+    "last_news_title": "Gold, silver to remain volatile amid thin holiday trade; investors eye Fed minutes: Analys...",
     "t1_hit": true
   },
   "NSE:IRCTC": {
