@@ -232,7 +232,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798395952.2933462,
+  "_meta_last_global_ts": 1798396552.807081,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -345,8 +345,8 @@
     "t4": 63.1955067151719,
     "t5": 64.15104482773329,
     "ts": 1798382037.019003,
-    "last_alert_price": 61.15,
-    "last_price_alert_ts": 1798395211.3877842,
+    "last_alert_price": 60.97,
+    "last_price_alert_ts": 1798396558.3987787,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4256,
@@ -767,7 +767,7 @@
     "entry_time": "02:44 PM IST",
     "last_news_title": "ABB wins INR 2.71 billion traction equipment order for Indian Railways"
   },
-  "_meta_last_summary_ts": 1798395802.5551445,
+  "_meta_last_summary_ts": 1798396710.3218179,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
