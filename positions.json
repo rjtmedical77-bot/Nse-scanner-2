@@ -232,7 +232,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798378701.5504084,
+  "_meta_last_global_ts": 1798379307.7512763,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -300,24 +300,7 @@
     "cooldown_until": 1798380510.4093013
   },
   "GLOBAL:SOL": {
-    "side": "BUY",
-    "entry": 60.26,
-    "sl": 59.79278011752797,
-    "t1": 60.63377590597762,
-    "t2": 60.91410783546084,
-    "t3": 61.19443976494406,
-    "t4": 61.56821567092168,
-    "t5": 62.03543555339371,
-    "ts": 1798358310.0111225,
-    "last_alert_price": 59.94,
-    "last_price_alert_ts": 1798378713.9877944,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 4208,
-      "group": 2387
-    },
-    "entry_date": "27 Dec 2026",
-    "entry_time": "01:28 PM IST"
+    "cooldown_until": 1798381113.9442768
   },
   "NSE:RELIANCE": {
     "side": "SELL",
