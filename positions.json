@@ -232,7 +232,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798412907.5322044,
+  "_meta_last_global_ts": 1798413524.6200252,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -288,8 +288,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 3.121000051498413,
-    "last_price_alert_ts": 1798134370.2675972,
+    "last_alert_price": 2.992000102996826,
+    "last_price_alert_ts": 1798413528.2134562,
     "super_alerted": true,
     "last_news_title": "Nat-Gas Prices Retreat as Warm US Temps Curb Heating Demand"
   },
@@ -303,9 +303,9 @@
     "t4": 47815.808554672505,
     "t5": 47214.22589562697,
     "ts": 1798410820.4989307,
-    "last_alert_price": 49500.24,
+    "last_alert_price": 49155.55,
     "last_price_alert_ts": 1798410820.4989307,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 4298,
       "group": 2477
@@ -323,8 +323,8 @@
     "t4": 451.5381459301542,
     "t5": 446.05176947663784,
     "ts": 1798408870.5148783,
-    "last_alert_price": 465.8,
-    "last_price_alert_ts": 1798410825.2964065,
+    "last_alert_price": 463.8,
+    "last_price_alert_ts": 1798413542.3668575,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4295,
@@ -343,8 +343,8 @@
     "t4": 57.43048805243994,
     "t5": 56.409233785454205,
     "ts": 1798407360.6465387,
-    "last_alert_price": 60.04,
-    "last_price_alert_ts": 1798410828.6806479,
+    "last_alert_price": 59.67,
+    "last_price_alert_ts": 1798413546.02426,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4293,
@@ -765,7 +765,7 @@
     "entry_time": "02:44 PM IST",
     "last_news_title": "ABB wins INR 2.71 billion traction equipment order for Indian Railways"
   },
-  "_meta_last_summary_ts": 1798412478.5642056,
+  "_meta_last_summary_ts": 1798413553.092,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -852,14 +852,14 @@
   "GLOBAL:COPPER": {
     "side": "BUY",
     "entry": 5.465000152587891,
-    "sl": 5.499197305263246,
+    "sl": 5.524845169769763,
     "t1": 5.499197305263246,
     "t2": 5.524845169769763,
     "t3": 5.550493034276279,
     "t4": 5.584690186951635,
     "t5": 5.627436627795829,
     "ts": 1798048440.6818914,
-    "last_alert_price": 5.507999897003174,
+    "last_alert_price": 5.555500030517578,
     "last_price_alert_ts": 1798127334.9981601,
     "super_alerted": true,
     "entry_msg_id": {
@@ -870,7 +870,8 @@
     "entry_time": "11:23 PM IST",
     "t1_hit": true,
     "last_news_title": "China's industrial profit growth slows to 4.9% in November from 20.1% in October",
-    "t2_hit": true
+    "t2_hit": true,
+    "t3_hit": true
   },
   "GLOBAL:ETH": {
     "side": "SELL",
@@ -882,8 +883,8 @@
     "t4": 1518.1285128429931,
     "t5": 1495.7208388583479,
     "ts": 1798410821.9002657,
-    "last_alert_price": 1580.74,
-    "last_price_alert_ts": 1798412912.0525253,
+    "last_alert_price": 1573.84,
+    "last_price_alert_ts": 1798413538.883303,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4299,
@@ -924,8 +925,8 @@
     "t4": 44.274292254887754,
     "t5": 45.12582542104465,
     "ts": 1798049056.735308,
-    "last_alert_price": 42.64500045776367,
-    "last_price_alert_ts": 1798135119.8468056,
+    "last_alert_price": 42.88999938964844,
+    "last_price_alert_ts": 1798413526.1498795,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 1933,
