@@ -232,7 +232,7 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "01:29 PM IST"
   },
-  "_meta_last_global_ts": 1798412304.4975028,
+  "_meta_last_global_ts": 1798412907.5322044,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3648.0,
@@ -882,8 +882,8 @@
     "t4": 1518.1285128429931,
     "t5": 1495.7208388583479,
     "ts": 1798410821.9002657,
-    "last_alert_price": 1586.31,
-    "last_price_alert_ts": 1798412308.8445706,
+    "last_alert_price": 1580.74,
+    "last_price_alert_ts": 1798412912.0525253,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4299,
