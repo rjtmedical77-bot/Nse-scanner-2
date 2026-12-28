@@ -253,7 +253,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798466652.565256,
+  "_meta_last_global_ts": 1798469773.5005102,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3624.39990234375,
@@ -276,29 +276,12 @@
     "last_news_title": "Gold price prediction 2027: MCX rate 8% down in 2026! \u20b91 lakh or \u20b91.50 lakh? Where will it..."
   },
   "GLOBAL:CRUDEOIL": {
-    "side": "BUY",
-    "entry": 81.16999816894531,
-    "sl": 80.5197205260756,
-    "t1": 81.69022028324108,
-    "t2": 82.0803868689629,
-    "t3": 82.47055345468473,
-    "t4": 82.9907755689805,
-    "t5": 83.6410532118502,
-    "ts": 1798449366.7857594,
-    "last_alert_price": 81.06999969482422,
-    "last_price_alert_ts": 1798461264.203687,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 5682,
-      "group": 3861
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "02:44 PM IST"
+    "cooldown_until": 1798471575.834956
   },
   "GLOBAL:NATGAS": {
     "side": "SELL",
     "entry": 3.174999952316284,
-    "sl": 3.5479828144387597,
+    "sl": 3.174999952316284,
     "t1": 2.8766136626183036,
     "t2": 2.6528239453448186,
     "t3": 2.429034228071333,
@@ -307,10 +290,11 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 2.8940000534057617,
+    "last_alert_price": 2.7829999923706055,
     "last_price_alert_ts": 1798466654.259731,
     "super_alerted": true,
-    "last_news_title": "Nat-Gas Prices Retreat as Warm US Temps Curb Heating Demand"
+    "last_news_title": "Nat-Gas Prices Retreat as Warm US Temps Curb Heating Demand",
+    "t1_hit": true
   },
   "GLOBAL:BTC": {
     "cooldown_until": 1798467240.265773
@@ -325,24 +309,7 @@
     "cooldown_until": 1798450373.7993453
   },
   "MCX_ANGEL:CRUDEOIL": {
-    "side": "BUY",
-    "entry": 7616.0,
-    "sl": 7558.839518265054,
-    "t1": 7661.728385387957,
-    "t2": 7696.024674428924,
-    "t3": 7730.320963469892,
-    "t4": 7776.0493488578495,
-    "t5": 7833.209830592796,
-    "ts": 1798466027.5790107,
-    "last_alert_price": 7582.0,
-    "last_price_alert_ts": 1798466645.325371,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 5961,
-      "group": 4140
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "07:23 PM IST"
+    "cooldown_until": 1798471564.8370903
   },
   "NSE:SUNPHARMA": {
     "side": "BUY",
@@ -702,7 +669,7 @@
   "NSE:ABB": {
     "cooldown_until": 1798452601.6050642
   },
-  "_meta_last_summary_ts": 1798466046.6064396,
+  "_meta_last_summary_ts": 1798469784.2511919,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1093.5,
@@ -751,14 +718,14 @@
   "MCX_ANGEL:NATGAS": {
     "side": "SELL",
     "entry": 277.7,
-    "sl": 294.02235842935096,
+    "sl": 277.7,
     "t1": 264.6421132565192,
     "t2": 254.84869819890864,
     "t3": 245.05528314129805,
     "t4": 231.99739639781728,
     "t5": 215.6750379684663,
     "ts": 1798428685.4250934,
-    "last_alert_price": 269.5,
+    "last_alert_price": 263.2,
     "last_price_alert_ts": 1798466648.8639665,
     "super_alerted": true,
     "entry_msg_id": {
@@ -766,7 +733,8 @@
       "group": 2554
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "09:00 AM IST"
+    "entry_time": "09:00 AM IST",
+    "t1_hit": true
   },
   "NSE:JSWSTEEL": {
     "cooldown_until": 1798453945.4219213
