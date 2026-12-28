@@ -54,8 +54,8 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true,
     "last_news_title": "TCS Q3 results, dividend announcement date and time: Quarterly earnings schedule declared ...",
-    "last_alert_price": 2453.199951171875,
-    "last_price_alert_ts": 1798432447.5565846,
+    "last_alert_price": 2463.60009765625,
+    "last_price_alert_ts": 1798433265.4115453,
     "t1_hit": true,
     "t2_hit": true,
     "t3_hit": true,
@@ -91,8 +91,8 @@
     "t4": 282.6184231779794,
     "t5": 276.42856995331806,
     "ts": 1798086473.7460027,
-    "last_alert_price": 295.8999938964844,
-    "last_price_alert_ts": 1798105042.7781854,
+    "last_alert_price": 296.95001220703125,
+    "last_price_alert_ts": 1798433025.7665584,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2297,
@@ -133,8 +133,8 @@
     "t4": 495.27367942340817,
     "t5": 490.0142792174825,
     "ts": 1798092479.705521,
-    "last_alert_price": 508.45001220703125,
-    "last_price_alert_ts": 1798432143.1612668,
+    "last_alert_price": 510.6499938964844,
+    "last_price_alert_ts": 1798433273.4364793,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2653,
@@ -157,36 +157,15 @@
     "entry_msg_id": 1253,
     "entry_date": "23 Dec 2026",
     "super_alerted": true,
-    "last_alert_price": 157.30999755859375,
-    "last_price_alert_ts": 1798430343.018367,
+    "last_alert_price": 157.75,
+    "last_price_alert_ts": 1798433279.3087652,
     "t1_hit": true,
     "t2_hit": true,
     "last_news_title": "Buy, Sell Or Hold: Aster DM, Havells, Tata Steel, Indian Overseas Bank, Lenskart, Trent \u2014 ...",
     "t3_hit": true
   },
   "NSE:TITAN": {
-    "side": "SELL",
-    "entry": 4793.89990234375,
-    "sl": 4751.376412526564,
-    "t1": 4776.890506416876,
-    "t2": 4764.13345947172,
-    "t3": 4751.376412526564,
-    "t4": 4734.36701659969,
-    "t5": 4713.105271691097,
-    "ts": 1798428743.530283,
-    "last_alert_price": 4730.0,
-    "last_price_alert_ts": 1798429638.824686,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 4387,
-      "group": 2566
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "09:00 AM IST",
-    "t1_hit": true,
-    "t2_hit": true,
-    "t3_hit": true,
-    "t4_hit": true
+    "cooldown_until": 1798435086.3519583
   },
   "NSE:TRENT": {
     "cooldown_until": 1798433950.8174634
@@ -224,8 +203,8 @@
     "t4": 2130.108680591759,
     "t5": 2085.897529966048,
     "ts": 1798432462.4291842,
-    "last_alert_price": 2253.89990234375,
-    "last_price_alert_ts": 1798432462.4291842,
+    "last_alert_price": 2263.89990234375,
+    "last_price_alert_ts": 1798433296.4092157,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4706,
@@ -237,14 +216,14 @@
   "NSE:LTF": {
     "side": "BUY",
     "entry": 261.1000061035156,
-    "sl": 264.4525567393969,
+    "sl": 265.8893641547746,
     "t1": 263.0157493240192,
     "t2": 264.4525567393969,
     "t3": 265.8893641547746,
     "t4": 267.8051073752782,
     "t5": 270.1997864009077,
     "ts": 1798099263.350918,
-    "last_alert_price": 265.6000061035156,
+    "last_alert_price": 268.1499938964844,
     "last_price_alert_ts": 1798432161.001732,
     "super_alerted": true,
     "entry_msg_id": {
@@ -255,9 +234,10 @@
     "entry_time": "01:29 PM IST",
     "t1_hit": true,
     "t2_hit": true,
-    "t3_hit": true
+    "t3_hit": true,
+    "t4_hit": true
   },
-  "_meta_last_global_ts": 1798432216.0509834,
+  "_meta_last_global_ts": 1798433047.4842994,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3624.39990234375,
@@ -268,8 +248,8 @@
     "t4": 3519.7827047273654,
     "t5": 3482.419419864371,
     "ts": 1798423267.3253546,
-    "last_alert_price": 3600.199951171875,
-    "last_price_alert_ts": 1798425968.0227785,
+    "last_alert_price": 3612.5,
+    "last_price_alert_ts": 1798433049.020079,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4354,
@@ -367,43 +347,10 @@
     "t1_hit": true
   },
   "NSE:RELIANCE": {
-    "side": "SELL",
-    "entry": 1227.199951171875,
-    "sl": 1233.9543633905917,
-    "t1": 1221.7964213969017,
-    "t2": 1217.7437740656717,
-    "t3": 1213.6911267344417,
-    "t4": 1208.2875969594684,
-    "t5": 1201.5331847407517,
-    "ts": 1798092717.6437974,
-    "last_alert_price": 1227.9000244140625,
-    "last_price_alert_ts": 1798431277.3048077,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 2660,
-      "group": 841
-    },
-    "entry_date": "24 Dec 2026",
-    "entry_time": "11:40 AM IST",
-    "last_news_title": "iPhone 17 Pro At Rs 49,990? Check Reliance Digital Christmas Offer, Bank Discount And Exch..."
+    "cooldown_until": 1798435064.7950675
   },
   "MCX_ANGEL:CRUDEOIL": {
-    "side": "SELL",
-    "entry": 7608.0,
-    "sl": 7608.0,
-    "t1": 7500.074298224831,
-    "t2": 7419.130021893454,
-    "t3": 7338.1857455620775,
-    "t4": 7230.260043786909,
-    "t5": 7095.352916567947,
-    "ts": 1798018896.7441323,
-    "entry_msg_id": 1280,
-    "entry_date": "23 Dec 2026",
-    "last_news_title": "Indian equities extend losses as Brent crude hits six-month high",
-    "super_alerted": true,
-    "last_alert_price": 7571.0,
-    "last_price_alert_ts": 1798431509.9397235,
-    "t1_hit": true
+    "cooldown_until": 1798435044.594515
   },
   "NSE:SUNPHARMA": {
     "side": "SELL",
@@ -415,8 +362,8 @@
     "t4": 2095.801144046034,
     "t5": 2081.4444097767605,
     "ts": 1798432457.2918174,
-    "last_alert_price": 2136.0,
-    "last_price_alert_ts": 1798432457.2918174,
+    "last_alert_price": 2142.0,
+    "last_price_alert_ts": 1798433282.7204335,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4704,
@@ -428,15 +375,15 @@
   "NSE:HAL": {
     "side": "SELL",
     "entry": 5670.5,
-    "sl": 5670.5,
+    "sl": 5630.42896329137,
     "t1": 5630.42896329137,
     "t2": 5600.375685759897,
     "t3": 5570.322408228425,
     "t4": 5530.251371519795,
     "t5": 5480.162575634007,
     "ts": 1798105047.4738138,
-    "last_alert_price": 5602.5,
-    "last_price_alert_ts": 1798432154.5578878,
+    "last_alert_price": 5620.0,
+    "last_price_alert_ts": 1798433289.8343923,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3299,
@@ -445,7 +392,8 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "03:06 PM IST",
     "last_news_title": "Modi govt Banking Bill stops short of being bold. Half a reform won\u2019t perform or transform",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "NSE:ICICIBANK": {
     "cooldown_until": 1798434249.0337703
@@ -480,8 +428,8 @@
     "t4": 1048.065935645139,
     "t5": 1039.8037872427333,
     "ts": 1798102043.6511846,
-    "last_alert_price": 1071.199951171875,
-    "last_price_alert_ts": 1798102043.6511846,
+    "last_alert_price": 1076.699951171875,
+    "last_price_alert_ts": 1798433306.8007362,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 3155,
@@ -500,8 +448,8 @@
     "t4": 13024.575744841735,
     "t5": 12897.281367999498,
     "ts": 1798085897.8935695,
-    "last_alert_price": 13130.0,
-    "last_price_alert_ts": 1798432168.061205,
+    "last_alert_price": 13185.0,
+    "last_price_alert_ts": 1798433310.4009993,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2253,
@@ -544,8 +492,8 @@
     "t4": 373.41128988610535,
     "t5": 370.4867483798874,
     "ts": 1798096932.2830005,
-    "last_alert_price": 380.8999938964844,
-    "last_price_alert_ts": 1798432174.640962,
+    "last_alert_price": 382.1499938964844,
+    "last_price_alert_ts": 1798433317.4101484,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2877,
@@ -565,8 +513,8 @@
     "t4": 176.67531022268568,
     "t5": 174.65577750541104,
     "ts": 1798094832.4094932,
-    "last_alert_price": 181.64999389648438,
-    "last_price_alert_ts": 1798431304.3019745,
+    "last_alert_price": 182.13999938964844,
+    "last_price_alert_ts": 1798433327.8436406,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2779,
@@ -605,8 +553,8 @@
     "t4": 865.0713124987518,
     "t5": 855.4896296718551,
     "ts": 1798100567.175741,
-    "last_alert_price": 886.0,
-    "last_price_alert_ts": 1798429677.9200158,
+    "last_alert_price": 888.3499755859375,
+    "last_price_alert_ts": 1798433037.5199475,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3084,
@@ -626,8 +574,8 @@
     "t4": 11201.70819151968,
     "t5": 11011.246831348137,
     "ts": 1798089609.647682,
-    "last_alert_price": 11734.0,
-    "last_price_alert_ts": 1798429681.3730562,
+    "last_alert_price": 11771.0,
+    "last_price_alert_ts": 1798433331.6435905,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2477,
@@ -647,8 +595,8 @@
     "t4": 2372.7842052032097,
     "t5": 2331.9928499186417,
     "ts": 1798090174.5286808,
-    "last_alert_price": 2467.89990234375,
-    "last_price_alert_ts": 1798431568.5903726,
+    "last_alert_price": 2477.699951171875,
+    "last_price_alert_ts": 1798433334.836752,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2534,
@@ -667,8 +615,8 @@
     "t4": 1261.7418468761898,
     "t5": 1253.8282120412352,
     "ts": 1798429688.47755,
-    "last_alert_price": 1277.5,
-    "last_price_alert_ts": 1798431306.6284502,
+    "last_alert_price": 1282.300048828125,
+    "last_price_alert_ts": 1798433338.240255,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4451,
@@ -691,8 +639,8 @@
     "t4": 280.82931993612436,
     "t5": 277.28621991331164,
     "ts": 1798431571.5914547,
-    "last_alert_price": 289.95001220703125,
-    "last_price_alert_ts": 1798432470.2018678,
+    "last_alert_price": 291.29998779296875,
+    "last_price_alert_ts": 1798433341.6730375,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4631,
@@ -718,8 +666,8 @@
     "entry_msg_id": 1315,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_alert_price": 218.91000366210938,
-    "last_price_alert_ts": 1798432198.823914,
+    "last_alert_price": 219.5800018310547,
+    "last_price_alert_ts": 1798433348.5195923,
     "last_news_title": "Vedanta Dividend History 2026: Amount, Record Dates and Yield",
     "t1_hit": true,
     "t2_hit": true,
@@ -735,8 +683,8 @@
     "t4": 3493.986610574767,
     "t5": 3412.696079474237,
     "ts": 1798090184.8788722,
-    "last_alert_price": 3706.60009765625,
-    "last_price_alert_ts": 1798432202.21103,
+    "last_alert_price": 3716.300048828125,
+    "last_price_alert_ts": 1798433041.5838637,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2537,
@@ -755,8 +703,8 @@
     "t4": 7171.859325052343,
     "t5": 7061.094798285322,
     "ts": 1798432205.6276536,
-    "last_alert_price": 7482.0,
-    "last_price_alert_ts": 1798432205.6276536,
+    "last_alert_price": 7505.5,
+    "last_price_alert_ts": 1798433352.1605783,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4695,
@@ -779,7 +727,7 @@
     "t4": 882.201675593767,
     "t5": 871.6665553747441,
     "ts": 1798431565.182021,
-    "last_alert_price": 909.2000122070312,
+    "last_alert_price": 912.0999755859375,
     "last_price_alert_ts": 1798432178.4427497,
     "super_alerted": true,
     "entry_msg_id": {
@@ -787,28 +735,11 @@
       "group": 2808
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "09:48 AM IST"
+    "entry_time": "09:48 AM IST",
+    "last_news_title": "HCC secures Rs 2.34 billion railway contract from IRCON"
   },
   "NSE:DLF": {
-    "side": "SELL",
-    "entry": 782.9000244140625,
-    "sl": 782.9000244140625,
-    "t1": 778.5912925270634,
-    "t2": 775.359743611814,
-    "t3": 772.1281946965646,
-    "t4": 767.8194628095655,
-    "t5": 762.4335479508165,
-    "ts": 1798099017.9161427,
-    "last_alert_price": 781.0,
-    "last_price_alert_ts": 1798432195.6226578,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 2974,
-      "group": 1155
-    },
-    "entry_date": "24 Dec 2026",
-    "entry_time": "01:25 PM IST",
-    "t1_hit": true
+    "cooldown_until": 1798435145.0715597
   },
   "MCX_ANGEL:NATGAS": {
     "side": "SELL",
@@ -820,8 +751,8 @@
     "t4": 231.99739639781728,
     "t5": 215.6750379684663,
     "ts": 1798428685.4250934,
-    "last_alert_price": 277.7,
-    "last_price_alert_ts": 1798428685.4250934,
+    "last_alert_price": 278.7,
+    "last_price_alert_ts": 1798433007.9700809,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4375,
@@ -840,8 +771,8 @@
     "t4": 1282.116473439791,
     "t5": 1274.3366338061226,
     "ts": 1798169531.3450792,
-    "last_alert_price": 1298.4000244140625,
-    "last_price_alert_ts": 1798169531.3450792,
+    "last_alert_price": 1305.0,
+    "last_price_alert_ts": 1798433324.4098039,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3658,
@@ -901,8 +832,8 @@
     "t4": 139442.07732425298,
     "t5": 136294.60494005762,
     "ts": 1798431212.6458125,
-    "last_alert_price": 148574.0,
-    "last_price_alert_ts": 1798432410.316745,
+    "last_alert_price": 149000.0,
+    "last_price_alert_ts": 1798433234.0734963,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4602,
@@ -922,8 +853,8 @@
     "t4": 40.020404467499056,
     "t5": 39.3312629334132,
     "ts": 1798429728.8444145,
-    "last_alert_price": 41.88999938964844,
-    "last_price_alert_ts": 1798429728.8444145,
+    "last_alert_price": 42.03499984741211,
+    "last_price_alert_ts": 1798433051.0352128,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4459,
@@ -986,8 +917,8 @@
     "t4": 4668.617889513624,
     "t5": 4493.838564339918,
     "ts": 1798432460.396432,
-    "last_alert_price": 5158.0,
-    "last_price_alert_ts": 1798432460.396432,
+    "last_alert_price": 5193.7001953125,
+    "last_price_alert_ts": 1798433292.99696,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4705,
@@ -1027,8 +958,8 @@
     "t4": 296.2803863887978,
     "t5": 289.9876694217669,
     "ts": 1798096929.3200445,
-    "last_alert_price": 314.79998779296875,
-    "last_price_alert_ts": 1798429667.49443,
+    "last_alert_price": 315.6000061035156,
+    "last_price_alert_ts": 1798433033.4700978,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2876,
@@ -1047,8 +978,8 @@
     "t4": 255.50040292522664,
     "t5": 252.23269186406316,
     "ts": 1798430639.6396887,
-    "last_alert_price": 264.25,
-    "last_price_alert_ts": 1798430639.6396887,
+    "last_alert_price": 265.70001220703125,
+    "last_price_alert_ts": 1798433314.34449,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4554,
@@ -1068,8 +999,8 @@
     "t4": 834.0306740280333,
     "t5": 825.255923471639,
     "ts": 1798085075.0988057,
-    "last_alert_price": 853.5,
-    "last_price_alert_ts": 1798430332.572946,
+    "last_alert_price": 856.4000244140625,
+    "last_price_alert_ts": 1798433268.8203523,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2185,
@@ -1089,8 +1020,8 @@
     "t4": 1664.367402637766,
     "t5": 1618.6771718554949,
     "ts": 1798087932.266816,
-    "last_alert_price": 1811.9000244140625,
-    "last_price_alert_ts": 1798432157.6164277,
+    "last_alert_price": 1818.5999755859375,
+    "last_price_alert_ts": 1798433030.0258214,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2398,
@@ -1110,8 +1041,8 @@
     "t4": 149.71572950274486,
     "t5": 148.56063398649582,
     "ts": 1798169519.0345204,
-    "last_alert_price": 149.3000030517578,
-    "last_price_alert_ts": 1798431557.3635862,
+    "last_alert_price": 149.77999877929688,
+    "last_price_alert_ts": 1798433303.3681314,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3654,
@@ -1135,8 +1066,8 @@
     "t4": 1343.9966260349202,
     "t5": 1327.174001195271,
     "ts": 1798087925.5601976,
-    "last_alert_price": 1378.5,
-    "last_price_alert_ts": 1798432144.03976,
+    "last_alert_price": 1384.199951171875,
+    "last_price_alert_ts": 1798433275.8362484,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2396,
@@ -1178,8 +1109,8 @@
     "t4": 732.2254942771322,
     "t5": 714.6988894500477,
     "ts": 1798089623.2820082,
-    "last_alert_price": 773.4000244140625,
-    "last_price_alert_ts": 1798432209.0276415,
+    "last_alert_price": 776.0,
+    "last_price_alert_ts": 1798433044.0731065,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2481,
@@ -1199,8 +1130,8 @@
     "t4": 61467.584135870165,
     "t5": 61028.56005493094,
     "ts": 1798431540.8510084,
-    "last_alert_price": 62613.1484375,
-    "last_price_alert_ts": 1798431540.8510084,
+    "last_alert_price": 62846.6484375,
+    "last_price_alert_ts": 1798433255.816112,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4623,
@@ -1232,24 +1163,6 @@
     "last_news_title": "Stock Market Today: Sensex Opens Flat, Nifty Below 25,300; Yes Bank Jumps 4%"
   },
   "IDX:NIFTY": {
-    "side": "SELL",
-    "entry": 25263.349609375,
-    "sl": 25263.349609375,
-    "t1": 25208.144252592298,
-    "t2": 25166.74023500527,
-    "t3": 25125.33621741824,
-    "t4": 25070.130860635538,
-    "t5": 25001.124164657158,
-    "ts": 1798428695.05361,
-    "last_alert_price": 25186.30078125,
-    "last_price_alert_ts": 1798428695.05361,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 4377,
-      "group": 2556
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "09:00 AM IST",
-    "t1_hit": true
+    "cooldown_until": 1798435054.9859927
   }
 }
