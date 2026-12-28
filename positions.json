@@ -30,7 +30,7 @@
     "t4": 1123.0009318783655,
     "t5": 1114.1441218349246,
     "ts": 1798428693.1204162,
-    "last_alert_price": 1147.55,
+    "last_alert_price": 1149.05,
     "last_price_alert_ts": 1798441701.941509,
     "super_alerted": false,
     "entry_msg_id": {
@@ -38,7 +38,8 @@
       "group": 2555
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "09:00 AM IST"
+    "entry_time": "09:00 AM IST",
+    "last_news_title": "Copper Price Forecast: Supply Tightens Amid US Tariff Uncertainty"
   },
   "NSE:TCS": {
     "side": "SELL",
@@ -134,8 +135,8 @@
     "t4": 530.5176744911064,
     "t5": 536.6489955286668,
     "ts": 1798439410.037857,
-    "last_alert_price": 517.2999877929688,
-    "last_price_alert_ts": 1798450033.193186,
+    "last_alert_price": 515.5499877929688,
+    "last_price_alert_ts": 1798452122.9695108,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5179,
@@ -149,7 +150,24 @@
     "cooldown_until": 1798451837.0167115
   },
   "NSE:TITAN": {
-    "cooldown_until": 1798451840.5508792
+    "side": "BUY",
+    "entry": 4786.7001953125,
+    "sl": 4760.879631689855,
+    "t1": 4807.3566462106155,
+    "t2": 4822.848984384203,
+    "t3": 4838.34132255779,
+    "t4": 4858.997773455905,
+    "t5": 4884.81833707855,
+    "ts": 1798452128.165083,
+    "last_alert_price": 4786.7001953125,
+    "last_price_alert_ts": 1798452128.165083,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 5815,
+      "group": 3994
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "03:31 PM IST"
   },
   "NSE:TRENT": {
     "side": "SELL",
@@ -224,8 +242,8 @@
     "t4": 272.8916270711485,
     "t5": 275.44220816798725,
     "ts": 1798442010.6225917,
-    "last_alert_price": 265.75,
-    "last_price_alert_ts": 1798447317.7085652,
+    "last_alert_price": 266.45001220703125,
+    "last_price_alert_ts": 1798452134.976889,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5318,
@@ -234,7 +252,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798451499.9583328,
+  "_meta_last_global_ts": 1798452162.6035168,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3624.39990234375,
@@ -294,7 +312,24 @@
     "last_news_title": "Nat-Gas Prices Retreat as Warm US Temps Curb Heating Demand"
   },
   "GLOBAL:BTC": {
-    "cooldown_until": 1798451870.6526713
+    "side": "SELL",
+    "entry": 48299.53,
+    "sl": 48670.0334534938,
+    "t1": 48003.12723720496,
+    "t2": 47780.825165108676,
+    "t3": 47558.523093012394,
+    "t4": 47262.12033021735,
+    "t5": 46891.61687672355,
+    "ts": 1798452165.2743266,
+    "last_alert_price": 48299.53,
+    "last_price_alert_ts": 1798452165.2743266,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 5825,
+      "group": 4004
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "03:31 PM IST"
   },
   "GLOBAL:BNB": {
     "side": "SELL",
@@ -321,7 +356,24 @@
     "t3_hit": true
   },
   "GLOBAL:SOL": {
-    "cooldown_until": 1798451878.5393982
+    "side": "SELL",
+    "entry": 58.72,
+    "sl": 59.20571974365248,
+    "t1": 58.331424205078015,
+    "t2": 58.03999235888652,
+    "t3": 57.748560512695036,
+    "t4": 57.35998471777305,
+    "t5": 56.87426497412057,
+    "ts": 1798452167.4449127,
+    "last_alert_price": 58.72,
+    "last_price_alert_ts": 1798452167.4449127,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 5826,
+      "group": 4005
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "03:31 PM IST"
   },
   "NSE:RELIANCE": {
     "cooldown_until": 1798450373.7993453
@@ -420,8 +472,8 @@
     "t4": 1482.4827109672851,
     "t5": 1527.9765450320522,
     "ts": 1798430627.9788964,
-    "last_alert_price": 1352.5999755859375,
-    "last_price_alert_ts": 1798442786.481673,
+    "last_alert_price": 1356.800048828125,
+    "last_price_alert_ts": 1798452125.0633428,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4551,
@@ -460,9 +512,9 @@
     "t4": 12916.660704370977,
     "t5": 12806.539527360612,
     "ts": 1798440203.310431,
-    "last_alert_price": 13167.0,
+    "last_alert_price": 13150.0,
     "last_price_alert_ts": 1798446329.5888467,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 5224,
       "group": 3403
@@ -500,8 +552,8 @@
     "t4": 373.41128988610535,
     "t5": 370.4867483798874,
     "ts": 1798096932.2830005,
-    "last_alert_price": 381.8500061035156,
-    "last_price_alert_ts": 1798450793.5570912,
+    "last_alert_price": 383.0,
+    "last_price_alert_ts": 1798452142.592882,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2877,
@@ -535,7 +587,25 @@
     "cooldown_until": 1798448140.380699
   },
   "NSE:TECHM": {
-    "cooldown_until": 1798450655.0317495
+    "side": "BUY",
+    "entry": 900.9000244140625,
+    "sl": 894.3936685945205,
+    "t1": 906.1051090696961,
+    "t2": 910.0089225614213,
+    "t3": 913.9127360531465,
+    "t4": 919.1178207087802,
+    "t5": 925.6241765283222,
+    "ts": 1798452148.827661,
+    "last_alert_price": 900.9000244140625,
+    "last_price_alert_ts": 1798452148.827661,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 5821,
+      "group": 4000
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "03:31 PM IST",
+    "last_news_title": "Weekly Recap: Tech Mahindra revenue grows 7.2% and average deal wins top $1 billion"
   },
   "NSE:ULTRACEMCO": {
     "side": "SELL",
@@ -644,7 +714,24 @@
     "last_news_title": "SBI, Bank Of Baroda, PNB: Jefferies Sees FPI Inflow Potential As Govt Plans 49% Foreign Ow..."
   },
   "NSE:VEDL": {
-    "cooldown_until": 1798442766.5945747
+    "side": "BUY",
+    "entry": 221.99000549316406,
+    "sl": 220.71722947642482,
+    "t1": 223.00822630655546,
+    "t2": 223.771891916599,
+    "t3": 224.53555752664255,
+    "t4": 225.55377834003394,
+    "t5": 226.8265543567732,
+    "ts": 1798452155.3950133,
+    "last_alert_price": 221.99000549316406,
+    "last_price_alert_ts": 1798452155.3950133,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 5823,
+      "group": 4002
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "03:31 PM IST"
   },
   "NSE:SIEMENS": {
     "side": "BUY",
@@ -656,8 +743,8 @@
     "t4": 3905.0651852939473,
     "t5": 3960.6241800417856,
     "ts": 1798436316.9690409,
-    "last_alert_price": 3767.0,
-    "last_price_alert_ts": 1798445132.818558,
+    "last_alert_price": 3779.0,
+    "last_price_alert_ts": 1798452158.7882812,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5022,
@@ -714,24 +801,7 @@
     "last_news_title": "HCC secures Rs 2.34 billion railway contract from IRCON"
   },
   "NSE:DLF": {
-    "side": "SELL",
-    "entry": 779.4000244140625,
-    "sl": 787.261075729667,
-    "t1": 773.1111833615789,
-    "t2": 768.3945525722162,
-    "t3": 763.6779217828534,
-    "t4": 757.3890807303699,
-    "t5": 749.5280294147653,
-    "ts": 1798435612.0865505,
-    "last_alert_price": 784.2999877929688,
-    "last_price_alert_ts": 1798450291.109463,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 4978,
-      "group": 3157
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "10:55 AM IST"
+    "cooldown_until": 1798453953.0302706
   },
   "MCX_ANGEL:NATGAS": {
     "side": "SELL",
@@ -754,24 +824,7 @@
     "entry_time": "09:00 AM IST"
   },
   "NSE:JSWSTEEL": {
-    "side": "SELL",
-    "entry": 1303.9000244140625,
-    "sl": 1311.679864047731,
-    "t1": 1297.6761527071278,
-    "t2": 1293.0082489269266,
-    "t3": 1288.3403451467257,
-    "t4": 1282.116473439791,
-    "t5": 1274.3366338061226,
-    "ts": 1798169531.3450792,
-    "last_alert_price": 1305.300048828125,
-    "last_price_alert_ts": 1798441726.9739501,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 3658,
-      "group": 1839
-    },
-    "entry_date": "25 Dec 2026",
-    "entry_time": "09:01 AM IST"
+    "cooldown_until": 1798453945.4219213
   },
   "GLOBAL:COPPER": {
     "side": "SELL",
@@ -956,7 +1009,7 @@
     "t4": 834.0306740280333,
     "t5": 825.255923471639,
     "ts": 1798085075.0988057,
-    "last_alert_price": 859.0499877929688,
+    "last_alert_price": 858.4000244140625,
     "last_price_alert_ts": 1798443549.2553976,
     "super_alerted": true,
     "entry_msg_id": {
@@ -965,7 +1018,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "09:33 AM IST",
-    "last_news_title": "HDFC Bank issues clarification on NetBanking, mobile banking and UPI services; says: What'..."
+    "last_news_title": "HDFC Bank shares set to end 12-year winning streak in 2026 despite 26% rebound from year's..."
   },
   "NSE:ADANIPORTS": {
     "side": "BUY",
@@ -977,8 +1030,8 @@
     "t4": 1885.5933015017608,
     "t5": 1906.44806947672,
     "ts": 1798437070.3997688,
-    "last_alert_price": 1823.699951171875,
-    "last_price_alert_ts": 1798448846.0147831,
+    "last_alert_price": 1829.0,
+    "last_price_alert_ts": 1798452132.931497,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5064,
