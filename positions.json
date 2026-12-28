@@ -739,7 +739,7 @@
   "NSE:ABB": {
     "cooldown_until": 1798452601.6050642
   },
-  "_meta_last_summary_ts": 1798457960.7481623,
+  "_meta_last_summary_ts": 1798458967.0548487,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1093.5,
@@ -795,8 +795,8 @@
     "t4": 231.99739639781728,
     "t5": 215.6750379684663,
     "ts": 1798428685.4250934,
-    "last_alert_price": 274.0,
-    "last_price_alert_ts": 1798458370.785946,
+    "last_alert_price": 274.8,
+    "last_price_alert_ts": 1798459126.844759,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4375,
