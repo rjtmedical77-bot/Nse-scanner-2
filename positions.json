@@ -30,8 +30,8 @@
     "t4": 1123.0009318783655,
     "t5": 1114.1441218349246,
     "ts": 1798428693.1204162,
-    "last_alert_price": 1147.8,
-    "last_price_alert_ts": 1798428693.1204162,
+    "last_alert_price": 1151.4,
+    "last_price_alert_ts": 1798438861.7259796,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4376,
@@ -84,14 +84,14 @@
   "NSE:ITC": {
     "side": "SELL",
     "entry": 299.95001220703125,
-    "sl": 306.1398654316926,
+    "sl": 299.95001220703125,
     "t1": 294.99812962730215,
     "t2": 291.28421769250536,
     "t3": 287.5703057577085,
     "t4": 282.6184231779794,
     "t5": 276.42856995331806,
     "ts": 1798086473.7460027,
-    "last_alert_price": 295.8500061035156,
+    "last_alert_price": 294.3500061035156,
     "last_price_alert_ts": 1798436541.2760115,
     "super_alerted": true,
     "entry_msg_id": {
@@ -100,7 +100,8 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "09:56 AM IST",
-    "last_news_title": "ITC Share Has Fallen 35% In Two Years, Can A Cigarette Earnings Recovery Finally Turn The ..."
+    "last_news_title": "ITC Share Has Fallen 35% In Two Years, Can A Cigarette Earnings Recovery Finally Turn The ...",
+    "t1_hit": true
   },
   "NSE:LT": {
     "side": "SELL",
@@ -156,9 +157,9 @@
     "t4": 4675.678171772674,
     "t5": 4641.563163365594,
     "ts": 1798435593.1473103,
-    "last_alert_price": 4771.2001953125,
+    "last_alert_price": 4755.0,
     "last_price_alert_ts": 1798435593.1473103,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 4973,
       "group": 3152
@@ -176,8 +177,8 @@
     "t4": 3135.3639925221605,
     "t5": 3112.8511675858786,
     "ts": 1798437871.0272312,
-    "last_alert_price": 3198.39990234375,
-    "last_price_alert_ts": 1798437871.0272312,
+    "last_alert_price": 3207.39990234375,
+    "last_price_alert_ts": 1798438876.7862644,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5102,
@@ -253,7 +254,7 @@
     "t3_hit": true,
     "t4_hit": true
   },
-  "_meta_last_global_ts": 1798437903.2692835,
+  "_meta_last_global_ts": 1798438637.722184,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3624.39990234375,
@@ -290,8 +291,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 2.946000099182129,
-    "last_price_alert_ts": 1798437904.819105,
+    "last_alert_price": 2.937999963760376,
+    "last_price_alert_ts": 1798438639.2049432,
     "super_alerted": true,
     "last_news_title": "Nat-Gas Prices Retreat as Warm US Temps Curb Heating Demand"
   },
@@ -428,14 +429,14 @@
   "NSE:ICICIBANK": {
     "side": "BUY",
     "entry": 1634.800048828125,
-    "sl": 1618.9613382610796,
+    "sl": 1634.800048828125,
     "t1": 1647.4710172817613,
     "t2": 1656.9742436219885,
     "t3": 1666.4774699622158,
     "t4": 1679.148438415852,
     "t5": 1694.9871489828975,
     "ts": 1798434258.0931437,
-    "last_alert_price": 1645.0,
+    "last_alert_price": 1649.0999755859375,
     "last_price_alert_ts": 1798437286.9270806,
     "super_alerted": true,
     "entry_msg_id": {
@@ -444,7 +445,8 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "10:33 AM IST",
-    "last_news_title": "Weekly Recap: ICICI Bank profit rises 20.1% and faces \u20b9171.6 million tax demand"
+    "last_news_title": "Weekly Recap: ICICI Bank profit rises 20.1% and faces \u20b9171.6 million tax demand",
+    "t1_hit": true
   },
   "NSE:DRREDDY": {
     "side": "BUY",
@@ -456,8 +458,8 @@
     "t4": 1482.4827109672851,
     "t5": 1527.9765450320522,
     "ts": 1798430627.9788964,
-    "last_alert_price": 1357.199951171875,
-    "last_price_alert_ts": 1798438094.8188226,
+    "last_alert_price": 1353.800048828125,
+    "last_price_alert_ts": 1798438873.135639,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4551,
@@ -476,8 +478,8 @@
     "t4": 1132.2469174677099,
     "t5": 1150.549387991892,
     "ts": 1798435822.6549954,
-    "last_alert_price": 1087.199951171875,
-    "last_price_alert_ts": 1798437074.3879237,
+    "last_alert_price": 1081.699951171875,
+    "last_price_alert_ts": 1798438624.8264697,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4987,
@@ -502,8 +504,8 @@
     "t4": 373.41128988610535,
     "t5": 370.4867483798874,
     "ts": 1798096932.2830005,
-    "last_alert_price": 382.1499938964844,
-    "last_price_alert_ts": 1798433317.4101484,
+    "last_alert_price": 380.8500061035156,
+    "last_price_alert_ts": 1798438626.799762,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2877,
@@ -543,8 +545,8 @@
     "t4": 1351.0778630716648,
     "t5": 1335.998511015786,
     "ts": 1798432185.319963,
-    "last_alert_price": 1400.4000244140625,
-    "last_price_alert_ts": 1798434002.9080393,
+    "last_alert_price": 1396.5,
+    "last_price_alert_ts": 1798438630.7170775,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4689,
@@ -690,8 +692,8 @@
     "t4": 217.04008352216067,
     "t5": 215.63654148696693,
     "ts": 1798437883.4263966,
-    "last_alert_price": 220.97000122070312,
-    "last_price_alert_ts": 1798437883.4263966,
+    "last_alert_price": 222.36000061035156,
+    "last_price_alert_ts": 1798438634.4532762,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5106,
@@ -834,8 +836,8 @@
     "t4": 1282.116473439791,
     "t5": 1274.3366338061226,
     "ts": 1798169531.3450792,
-    "last_alert_price": 1301.800048828125,
-    "last_price_alert_ts": 1798437081.0474503,
+    "last_alert_price": 1305.300048828125,
+    "last_price_alert_ts": 1798438882.8382123,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3658,
@@ -958,8 +960,8 @@
     "t4": 1874.65412638409,
     "t5": 1842.6734746741668,
     "ts": 1798084009.2765775,
-    "last_alert_price": 1957.0999755859375,
-    "last_price_alert_ts": 1798437288.492464,
+    "last_alert_price": 1951.4000244140625,
+    "last_price_alert_ts": 1798438612.8206096,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2101,
@@ -1121,7 +1123,24 @@
     "t4_hit": true
   },
   "NSE:AXISBANK": {
-    "cooldown_until": 1798438860.2327278
+    "side": "SELL",
+    "entry": 1387.5,
+    "sl": 1397.37076540723,
+    "t1": 1379.603387674216,
+    "t2": 1373.680928429878,
+    "t3": 1367.75846918554,
+    "t4": 1359.861856859756,
+    "t5": 1349.991091452526,
+    "ts": 1798438871.6389728,
+    "last_alert_price": 1387.5,
+    "last_price_alert_ts": 1798438871.6389728,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 5149,
+      "group": 3328
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "11:49 AM IST"
   },
   "NSE:TVSMOTOR": {
     "side": "SELL",
