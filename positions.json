@@ -1,24 +1,6 @@
 {
   "MCX_ANGEL:GOLD": {
-    "side": "BUY",
-    "entry": 124995.0,
-    "sl": 124678.11784980862,
-    "t1": 125248.5057201531,
-    "t2": 125438.63501026793,
-    "t3": 125628.76430038275,
-    "t4": 125882.27002053586,
-    "t5": 126199.15217072723,
-    "ts": 1798455679.5604792,
-    "last_alert_price": 125000.0,
-    "last_price_alert_ts": 1798455679.5604792,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 5871,
-      "group": 4050
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "04:31 PM IST",
-    "last_news_title": "Gold price prediction 2027: MCX rate 8% down in 2026! \u20b91 lakh or \u20b91.50 lakh? Where will it..."
+    "cooldown_until": 1798460022.1285555
   },
   "MCX_ANGEL:COPPER": {
     "side": "SELL",
