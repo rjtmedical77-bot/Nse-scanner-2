@@ -252,7 +252,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798460654.989179,
+  "_meta_last_global_ts": 1798461262.929523,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3624.39990234375,
@@ -284,8 +284,8 @@
     "t4": 82.9907755689805,
     "t5": 83.6410532118502,
     "ts": 1798449366.7857594,
-    "last_alert_price": 80.83999633789062,
-    "last_price_alert_ts": 1798460657.4495058,
+    "last_alert_price": 81.06999969482422,
+    "last_price_alert_ts": 1798461264.203687,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 5682,
@@ -306,8 +306,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 2.9119999408721924,
-    "last_price_alert_ts": 1798458689.589029,
+    "last_alert_price": 2.9040000438690186,
+    "last_price_alert_ts": 1798461265.2762315,
     "super_alerted": true,
     "last_news_title": "Nat-Gas Prices Retreat as Warm US Temps Curb Heating Demand"
   },
@@ -872,7 +872,24 @@
     "last_news_title": "ETH news: Lido pulls $400 million in ether (ETH) from Launchnodes after security scare"
   },
   "MCX_ANGEL:SILVER": {
-    "cooldown_until": 1798461081.479652
+    "side": "SELL",
+    "entry": 148655.0,
+    "sl": 149598.5482681079,
+    "t1": 147900.16138551367,
+    "t2": 147334.03242464893,
+    "t3": 146767.9034637842,
+    "t4": 146013.06484929787,
+    "t5": 145069.51658118996,
+    "ts": 1798461254.3150449,
+    "last_alert_price": 148655.0,
+    "last_price_alert_ts": 1798461254.3150449,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 5914,
+      "group": 4093
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "06:03 PM IST"
   },
   "GLOBAL:SILVER": {
     "side": "SELL",
