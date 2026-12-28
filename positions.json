@@ -252,7 +252,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798457262.0550954,
+  "_meta_last_global_ts": 1798457950.2814436,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3624.39990234375,
@@ -284,8 +284,8 @@
     "t4": 82.9907755689805,
     "t5": 83.6410532118502,
     "ts": 1798449366.7857594,
-    "last_alert_price": 80.91999816894531,
-    "last_price_alert_ts": 1798456493.0520453,
+    "last_alert_price": 81.2699966430664,
+    "last_price_alert_ts": 1798457952.2438438,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 5682,
@@ -757,7 +757,7 @@
   "NSE:ABB": {
     "cooldown_until": 1798452601.6050642
   },
-  "_meta_last_summary_ts": 1798456879.7457705,
+  "_meta_last_summary_ts": 1798457960.7481623,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1093.5,
@@ -857,7 +857,7 @@
     "t4": 1518.1285128429931,
     "t5": 1495.7208388583479,
     "ts": 1798410821.9002657,
-    "last_alert_price": 1539.5,
+    "last_alert_price": 1537.3,
     "last_price_alert_ts": 1798456497.8038623,
     "super_alerted": true,
     "entry_msg_id": {
@@ -868,7 +868,8 @@
     "entry_time": "04:03 AM IST",
     "t1_hit": true,
     "t2_hit": true,
-    "t3_hit": true
+    "t3_hit": true,
+    "last_news_title": "ETH news: Lido pulls $400 million in ether (ETH) from Launchnodes after security scare"
   },
   "MCX_ANGEL:SILVER": {
     "side": "SELL",
