@@ -141,8 +141,8 @@
     "entry_msg_id": 1253,
     "entry_date": "23 Dec 2026",
     "super_alerted": true,
-    "last_alert_price": 157.39999389648438,
-    "last_price_alert_ts": 1798442002.7501702,
+    "last_alert_price": 157.94000244140625,
+    "last_price_alert_ts": 1798449345.6900742,
     "t1_hit": true,
     "t2_hit": true,
     "last_news_title": "NCLT Cuttack Approves Merger Of Neelachal Ispat Nigam With Tata Steel",
@@ -158,8 +158,8 @@
     "t4": 4675.678171772674,
     "t5": 4641.563163365594,
     "ts": 1798435593.1473103,
-    "last_alert_price": 4768.7001953125,
-    "last_price_alert_ts": 1798439668.6666121,
+    "last_alert_price": 4783.7998046875,
+    "last_price_alert_ts": 1798449349.6180828,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4973,
@@ -251,7 +251,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798448585.66674,
+  "_meta_last_global_ts": 1798449365.1065753,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3624.39990234375,
@@ -274,7 +274,24 @@
     "last_news_title": "Gold price prediction 2027: MCX rate 8% down in 2026! \u20b91 lakh or \u20b91.50 lakh? Where will it..."
   },
   "GLOBAL:CRUDEOIL": {
-    "cooldown_until": 1798448167.3935304
+    "side": "BUY",
+    "entry": 81.16999816894531,
+    "sl": 80.5197205260756,
+    "t1": 81.69022028324108,
+    "t2": 82.0803868689629,
+    "t3": 82.47055345468473,
+    "t4": 82.9907755689805,
+    "t5": 83.6410532118502,
+    "ts": 1798449366.7857594,
+    "last_alert_price": 81.16999816894531,
+    "last_price_alert_ts": 1798449366.7857594,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 5682,
+      "group": 3861
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "02:44 PM IST"
   },
   "GLOBAL:NATGAS": {
     "side": "SELL",
@@ -439,8 +456,8 @@
     "t4": 1679.148438415852,
     "t5": 1694.9871489828975,
     "ts": 1798434258.0931437,
-    "last_alert_price": 1643.300048828125,
-    "last_price_alert_ts": 1798442782.9547787,
+    "last_alert_price": 1649.9000244140625,
+    "last_price_alert_ts": 1798449338.821401,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4875,
@@ -448,7 +465,7 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "10:33 AM IST",
-    "last_news_title": "Weekly Recap: ICICI Bank profit rises 20.1% and faces \u20b9171.6 million tax demand",
+    "last_news_title": "Moneyboxx Finance secures term loan from ICICI Bank, lender base expands to 12 banks",
     "t1_hit": true
   },
   "NSE:DRREDDY": {
@@ -521,8 +538,8 @@
     "t4": 3361.551457287702,
     "t5": 3330.3198348904525,
     "ts": 1798440463.958769,
-    "last_alert_price": 3436.60009765625,
-    "last_price_alert_ts": 1798444353.8214083,
+    "last_alert_price": 3427.800048828125,
+    "last_price_alert_ts": 1798449355.3013387,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5238,
@@ -650,7 +667,7 @@
     "t4": 1047.8719152017254,
     "t5": 1061.9333134880558,
     "ts": 1798448856.5876267,
-    "last_alert_price": 1008.5,
+    "last_alert_price": 1010.6500244140625,
     "last_price_alert_ts": 1798448856.5876267,
     "super_alerted": true,
     "entry_msg_id": {
@@ -658,7 +675,8 @@
       "group": 3830
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "02:35 PM IST"
+    "entry_time": "02:35 PM IST",
+    "last_news_title": "Weekly Recap: IndusInd Bank's stake deal approved and targets ROA above 1.5% by FY30"
   },
   "NSE:BANKBARODA": {
     "side": "BUY",
@@ -798,8 +816,8 @@
     "t4": 757.3890807303699,
     "t5": 749.5280294147653,
     "ts": 1798435612.0865505,
-    "last_alert_price": 784.25,
-    "last_price_alert_ts": 1798446344.2842715,
+    "last_alert_price": 786.2999877929688,
+    "last_price_alert_ts": 1798449580.7677088,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4978,
@@ -943,8 +961,8 @@
     "t4": 405.3821200387385,
     "t5": 399.8221585500625,
     "ts": 1798432212.430961,
-    "last_alert_price": 423.95001220703125,
-    "last_price_alert_ts": 1798441190.5061836,
+    "last_alert_price": 425.1000061035156,
+    "last_price_alert_ts": 1798449582.6101892,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4697,
@@ -986,8 +1004,8 @@
     "t4": 4668.617889513624,
     "t5": 4493.838564339918,
     "ts": 1798432460.396432,
-    "last_alert_price": 5202.0,
-    "last_price_alert_ts": 1798448842.4098537,
+    "last_alert_price": 5180.2998046875,
+    "last_price_alert_ts": 1798449575.3323638,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4705,
@@ -1006,8 +1024,8 @@
     "t4": 210.3661957157292,
     "t5": 208.50769156984006,
     "ts": 1798092490.8018696,
-    "last_alert_price": 214.89999389648438,
-    "last_price_alert_ts": 1798446333.7798076,
+    "last_alert_price": 215.5,
+    "last_price_alert_ts": 1798449357.7190285,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2656,
@@ -1068,7 +1086,7 @@
     "t4": 834.0306740280333,
     "t5": 825.255923471639,
     "ts": 1798085075.0988057,
-    "last_alert_price": 856.5999755859375,
+    "last_alert_price": 858.5499877929688,
     "last_price_alert_ts": 1798443549.2553976,
     "super_alerted": true,
     "entry_msg_id": {
@@ -1131,7 +1149,7 @@
     "t4": 1364.055877050691,
     "t5": 1355.4329934359823,
     "ts": 1798447062.61099,
-    "last_alert_price": 1388.0,
+    "last_alert_price": 1394.800048828125,
     "last_price_alert_ts": 1798447062.61099,
     "super_alerted": false,
     "entry_msg_id": {
@@ -1140,7 +1158,7 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "02:07 PM IST",
-    "last_news_title": "Axis Bank Becomes Ninth Lender To Report Cyber Incident, Says Operations Unaffected"
+    "last_news_title": "Axis Bank detects cybersecurity incident, says banking services remain unaffected"
   },
   "NSE:TVSMOTOR": {
     "side": "SELL",
