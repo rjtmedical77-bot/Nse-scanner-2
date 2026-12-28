@@ -18,14 +18,14 @@ from SmartApi import SmartConnect
 from contract_resolver import resolve_mcx_contract
 
 # ==============================================================================
-# ADDITIVE FOCUS DESK ROUTER (TOP 5-8 ONLY — SAFE, NEVER CHANGES MAIN BOT)
+# ADDITIVE WORLD-CLASS FOCUS DESK ROUTER (TOP 5-8 ONLY — SAFE, ZERO CHANGE TO MAIN BOT)
 # ==============================================================================
 try:
     from focus_engine import (
         FOCUS_CHAT_ID, load_focus_state, save_focus_state,
         calc_efficiency_ratio, calc_van_tharp_qty,
-        get_hold_or_intraday_verdict, can_enter_focus,
-        record_focus_entry, record_focus_exit,
+        get_expiry_and_compliance_note, get_hold_or_intraday_verdict,
+        can_enter_focus, record_focus_entry, record_focus_target_hit, record_focus_exit,
     )
 except Exception:
     FOCUS_CHAT_ID = ""
@@ -58,11 +58,11 @@ POSITIONS_FILE = "positions.json"
 MSG_LOG_FILE = "message_log.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 
-# Risk & Quant Settings (Synced with Pine Script MASTER_V22)
+# Risk & Quant Settings (Synced with Pine Script MASTER_V22 — UNCHANGED)
 CAPITAL_INR = 100000.0
 RISK_PCT = 1.0
 MAX_EXT_50EMA_PCT = 10.0
-REVERSAL_MIN_SCORE = 70             # Faster sync reversal (unchanged from original)
+REVERSAL_MIN_SCORE = 70             # Faster sync reversal (unchanged)
 SUPER_SCORE = 85
 
 # Live Tag-Follow Settings (reply_parameters to original Base Call)
@@ -70,7 +70,7 @@ ENABLE_LIVE_PRICE_FOLLOW = True
 PRICE_FOLLOW_MIN_PCT = 0.25
 PRICE_FOLLOW_COOLDOWN_SEC = 600
 
-# Zero-Spam Summary Timing (unchanged from original)
+# Zero-Spam Summary Timing (unchanged)
 EVENT_ONLY_MODE = True
 SUMMARY_INTERVAL_SEC = 900
 AUTO_DELETE_HOURS = 46
@@ -972,10 +972,10 @@ def update_position(positions, key, r, ffn, lot_size=0):
 
 
 # ==============================================================================
-# 9. MAIN SCAN & DUAL DISPATCH (+ OPTIONAL TOP 5-8 FOCUS DESK MIRROR)
+# 9. MAIN SCAN & DUAL DISPATCH (+ WORLD-CLASS FOCUS DESK MIRROR)
 # ==============================================================================
-def _route_to_focus_desk(key, cat_label, r, df, card_or_ev, is_entry=False):
-    """Mirrors ONLY Ultra-Top 5-8 setups & their updates to FOCUS_CHAT_ID (never alters main bot)."""
+def _route_to_focus_desk(key, cat_label, r, df, card_or_ev, is_entry=False, is_banned=False):
+    """Mirrors ONLY Top 5-8 institutional setups & their T1-T5/SL/HOLD updates to FOCUS_CHAT_ID."""
     if not (FOCUS_CHAT_ID and load_focus_state and TG_TOKEN):
         return
     try:
@@ -984,24 +984,35 @@ def _route_to_focus_desk(key, cat_label, r, df, card_or_ev, is_entry=False):
         if is_entry:
             er_val = calc_efficiency_ratio(df, period=20)
             rr_val = abs(r["t2"] - r["price"]) / max(abs(r["price"] - r["sl"]), 0.01)
-            ok, _reason = can_enter_focus(key, cat_label, r["score"], er_val, rr_val, f_state)
+            ok, _reason = can_enter_focus(key, cat_label, r["score"], er_val, r["rvol"], rr_val, is_banned, f_state)
             if ok:
                 vt_qty = calc_van_tharp_qty(r["price"], r["sl"])
-                mode_txt = get_hold_or_intraday_verdict(r["adx"], er_val, True, tp_stage=1)
+                htf_ok = (r["side"] == "BUY" and r["price"] > r["ema200"]) or (r["side"] == "SELL" and r["price"] < r["ema200"])
+                mode_txt = get_hold_or_intraday_verdict(r["adx"], er_val, htf_ok, tp_stage=1, is_banned=is_banned)
+                comp_txt = get_expiry_and_compliance_note(cat_label, is_banned=is_banned)
                 f_txt = (
                     f"🔥 <b>[FOCUS TOP 5-8 | ER: {er_val:.2f} | R:R 1:{rr_val:.1f}]</b>\n"
-                    f"🛡️ <b>Van Tharp 1% Qty:</b> <code>{vt_qty}</code> | <b>Mode:</b> {mode_txt}\n\n{card_or_ev}"
+                    f"🛡️ <b>Van Tharp 1% Qty:</b> <code>{vt_qty}</code>\n"
+                    f"🧭 <b>Mode:</b> {mode_txt}\n"
+                    f"⚖️ <b>Rules:</b> <i>{comp_txt}</i>\n\n{card_or_ev}"
                 )
                 f_mid = _send_single_chat(url, FOCUS_CHAT_ID, f_txt, reply_id=None, topic_id=None, min_gap=3.1, label="FOCUS_DESK")
-                record_focus_entry(key, cat_label, f_mid, f_state)
+                record_focus_entry(key, cat_label, f_mid, r["adx"], er_val, htf_ok, is_banned, f_state)
         else:
             if f_state.get("active", {}).get(key):
+                extra_hold = ""
+                for t_num in (2, 3, 4):
+                    if f"T{t_num} HIT" in card_or_ev:
+                        hold_verdict = record_focus_target_hit(key, t_num, f_state)
+                        if hold_verdict:
+                            extra_hold = f"\n🧭 <b>Trend Verdict:</b> {hold_verdict}"
+                        break
                 _send_single_chat(
-                    url, FOCUS_CHAT_ID, card_or_ev,
+                    url, FOCUS_CHAT_ID, card_or_ev + extra_hold,
                     reply_id=f_state.get("msg_ids", {}).get(key),
                     topic_id=None, min_gap=3.1, label="FOCUS_DESK",
                 )
-                if any(w in card_or_ev for w in ("SL HIT", "COST-TO-COST", "FULL CLOSE", "T5 FULL HIT")):
+                if any(w in card_or_ev for w in ("SL HIT", "COST-TO-COST", "FULL CLOSE", "T5 FULL HIT", "EARLY EXIT", "CLOSE (PROFIT LOCK)")):
                     record_focus_exit(key, 0.0, f_state)
     except Exception as e:
         print(f"[FOCUS ROUTER SKIP] {key}: {e}", flush=True)
@@ -1016,12 +1027,12 @@ def dispatch_event(positions, msg_log, key, cat_label, r, ffn, call_date, call_t
             positions[key]["entry_msg_id"] = mids
             positions[key]["entry_date"] = call_date
             positions[key]["entry_time"] = call_time
-        _route_to_focus_desk(key, cat_label, r, df, card_txt, is_entry=True)
+        _route_to_focus_desk(key, cat_label, r, df, card_txt, is_entry=True, is_banned=is_banned)
     elif ev:
         hdr = f"↩️ <i>Base Call: {base_stamp}</i>\n" if base_stamp else ""
         full_ev = hdr + ev
         send_telegram(full_ev, msg_log=msg_log, permanent=True, reply_to_msg_id=base_mid, topic_id=topic_id)
-        _route_to_focus_desk(key, cat_label, r, df, full_ev, is_entry=False)
+        _route_to_focus_desk(key, cat_label, r, df, full_ev, is_entry=False, is_banned=is_banned)
 
 
 def run_scan(smart, positions, msg_log):
@@ -1136,7 +1147,7 @@ def main():
     msg_log = cleanup_old_messages(msg_log)
 
     smart = get_angel_session()
-    print("[ANGEL ONE] Connected — Diamond Sync Engine Active (Binance + Angel + Dual-Chat)!" if smart else "[ANGEL ONE] Not connected — MCX skipped safely.", flush=True)
+    print("[ANGEL ONE] Connected — Diamond Sync Engine Active (Binance + Angel + Dual-Chat + Focus Desk)!" if smart else "[ANGEL ONE] Not connected — MCX skipped safely.", flush=True)
 
     for i in range(LOOP_CYCLES):
         print(f"[CYCLE {i + 1}/{LOOP_CYCLES}] Running scan...", flush=True)
