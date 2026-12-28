@@ -253,7 +253,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798474912.228409,
+  "_meta_last_global_ts": 1798475644.2669542,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3624.39990234375,
@@ -307,8 +307,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 2.75600004196167,
-    "last_price_alert_ts": 1798474136.5435743,
+    "last_alert_price": 2.763000011444092,
+    "last_price_alert_ts": 1798475646.6552556,
     "super_alerted": true,
     "last_news_title": "Nat-Gas Prices Retreat as Warm US Temps Curb Heating Demand",
     "t1_hit": true
@@ -320,7 +320,24 @@
     "cooldown_until": 1798467246.6459522
   },
   "GLOBAL:SOL": {
-    "cooldown_until": 1798467250.2453978
+    "side": "SELL",
+    "entry": 58.73,
+    "sl": 59.54619519908741,
+    "t1": 58.07704384073007,
+    "t2": 57.58732672127762,
+    "t3": 57.09760960182518,
+    "t4": 56.44465344255525,
+    "t5": 55.62845824346784,
+    "ts": 1798475651.8563511,
+    "last_alert_price": 58.73,
+    "last_price_alert_ts": 1798475651.8563511,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 6035,
+      "group": 4210
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "10:03 PM IST"
   },
   "NSE:RELIANCE": {
     "cooldown_until": 1798450373.7993453
@@ -795,7 +812,24 @@
     "last_news_title": "Copper Price Forecast: Supply Tightens Amid US Tariff Uncertainty"
   },
   "GLOBAL:ETH": {
-    "cooldown_until": 1798467243.2140908
+    "side": "SELL",
+    "entry": 1538.59,
+    "sl": 1555.2551942669686,
+    "t1": 1525.2578445864249,
+    "t2": 1515.2587280262437,
+    "t3": 1505.2596114660626,
+    "t4": 1491.9274560524875,
+    "t5": 1475.2622617855188,
+    "ts": 1798475649.0572371,
+    "last_alert_price": 1538.59,
+    "last_price_alert_ts": 1798475649.0572371,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 6034,
+      "group": 4209
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "10:03 PM IST"
   },
   "MCX_ANGEL:SILVER": {
     "cooldown_until": 1798476704.002466
