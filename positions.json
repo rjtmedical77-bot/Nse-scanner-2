@@ -241,8 +241,8 @@
     "t4": 272.8916270711485,
     "t5": 275.44220816798725,
     "ts": 1798442010.6225917,
-    "last_alert_price": 266.5,
-    "last_price_alert_ts": 1798442792.0740767,
+    "last_alert_price": 265.75,
+    "last_price_alert_ts": 1798447317.7085652,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5318,
@@ -251,7 +251,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798446363.784134,
+  "_meta_last_global_ts": 1798447078.6420305,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3624.39990234375,
@@ -288,8 +288,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 2.9119999408721924,
-    "last_price_alert_ts": 1798444887.0131943,
+    "last_alert_price": 2.9030001163482666,
+    "last_price_alert_ts": 1798447079.9011497,
     "super_alerted": true,
     "last_news_title": "Nat-Gas Prices Retreat as Warm US Temps Curb Heating Demand"
   },
@@ -395,8 +395,8 @@
     "t4": 7794.671388482382,
     "t5": 7877.768312940376,
     "ts": 1798435539.2838812,
-    "last_alert_price": 7605.0,
-    "last_price_alert_ts": 1798445099.2826326,
+    "last_alert_price": 7571.0,
+    "last_price_alert_ts": 1798447040.7496088,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4967,
@@ -427,7 +427,24 @@
     "entry_time": "12:42 PM IST"
   },
   "NSE:HAL": {
-    "cooldown_until": 1798445857.513936
+    "side": "SELL",
+    "entry": 5641.0,
+    "sl": 5685.629124815037,
+    "t1": 5605.29670014797,
+    "t2": 5578.519225258948,
+    "t3": 5551.741750369925,
+    "t4": 5516.038450517895,
+    "t5": 5471.409325702858,
+    "ts": 1798447315.2277482,
+    "last_alert_price": 5641.0,
+    "last_price_alert_ts": 1798447315.2277482,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 5594,
+      "group": 3773
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "02:10 PM IST"
   },
   "NSE:ICICIBANK": {
     "side": "BUY",
@@ -606,8 +623,8 @@
     "t4": 11201.70819151968,
     "t5": 11011.246831348137,
     "ts": 1798089609.647682,
-    "last_alert_price": 11795.0,
-    "last_price_alert_ts": 1798442801.0374722,
+    "last_alert_price": 11760.0,
+    "last_price_alert_ts": 1798447068.8657892,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2477,
@@ -627,8 +644,8 @@
     "t4": 2372.7842052032097,
     "t5": 2331.9928499186417,
     "ts": 1798090174.5286808,
-    "last_alert_price": 2471.60009765625,
-    "last_price_alert_ts": 1798440213.812181,
+    "last_alert_price": 2457.800048828125,
+    "last_price_alert_ts": 1798447070.1599712,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2534,
@@ -662,7 +679,24 @@
     "cooldown_until": 1798433992.0299313
   },
   "NSE:BANKBARODA": {
-    "cooldown_until": 1798446673.7780602
+    "side": "BUY",
+    "entry": 293.29998779296875,
+    "sl": 290.42953950481376,
+    "t1": 295.5963464234927,
+    "t2": 297.3186153963857,
+    "t3": 299.04088436927873,
+    "t4": 301.3372429998027,
+    "t5": 304.2076912879577,
+    "ts": 1798447073.805649,
+    "last_alert_price": 293.29998779296875,
+    "last_price_alert_ts": 1798447073.805649,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 5590,
+      "group": 3769
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "02:07 PM IST"
   },
   "NSE:PNB": {
     "side": "BUY",
@@ -1052,7 +1086,7 @@
     "t4": 834.0306740280333,
     "t5": 825.255923471639,
     "ts": 1798085075.0988057,
-    "last_alert_price": 857.4500122070312,
+    "last_alert_price": 856.5999755859375,
     "last_price_alert_ts": 1798443549.2553976,
     "super_alerted": true,
     "entry_msg_id": {
@@ -1061,7 +1095,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "09:33 AM IST",
-    "last_news_title": "HDFC Bank merchant soundboxes affected, core banking services unaffected"
+    "last_news_title": "HDFC Bank Merchant App Access Hit By Third-Party Service Glitch; Core Banking Unaffected"
   },
   "NSE:ADANIPORTS": {
     "side": "BUY",
@@ -1088,7 +1122,25 @@
     "cooldown_until": 1798448388.0443463
   },
   "NSE:AXISBANK": {
-    "cooldown_until": 1798446920.6379976
+    "side": "SELL",
+    "entry": 1388.199951171875,
+    "sl": 1396.8228347865836,
+    "t1": 1381.3016442801081,
+    "t2": 1376.127914111283,
+    "t3": 1370.9541839424578,
+    "t4": 1364.055877050691,
+    "t5": 1355.4329934359823,
+    "ts": 1798447062.61099,
+    "last_alert_price": 1388.0,
+    "last_price_alert_ts": 1798447062.61099,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 5587,
+      "group": 3766
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "02:07 PM IST",
+    "last_news_title": "Axis Bank Becomes Ninth Lender To Report Cyber Incident, Says Operations Unaffected"
   },
   "NSE:TVSMOTOR": {
     "side": "SELL",
@@ -1142,7 +1194,7 @@
     "t4": 64613.09110912591,
     "t5": 65124.73079095659,
     "ts": 1798444841.5804253,
-    "last_alert_price": 63199.1015625,
+    "last_alert_price": 63212.30078125,
     "last_price_alert_ts": 1798444841.5804253,
     "super_alerted": false,
     "entry_msg_id": {
@@ -1151,7 +1203,7 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "01:29 PM IST",
-    "last_news_title": "Trading Plan: Will Nifty 50 break below 25,200, Bank Nifty remain below 63,000 amid ongoin..."
+    "last_news_title": "Banknifty 63600 PE 29 DEC 2026: Option Premium, OI & Price"
   },
   "IDX:SENSEX": {
     "side": "SELL",
