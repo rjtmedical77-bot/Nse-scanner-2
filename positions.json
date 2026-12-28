@@ -669,7 +669,7 @@
   "NSE:ABB": {
     "cooldown_until": 1798452601.6050642
   },
-  "_meta_last_summary_ts": 1798469784.2511919,
+  "_meta_last_summary_ts": 1798470750.746958,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1093.5,
@@ -764,24 +764,7 @@
     "cooldown_until": 1798467243.2140908
   },
   "MCX_ANGEL:SILVER": {
-    "side": "SELL",
-    "entry": 148655.0,
-    "sl": 149598.5482681079,
-    "t1": 147900.16138551367,
-    "t2": 147334.03242464893,
-    "t3": 146767.9034637842,
-    "t4": 146013.06484929787,
-    "t5": 145069.51658118996,
-    "ts": 1798461254.3150449,
-    "last_alert_price": 148655.0,
-    "last_price_alert_ts": 1798461254.3150449,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 5914,
-      "group": 4093
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "06:03 PM IST"
+    "cooldown_until": 1798472706.5377486
   },
   "GLOBAL:SILVER": {
     "side": "SELL",
