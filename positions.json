@@ -162,8 +162,8 @@
     "t4": 399.14254338366595,
     "t5": 391.7648846660578,
     "ts": 1798089373.3375962,
-    "last_alert_price": 410.5,
-    "last_price_alert_ts": 1798430353.7435286,
+    "last_alert_price": 411.6499938964844,
+    "last_price_alert_ts": 1798434817.3978505,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2468,
@@ -205,8 +205,8 @@
     "t4": 267.8051073752782,
     "t5": 270.1997864009077,
     "ts": 1798099263.350918,
-    "last_alert_price": 269.3999938964844,
-    "last_price_alert_ts": 1798433984.9785304,
+    "last_alert_price": 268.3999938964844,
+    "last_price_alert_ts": 1798435032.7703247,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2981,
@@ -219,7 +219,7 @@
     "t3_hit": true,
     "t4_hit": true
   },
-  "_meta_last_global_ts": 1798434046.5622635,
+  "_meta_last_global_ts": 1798434830.3601894,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3624.39990234375,
@@ -387,7 +387,7 @@
     "t4": 1679.148438415852,
     "t5": 1694.9871489828975,
     "ts": 1798434258.0931437,
-    "last_alert_price": 1634.800048828125,
+    "last_alert_price": 1638.5,
     "last_price_alert_ts": 1798434258.0931437,
     "super_alerted": false,
     "entry_msg_id": {
@@ -395,7 +395,8 @@
       "group": 3054
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "10:33 AM IST"
+    "entry_time": "10:33 AM IST",
+    "last_news_title": "Weekly Recap: ICICI Bank profit rises 20.1% and faces \u20b9171.6 million tax demand"
   },
   "NSE:DRREDDY": {
     "side": "BUY",
@@ -537,8 +538,8 @@
     "t4": 11201.70819151968,
     "t5": 11011.246831348137,
     "ts": 1798089609.647682,
-    "last_alert_price": 11771.0,
-    "last_price_alert_ts": 1798433331.6435905,
+    "last_alert_price": 11804.0,
+    "last_price_alert_ts": 1798435040.3997416,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2477,
@@ -622,8 +623,8 @@
     "t4": 155.42555964135408,
     "t5": 159.56326082116246,
     "ts": 1798434015.8995159,
-    "last_alert_price": 143.80999755859375,
-    "last_price_alert_ts": 1798434015.8995159,
+    "last_alert_price": 143.4199981689453,
+    "last_price_alert_ts": 1798435043.6905713,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4864,
@@ -677,7 +678,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "09:58 AM IST"
   },
-  "_meta_last_summary_ts": 1798434057.0589256,
+  "_meta_last_summary_ts": 1798435060.1957135,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1093.5,
@@ -688,7 +689,7 @@
     "t4": 1125.8602093816255,
     "t5": 1137.4174270179203,
     "ts": 1798434259.2485058,
-    "last_alert_price": 1093.5,
+    "last_alert_price": 1093.699951171875,
     "last_price_alert_ts": 1798434259.2485058,
     "super_alerted": true,
     "entry_msg_id": {
@@ -696,7 +697,8 @@
       "group": 3055
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "10:33 AM IST"
+    "entry_time": "10:33 AM IST",
+    "last_news_title": "Weekly Recap: SBI foreign cap bill sent to committee and NCLAT orders bank fund transfer"
   },
   "NSE:HINDALCO": {
     "side": "SELL",
@@ -752,8 +754,8 @@
     "t4": 1282.116473439791,
     "t5": 1274.3366338061226,
     "ts": 1798169531.3450792,
-    "last_alert_price": 1305.0,
-    "last_price_alert_ts": 1798433324.4098039,
+    "last_alert_price": 1309.0999755859375,
+    "last_price_alert_ts": 1798435037.9677489,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3658,
@@ -772,8 +774,8 @@
     "t4": 5.240157456083806,
     "t5": 5.154856514844903,
     "ts": 1798424013.183583,
-    "last_alert_price": 5.479000091552734,
-    "last_price_alert_ts": 1798424013.183583,
+    "last_alert_price": 5.493000030517578,
+    "last_price_alert_ts": 1798434831.9694684,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4356,
@@ -792,8 +794,8 @@
     "t4": 1518.1285128429931,
     "t5": 1495.7208388583479,
     "ts": 1798410821.9002657,
-    "last_alert_price": 1561.77,
-    "last_price_alert_ts": 1798422519.3832505,
+    "last_alert_price": 1555.58,
+    "last_price_alert_ts": 1798434835.0938325,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4299,
@@ -939,8 +941,8 @@
     "t4": 296.2803863887978,
     "t5": 289.9876694217669,
     "ts": 1798096929.3200445,
-    "last_alert_price": 317.0,
-    "last_price_alert_ts": 1798433995.281224,
+    "last_alert_price": 316.04998779296875,
+    "last_price_alert_ts": 1798434823.2193184,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2876,
@@ -980,8 +982,8 @@
     "t4": 834.0306740280333,
     "t5": 825.255923471639,
     "ts": 1798085075.0988057,
-    "last_alert_price": 856.4000244140625,
-    "last_price_alert_ts": 1798433268.8203523,
+    "last_alert_price": 858.9500122070312,
+    "last_price_alert_ts": 1798435026.8220966,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2185,
@@ -992,25 +994,7 @@
     "last_news_title": "HDFC Bank down 13% YTD, set to snap 12-yr winning run; what does 2027 hold?"
   },
   "NSE:ADANIPORTS": {
-    "side": "SELL",
-    "entry": 1792.300048828125,
-    "sl": 1837.990279610396,
-    "t1": 1755.7478642023082,
-    "t2": 1728.3337257329454,
-    "t3": 1700.9195872635828,
-    "t4": 1664.367402637766,
-    "t5": 1618.6771718554949,
-    "ts": 1798087932.266816,
-    "last_alert_price": 1811.4000244140625,
-    "last_price_alert_ts": 1798433981.5516324,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 2398,
-      "group": 579
-    },
-    "entry_date": "24 Dec 2026",
-    "entry_time": "10:20 AM IST",
-    "last_news_title": "Emkay\u2019s top stock picks for 2027: HDFC Bank, Adani Ports, 9 others with up to 37% upside p..."
+    "cooldown_until": 1798436831.8656905
   },
   "NSE:SAIL": {
     "side": "SELL",
@@ -1069,8 +1053,8 @@
     "t4": 4099.328717274708,
     "t5": 4047.553328912996,
     "ts": 1798088657.2076392,
-    "last_alert_price": 4220.5,
-    "last_price_alert_ts": 1798430402.5110817,
+    "last_alert_price": 4233.10009765625,
+    "last_price_alert_ts": 1798434829.3944945,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2445,
