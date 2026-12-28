@@ -12,6 +12,12 @@ import pandas as pd
 import yfinance as yf
 import requests
 
+# ADDITIVE ULTRA PRO AI RISK GUARD (SAFE — NEVER CRASHES MAIN BOT)
+try:
+    from ai_brain import analyze_trade_setup
+except Exception:
+    analyze_trade_setup = None
+
 warnings.filterwarnings("ignore")
 
 # ==============================================================================
@@ -28,7 +34,7 @@ GROUP_MIN_GAP_SEC = 3.1
 LAST_SENT_BY_CHAT = {}
 
 GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or "").strip()
-GEMINI_MODEL = "gemini-3.5-flash-lite"
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 LT_POSITIONS_FILE = "longterm_positions.json"
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -39,6 +45,12 @@ MAX_LIVE_UNIVERSE = 2200
 MIN_STRONG_SCORE = 90
 CHUNK_SIZE = 25
 MIN_AVG_VOLUME = 50000
+
+# ULTRA PRO DIAMOND LOSS & PROFIT-LOCK GUARDS
+MAX_HARD_SL_PCT = 8.0               # Stops -20% drops like ONEPOINT
+BREAKEVEN_TRIGGER_PCT = 15.0        # Move SL to Cost after +15%
+TRAIL_TRIGGER_PCT = 25.0            # Start trailing SL from peak after +25%
+TRAIL_FROM_PEAK_PCT = 7.0           # Trail SL 7% below peak price
 
 NSE_EQUITY_CSV_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
 WEB_HTTP = requests.Session()
@@ -418,13 +430,18 @@ def analyze_longterm(sym, ticker, df, nifty_6m_ret=0.0, is_active_pos=False):
     if not tags:
         tags.append("TREND")
 
+    # HARD MAX STOP-LOSS CAP (-8%) TO PREVENT -20% DRAWDOWNS
     if best_side == "BUY":
-        sl = max(s200 * 0.94, price - 2.8 * cur_atr)
-        risk = max(price - sl, price * 0.08)
+        raw_sl = max(s200 * 0.94, price - 2.8 * cur_atr)
+        hard_sl = price * (1.0 - MAX_HARD_SL_PCT / 100.0)
+        sl = max(raw_sl, hard_sl)
+        risk = max(price - sl, price * 0.05)
         t1, t2, t3, t4, t5 = price + 1.0*risk, price + 1.8*risk, price + 2.8*risk, price + 4.0*risk, price + 5.5*risk
     else:
-        sl = min(s200 * 1.06, price + 2.8 * cur_atr)
-        risk = max(sl - price, price * 0.08)
+        raw_sl = min(s200 * 1.06, price + 2.8 * cur_atr)
+        hard_sl = price * (1.0 + MAX_HARD_SL_PCT / 100.0)
+        sl = min(raw_sl, hard_sl)
+        risk = max(sl - price, price * 0.05)
         t1, t2, t3, t4, t5 = max(0.05, price - 1.0*risk), max(0.05, price - 1.8*risk), max(0.05, price - 2.8*risk), max(0.05, price - 4.0*risk), max(0.05, price - 5.5*risk)
 
     safe_qty = max(1, math.floor((CAPITAL_INR * (LT_RISK_PCT / 100.0)) / max(risk, 0.01)))
@@ -441,7 +458,7 @@ def analyze_longterm(sym, ticker, df, nifty_6m_ret=0.0, is_active_pos=False):
     }
 
 
-def build_lt_base_card(r, call_date, ai_note=""):
+def build_lt_base_card(r, call_date, ai_note="", rg_note=""):
     f = r["fund"]
     tier = r["tier"]
     if r["side"] == "BUY":
@@ -456,12 +473,13 @@ def build_lt_base_card(r, call_date, ai_note=""):
     rg_txt = f"{f['rev_growth']:+.1f}%" if f["rev_growth"] is not None else "N/A"
     biz_txt = html.escape(f["summary"]) if f["summary"] else f"{html.escape(f['sector'])} — {html.escape(f['industry'])}"
     ai_block = f"\n• 🤖 <b>AI Note ({GEMINI_MODEL}):</b> <i>{ai_note}</i>" if ai_note else ""
+    rg_block = f"\n• {rg_note}" if rg_note else ""
 
     return (
         f"<blockquote>"
         f"{cat} — <b>{r['sym']}</b>\n"
         f"🏆 Score: <b>{r['score']}/100</b> ({f['fund_verdict']}) | Setup: <b>{setup}</b>\n"
-        f"📅 Base Call: <b>{call_date}</b> (Permanent 1Y+ Tracker)\n"
+        f"📅 Base Call: <b>{call_date}</b> (Max SL Cap: -{MAX_HARD_SL_PCT:.0f}%)\n"
         f"📍 Entry: <b>{fmt_inr(r['price'])}</b> | 🛡️ SL: <b>{fmt_inr(r['sl'])}</b> | Qty: <b>{r['safe_qty']}</b>\n"
         f"🎯 T1: {fmt_inr(r['t1'])} | T2: {fmt_inr(r['t2'])} | T3: {fmt_inr(r['t3'])}\n"
         f"🚀 T4: {fmt_inr(r['t4'])} | 🏆 T5: {fmt_inr(r['t5'])}"
@@ -473,7 +491,7 @@ def build_lt_base_card(r, call_date, ai_note=""):
         f"• Business: <i>{biz_txt}</i>\n"
         f"• 50/150/200 DMA: {fmt_inr(r['s50'])} / {fmt_inr(r['s150'])} / {fmt_inr(r['s200'])}\n"
         f"• 6M Return: <b>{r['stock_6m_ret']:+.1f}%</b> (Nifty 50: {r['nifty_6m_ret']:+.1f}%)\n"
-        f"• 52W High: {fmt_inr(r['high_52w'])} | 52W Low: {fmt_inr(r['low_52w'])} | RVOL: <b>{r['rvol']:.2f}x</b>{ai_block}"
+        f"• 52W High: {fmt_inr(r['high_52w'])} | 52W Low: {fmt_inr(r['low_52w'])} | RVOL: <b>{r['rvol']:.2f}x</b>{ai_block}{rg_block}"
         f"</blockquote>"
     )
 
@@ -485,18 +503,36 @@ def process_longterm_ticker(lt_positions, r, call_date):
 
     if pos and pos.get("active", False):
         side = pos.get("side", "BUY")
-        entry = pos["entry"]
+        entry = float(pos["entry"])
+        peak = float(pos.get("peak", entry))
         pnl = ((price - entry) / entry * 100.0) if side == "BUY" else ((entry - price) / entry * 100.0)
         base_mid = pos.get("entry_msg_id")
         base_date = pos.get("entry_date", "")
         days_held = int((time.time() - pos.get("entry_ts", time.time())) / 86400)
         hdr = f"↩️ <i>Long-Term {side} Base Call: {base_date} ({days_held} Days Held)</i>\n"
 
-        sl_hit = (price <= pos["sl"]) if side == "BUY" else (price >= pos["sl"])
+        # Dynamic Peak Trailing Profit Lock + Hard -8% Stop
+        if side == "BUY":
+            peak = max(peak, price)
+            if pnl >= BREAKEVEN_TRIGGER_PCT:
+                pos["sl"] = max(float(pos["sl"]), entry)
+            if pnl >= TRAIL_TRIGGER_PCT:
+                pos["sl"] = max(float(pos["sl"]), peak * (1.0 - TRAIL_FROM_PEAK_PCT / 100.0))
+            pos["peak"] = peak
+            sl_hit = price <= float(pos["sl"])
+        else:
+            peak = min(peak, price)
+            if pnl >= BREAKEVEN_TRIGGER_PCT:
+                pos["sl"] = min(float(pos["sl"]), entry)
+            if pnl >= TRAIL_TRIGGER_PCT:
+                pos["sl"] = min(float(pos["sl"]), peak * (1.0 + TRAIL_FROM_PEAK_PCT / 100.0))
+            pos["peak"] = peak
+            sl_hit = price >= float(pos["sl"])
+
         if sl_hit:
             send_telegram(
                 f"{hdr}<blockquote>🛑 <b>LONG-TERM EXIT ({side}) — {r['sym']}</b> ({pnl:+.2f}%)\n"
-                f"Entry: {fmt_inr(entry)} → Exit: <b>{fmt_inr(price)}</b>\n"
+                f"Entry: {fmt_inr(entry)} → Exit: <b>{fmt_inr(price)}</b> (SL: {fmt_inr(pos['sl'])})\n"
                 f"Action: <b>Exit / Book Remaining Profit</b></blockquote>",
                 reply_to_msg_id=base_mid,
             )
@@ -551,9 +587,21 @@ def process_longterm_ticker(lt_positions, r, call_date):
 
     if r["signal"] in ("LONGTERM BUY", "LONGTERM SELL"):
         ai_note = get_ai_verdict(r["sym"], r)
-        mids = send_telegram(build_lt_base_card(r, call_date, ai_note=ai_note))
+        rg_note = ""
+        if analyze_trade_setup is not None:
+            try:
+                raw_rg = analyze_trade_setup(
+                    symbol=r["sym"], side=r["side"], price=price,
+                    score=r["score"], rsi=r["rsi"], rvol=r["rvol"],
+                    adx=25.0, htf_trend=r["side"], vol_rank=50.0,
+                )
+                if raw_rg:
+                    rg_note = html.escape(raw_rg.replace("*", "").replace("`", "").strip())
+            except Exception:
+                pass
+        mids = send_telegram(build_lt_base_card(r, call_date, ai_note=ai_note, rg_note=rg_note))
         lt_positions[key] = {
-            "active": True, "side": r["side"], "entry": price, "sl": r["sl"],
+            "active": True, "side": r["side"], "entry": price, "sl": r["sl"], "peak": price,
             "t1": r["t1"], "t2": r["t2"], "t3": r["t3"], "t4": r["t4"], "t5": r["t5"],
             "entry_msg_id": mids, "entry_date": call_date, "entry_ts": time.time(),
         }
