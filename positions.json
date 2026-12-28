@@ -54,8 +54,8 @@
     "entry_date": "23 Dec 2026",
     "super_alerted": true,
     "last_news_title": "TCS Q3 results, dividend announcement date and time: Quarterly earnings schedule declared ...",
-    "last_alert_price": 2459.39990234375,
-    "last_price_alert_ts": 1798431278.36848,
+    "last_alert_price": 2453.199951171875,
+    "last_price_alert_ts": 1798432447.5565846,
     "t1_hit": true,
     "t2_hit": true,
     "t3_hit": true,
@@ -133,8 +133,8 @@
     "t4": 495.27367942340817,
     "t5": 490.0142792174825,
     "ts": 1798092479.705521,
-    "last_alert_price": 510.29998779296875,
-    "last_price_alert_ts": 1798430619.179033,
+    "last_alert_price": 508.45001220703125,
+    "last_price_alert_ts": 1798432143.1612668,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2653,
@@ -167,14 +167,14 @@
   "NSE:TITAN": {
     "side": "SELL",
     "entry": 4793.89990234375,
-    "sl": 4764.13345947172,
+    "sl": 4751.376412526564,
     "t1": 4776.890506416876,
     "t2": 4764.13345947172,
     "t3": 4751.376412526564,
     "t4": 4734.36701659969,
     "t5": 4713.105271691097,
     "ts": 1798428743.530283,
-    "last_alert_price": 4743.7001953125,
+    "last_alert_price": 4730.0,
     "last_price_alert_ts": 1798429638.824686,
     "super_alerted": true,
     "entry_msg_id": {
@@ -185,27 +185,11 @@
     "entry_time": "09:00 AM IST",
     "t1_hit": true,
     "t2_hit": true,
-    "t3_hit": true
+    "t3_hit": true,
+    "t4_hit": true
   },
   "NSE:TRENT": {
-    "side": "BUY",
-    "entry": 3213.89990234375,
-    "sl": 3160.897433124859,
-    "t1": 3256.3018777188627,
-    "t2": 3288.103359250197,
-    "t3": 3319.9048407815317,
-    "t4": 3362.3068161566443,
-    "t5": 3415.309285375535,
-    "ts": 1798091005.702136,
-    "last_alert_price": 3206.0,
-    "last_price_alert_ts": 1798431292.2324233,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 2577,
-      "group": 758
-    },
-    "entry_date": "24 Dec 2026",
-    "entry_time": "11:12 AM IST"
+    "cooldown_until": 1798433950.8174634
   },
   "NSE:BEL": {
     "side": "SELL",
@@ -231,7 +215,24 @@
     "t2_hit": true
   },
   "NSE:ADANIENT": {
-    "cooldown_until": 1798432163.8166068
+    "side": "SELL",
+    "entry": 2253.89990234375,
+    "sl": 2298.111052969461,
+    "t1": 2218.530981843181,
+    "t2": 2192.0042914677547,
+    "t3": 2165.477601092328,
+    "t4": 2130.108680591759,
+    "t5": 2085.897529966048,
+    "ts": 1798432462.4291842,
+    "last_alert_price": 2253.89990234375,
+    "last_price_alert_ts": 1798432462.4291842,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 4706,
+      "group": 2885
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "10:02 AM IST"
   },
   "NSE:LTF": {
     "side": "BUY",
@@ -243,8 +244,8 @@
     "t4": 267.8051073752782,
     "t5": 270.1997864009077,
     "ts": 1798099263.350918,
-    "last_alert_price": 266.75,
-    "last_price_alert_ts": 1798431555.3572598,
+    "last_alert_price": 265.6000061035156,
+    "last_price_alert_ts": 1798432161.001732,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2981,
@@ -256,7 +257,7 @@
     "t2_hit": true,
     "t3_hit": true
   },
-  "_meta_last_global_ts": 1798431331.2029674,
+  "_meta_last_global_ts": 1798432216.0509834,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3624.39990234375,
@@ -308,8 +309,8 @@
     "t4": 47815.808554672505,
     "t5": 47214.22589562697,
     "ts": 1798410820.4989307,
-    "last_alert_price": 48525.92,
-    "last_price_alert_ts": 1798424752.4104006,
+    "last_alert_price": 48369.16,
+    "last_price_alert_ts": 1798432218.903533,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4298,
@@ -323,14 +324,14 @@
   "GLOBAL:BNB": {
     "side": "SELL",
     "entry": 466.9,
-    "sl": 466.9,
+    "sl": 462.5108988371869,
     "t1": 462.5108988371869,
     "t2": 459.2190729650771,
     "t3": 455.92724709296726,
     "t4": 451.5381459301542,
     "t5": 446.05176947663784,
     "ts": 1798408870.5148783,
-    "last_alert_price": 460.3,
+    "last_alert_price": 458.9,
     "last_price_alert_ts": 1798425981.0787482,
     "super_alerted": true,
     "entry_msg_id": {
@@ -340,7 +341,8 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "03:31 AM IST",
     "t1_hit": true,
-    "last_news_title": "Word of the Day: Test Your Knowledge on \u201cBinance Year in Review 2026\u201d to Unlock BNB Reward..."
+    "last_news_title": "Word of the Day: Test Your Knowledge on \u201cBinance Year in Review 2026\u201d to Unlock BNB Reward...",
+    "t2_hit": true
   },
   "GLOBAL:SOL": {
     "side": "SELL",
@@ -404,7 +406,24 @@
     "t1_hit": true
   },
   "NSE:SUNPHARMA": {
-    "cooldown_until": 1798432424.5116184
+    "side": "SELL",
+    "entry": 2136.0,
+    "sl": 2150.3567342692736,
+    "t1": 2124.5146125845813,
+    "t2": 2115.900572023017,
+    "t3": 2107.286531461453,
+    "t4": 2095.801144046034,
+    "t5": 2081.4444097767605,
+    "ts": 1798432457.2918174,
+    "last_alert_price": 2136.0,
+    "last_price_alert_ts": 1798432457.2918174,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 4704,
+      "group": 2883
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "10:02 AM IST"
   },
   "NSE:HAL": {
     "side": "SELL",
@@ -416,8 +435,8 @@
     "t4": 5530.251371519795,
     "t5": 5480.162575634007,
     "ts": 1798105047.4738138,
-    "last_alert_price": 5622.5,
-    "last_price_alert_ts": 1798430356.8876643,
+    "last_alert_price": 5602.5,
+    "last_price_alert_ts": 1798432154.5578878,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3299,
@@ -429,22 +448,7 @@
     "t1_hit": true
   },
   "NSE:ICICIBANK": {
-    "side": "BUY",
-    "entry": 1634.9000244140625,
-    "sl": 1621.454263370772,
-    "t1": 1645.656633248695,
-    "t2": 1653.7240898746693,
-    "t3": 1661.7915465006436,
-    "t4": 1672.548155335276,
-    "t5": 1685.9939163785666,
-    "ts": 1798019791.6472704,
-    "super_alerted": false,
-    "entry_msg_id": 1294,
-    "entry_date": "23 Dec 2026",
-    "entry_time": "03:25 PM IST",
-    "last_news_title": "Weekly Recap: ICICI Bank profit rises 20.1% and faces \u20b9171.6 million tax demand",
-    "last_alert_price": 1629.800048828125,
-    "last_price_alert_ts": 1798431282.0424585
+    "cooldown_until": 1798434249.0337703
   },
   "NSE:DRREDDY": {
     "side": "BUY",
@@ -496,8 +500,8 @@
     "t4": 13024.575744841735,
     "t5": 12897.281367999498,
     "ts": 1798085897.8935695,
-    "last_alert_price": 13186.0,
-    "last_price_alert_ts": 1798105290.8367856,
+    "last_alert_price": 13130.0,
+    "last_price_alert_ts": 1798432168.061205,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2253,
@@ -540,8 +544,8 @@
     "t4": 373.41128988610535,
     "t5": 370.4867483798874,
     "ts": 1798096932.2830005,
-    "last_alert_price": 382.1000061035156,
-    "last_price_alert_ts": 1798102789.2580476,
+    "last_alert_price": 380.8999938964844,
+    "last_price_alert_ts": 1798432174.640962,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2877,
@@ -572,7 +576,24 @@
     "entry_time": "12:15 PM IST"
   },
   "NSE:HCLTECH": {
-    "cooldown_until": 1798432182.7339253
+    "side": "SELL",
+    "entry": 1393.300048828125,
+    "sl": 1408.3794008840036,
+    "t1": 1381.236567183422,
+    "t2": 1372.188955949895,
+    "t3": 1363.1413447163677,
+    "t4": 1351.0778630716648,
+    "t5": 1335.998511015786,
+    "ts": 1798432185.319963,
+    "last_alert_price": 1393.300048828125,
+    "last_price_alert_ts": 1798432185.319963,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 4689,
+      "group": 2868
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "09:58 AM IST"
   },
   "NSE:TECHM": {
     "side": "SELL",
@@ -639,14 +660,14 @@
   "NSE:NESTLEIND": {
     "side": "SELL",
     "entry": 1283.9000244140625,
-    "sl": 1291.813659249017,
+    "sl": 1283.9000244140625,
     "t1": 1277.569116546099,
     "t2": 1272.8209356451262,
     "t3": 1268.0727547441534,
     "t4": 1261.7418468761898,
     "t5": 1253.8282120412352,
     "ts": 1798429688.47755,
-    "last_alert_price": 1280.0999755859375,
+    "last_alert_price": 1277.5,
     "last_price_alert_ts": 1798431306.6284502,
     "super_alerted": true,
     "entry_msg_id": {
@@ -654,28 +675,11 @@
       "group": 2630
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "09:15 AM IST"
+    "entry_time": "09:15 AM IST",
+    "t1_hit": true
   },
   "NSE:INDUSINDBK": {
-    "side": "BUY",
-    "entry": 1020.9500122070312,
-    "sl": 1000.371035675178,
-    "t1": 1037.413193432514,
-    "t2": 1049.760579351626,
-    "t3": 1062.1079652707379,
-    "t4": 1078.5711464962205,
-    "t5": 1099.1501230280737,
-    "ts": 1798093286.868944,
-    "last_alert_price": 1002.5999755859375,
-    "last_price_alert_ts": 1798429691.9099927,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 2703,
-      "group": 884
-    },
-    "entry_date": "24 Dec 2026",
-    "entry_time": "11:49 AM IST",
-    "last_news_title": "Weekly Recap: IndusInd Bank's stake deal approved and targets ROA above 1.5% by FY30"
+    "cooldown_until": 1798433992.0299313
   },
   "NSE:BANKBARODA": {
     "side": "SELL",
@@ -687,8 +691,8 @@
     "t4": 280.82931993612436,
     "t5": 277.28621991331164,
     "ts": 1798431571.5914547,
-    "last_alert_price": 290.75,
-    "last_price_alert_ts": 1798431571.5914547,
+    "last_alert_price": 289.95001220703125,
+    "last_price_alert_ts": 1798432470.2018678,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4631,
@@ -714,8 +718,8 @@
     "entry_msg_id": 1315,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_alert_price": 219.77999877929688,
-    "last_price_alert_ts": 1798087966.373523,
+    "last_alert_price": 218.91000366210938,
+    "last_price_alert_ts": 1798432198.823914,
     "last_news_title": "Vedanta Dividend History 2026: Amount, Record Dates and Yield",
     "t1_hit": true,
     "t2_hit": true,
@@ -731,8 +735,8 @@
     "t4": 3493.986610574767,
     "t5": 3412.696079474237,
     "ts": 1798090184.8788722,
-    "last_alert_price": 3719.699951171875,
-    "last_price_alert_ts": 1798431313.7484944,
+    "last_alert_price": 3706.60009765625,
+    "last_price_alert_ts": 1798432202.21103,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2537,
@@ -742,27 +746,28 @@
     "entry_time": "10:58 AM IST"
   },
   "NSE:ABB": {
-    "cooldown_until": 1798432195.5093954
+    "side": "SELL",
+    "entry": 7482.0,
+    "sl": 7592.7645267670205,
+    "t1": 7393.388378586384,
+    "t2": 7326.929662526171,
+    "t3": 7260.470946465959,
+    "t4": 7171.859325052343,
+    "t5": 7061.094798285322,
+    "ts": 1798432205.6276536,
+    "last_alert_price": 7482.0,
+    "last_price_alert_ts": 1798432205.6276536,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 4695,
+      "group": 2874
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "09:58 AM IST"
   },
-  "_meta_last_summary_ts": 1798431345.2220397,
+  "_meta_last_summary_ts": 1798432491.0126445,
   "NSE:SBIN": {
-    "side": "BUY",
-    "entry": 1086.9000244140625,
-    "sl": 1086.9000244140625,
-    "t1": 1092.624732331751,
-    "t2": 1096.9182632700174,
-    "t3": 1101.2117942082837,
-    "t4": 1106.936502125972,
-    "t5": 1114.0923870230827,
-    "ts": 1798019998.3583722,
-    "super_alerted": true,
-    "entry_msg_id": 1321,
-    "entry_date": "23 Dec 2026",
-    "entry_time": "03:29 PM IST",
-    "last_alert_price": 1090.5,
-    "last_price_alert_ts": 1798430336.2544136,
-    "last_news_title": "Weekly Recap: SBI foreign cap bill sent to committee and NCLAT orders bank fund transfer",
-    "t1_hit": true
+    "cooldown_until": 1798434252.4567072
   },
   "NSE:HINDALCO": {
     "side": "SELL",
@@ -774,8 +779,8 @@
     "t4": 882.201675593767,
     "t5": 871.6665553747441,
     "ts": 1798431565.182021,
-    "last_alert_price": 911.7000122070312,
-    "last_price_alert_ts": 1798431565.182021,
+    "last_alert_price": 909.2000122070312,
+    "last_price_alert_ts": 1798432178.4427497,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4629,
@@ -794,8 +799,8 @@
     "t4": 767.8194628095655,
     "t5": 762.4335479508165,
     "ts": 1798099017.9161427,
-    "last_alert_price": 779.0499877929688,
-    "last_price_alert_ts": 1798431309.7429676,
+    "last_alert_price": 781.0,
+    "last_price_alert_ts": 1798432195.6226578,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2974,
@@ -835,9 +840,9 @@
     "t4": 1282.116473439791,
     "t5": 1274.3366338061226,
     "ts": 1798169531.3450792,
-    "last_alert_price": 1303.9000244140625,
+    "last_alert_price": 1298.4000244140625,
     "last_price_alert_ts": 1798169531.3450792,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 3658,
       "group": 1839
@@ -896,8 +901,8 @@
     "t4": 139442.07732425298,
     "t5": 136294.60494005762,
     "ts": 1798431212.6458125,
-    "last_alert_price": 148168.0,
-    "last_price_alert_ts": 1798431212.6458125,
+    "last_alert_price": 148574.0,
+    "last_price_alert_ts": 1798432410.316745,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4602,
@@ -929,7 +934,25 @@
     "last_news_title": "MCX gold rate today falls 1% to \u20b91.24 lakh/10 grams, silver price at \u20b91.48 lakh/kg; check ..."
   },
   "NSE:IRCTC": {
-    "cooldown_until": 1798432199.1645794
+    "side": "SELL",
+    "entry": 420.95001220703125,
+    "sl": 426.50997369570723,
+    "t1": 416.50204301609045,
+    "t2": 413.1660661228849,
+    "t3": 409.8300892296793,
+    "t4": 405.3821200387385,
+    "t5": 399.8221585500625,
+    "ts": 1798432212.430961,
+    "last_alert_price": 420.79998779296875,
+    "last_price_alert_ts": 1798432212.430961,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 4697,
+      "group": 2876
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "09:58 AM IST",
+    "last_news_title": "IRCTC\u2019s Q3 net profit rises 15.5 pc to Rs 395 crore"
   },
   "NSE:BHARTIARTL": {
     "side": "SELL",
@@ -954,7 +977,24 @@
     "last_news_title": "Key facts: Bharti Airtel adds 10.51 lakh; Axis sees ~11x value, hikes could lift ARPU"
   },
   "NSE:DATAPATTNS": {
-    "cooldown_until": 1798432160.3546464
+    "side": "SELL",
+    "entry": 5158.0,
+    "sl": 5332.779325173706,
+    "t1": 5018.176539861035,
+    "t2": 4913.308944756812,
+    "t3": 4808.4413496525885,
+    "t4": 4668.617889513624,
+    "t5": 4493.838564339918,
+    "ts": 1798432460.396432,
+    "last_alert_price": 5158.0,
+    "last_price_alert_ts": 1798432460.396432,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 4705,
+      "group": 2884
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "10:02 AM IST"
   },
   "NSE:ONGC": {
     "side": "SELL",
@@ -1007,7 +1047,7 @@
     "t4": 255.50040292522664,
     "t5": 252.23269186406316,
     "ts": 1798430639.6396887,
-    "last_alert_price": 264.6499938964844,
+    "last_alert_price": 264.25,
     "last_price_alert_ts": 1798430639.6396887,
     "super_alerted": true,
     "entry_msg_id": {
@@ -1015,7 +1055,8 @@
       "group": 2733
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "09:32 AM IST"
+    "entry_time": "09:32 AM IST",
+    "last_news_title": "Stock Market Today: Sensex Opens Flat, Nifty Below 25,300; Yes Bank Jumps 4%"
   },
   "NSE:HDFCBANK": {
     "side": "SELL",
@@ -1048,8 +1089,8 @@
     "t4": 1664.367402637766,
     "t5": 1618.6771718554949,
     "ts": 1798087932.266816,
-    "last_alert_price": 1816.9000244140625,
-    "last_price_alert_ts": 1798430367.3280432,
+    "last_alert_price": 1811.9000244140625,
+    "last_price_alert_ts": 1798432157.6164277,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2398,
@@ -1062,14 +1103,14 @@
   "NSE:SAIL": {
     "side": "SELL",
     "entry": 152.9499969482422,
-    "sl": 151.33286322549353,
+    "sl": 150.6398059157441,
     "t1": 152.02592053524296,
     "t2": 151.33286322549353,
     "t3": 150.6398059157441,
     "t4": 149.71572950274486,
     "t5": 148.56063398649582,
     "ts": 1798169519.0345204,
-    "last_alert_price": 149.77999877929688,
+    "last_alert_price": 149.3000030517578,
     "last_price_alert_ts": 1798431557.3635862,
     "super_alerted": true,
     "entry_msg_id": {
@@ -1081,7 +1122,8 @@
     "last_news_title": "Modi govt Banking Bill stops short of being bold. Half a reform won\u2019t perform or transform",
     "t1_hit": true,
     "t2_hit": true,
-    "t3_hit": true
+    "t3_hit": true,
+    "t4_hit": true
   },
   "NSE:AXISBANK": {
     "side": "SELL",
@@ -1093,8 +1135,8 @@
     "t4": 1343.9966260349202,
     "t5": 1327.174001195271,
     "ts": 1798087925.5601976,
-    "last_alert_price": 1383.699951171875,
-    "last_price_alert_ts": 1798431286.5207767,
+    "last_alert_price": 1378.5,
+    "last_price_alert_ts": 1798432144.03976,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2396,
@@ -1115,9 +1157,9 @@
     "t4": 4099.328717274708,
     "t5": 4047.553328912996,
     "ts": 1798088657.2076392,
-    "last_alert_price": 4225.7001953125,
+    "last_alert_price": 4220.5,
     "last_price_alert_ts": 1798430402.5110817,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 2445,
       "group": 626
@@ -1136,8 +1178,8 @@
     "t4": 732.2254942771322,
     "t5": 714.6988894500477,
     "ts": 1798089623.2820082,
-    "last_alert_price": 776.4500122070312,
-    "last_price_alert_ts": 1798106652.2282634,
+    "last_alert_price": 773.4000244140625,
+    "last_price_alert_ts": 1798432209.0276415,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2481,
@@ -1157,7 +1199,7 @@
     "t4": 61467.584135870165,
     "t5": 61028.56005493094,
     "ts": 1798431540.8510084,
-    "last_alert_price": 62696.8515625,
+    "last_alert_price": 62613.1484375,
     "last_price_alert_ts": 1798431540.8510084,
     "super_alerted": false,
     "entry_msg_id": {
@@ -1165,7 +1207,8 @@
       "group": 2802
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "09:48 AM IST"
+    "entry_time": "09:48 AM IST",
+    "last_news_title": "Trading Plan: Will Nifty 50 break below 25,200, Bank Nifty remain below 63,000 amid ongoin..."
   },
   "IDX:SENSEX": {
     "side": "SELL",
@@ -1177,7 +1220,7 @@
     "t4": 79578.0727697602,
     "t5": 78663.59541074598,
     "ts": 1798106633.9549193,
-    "last_alert_price": 81910.8515625,
+    "last_alert_price": 82038.4921875,
     "last_price_alert_ts": 1798431268.884627,
     "super_alerted": false,
     "entry_msg_id": {
@@ -1186,7 +1229,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "03:33 PM IST",
-    "last_news_title": "Sensex, Nifty fall nearly 2 percent amid US\u2013Iran war"
+    "last_news_title": "Stock Market Today: Sensex Opens Flat, Nifty Below 25,300; Yes Bank Jumps 4%"
   },
   "IDX:NIFTY": {
     "side": "SELL",
