@@ -370,8 +370,8 @@
     "t4": 7794.671388482382,
     "t5": 7877.768312940376,
     "ts": 1798435539.2838812,
-    "last_alert_price": 7616.0,
-    "last_price_alert_ts": 1798450733.8184268,
+    "last_alert_price": 7594.0,
+    "last_price_alert_ts": 1798455373.6780117,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4967,
