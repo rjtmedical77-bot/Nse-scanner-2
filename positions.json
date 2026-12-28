@@ -117,9 +117,9 @@
     "t4": 530.5176744911064,
     "t5": 536.6489955286668,
     "ts": 1798439410.037857,
-    "last_alert_price": 513.2999877929688,
+    "last_alert_price": 515.0499877929688,
     "last_price_alert_ts": 1798443551.8723388,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 5179,
       "group": 3358
@@ -251,7 +251,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798444880.1246934,
+  "_meta_last_global_ts": 1798446363.784134,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3624.39990234375,
@@ -274,26 +274,7 @@
     "last_news_title": "Gold price prediction 2027: MCX rate 8% down in 2026! \u20b91 lakh or \u20b91.50 lakh? Where will it..."
   },
   "GLOBAL:CRUDEOIL": {
-    "side": "BUY",
-    "entry": 81.13999938964844,
-    "sl": 81.48980908061704,
-    "t1": 81.48980908061704,
-    "t2": 81.75216634884347,
-    "t3": 82.01452361706993,
-    "t4": 82.36433330803852,
-    "t5": 82.80159542174927,
-    "ts": 1798440232.1808133,
-    "last_alert_price": 81.9000015258789,
-    "last_price_alert_ts": 1798444090.8968172,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 5232,
-      "group": 3411
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "12:11 PM IST",
-    "t1_hit": true,
-    "t2_hit": true
+    "cooldown_until": 1798448167.3935304
   },
   "GLOBAL:NATGAS": {
     "side": "SELL",
@@ -520,8 +501,8 @@
     "t4": 12916.660704370977,
     "t5": 12806.539527360612,
     "ts": 1798440203.310431,
-    "last_alert_price": 13225.0,
-    "last_price_alert_ts": 1798440203.310431,
+    "last_alert_price": 13167.0,
+    "last_price_alert_ts": 1798446329.5888467,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 5224,
@@ -560,8 +541,8 @@
     "t4": 373.41128988610535,
     "t5": 370.4867483798874,
     "ts": 1798096932.2830005,
-    "last_alert_price": 381.95001220703125,
-    "last_price_alert_ts": 1798443313.6476853,
+    "last_alert_price": 380.79998779296875,
+    "last_price_alert_ts": 1798446589.8955798,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2877,
@@ -592,24 +573,7 @@
     "entry_time": "12:15 PM IST"
   },
   "NSE:HCLTECH": {
-    "side": "SELL",
-    "entry": 1393.300048828125,
-    "sl": 1408.3794008840036,
-    "t1": 1381.236567183422,
-    "t2": 1372.188955949895,
-    "t3": 1363.1413447163677,
-    "t4": 1351.0778630716648,
-    "t5": 1335.998511015786,
-    "ts": 1798432185.319963,
-    "last_alert_price": 1400.0,
-    "last_price_alert_ts": 1798443318.188795,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 4689,
-      "group": 2868
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "09:58 AM IST"
+    "cooldown_until": 1798448140.380699
   },
   "NSE:TECHM": {
     "side": "SELL",
@@ -755,8 +719,8 @@
     "t4": 7171.859325052343,
     "t5": 7061.094798285322,
     "ts": 1798432205.6276536,
-    "last_alert_price": 7482.0,
-    "last_price_alert_ts": 1798440224.4953,
+    "last_alert_price": 7514.0,
+    "last_price_alert_ts": 1798446347.1958854,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4695,
@@ -765,7 +729,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "09:58 AM IST"
   },
-  "_meta_last_summary_ts": 1798445149.0586684,
+  "_meta_last_summary_ts": 1798446381.0747607,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1093.5,
@@ -797,8 +761,8 @@
     "t4": 882.201675593767,
     "t5": 871.6665553747441,
     "ts": 1798431565.182021,
-    "last_alert_price": 915.3499755859375,
-    "last_price_alert_ts": 1798440955.9136715,
+    "last_alert_price": 912.5499877929688,
+    "last_price_alert_ts": 1798446336.430215,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4629,
@@ -818,8 +782,8 @@
     "t4": 757.3890807303699,
     "t5": 749.5280294147653,
     "ts": 1798435612.0865505,
-    "last_alert_price": 781.5999755859375,
-    "last_price_alert_ts": 1798443561.3527367,
+    "last_alert_price": 784.25,
+    "last_price_alert_ts": 1798446344.2842715,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4978,
@@ -878,8 +842,8 @@
     "t4": 5.240157456083806,
     "t5": 5.154856514844903,
     "ts": 1798424013.183583,
-    "last_alert_price": 5.453000068664551,
-    "last_price_alert_ts": 1798434831.9694684,
+    "last_alert_price": 5.4670000076293945,
+    "last_price_alert_ts": 1798446371.0620296,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4356,
@@ -898,8 +862,8 @@
     "t4": 1518.1285128429931,
     "t5": 1495.7208388583479,
     "ts": 1798410821.9002657,
-    "last_alert_price": 1525.99,
-    "last_price_alert_ts": 1798444099.7828977,
+    "last_alert_price": 1532.38,
+    "last_price_alert_ts": 1798446375.3129828,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4299,
@@ -921,8 +885,8 @@
     "t4": 139442.07732425298,
     "t5": 136294.60494005762,
     "ts": 1798431212.6458125,
-    "last_alert_price": 148190.0,
-    "last_price_alert_ts": 1798444011.6150405,
+    "last_alert_price": 148562.0,
+    "last_price_alert_ts": 1798446278.598646,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4602,
@@ -942,8 +906,8 @@
     "t4": 40.020404467499056,
     "t5": 39.3312629334132,
     "ts": 1798429728.8444145,
-    "last_alert_price": 41.75,
-    "last_price_alert_ts": 1798444882.0509863,
+    "last_alert_price": 41.88999938964844,
+    "last_price_alert_ts": 1798446365.6832168,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4459,
@@ -1026,8 +990,8 @@
     "t4": 210.3661957157292,
     "t5": 208.50769156984006,
     "ts": 1798092490.8018696,
-    "last_alert_price": 214.2100067138672,
-    "last_price_alert_ts": 1798440953.6192977,
+    "last_alert_price": 214.89999389648438,
+    "last_price_alert_ts": 1798446333.7798076,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2656,
@@ -1121,25 +1085,7 @@
     "last_news_title": "Stock Market Today: Sensex Falls, Nifty Around 25,200 As Metals, Banks Drag; BSE, Axis Ban..."
   },
   "NSE:SAIL": {
-    "side": "SELL",
-    "entry": 148.14999389648438,
-    "sl": 150.1154767017045,
-    "t1": 146.57760765230827,
-    "t2": 145.39831796917622,
-    "t3": 144.21902828604414,
-    "t4": 142.64664204186803,
-    "t5": 140.68115923664791,
-    "ts": 1798442794.9942415,
-    "last_alert_price": 148.11000061035156,
-    "last_price_alert_ts": 1798442794.9942415,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 5368,
-      "group": 3547
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "12:55 PM IST",
-    "last_news_title": "Modi govt Banking Bill stops short of being bold. Half a reform won\u2019t perform or transform"
+    "cooldown_until": 1798448388.0443463
   },
   "NSE:AXISBANK": {
     "cooldown_until": 1798446920.6379976
@@ -1196,7 +1142,7 @@
     "t4": 64613.09110912591,
     "t5": 65124.73079095659,
     "ts": 1798444841.5804253,
-    "last_alert_price": 63221.75,
+    "last_alert_price": 63199.1015625,
     "last_price_alert_ts": 1798444841.5804253,
     "super_alerted": false,
     "entry_msg_id": {
@@ -1205,7 +1151,7 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "01:29 PM IST",
-    "last_news_title": "Bank Nifty: At ~64K, is the actual PE 15 or 85?"
+    "last_news_title": "Trading Plan: Will Nifty 50 break below 25,200, Bank Nifty remain below 63,000 amid ongoin..."
   },
   "IDX:SENSEX": {
     "side": "SELL",
