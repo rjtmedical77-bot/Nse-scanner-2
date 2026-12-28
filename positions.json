@@ -30,8 +30,8 @@
     "t4": 1123.0009318783655,
     "t5": 1114.1441218349246,
     "ts": 1798428693.1204162,
-    "last_alert_price": 1151.4,
-    "last_price_alert_ts": 1798438861.7259796,
+    "last_alert_price": 1147.55,
+    "last_price_alert_ts": 1798441701.941509,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4376,
@@ -50,8 +50,8 @@
     "t4": 2394.13419963262,
     "t5": 2367.5749852156987,
     "ts": 1798435807.3774467,
-    "last_alert_price": 2469.699951171875,
-    "last_price_alert_ts": 1798435807.3774467,
+    "last_alert_price": 2476.0,
+    "last_price_alert_ts": 1798441714.38521,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4982,
@@ -71,15 +71,16 @@
     "t4": 1051.7871692476997,
     "t5": 1039.175452698329,
     "ts": 1798431548.783226,
-    "last_alert_price": 1082.4000244140625,
-    "last_price_alert_ts": 1798440182.7344592,
+    "last_alert_price": 1087.0,
+    "last_price_alert_ts": 1798441716.711331,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4624,
       "group": 2803
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "09:48 AM IST"
+    "entry_time": "09:48 AM IST",
+    "last_news_title": "Infosys may give average salary hikes of 4-6% across job levels, pay arrears in January"
   },
   "NSE:ITC": {
     "side": "SELL",
@@ -158,8 +159,8 @@
     "entry_msg_id": 1253,
     "entry_date": "23 Dec 2026",
     "super_alerted": true,
-    "last_alert_price": 157.80999755859375,
-    "last_price_alert_ts": 1798433279.3087652,
+    "last_alert_price": 157.39999389648438,
+    "last_price_alert_ts": 1798442002.7501702,
     "t1_hit": true,
     "t2_hit": true,
     "last_news_title": "NCLT Cuttack Approves Merger Of Neelachal Ispat Nigam With Tata Steel",
@@ -249,9 +250,26 @@
     "entry_time": "10:02 AM IST"
   },
   "NSE:LTF": {
-    "cooldown_until": 1798441998.8117025
+    "side": "BUY",
+    "entry": 265.75,
+    "sl": 263.19941890316124,
+    "t1": 267.790464877471,
+    "t2": 269.32081353557425,
+    "t3": 270.8511621936775,
+    "t4": 272.8916270711485,
+    "t5": 275.44220816798725,
+    "ts": 1798442010.6225917,
+    "last_alert_price": 265.75,
+    "last_price_alert_ts": 1798442010.6225917,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 5318,
+      "group": 3497
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798440971.0606334,
+  "_meta_last_global_ts": 1798441760.4501493,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3624.39990234375,
@@ -305,8 +323,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 2.937999963760376,
-    "last_price_alert_ts": 1798438639.2049432,
+    "last_alert_price": 2.947000026702881,
+    "last_price_alert_ts": 1798441762.7820776,
     "super_alerted": true,
     "last_news_title": "Nat-Gas Prices Retreat as Warm US Temps Curb Heating Demand"
   },
@@ -320,8 +338,8 @@
     "t4": 47815.808554672505,
     "t5": 47214.22589562697,
     "ts": 1798410820.4989307,
-    "last_alert_price": 48394.52,
-    "last_price_alert_ts": 1798440978.2068458,
+    "last_alert_price": 48257.72,
+    "last_price_alert_ts": 1798441764.864806,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4298,
@@ -343,8 +361,8 @@
     "t4": 451.5381459301542,
     "t5": 446.05176947663784,
     "ts": 1798408870.5148783,
-    "last_alert_price": 458.4,
-    "last_price_alert_ts": 1798440984.0588028,
+    "last_alert_price": 456.9,
+    "last_price_alert_ts": 1798441771.2150571,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4295,
@@ -359,14 +377,14 @@
   "GLOBAL:SOL": {
     "side": "SELL",
     "entry": 60.29,
-    "sl": 60.29,
+    "sl": 59.47299658641141,
     "t1": 59.47299658641141,
     "t2": 58.860244026219966,
     "t3": 58.24749146602853,
     "t4": 57.43048805243994,
     "t5": 56.409233785454205,
     "ts": 1798407360.6465387,
-    "last_alert_price": 58.87,
+    "last_alert_price": 58.76,
     "last_price_alert_ts": 1798440246.6121101,
     "super_alerted": true,
     "entry_msg_id": {
@@ -376,7 +394,8 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "03:05 AM IST",
     "last_news_title": "Solana Price Climbs To $60.65 As Broad Crypto Market Rally",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "NSE:RELIANCE": {
     "side": "BUY",
@@ -408,8 +427,8 @@
     "t4": 7794.671388482382,
     "t5": 7877.768312940376,
     "ts": 1798435539.2838812,
-    "last_alert_price": 7586.0,
-    "last_price_alert_ts": 1798435539.2838812,
+    "last_alert_price": 7613.0,
+    "last_price_alert_ts": 1798441960.4073026,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4967,
@@ -419,7 +438,24 @@
     "entry_time": "10:55 AM IST"
   },
   "NSE:SUNPHARMA": {
-    "cooldown_until": 1798438101.3741758
+    "side": "BUY",
+    "entry": 2151.199951171875,
+    "sl": 2137.6793542173973,
+    "t1": 2162.0164287354573,
+    "t2": 2170.128786908144,
+    "t3": 2178.2411450808304,
+    "t4": 2189.0576226444127,
+    "t5": 2202.5782195988904,
+    "ts": 1798442004.5207822,
+    "last_alert_price": 2151.199951171875,
+    "last_price_alert_ts": 1798442004.5207822,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 5317,
+      "group": 3496
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "12:42 PM IST"
   },
   "NSE:HAL": {
     "side": "SELL",
@@ -574,8 +610,8 @@
     "t4": 176.67531022268568,
     "t5": 174.65577750541104,
     "ts": 1798094832.4094932,
-    "last_alert_price": 181.66000366210938,
-    "last_price_alert_ts": 1798440959.7380228,
+    "last_alert_price": 182.49000549316406,
+    "last_price_alert_ts": 1798441729.7083807,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2779,
@@ -594,8 +630,8 @@
     "t4": 1351.0778630716648,
     "t5": 1335.998511015786,
     "ts": 1798432185.319963,
-    "last_alert_price": 1396.5,
-    "last_price_alert_ts": 1798438630.7170775,
+    "last_alert_price": 1404.0,
+    "last_price_alert_ts": 1798441733.1755857,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4689,
@@ -614,8 +650,8 @@
     "t4": 865.0713124987518,
     "t5": 855.4896296718551,
     "ts": 1798100567.175741,
-    "last_alert_price": 894.1500244140625,
-    "last_price_alert_ts": 1798434005.591862,
+    "last_alert_price": 898.4000244140625,
+    "last_price_alert_ts": 1798441736.6342719,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3084,
@@ -676,8 +712,8 @@
     "t4": 1261.7418468761898,
     "t5": 1253.8282120412352,
     "ts": 1798429688.47755,
-    "last_alert_price": 1278.4000244140625,
-    "last_price_alert_ts": 1798437880.0687087,
+    "last_alert_price": 1282.300048828125,
+    "last_price_alert_ts": 1798441740.5030746,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4451,
@@ -720,8 +756,8 @@
     "t4": 155.42555964135408,
     "t5": 159.56326082116246,
     "ts": 1798434015.8995159,
-    "last_alert_price": 142.49000549316406,
-    "last_price_alert_ts": 1798440964.1425283,
+    "last_alert_price": 142.1300048828125,
+    "last_price_alert_ts": 1798442015.6096518,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4864,
@@ -744,8 +780,8 @@
     "t4": 3905.0651852939473,
     "t5": 3960.6241800417856,
     "ts": 1798436316.9690409,
-    "last_alert_price": 3777.5,
-    "last_price_alert_ts": 1798439429.5646725,
+    "last_alert_price": 3765.5,
+    "last_price_alert_ts": 1798441744.4003115,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5022,
@@ -775,7 +811,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "09:58 AM IST"
   },
-  "_meta_last_summary_ts": 1798440479.6270072,
+  "_meta_last_summary_ts": 1798441781.484443,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1093.5,
@@ -848,9 +884,9 @@
     "t4": 231.99739639781728,
     "t5": 215.6750379684663,
     "ts": 1798428685.4250934,
-    "last_alert_price": 277.3,
+    "last_alert_price": 276.6,
     "last_price_alert_ts": 1798440915.6403494,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 4375,
       "group": 2554
@@ -868,8 +904,8 @@
     "t4": 1282.116473439791,
     "t5": 1274.3366338061226,
     "ts": 1798169531.3450792,
-    "last_alert_price": 1301.699951171875,
-    "last_price_alert_ts": 1798439677.5182478,
+    "last_alert_price": 1305.300048828125,
+    "last_price_alert_ts": 1798441726.9739501,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3658,
@@ -908,8 +944,8 @@
     "t4": 1518.1285128429931,
     "t5": 1495.7208388583479,
     "ts": 1798410821.9002657,
-    "last_alert_price": 1549.33,
-    "last_price_alert_ts": 1798440980.6421912,
+    "last_alert_price": 1543.62,
+    "last_price_alert_ts": 1798441767.747245,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4299,
@@ -1077,8 +1113,8 @@
     "t4": 255.50040292522664,
     "t5": 252.23269186406316,
     "ts": 1798430639.6396887,
-    "last_alert_price": 266.3999938964844,
-    "last_price_alert_ts": 1798435603.5911188,
+    "last_alert_price": 267.20001220703125,
+    "last_price_alert_ts": 1798441724.8261771,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4554,
@@ -1165,8 +1201,8 @@
     "t4": 4099.328717274708,
     "t5": 4047.553328912996,
     "ts": 1798088657.2076392,
-    "last_alert_price": 4243.60009765625,
-    "last_price_alert_ts": 1798439681.8569202,
+    "last_alert_price": 4231.10009765625,
+    "last_price_alert_ts": 1798442017.9612958,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2445,
