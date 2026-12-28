@@ -71,8 +71,8 @@
     "t4": 1051.7871692476997,
     "t5": 1039.175452698329,
     "ts": 1798431548.783226,
-    "last_alert_price": 1087.0,
-    "last_price_alert_ts": 1798441716.711331,
+    "last_alert_price": 1090.199951171875,
+    "last_price_alert_ts": 1798451477.666375,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4624,
@@ -161,8 +161,8 @@
     "t4": 3135.3639925221605,
     "t5": 3112.8511675858786,
     "ts": 1798437871.0272312,
-    "last_alert_price": 3207.39990234375,
-    "last_price_alert_ts": 1798438876.7862644,
+    "last_alert_price": 3198.5,
+    "last_price_alert_ts": 1798451480.8923569,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5102,
@@ -234,7 +234,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798450806.6773412,
+  "_meta_last_global_ts": 1798451499.9583328,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3624.39990234375,
@@ -632,8 +632,8 @@
     "t4": 155.42555964135408,
     "t5": 159.56326082116246,
     "ts": 1798434015.8995159,
-    "last_alert_price": 142.60000610351562,
-    "last_price_alert_ts": 1798445131.2413101,
+    "last_alert_price": 143.0500030517578,
+    "last_price_alert_ts": 1798451488.8246782,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4864,
@@ -670,7 +670,7 @@
   "NSE:ABB": {
     "cooldown_until": 1798452601.6050642
   },
-  "_meta_last_summary_ts": 1798450085.295735,
+  "_meta_last_summary_ts": 1798451504.1378424,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1093.5,
@@ -681,8 +681,8 @@
     "t4": 1125.8602093816255,
     "t5": 1137.4174270179203,
     "ts": 1798434259.2485058,
-    "last_alert_price": 1096.5999755859375,
-    "last_price_alert_ts": 1798444857.0465546,
+    "last_alert_price": 1100.0,
+    "last_price_alert_ts": 1798451673.6132486,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4876,
@@ -893,8 +893,8 @@
     "t4": 4668.617889513624,
     "t5": 4493.838564339918,
     "ts": 1798432460.396432,
-    "last_alert_price": 5197.2001953125,
-    "last_price_alert_ts": 1798450781.8727956,
+    "last_alert_price": 5178.5,
+    "last_price_alert_ts": 1798451677.321344,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4705,
@@ -998,9 +998,9 @@
     "t4": 146.20280380928463,
     "t5": 144.92166471041028,
     "ts": 1798448579.8077688,
-    "last_alert_price": 149.39999389648438,
+    "last_alert_price": 149.25999450683594,
     "last_price_alert_ts": 1798450789.2943575,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 5643,
       "group": 3822
