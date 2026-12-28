@@ -234,7 +234,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798458687.5750914,
+  "_meta_last_global_ts": 1798459291.383418,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3624.39990234375,
@@ -303,8 +303,8 @@
     "t4": 47262.12033021735,
     "t5": 46891.61687672355,
     "ts": 1798452165.2743266,
-    "last_alert_price": 48299.53,
-    "last_price_alert_ts": 1798452165.2743266,
+    "last_alert_price": 48147.18,
+    "last_price_alert_ts": 1798459295.0270329,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5825,
@@ -370,8 +370,8 @@
     "t4": 7794.671388482382,
     "t5": 7877.768312940376,
     "ts": 1798435539.2838812,
-    "last_alert_price": 7620.0,
-    "last_price_alert_ts": 1798457057.0844162,
+    "last_alert_price": 7599.0,
+    "last_price_alert_ts": 1798459285.1932106,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4967,
@@ -854,25 +854,7 @@
     "last_news_title": "ETH news: Lido pulls $400 million in ether (ETH) from Launchnodes after security scare"
   },
   "MCX_ANGEL:SILVER": {
-    "side": "SELL",
-    "entry": 148255.0,
-    "sl": 151402.47238419537,
-    "t1": 145737.02209264372,
-    "t2": 143848.5386621265,
-    "t3": 141960.05523160927,
-    "t4": 139442.07732425298,
-    "t5": 136294.60494005762,
-    "ts": 1798431212.6458125,
-    "last_alert_price": 149084.0,
-    "last_price_alert_ts": 1798456466.6465216,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 4602,
-      "group": 2781
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "09:43 AM IST",
-    "last_news_title": "MCX gold rate today falls 1% to \u20b91.24 lakh/10 grams, silver price at \u20b91.48 lakh/kg; check ..."
+    "cooldown_until": 1798461081.479652
   },
   "GLOBAL:SILVER": {
     "side": "SELL",
