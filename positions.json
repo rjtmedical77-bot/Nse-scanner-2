@@ -90,8 +90,8 @@
     "t4": 282.6184231779794,
     "t5": 276.42856995331806,
     "ts": 1798086473.7460027,
-    "last_alert_price": 296.95001220703125,
-    "last_price_alert_ts": 1798433025.7665584,
+    "last_alert_price": 295.8500061035156,
+    "last_price_alert_ts": 1798436541.2760115,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2297,
@@ -239,8 +239,8 @@
     "t4": 267.8051073752782,
     "t5": 270.1997864009077,
     "ts": 1798099263.350918,
-    "last_alert_price": 267.6499938964844,
-    "last_price_alert_ts": 1798435818.826047,
+    "last_alert_price": 266.6499938964844,
+    "last_price_alert_ts": 1798436545.228539,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2981,
@@ -253,7 +253,7 @@
     "t3_hit": true,
     "t4_hit": true
   },
-  "_meta_last_global_ts": 1798435617.9759874,
+  "_meta_last_global_ts": 1798436336.6930175,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3624.39990234375,
@@ -264,8 +264,8 @@
     "t4": 3519.7827047273654,
     "t5": 3482.419419864371,
     "ts": 1798423267.3253546,
-    "last_alert_price": 3626.39990234375,
-    "last_price_alert_ts": 1798434049.2611141,
+    "last_alert_price": 3616.5,
+    "last_price_alert_ts": 1798436338.8072977,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4354,
@@ -392,9 +392,9 @@
     "t4": 7794.671388482382,
     "t5": 7877.768312940376,
     "ts": 1798435539.2838812,
-    "last_alert_price": 7562.0,
+    "last_alert_price": 7586.0,
     "last_price_alert_ts": 1798435539.2838812,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 4967,
       "group": 3146
@@ -403,24 +403,7 @@
     "entry_time": "10:55 AM IST"
   },
   "NSE:SUNPHARMA": {
-    "side": "SELL",
-    "entry": 2136.0,
-    "sl": 2150.3567342692736,
-    "t1": 2124.5146125845813,
-    "t2": 2115.900572023017,
-    "t3": 2107.286531461453,
-    "t4": 2095.801144046034,
-    "t5": 2081.4444097767605,
-    "ts": 1798432457.2918174,
-    "last_alert_price": 2148.800048828125,
-    "last_price_alert_ts": 1798435590.836965,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 4704,
-      "group": 2883
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "10:02 AM IST"
+    "cooldown_until": 1798438101.3741758
   },
   "NSE:HAL": {
     "cooldown_until": 1798437396.6676009
@@ -456,8 +439,8 @@
     "t4": 1482.4827109672851,
     "t5": 1527.9765450320522,
     "ts": 1798430627.9788964,
-    "last_alert_price": 1344.4000244140625,
-    "last_price_alert_ts": 1798434269.9813788,
+    "last_alert_price": 1355.9000244140625,
+    "last_price_alert_ts": 1798436302.2485032,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4551,
@@ -476,9 +459,9 @@
     "t4": 1132.2469174677099,
     "t5": 1150.549387991892,
     "ts": 1798435822.6549954,
-    "last_alert_price": 1081.0,
+    "last_alert_price": 1084.300048828125,
     "last_price_alert_ts": 1798435822.6549954,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 4987,
       "group": 3166
@@ -649,8 +632,8 @@
     "t4": 280.82931993612436,
     "t5": 277.28621991331164,
     "ts": 1798431571.5914547,
-    "last_alert_price": 292.1000061035156,
-    "last_price_alert_ts": 1798434012.741351,
+    "last_alert_price": 291.1499938964844,
+    "last_price_alert_ts": 1798436314.3081794,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4631,
@@ -669,8 +652,8 @@
     "t4": 155.42555964135408,
     "t5": 159.56326082116246,
     "ts": 1798434015.8995159,
-    "last_alert_price": 143.4199981689453,
-    "last_price_alert_ts": 1798435043.6905713,
+    "last_alert_price": 142.82000732421875,
+    "last_price_alert_ts": 1798436556.1239548,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4864,
@@ -684,7 +667,25 @@
     "cooldown_until": 1798437413.6228514
   },
   "NSE:SIEMENS": {
-    "cooldown_until": 1798436083.795035
+    "side": "BUY",
+    "entry": 3749.5,
+    "sl": 3693.9410052521616,
+    "t1": 3793.9471957982705,
+    "t2": 3827.2825926469736,
+    "t3": 3860.6179894956767,
+    "t4": 3905.0651852939473,
+    "t5": 3960.6241800417856,
+    "ts": 1798436316.9690409,
+    "last_alert_price": 3748.300048828125,
+    "last_price_alert_ts": 1798436316.9690409,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 5022,
+      "group": 3201
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "11:07 AM IST",
+    "last_news_title": "Weekly Recap: Siemens Energy orders rise 19% and expects new turbine-slot customer"
   },
   "NSE:ABB": {
     "side": "SELL",
@@ -706,7 +707,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "09:58 AM IST"
   },
-  "_meta_last_summary_ts": 1798435060.1957135,
+  "_meta_last_summary_ts": 1798436347.3046014,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1093.5,
@@ -738,8 +739,8 @@
     "t4": 882.201675593767,
     "t5": 871.6665553747441,
     "ts": 1798431565.182021,
-    "last_alert_price": 909.75,
-    "last_price_alert_ts": 1798435607.2050736,
+    "last_alert_price": 912.75,
+    "last_price_alert_ts": 1798436310.1617186,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4629,
@@ -881,8 +882,8 @@
     "t4": 40.020404467499056,
     "t5": 39.3312629334132,
     "ts": 1798429728.8444145,
-    "last_alert_price": 42.2599983215332,
-    "last_price_alert_ts": 1798434050.2010274,
+    "last_alert_price": 42.150001525878906,
+    "last_price_alert_ts": 1798436340.3454754,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4459,
@@ -986,8 +987,8 @@
     "t4": 296.2803863887978,
     "t5": 289.9876694217669,
     "ts": 1798096929.3200445,
-    "last_alert_price": 316.04998779296875,
-    "last_price_alert_ts": 1798434823.2193184,
+    "last_alert_price": 316.8999938964844,
+    "last_price_alert_ts": 1798436307.6067338,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2876,
@@ -1051,8 +1052,8 @@
     "t4": 149.71572950274486,
     "t5": 148.56063398649582,
     "ts": 1798169519.0345204,
-    "last_alert_price": 149.77999877929688,
-    "last_price_alert_ts": 1798433303.3681314,
+    "last_alert_price": 149.3300018310547,
+    "last_price_alert_ts": 1798436546.1985574,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3654,
@@ -1098,8 +1099,8 @@
     "t4": 4099.328717274708,
     "t5": 4047.553328912996,
     "ts": 1798088657.2076392,
-    "last_alert_price": 4233.10009765625,
-    "last_price_alert_ts": 1798434829.3944945,
+    "last_alert_price": 4244.60009765625,
+    "last_price_alert_ts": 1798436320.562241,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2445,
@@ -1143,8 +1144,8 @@
     "t4": 79578.0727697602,
     "t5": 78663.59541074598,
     "ts": 1798106633.9549193,
-    "last_alert_price": 82284.0,
-    "last_price_alert_ts": 1798434246.5247736,
+    "last_alert_price": 82517.0078125,
+    "last_price_alert_ts": 1798436283.4173238,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 3366,
