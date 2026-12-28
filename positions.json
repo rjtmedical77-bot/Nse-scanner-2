@@ -50,7 +50,7 @@
     "t4": 2394.13419963262,
     "t5": 2367.5749852156987,
     "ts": 1798435807.3774467,
-    "last_alert_price": 2468.5,
+    "last_alert_price": 2469.699951171875,
     "last_price_alert_ts": 1798435807.3774467,
     "super_alerted": true,
     "entry_msg_id": {
@@ -58,7 +58,8 @@
       "group": 3161
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "10:59 AM IST"
+    "entry_time": "10:59 AM IST",
+    "last_news_title": "TCS and TPG invest Rs 8.5 billion in HyperVault AI Data Centre Venture"
   },
   "NSE:INFY": {
     "side": "SELL",
@@ -123,25 +124,7 @@
     "last_news_title": "Lt Gen Pratik Sharma Visits Zorawar Training Academy, Interacts With NCC Cadets in Udhampu..."
   },
   "NSE:KOTAKBANK": {
-    "side": "SELL",
-    "entry": 510.0,
-    "sl": 515.2594002059257,
-    "t1": 505.7924798352595,
-    "t2": 502.63683971170406,
-    "t3": 499.4811995881487,
-    "t4": 495.27367942340817,
-    "t5": 490.0142792174825,
-    "ts": 1798092479.705521,
-    "last_alert_price": 514.7999877929688,
-    "last_price_alert_ts": 1798435810.403107,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 2653,
-      "group": 834
-    },
-    "entry_date": "24 Dec 2026",
-    "entry_time": "11:36 AM IST",
-    "last_news_title": "Weekly Recap: Kotak shareholders approve Saha as CEO and RBI clears up to 9.99% IndusInd s..."
+    "cooldown_until": 1798439092.1507664
   },
   "NSE:TATASTEEL": {
     "side": "SELL",
@@ -219,8 +202,8 @@
     "t4": 2130.108680591759,
     "t5": 2085.897529966048,
     "ts": 1798432462.4291842,
-    "last_alert_price": 2277.0,
-    "last_price_alert_ts": 1798435815.561251,
+    "last_alert_price": 2270.5,
+    "last_price_alert_ts": 1798437066.9657717,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4706,
@@ -239,8 +222,8 @@
     "t4": 267.8051073752782,
     "t5": 270.1997864009077,
     "ts": 1798099263.350918,
-    "last_alert_price": 266.6499938964844,
-    "last_price_alert_ts": 1798436545.228539,
+    "last_alert_price": 267.5,
+    "last_price_alert_ts": 1798437298.5068092,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2981,
@@ -253,7 +236,7 @@
     "t3_hit": true,
     "t4_hit": true
   },
-  "_meta_last_global_ts": 1798436336.6930175,
+  "_meta_last_global_ts": 1798437088.1400735,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3624.39990234375,
@@ -418,8 +401,8 @@
     "t4": 1679.148438415852,
     "t5": 1694.9871489828975,
     "ts": 1798434258.0931437,
-    "last_alert_price": 1640.699951171875,
-    "last_price_alert_ts": 1798434258.0931437,
+    "last_alert_price": 1645.0,
+    "last_price_alert_ts": 1798437286.9270806,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4875,
@@ -439,8 +422,8 @@
     "t4": 1482.4827109672851,
     "t5": 1527.9765450320522,
     "ts": 1798430627.9788964,
-    "last_alert_price": 1355.9000244140625,
-    "last_price_alert_ts": 1798436302.2485032,
+    "last_alert_price": 1363.5999755859375,
+    "last_price_alert_ts": 1798437063.4488416,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4551,
@@ -459,8 +442,8 @@
     "t4": 1132.2469174677099,
     "t5": 1150.549387991892,
     "ts": 1798435822.6549954,
-    "last_alert_price": 1084.300048828125,
-    "last_price_alert_ts": 1798435822.6549954,
+    "last_alert_price": 1087.199951171875,
+    "last_price_alert_ts": 1798437074.3879237,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4987,
@@ -676,8 +659,8 @@
     "t4": 3905.0651852939473,
     "t5": 3960.6241800417856,
     "ts": 1798436316.9690409,
-    "last_alert_price": 3748.300048828125,
-    "last_price_alert_ts": 1798436316.9690409,
+    "last_alert_price": 3766.199951171875,
+    "last_price_alert_ts": 1798437309.290885,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 5022,
@@ -760,8 +743,8 @@
     "t4": 757.3890807303699,
     "t5": 749.5280294147653,
     "ts": 1798435612.0865505,
-    "last_alert_price": 779.4000244140625,
-    "last_price_alert_ts": 1798435612.0865505,
+    "last_alert_price": 781.5499877929688,
+    "last_price_alert_ts": 1798437308.3638594,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4978,
@@ -780,8 +763,8 @@
     "t4": 231.99739639781728,
     "t5": 215.6750379684663,
     "ts": 1798428685.4250934,
-    "last_alert_price": 277.8,
-    "last_price_alert_ts": 1798435794.202603,
+    "last_alert_price": 277.1,
+    "last_price_alert_ts": 1798437277.2435288,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4375,
@@ -800,8 +783,8 @@
     "t4": 1282.116473439791,
     "t5": 1274.3366338061226,
     "ts": 1798169531.3450792,
-    "last_alert_price": 1309.0999755859375,
-    "last_price_alert_ts": 1798435037.9677489,
+    "last_alert_price": 1301.800048828125,
+    "last_price_alert_ts": 1798437081.0474503,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3658,
@@ -924,8 +907,8 @@
     "t4": 1874.65412638409,
     "t5": 1842.6734746741668,
     "ts": 1798084009.2765775,
-    "last_alert_price": 1950.800048828125,
-    "last_price_alert_ts": 1798435586.491598,
+    "last_alert_price": 1957.0999755859375,
+    "last_price_alert_ts": 1798437288.492464,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2101,
@@ -959,14 +942,14 @@
   "NSE:ONGC": {
     "side": "SELL",
     "entry": 215.57000732421875,
-    "sl": 217.42851147010788,
+    "sl": 215.57000732421875,
     "t1": 214.08320400750745,
     "t2": 212.96810151997397,
     "t3": 211.8529990324405,
     "t4": 210.3661957157292,
     "t5": 208.50769156984006,
     "ts": 1798092490.8018696,
-    "last_alert_price": 214.9600067138672,
+    "last_alert_price": 214.07000732421875,
     "last_price_alert_ts": 1798433999.4017644,
     "super_alerted": true,
     "entry_msg_id": {
@@ -975,7 +958,8 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "11:36 AM IST",
-    "last_news_title": "ONGC Wins Golden Peacock Award for Risk Management 2026 in Oil Production Sector"
+    "last_news_title": "ONGC Wins Golden Peacock Award for Risk Management 2026 in Oil Production Sector",
+    "t1_hit": true
   },
   "NSE:NTPC": {
     "side": "SELL",
@@ -1040,7 +1024,25 @@
     "last_news_title": "HDFC Bank down 13% YTD, set to snap 12-yr winning run; what does 2027 hold?"
   },
   "NSE:ADANIPORTS": {
-    "cooldown_until": 1798436831.8656905
+    "side": "BUY",
+    "entry": 1827.199951171875,
+    "sl": 1806.3451831969157,
+    "t1": 1843.8837655518423,
+    "t2": 1856.396626336818,
+    "t3": 1868.9094871217935,
+    "t4": 1885.5933015017608,
+    "t5": 1906.44806947672,
+    "ts": 1798437070.3997688,
+    "last_alert_price": 1828.300048828125,
+    "last_price_alert_ts": 1798437070.3997688,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 5064,
+      "group": 3243
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "11:20 AM IST",
+    "last_news_title": "Stock Market Today: Sensex Falls, Nifty Around 25,200 As Metals, Banks Drag; BSE, Axis Ban..."
   },
   "NSE:SAIL": {
     "side": "SELL",
@@ -1052,8 +1054,8 @@
     "t4": 149.71572950274486,
     "t5": 148.56063398649582,
     "ts": 1798169519.0345204,
-    "last_alert_price": 149.3300018310547,
-    "last_price_alert_ts": 1798436546.1985574,
+    "last_alert_price": 148.82000732421875,
+    "last_price_alert_ts": 1798437301.9720411,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 3654,
@@ -1068,26 +1070,7 @@
     "t4_hit": true
   },
   "NSE:AXISBANK": {
-    "side": "SELL",
-    "entry": 1391.0999755859375,
-    "sl": 1391.0999755859375,
-    "t1": 1377.6418757142183,
-    "t2": 1367.5483008104288,
-    "t3": 1357.4547259066394,
-    "t4": 1343.9966260349202,
-    "t5": 1327.174001195271,
-    "ts": 1798087925.5601976,
-    "last_alert_price": 1389.800048828125,
-    "last_price_alert_ts": 1798434266.0449305,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 2396,
-      "group": 577
-    },
-    "entry_date": "24 Dec 2026",
-    "entry_time": "10:20 AM IST",
-    "last_news_title": "Axis Bank says it detected cybersecurity incident but no impact on operations",
-    "t1_hit": true
+    "cooldown_until": 1798438860.2327278
   },
   "NSE:TVSMOTOR": {
     "side": "SELL",
