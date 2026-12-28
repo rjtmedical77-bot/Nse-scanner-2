@@ -1,179 +1,113 @@
 import os
-import time
+import json
+import urllib.parse
+import xml.etree.ElementTree as ET
 import requests
-from google import genai
 
-GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
-client = genai.Client(api_key=GEMINI_KEY) if GEMINI_KEY else None
+try:
+    from google import genai
+    from google.genai import types
+except Exception:
+    genai = None
 
-# Stateful conversation memory (chat_id -> last interaction_id)
-LAST_INTERACTION = {}
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
 
-# Official Live NSE F&O Ban List cache (refreshes every 6 hours)
-_BAN_CACHE = {"ts": 0.0, "list": []}
-NSE_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
-
-# 2026 Free-Tier fallback chain (ek par 429 aave to auto next model try thay)
-DEEP_MODELS = [
-    "gemini-4-hydrogen",
-    "gemini-3.8-flash",
-    "gemini-3.5-flash-lite",
-    "gemini-3.1-flash-lite",
-    "gemini-helium",
-]
-
-FAST_MODELS = [
-    "gemini-3.5-flash-lite",
-    "gemini-3.1-flash-lite",
-    "gemini-3.8-flash",
-    "gemini-4-hydrogen",
-]
-
-
-def get_nse_fo_ban_list() -> list[str]:
-    """Fetch official live NSE F&O Ban List (MWPL > 95%) directly from NSE archives."""
-    now = time.time()
-    if _BAN_CACHE["list"] and (now - _BAN_CACHE["ts"]) < 21600:
-        return _BAN_CACHE["list"]
-
-    banned = []
+def fetch_free_news_headlines(query: str, max_items: int = 5) -> list[str]:
+    """100% Free Google News RSS fetcher (No API key needed)."""
     try:
-        r = requests.get(
-            NSE_BAN_URL,
-            headers={
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-                "Accept": "text/csv,application/xhtml+xml",
-            },
-            timeout=8,
-        )
-        if r.status_code == 200:
-            lines = [ln.strip() for ln in r.text.splitlines() if ln.strip()]
-            for ln in lines[1:]:
-                parts = ln.split(",")
-                if len(parts) >= 2:
-                    sym = parts[1].strip().upper()
-                    if sym and sym.isalpha():
-                        banned.append(sym)
-            if banned:
-                _BAN_CACHE["list"] = banned
-                _BAN_CACHE["ts"] = now
-    except Exception as e:
-        print(f"[BAN FETCH ERROR] {e}", flush=True)
-    return banned or _BAN_CACHE["list"]
+        clean_q = query.replace("-EQ", "").replace("USDT", "")
+        q = urllib.parse.quote(f"{clean_q} stock OR market OR crypto OR RBI OR Fed OR SEBI")
+        url = f"https://news.google.com/rss/search?q={q}&hl=en-IN&gl=IN&ceid=IN:en"
+        r = requests.get(url, timeout=8, headers={"User-Agent": "Mozilla/5.0"})
+        if r.status_code != 200:
+            return []
+        root = ET.fromstring(r.content)
+        items = root.findall(".//item/title")
+        return [el.text.strip() for el in items[:max_items] if el.text]
+    except Exception:
+        return []
 
+def detect_event_blackout(headlines: list[str]) -> tuple[bool, str]:
+    """Hard blackout detector for macro, regulatory, and corporate shocks."""
+    risk_words = [
+        "fomc", "fed rate", "powell", "rbi policy", "monetary policy",
+        "cpi inflation", "nfp", "non-farm", "union budget", "circuit",
+        "sebi ban", "f&o ban", "fraud", "cyberattack", "sec lawsuit",
+        "trading halt", "emergency", "default", "bankruptcy"
+    ]
+    joined = " | ".join(headlines).lower()
+    for w in risk_words:
+        if w in joined:
+            return True, f"Event risk detected: '{w.upper()}'"
+    return False, "No major event blackout"
 
-def _is_deep_query(query: str) -> bool:
-    q = query.lower()
-    deep_kw = (
-        "compare", "portfolio", "fundamental", "long term", "longterm",
-        "hold", "result", "news", "why", "kem", "kyun", "analysis",
-        "research", "best", "option", "strategy", "future", "forecast",
-    )
-    return len(query.split()) >= 5 or any(k in q for k in deep_kw)
-
-
-def _build_system_prompt() -> str:
-    return (
-        "You are an Ultra-Pro Indian Stock Market (NSE/BSE/MCX/F&O) & Global Crypto AI Research Analyst.\n"
-        "STRICT RULES:\n"
-        "1. Language Match: Reply in the EXACT same language and script as the user "
-        "(Gujarati script, Roman Gujarati, Hinglish, Hindi, or English). Never mix scripts.\n"
-        "2. Mandatory Risk Checks:\n"
-        "   - NSE F&O Ban List (use the injected Official Ban List first!)\n"
-        "   - SEBI ASM / GSM / T2T (BE series) surveillance status\n"
-        "   - Price band / circuit trap warning (if move is extreme)\n"
-        "   - Upcoming Quarterly Results, Dividend, Split, Bonus, or major event risk\n"
-        "3. Combine Live Technical Data (EMA 21/50/200, HMA55, Supertrend, RSI, Volume Spike, 52W High/Low, SL, T1-T5) "
-        "with live news sentiment.\n"
-        "4. Output Format (clean, punchy, Telegram-ready — no fluff):\n"
-        "   • Verdict: BUY / SELL / HOLD / WAIT / AVOID\n"
-        "   • Risk Flags: F&O Ban / ASM-GSM / Event Risk (say 'Clear' if none)\n"
-        "   • Key Levels: Entry | SL | T1–T3 (and T4–T5 if swing)\n"
-        "   • 1-Line Reason: Technical + News summary"
-    )
-
-
-def ask_ai_research(
-    user_query: str,
-    tech_data: str = "No live data provided",
-    chat_id: str | None = None,
+def analyze_trade_setup(
+    symbol: str,
+    side: str,
+    price: float,
+    score: int = 0,
+    rsi: float = 50.0,
+    rvol: float = 1.0,
+    adx: float = 20.0,
+    htf_trend: str = "NEUTRAL",
+    vol_rank: float = 50.0,
 ) -> str:
     """
-    Ultra-smart AI research engine using Gemini Interactions API,
-    safe Google Search grounding fallback, live NSE F&O ban injection, and multi-turn memory.
+    Ultra Pro Free AI Risk Guard (google-genai 3.12.0 / v1 default):
+    1. Live Google News RSS blackout check
+    2. Rule-based Devil's Advocate fallback (never fails even on 429)
+    3. Gemini gemini-3.1-flash-lite structured JSON verdict
     """
-    if not client:
-        return "⚠️ GEMINI_API_KEY Render Environment Variables ma set nathi."
+    headlines = fetch_free_news_headlines(symbol, max_items=5)
+    is_blackout, blackout_reason = detect_event_blackout(headlines)
 
-    ban_list = get_nse_fo_ban_list()
-    ban_str = ", ".join(ban_list) if ban_list else "Unavailable"
-
-    q_upper = user_query.upper()
-    matched_bans = [s for s in ban_list if f" {s} " in f" {q_upper} " or s == q_upper.strip()]
-    ban_alert = (
-        f"🚨 ALERT: {', '.join(matched_bans)} IS IN OFFICIAL NSE F&O BAN TODAY!"
-        if matched_bans
-        else "No matched F&O Ban symbol in query."
+    verdict = "STAY OUT (NEWS RISK)" if is_blackout else ("GO" if score >= 78 else "WAIT")
+    fail_reason = blackout_reason if is_blackout else (
+        f"Volatility too wild ({vol_rank:.0f}%)" if vol_rank >= 90 else
+        f"Weak RVOL ({rvol:.1f}x)" if rvol < 1.0 else
+        f"RSI Overheated ({rsi:.0f})" if (side.upper() == "BUY" and rsi > 72) or (side.upper() == "SELL" and rsi < 28) else
+        f"HTF mismatch ({htf_trend})" if htf_trend not in ("NEUTRAL", side.upper()) else
+        "Normal pullback / stop risk"
     )
 
-    full_input = (
-        f"User Question: {user_query}\n\n"
-        f"Official NSE F&O Ban List Check: {ban_alert}\n"
-        f"(Full Ban List: {ban_str})\n\n"
-        f"Live Technical Data:\n{tech_data}"
-    )
-
-    models_to_try = DEEP_MODELS if _is_deep_query(user_query) else FAST_MODELS
-    prev_id = LAST_INTERACTION.get(chat_id) if chat_id else None
-    sys_prompt = _build_system_prompt()
-
-    for model_name in models_to_try:
-        # 1st attempt: WITH live Google Search grounding (if tier allows)
+    if genai and GEMINI_API_KEY:
         try:
-            print(f"[AI TRY WEB] {model_name}", flush=True)
-            kwargs = {
-                "model": model_name,
-                "system_instruction": sys_prompt,
-                "input": full_input,
-                "tools": [{"type": "google_search"}],
-                "generation_config": {
-                    "temperature": 0.2,
-                    "max_output_tokens": 1200,
-                },
-            }
-            if prev_id:
-                kwargs["previous_interaction_id"] = prev_id
-
-            interaction = client.interactions.create(**kwargs)
-            text = (getattr(interaction, "output_text", None) or "").strip()
-            if text:
-                if chat_id and getattr(interaction, "id", None):
-                    LAST_INTERACTION[chat_id] = interaction.id
-                return text
-        except Exception as e:
-            print(f"[AI WEB FAIL] {model_name}: {str(e)[:160]}", flush=True)
-            prev_id = None
-
-        # 2nd attempt: WITHOUT Search tool (works on Free Tier without Search quota error)
-        try:
-            print(f"[AI TRY FAST] {model_name}", flush=True)
-            interaction = client.interactions.create(
-                model=model_name,
-                system_instruction=sys_prompt,
-                input=full_input,
-                generation_config={
-                    "temperature": 0.2,
-                    "max_output_tokens": 1000,
-                },
+            client = genai.Client(api_key=GEMINI_API_KEY)
+            news_txt = "\n".join(f"- {h}" for h in headlines) if headlines else "No recent headlines."
+            prompt = (
+                f"You are an institutional Indian & Crypto quant risk analyst.\n"
+                f"Setup: {symbol} {side} @ {price} | Score: {score}/100 | RSI: {rsi:.1f} | "
+                f"RVOL: {rvol:.1f}x | ADX: {adx:.1f} | HTF: {htf_trend} | VolRank: {vol_rank:.0f}%\n"
+                f"Headlines:\n{news_txt}\n\n"
+                f"Reply strictly in JSON with keys: "
+                f"verdict (GO / WAIT / STAY OUT), "
+                f"news_tag (HELPS / RISK LATER / NEUTRAL / STAY OUT), "
+                f"could_fail_because (max 12 words), "
+                f"one_line_edge (max 14 words)."
             )
-            text = (getattr(interaction, "output_text", None) or "").strip()
-            if text:
-                if chat_id and getattr(interaction, "id", None):
-                    LAST_INTERACTION[chat_id] = interaction.id
-                return text
-        except Exception as e2:
-            print(f"[AI FAST FAIL] {model_name}: {str(e2)[:160]}", flush=True)
-            continue
+            resp = client.models.generate_content(
+                model=MODEL_NAME,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    temperature=0.15,
+                ),
+            )
+            data = json.loads(resp.text.strip())
+            verdict = data.get("verdict", verdict)
+            news_tag = data.get("news_tag", "NEUTRAL")
+            fail_reason = data.get("could_fail_because", fail_reason)
+            edge_line = data.get("one_line_edge", "")
+            return (
+                f"\n🧠 *AI Risk Guard:* `{verdict}` | News: `{news_tag}`\n"
+                f"⚠️ *Could fail:* {fail_reason}\n"
+                f"💡 {edge_line}"
+            )
+        except Exception:
+            pass
 
-    # Last-resort fallback: Khali error na badle live F&O ban + technical snapshot mokle
-    return f"📊 Live Technical Snapshot (AI quota haal full che):\n\n{ban_alert}\n\n{tech_data}"
+    return (
+        f"\n🧠 *AI Risk Guard:* `{verdict}`\n"
+        f"⚠️ *Could fail:* {fail_reason}"
+    )
