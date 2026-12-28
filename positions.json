@@ -253,7 +253,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798500507.4623332,
+  "_meta_last_global_ts": 1798501255.8324606,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3624.39990234375,
@@ -264,8 +264,8 @@
     "t4": 3519.7827047273654,
     "t5": 3482.419419864371,
     "ts": 1798423267.3253546,
-    "last_alert_price": 3602.5,
-    "last_price_alert_ts": 1798463937.205936,
+    "last_alert_price": 3615.60009765625,
+    "last_price_alert_ts": 1798501258.0545762,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4354,
@@ -316,55 +316,57 @@
   "GLOBAL:BTC": {
     "side": "BUY",
     "entry": 48713.81,
-    "sl": 48301.111844547486,
+    "sl": 48713.81,
     "t1": 49043.968524362004,
     "t2": 49291.58741763351,
     "t3": 49539.20631090502,
     "t4": 49869.36483526703,
     "t5": 50282.06299071954,
     "ts": 1798488501.1828017,
-    "last_alert_price": 48709.75,
+    "last_alert_price": 49080.46,
     "last_price_alert_ts": 1798497808.5407877,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 6075,
       "group": 4250
     },
     "entry_date": "29 Dec 2026",
-    "entry_time": "01:38 AM IST"
+    "entry_time": "01:38 AM IST",
+    "t1_hit": true
   },
   "GLOBAL:BNB": {
     "side": "BUY",
     "entry": 459.0,
-    "sl": 459.0,
+    "sl": 461.0452450512104,
     "t1": 461.0452450512104,
     "t2": 462.5791788396182,
     "t3": 464.113112628026,
     "t4": 466.15835767923636,
     "t5": 468.71491399324935,
     "ts": 1798483559.9574215,
-    "last_alert_price": 461.2,
+    "last_alert_price": 463.0,
     "last_price_alert_ts": 1798497810.9418766,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 6065,
       "group": 4240
     },
     "entry_date": "29 Dec 2026",
     "entry_time": "12:15 AM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "GLOBAL:SOL": {
     "side": "BUY",
     "entry": 59.48,
-    "sl": 58.82860691423479,
+    "sl": 59.48,
     "t1": 60.001114468612165,
     "t2": 60.39195032007129,
     "t3": 60.78278617153041,
     "t4": 61.30390064014258,
     "t5": 61.95529372590779,
     "ts": 1798489111.2805703,
-    "last_alert_price": 59.66,
+    "last_alert_price": 60.08,
     "last_price_alert_ts": 1798497813.9149904,
     "super_alerted": true,
     "entry_msg_id": {
@@ -372,7 +374,8 @@
       "group": 4254
     },
     "entry_date": "29 Dec 2026",
-    "entry_time": "01:48 AM IST"
+    "entry_time": "01:48 AM IST",
+    "t1_hit": true
   },
   "NSE:RELIANCE": {
     "cooldown_until": 1798450373.7993453
@@ -755,7 +758,7 @@
   "NSE:ABB": {
     "cooldown_until": 1798452601.6050642
   },
-  "_meta_last_summary_ts": 1798500065.2396295,
+  "_meta_last_summary_ts": 1798501281.006715,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1093.5,
@@ -856,9 +859,9 @@
     "t4": 1620.3943316622806,
     "t5": 1641.824450113095,
     "ts": 1798492101.7349114,
-    "last_alert_price": 1564.64,
+    "last_alert_price": 1575.4,
     "last_price_alert_ts": 1798500512.1583757,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 6088,
       "group": 4263
@@ -896,8 +899,8 @@
     "t4": 42.63759062142421,
     "t5": 42.82958781688961,
     "ts": 1798497805.5541244,
-    "last_alert_price": 42.07500076293945,
-    "last_price_alert_ts": 1798497805.5541244,
+    "last_alert_price": 42.220001220703125,
+    "last_price_alert_ts": 1798501259.9635956,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6105,
