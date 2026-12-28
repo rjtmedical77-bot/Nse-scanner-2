@@ -204,8 +204,8 @@
     "t4": 2130.108680591759,
     "t5": 2085.897529966048,
     "ts": 1798432462.4291842,
-    "last_alert_price": 2270.5,
-    "last_price_alert_ts": 1798437066.9657717,
+    "last_alert_price": 2263.5,
+    "last_price_alert_ts": 1798450785.2823737,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4706,
@@ -234,7 +234,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798450067.3011763,
+  "_meta_last_global_ts": 1798450806.6773412,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3624.39990234375,
@@ -336,8 +336,8 @@
     "t4": 7794.671388482382,
     "t5": 7877.768312940376,
     "ts": 1798435539.2838812,
-    "last_alert_price": 7594.0,
-    "last_price_alert_ts": 1798447732.1236064,
+    "last_alert_price": 7616.0,
+    "last_price_alert_ts": 1798450733.8184268,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4967,
@@ -370,14 +370,14 @@
   "NSE:HAL": {
     "side": "SELL",
     "entry": 5641.0,
-    "sl": 5685.629124815037,
+    "sl": 5641.0,
     "t1": 5605.29670014797,
     "t2": 5578.519225258948,
     "t3": 5551.741750369925,
     "t4": 5516.038450517895,
     "t5": 5471.409325702858,
     "ts": 1798447315.2277482,
-    "last_alert_price": 5614.5,
+    "last_alert_price": 5605.0,
     "last_price_alert_ts": 1798447315.2277482,
     "super_alerted": true,
     "entry_msg_id": {
@@ -385,7 +385,8 @@
       "group": 3773
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "02:10 PM IST"
+    "entry_time": "02:10 PM IST",
+    "t1_hit": true
   },
   "NSE:ICICIBANK": {
     "side": "BUY",
@@ -479,8 +480,8 @@
     "t4": 3361.551457287702,
     "t5": 3330.3198348904525,
     "ts": 1798440463.958769,
-    "last_alert_price": 3427.800048828125,
-    "last_price_alert_ts": 1798449355.3013387,
+    "last_alert_price": 3439.39990234375,
+    "last_price_alert_ts": 1798451025.0656574,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5238,
@@ -499,8 +500,8 @@
     "t4": 373.41128988610535,
     "t5": 370.4867483798874,
     "ts": 1798096932.2830005,
-    "last_alert_price": 380.79998779296875,
-    "last_price_alert_ts": 1798446589.8955798,
+    "last_alert_price": 381.8500061035156,
+    "last_price_alert_ts": 1798450793.5570912,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2877,
@@ -667,24 +668,7 @@
     "last_news_title": "Weekly Recap: Siemens Energy orders rise 19% and expects new turbine-slot customer"
   },
   "NSE:ABB": {
-    "side": "SELL",
-    "entry": 7482.0,
-    "sl": 7592.7645267670205,
-    "t1": 7393.388378586384,
-    "t2": 7326.929662526171,
-    "t3": 7260.470946465959,
-    "t4": 7171.859325052343,
-    "t5": 7061.094798285322,
-    "ts": 1798432205.6276536,
-    "last_alert_price": 7514.0,
-    "last_price_alert_ts": 1798446347.1958854,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 4695,
-      "group": 2874
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "09:58 AM IST"
+    "cooldown_until": 1798452601.6050642
   },
   "_meta_last_summary_ts": 1798450085.295735,
   "NSE:SBIN": {
@@ -718,8 +702,8 @@
     "t4": 882.201675593767,
     "t5": 871.6665553747441,
     "ts": 1798431565.182021,
-    "last_alert_price": 912.5499877929688,
-    "last_price_alert_ts": 1798446336.430215,
+    "last_alert_price": 915.5499877929688,
+    "last_price_alert_ts": 1798451026.7249954,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4629,
@@ -909,8 +893,8 @@
     "t4": 4668.617889513624,
     "t5": 4493.838564339918,
     "ts": 1798432460.396432,
-    "last_alert_price": 5180.2998046875,
-    "last_price_alert_ts": 1798449575.3323638,
+    "last_alert_price": 5197.2001953125,
+    "last_price_alert_ts": 1798450781.8727956,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4705,
@@ -920,26 +904,7 @@
     "entry_time": "10:02 AM IST"
   },
   "NSE:ONGC": {
-    "side": "SELL",
-    "entry": 215.57000732421875,
-    "sl": 215.57000732421875,
-    "t1": 214.08320400750745,
-    "t2": 212.96810151997397,
-    "t3": 211.8529990324405,
-    "t4": 210.3661957157292,
-    "t5": 208.50769156984006,
-    "ts": 1798092490.8018696,
-    "last_alert_price": 215.5,
-    "last_price_alert_ts": 1798449357.7190285,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 2656,
-      "group": 837
-    },
-    "entry_date": "24 Dec 2026",
-    "entry_time": "11:36 AM IST",
-    "last_news_title": "SECI Signs MoUs with ONGC Green and NREDCAP for Clean Energy Collaboration",
-    "t1_hit": true
+    "cooldown_until": 1798452595.847063
   },
   "NSE:NTPC": {
     "side": "BUY",
@@ -1033,8 +998,8 @@
     "t4": 146.20280380928463,
     "t5": 144.92166471041028,
     "ts": 1798448579.8077688,
-    "last_alert_price": 149.80999755859375,
-    "last_price_alert_ts": 1798448579.8077688,
+    "last_alert_price": 149.39999389648438,
+    "last_price_alert_ts": 1798450789.2943575,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 5643,
@@ -1045,25 +1010,7 @@
     "last_news_title": "Modi govt Banking Bill stops short of being bold. Half a reform won\u2019t perform or transform"
   },
   "NSE:AXISBANK": {
-    "side": "SELL",
-    "entry": 1388.199951171875,
-    "sl": 1396.8228347865836,
-    "t1": 1381.3016442801081,
-    "t2": 1376.127914111283,
-    "t3": 1370.9541839424578,
-    "t4": 1364.055877050691,
-    "t5": 1355.4329934359823,
-    "ts": 1798447062.61099,
-    "last_alert_price": 1394.800048828125,
-    "last_price_alert_ts": 1798447062.61099,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 5587,
-      "group": 3766
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "02:07 PM IST",
-    "last_news_title": "Axis Bank detects cybersecurity incident, says banking services remain unaffected"
+    "cooldown_until": 1798452821.0735002
   },
   "NSE:TVSMOTOR": {
     "side": "SELL",
@@ -1096,8 +1043,8 @@
     "t4": 732.2254942771322,
     "t5": 714.6988894500477,
     "ts": 1798089623.2820082,
-    "last_alert_price": 780.5999755859375,
-    "last_price_alert_ts": 1798444072.862821,
+    "last_alert_price": 778.0,
+    "last_price_alert_ts": 1798450802.692144,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2481,
@@ -1105,7 +1052,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "10:49 AM IST",
-    "last_news_title": "CG Power Q1FY27 profit surges 27% to \u20b9364 crore; auditor resigns"
+    "last_news_title": "CG Power & Industrial Solutions Sees Sharp Open Interest Surge Amid Bearish Technicals"
   },
   "IDX:BANKNIFTY": {
     "side": "BUY",
