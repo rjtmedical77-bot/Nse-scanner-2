@@ -9,7 +9,7 @@
     "t4": 124026.14414919926,
     "t5": 123728.69563105614,
     "ts": 1798460050.6101077,
-    "last_alert_price": 124859.0,
+    "last_alert_price": 124795.0,
     "last_price_alert_ts": 1798460050.6101077,
     "super_alerted": false,
     "entry_msg_id": {
@@ -17,7 +17,8 @@
       "group": 4088
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "05:44 PM IST"
+    "entry_time": "05:44 PM IST",
+    "last_news_title": "Gold price prediction 2027: MCX rate 8% down in 2026! \u20b91 lakh or \u20b91.50 lakh? Where will it..."
   },
   "MCX_ANGEL:COPPER": {
     "side": "SELL",
