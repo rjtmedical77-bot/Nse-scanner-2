@@ -720,7 +720,7 @@
   "NSE:ABB": {
     "cooldown_until": 1798452601.6050642
   },
-  "_meta_last_summary_ts": 1798475925.1041214,
+  "_meta_last_summary_ts": 1798476842.9284024,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1093.5,
@@ -833,7 +833,24 @@
     "last_news_title": "ETH news: Lido pulls $400 million in ether (ETH) from Launchnodes after security scare"
   },
   "MCX_ANGEL:SILVER": {
-    "cooldown_until": 1798476704.002466
+    "side": "SELL",
+    "entry": 148668.0,
+    "sl": 149304.23578117092,
+    "t1": 148159.01137506327,
+    "t2": 147777.2699063607,
+    "t3": 147395.52843765815,
+    "t4": 146886.53981272143,
+    "t5": 146250.3040315505,
+    "ts": 1798476833.2008934,
+    "last_alert_price": 148668.0,
+    "last_price_alert_ts": 1798476833.2008934,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 6042,
+      "group": 4217
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "10:23 PM IST"
   },
   "GLOBAL:SILVER": {
     "side": "SELL",
