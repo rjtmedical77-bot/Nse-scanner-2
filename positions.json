@@ -43,25 +43,7 @@
     "t3_hit": true
   },
   "NSE:INFY": {
-    "side": "SELL",
-    "entry": 1080.0,
-    "sl": 1088.2591178611158,
-    "t1": 1073.3927057111073,
-    "t2": 1068.4372349944379,
-    "t3": 1063.4817642777684,
-    "t4": 1056.8744699888757,
-    "t5": 1048.61535212776,
-    "ts": 1798169499.60338,
-    "last_alert_price": 1080.0,
-    "last_price_alert_ts": 1798169499.60338,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 3649,
-      "group": 1830
-    },
-    "entry_date": "25 Dec 2026",
-    "entry_time": "09:01 AM IST",
-    "last_news_title": "GIFT Nifty up 110 pts; YES Bank, Anjali Labtech, Infy, Dr Reddys, Sterlite among top stock..."
+    "cooldown_until": 1798431420.973985
   },
   "NSE:ITC": {
     "side": "SELL",
@@ -82,7 +64,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "09:56 AM IST",
-    "last_news_title": "GST Payment Alone Cannot Establish ITC Eligibility Under Section 16(2): GSTAT Pune"
+    "last_news_title": "ITC Share Has Fallen 35% In Two Years, Can A Cigarette Earnings Recovery Finally Turn The ..."
   },
   "NSE:LT": {
     "side": "SELL",
@@ -94,8 +76,8 @@
     "t4": 4076.680769545848,
     "t5": 4021.6025078323114,
     "ts": 1798087209.010464,
-    "last_alert_price": 4229.0,
-    "last_price_alert_ts": 1798091669.7309978,
+    "last_alert_price": 4208.60009765625,
+    "last_price_alert_ts": 1798429628.3506544,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2344,
@@ -115,9 +97,9 @@
     "t4": 495.27367942340817,
     "t5": 490.0142792174825,
     "ts": 1798092479.705521,
-    "last_alert_price": 509.5,
+    "last_alert_price": 508.0,
     "last_price_alert_ts": 1798103520.1070335,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 2653,
       "group": 834
@@ -155,8 +137,8 @@
     "t4": 4734.36701659969,
     "t5": 4713.105271691097,
     "ts": 1798428743.530283,
-    "last_alert_price": 4793.89990234375,
-    "last_price_alert_ts": 1798428743.530283,
+    "last_alert_price": 4778.2998046875,
+    "last_price_alert_ts": 1798429638.824686,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4387,
@@ -175,8 +157,8 @@
     "t4": 3362.3068161566443,
     "t5": 3415.309285375535,
     "ts": 1798091005.702136,
-    "last_alert_price": 3212.10009765625,
-    "last_price_alert_ts": 1798103523.371258,
+    "last_alert_price": 3195.300048828125,
+    "last_price_alert_ts": 1798429641.7819788,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2577,
@@ -195,8 +177,8 @@
     "t4": 399.14254338366595,
     "t5": 391.7648846660578,
     "ts": 1798089373.3375962,
-    "last_alert_price": 411.25,
-    "last_price_alert_ts": 1798104526.2997324,
+    "last_alert_price": 412.8500061035156,
+    "last_price_alert_ts": 1798429645.4105198,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2468,
@@ -218,8 +200,8 @@
     "t4": 2341.3715730999024,
     "t5": 2361.718598369957,
     "ts": 1798093275.0798483,
-    "last_alert_price": 2289.89990234375,
-    "last_price_alert_ts": 1798105761.0207386,
+    "last_alert_price": 2272.0,
+    "last_price_alert_ts": 1798429652.47009,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2700,
@@ -232,14 +214,14 @@
   "NSE:LTF": {
     "side": "BUY",
     "entry": 261.1000061035156,
-    "sl": 258.7053270778861,
+    "sl": 264.4525567393969,
     "t1": 263.0157493240192,
     "t2": 264.4525567393969,
     "t3": 265.8893641547746,
     "t4": 267.8051073752782,
     "t5": 270.1997864009077,
     "ts": 1798099263.350918,
-    "last_alert_price": 261.8999938964844,
+    "last_alert_price": 266.3500061035156,
     "last_price_alert_ts": 1798105762.242828,
     "super_alerted": true,
     "entry_msg_id": {
@@ -247,9 +229,12 @@
       "group": 1162
     },
     "entry_date": "24 Dec 2026",
-    "entry_time": "01:29 PM IST"
+    "entry_time": "01:29 PM IST",
+    "t1_hit": true,
+    "t2_hit": true,
+    "t3_hit": true
   },
-  "_meta_last_global_ts": 1798428988.369843,
+  "_meta_last_global_ts": 1798429726.2442539,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3624.39990234375,
@@ -286,8 +271,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 2.9660000801086426,
-    "last_price_alert_ts": 1798428201.3770602,
+    "last_alert_price": 2.9560000896453857,
+    "last_price_alert_ts": 1798429729.9589803,
     "super_alerted": true,
     "last_news_title": "Nat-Gas Prices Retreat as Warm US Temps Curb Heating Demand"
   },
@@ -345,8 +330,8 @@
     "t4": 57.43048805243994,
     "t5": 56.409233785454205,
     "ts": 1798407360.6465387,
-    "last_alert_price": 59.22,
-    "last_price_alert_ts": 1798425984.3388665,
+    "last_alert_price": 59.43,
+    "last_price_alert_ts": 1798429735.0663047,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4293,
@@ -392,8 +377,8 @@
     "entry_date": "23 Dec 2026",
     "last_news_title": "Indian equities extend losses as Brent crude hits six-month high",
     "super_alerted": true,
-    "last_alert_price": 7499.0,
-    "last_price_alert_ts": 1798428681.7081907,
+    "last_alert_price": 7529.0,
+    "last_price_alert_ts": 1798429365.522091,
     "t1_hit": true
   },
   "NSE:SUNPHARMA": {
@@ -452,8 +437,8 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
     "last_news_title": "Weekly Recap: ICICI Bank profit rises 20.1% and faces \u20b9171.6 million tax demand",
-    "last_alert_price": 1630.0,
-    "last_price_alert_ts": 1798105038.5886884
+    "last_alert_price": 1624.5999755859375,
+    "last_price_alert_ts": 1798429620.0642705
   },
   "NSE:DRREDDY": {
     "cooldown_until": 1798430539.8088741
@@ -577,8 +562,8 @@
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
     "last_news_title": "TCS, Infosys, HCLTech, Wipro: IT Stocks Face A Tough Q3, ICICI Securities Prefers Mphasis,...",
-    "last_alert_price": 1390.4000244140625,
-    "last_price_alert_ts": 1798107097.14243,
+    "last_alert_price": 1395.5999755859375,
+    "last_price_alert_ts": 1798429674.9101555,
     "t1_hit": true,
     "t2_hit": true,
     "t3_hit": true,
@@ -594,8 +579,8 @@
     "t4": 865.0713124987518,
     "t5": 855.4896296718551,
     "ts": 1798100567.175741,
-    "last_alert_price": 892.5,
-    "last_price_alert_ts": 1798106461.4586105,
+    "last_alert_price": 897.3499755859375,
+    "last_price_alert_ts": 1798429677.9200158,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 3084,
@@ -615,8 +600,8 @@
     "t4": 11201.70819151968,
     "t5": 11011.246831348137,
     "ts": 1798089609.647682,
-    "last_alert_price": 11784.0,
-    "last_price_alert_ts": 1798099013.000884,
+    "last_alert_price": 11734.0,
+    "last_price_alert_ts": 1798429681.3730562,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2477,
@@ -636,8 +621,8 @@
     "t4": 2372.7842052032097,
     "t5": 2331.9928499186417,
     "ts": 1798090174.5286808,
-    "last_alert_price": 2473.699951171875,
-    "last_price_alert_ts": 1798104293.0329232,
+    "last_alert_price": 2465.10009765625,
+    "last_price_alert_ts": 1798429684.8318326,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2534,
@@ -647,7 +632,24 @@
     "entry_time": "10:58 AM IST"
   },
   "NSE:NESTLEIND": {
-    "cooldown_until": 1798106093.8556757
+    "side": "SELL",
+    "entry": 1283.9000244140625,
+    "sl": 1291.813659249017,
+    "t1": 1277.569116546099,
+    "t2": 1272.8209356451262,
+    "t3": 1268.0727547441534,
+    "t4": 1261.7418468761898,
+    "t5": 1253.8282120412352,
+    "ts": 1798429688.47755,
+    "last_alert_price": 1283.9000244140625,
+    "last_price_alert_ts": 1798429688.47755,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 4451,
+      "group": 2630
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "09:15 AM IST"
   },
   "NSE:INDUSINDBK": {
     "side": "BUY",
@@ -659,8 +661,8 @@
     "t4": 1078.5711464962205,
     "t5": 1099.1501230280737,
     "ts": 1798093286.868944,
-    "last_alert_price": 1010.9500122070312,
-    "last_price_alert_ts": 1798105998.6303334,
+    "last_alert_price": 1002.5999755859375,
+    "last_price_alert_ts": 1798429691.9099927,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2703,
@@ -671,51 +673,15 @@
     "last_news_title": "Weekly Recap: IndusInd Bank's stake deal approved and targets ROA above 1.5% by FY30"
   },
   "NSE:BANKBARODA": {
-    "side": "BUY",
-    "entry": 293.45001220703125,
-    "sl": 291.5258194252312,
-    "t1": 294.9893664324713,
-    "t2": 296.14388210155136,
-    "t3": 297.29839777063137,
-    "t4": 298.8377519960714,
-    "t5": 300.76194477787146,
-    "ts": 1798103532.1085093,
-    "last_alert_price": 292.6000061035156,
-    "last_price_alert_ts": 1798103532.1085093,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 3224,
-      "group": 1405
-    },
-    "entry_date": "24 Dec 2026",
-    "entry_time": "02:40 PM IST",
-    "last_news_title": "Bank Of Baroda May Raise IT Spend To 15% Of Operating Profit"
+    "cooldown_until": 1798431495.3363683
   },
   "NSE:PNB": {
-    "side": "BUY",
-    "entry": 143.42999267578125,
-    "sl": 141.2646965902697,
-    "t1": 145.1622295441905,
-    "t2": 146.46140719549743,
-    "t3": 147.76058484680436,
-    "t4": 149.4928217152136,
-    "t5": 151.65811780072517,
-    "ts": 1798090178.2186399,
-    "last_alert_price": 142.4499969482422,
-    "last_price_alert_ts": 1798104301.0513005,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 2535,
-      "group": 716
-    },
-    "entry_date": "24 Dec 2026",
-    "entry_time": "10:58 AM IST",
-    "last_news_title": "SBI, Bank Of Baroda, PNB: Jefferies Sees FPI Inflow Potential As Govt Plans 49% Foreign Ow..."
+    "cooldown_until": 1798431498.9951355
   },
   "NSE:VEDL": {
     "side": "SELL",
     "entry": 222.39999389648438,
-    "sl": 223.69617613421045,
+    "sl": 221.36304810630352,
     "t1": 221.36304810630352,
     "t2": 220.58533876366786,
     "t3": 219.80762942103223,
@@ -726,9 +692,11 @@
     "entry_msg_id": 1315,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "last_alert_price": 222.14999389648438,
+    "last_alert_price": 219.97000122070312,
     "last_price_alert_ts": 1798087966.373523,
-    "last_news_title": "Vedanta Dividend History 2026: Amount, Record Dates and Yield"
+    "last_news_title": "Vedanta Dividend History 2026: Amount, Record Dates and Yield",
+    "t1_hit": true,
+    "t2_hit": true
   },
   "NSE:SIEMENS": {
     "side": "SELL",
@@ -760,8 +728,8 @@
     "t4": 7660.481880571724,
     "t5": 7696.011123633054,
     "ts": 1798103793.080835,
-    "last_alert_price": 7575.0,
-    "last_price_alert_ts": 1798103793.080835,
+    "last_alert_price": 7556.0,
+    "last_price_alert_ts": 1798429706.1540408,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 3232,
@@ -771,7 +739,7 @@
     "entry_time": "02:44 PM IST",
     "last_news_title": "ABB wins INR 2.71 billion traction equipment order for Indian Railways"
   },
-  "_meta_last_summary_ts": 1798428501.2937717,
+  "_meta_last_summary_ts": 1798429740.767352,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1086.9000244140625,
@@ -786,30 +754,13 @@
     "entry_msg_id": 1321,
     "entry_date": "23 Dec 2026",
     "entry_time": "03:29 PM IST",
-    "last_alert_price": 1091.800048828125,
-    "last_price_alert_ts": 1798099798.9932234,
+    "last_alert_price": 1087.5,
+    "last_price_alert_ts": 1798429624.4073126,
     "last_news_title": "Weekly Recap: SBI foreign cap bill sent to committee and NCLAT orders bank fund transfer",
     "t1_hit": true
   },
   "NSE:HINDALCO": {
-    "side": "BUY",
-    "entry": 921.7999877929688,
-    "sl": 915.0419257662659,
-    "t1": 927.206437414331,
-    "t2": 931.2612746303528,
-    "t3": 935.3161118463745,
-    "t4": 940.7225614677368,
-    "t5": 947.4806234944397,
-    "ts": 1798094054.0564725,
-    "last_alert_price": 917.2999877929688,
-    "last_price_alert_ts": 1798102792.9448483,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 2743,
-      "group": 924
-    },
-    "entry_date": "24 Dec 2026",
-    "entry_time": "12:03 PM IST"
+    "cooldown_until": 1798431471.022168
   },
   "NSE:DLF": {
     "side": "SELL",
@@ -917,19 +868,36 @@
     "cooldown_until": 1798430748.1484818
   },
   "GLOBAL:SILVER": {
-    "cooldown_until": 1798429253.5264704
+    "side": "SELL",
+    "entry": 41.95000076293945,
+    "sl": 42.63914229702531,
+    "t1": 41.39868753567077,
+    "t2": 40.98520261521926,
+    "t3": 40.57171769476774,
+    "t4": 40.020404467499056,
+    "t5": 39.3312629334132,
+    "ts": 1798429728.8444145,
+    "last_alert_price": 41.95000076293945,
+    "last_price_alert_ts": 1798429728.8444145,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 4459,
+      "group": 2638
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "09:15 AM IST"
   },
   "NSE:IRCTC": {
     "side": "SELL",
     "entry": 430.25,
-    "sl": 426.8620862985781,
+    "sl": 425.410123283683,
     "t1": 428.3140493134732,
     "t2": 426.8620862985781,
     "t3": 425.410123283683,
     "t4": 423.4741725971562,
     "t5": 421.0542342389977,
     "ts": 1798083127.759002,
-    "last_alert_price": 425.6000061035156,
+    "last_alert_price": 422.54998779296875,
     "last_price_alert_ts": 1798100062.991083,
     "super_alerted": true,
     "entry_msg_id": {
@@ -941,7 +909,8 @@
     "t1_hit": true,
     "t2_hit": true,
     "last_news_title": "IRCTC\u2019s Q3 net profit rises 15.5 pc to Rs 395 crore",
-    "t3_hit": true
+    "t3_hit": true,
+    "t4_hit": true
   },
   "NSE:BHARTIARTL": {
     "side": "SELL",
@@ -975,8 +944,8 @@
     "t4": 5717.1538060276325,
     "t5": 5860.673092220537,
     "ts": 1798084026.4418445,
-    "last_alert_price": 5219.0,
-    "last_price_alert_ts": 1798106451.4583697,
+    "last_alert_price": 5233.89990234375,
+    "last_price_alert_ts": 1798429649.154641,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2106,
@@ -1016,8 +985,8 @@
     "t4": 296.2803863887978,
     "t5": 289.9876694217669,
     "ts": 1798096929.3200445,
-    "last_alert_price": 315.6000061035156,
-    "last_price_alert_ts": 1798107094.6948812,
+    "last_alert_price": 314.79998779296875,
+    "last_price_alert_ts": 1798429667.49443,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2876,
@@ -1060,8 +1029,8 @@
     "t4": 1664.367402637766,
     "t5": 1618.6771718554949,
     "ts": 1798087932.266816,
-    "last_alert_price": 1802.9000244140625,
-    "last_price_alert_ts": 1798096425.4788651,
+    "last_alert_price": 1811.699951171875,
+    "last_price_alert_ts": 1798429656.0941625,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2398,
@@ -1074,14 +1043,14 @@
   "NSE:SAIL": {
     "side": "SELL",
     "entry": 152.9499969482422,
-    "sl": 154.10509246449124,
+    "sl": 152.9499969482422,
     "t1": 152.02592053524296,
     "t2": 151.33286322549353,
     "t3": 150.6398059157441,
     "t4": 149.71572950274486,
     "t5": 148.56063398649582,
     "ts": 1798169519.0345204,
-    "last_alert_price": 152.9499969482422,
+    "last_alert_price": 151.3800048828125,
     "last_price_alert_ts": 1798169519.0345204,
     "super_alerted": false,
     "entry_msg_id": {
@@ -1090,7 +1059,8 @@
     },
     "entry_date": "25 Dec 2026",
     "entry_time": "09:01 AM IST",
-    "last_news_title": "Modi govt Banking Bill stops short of being bold. Half a reform won\u2019t perform or transform"
+    "last_news_title": "Modi govt Banking Bill stops short of being bold. Half a reform won\u2019t perform or transform",
+    "t1_hit": true
   },
   "NSE:AXISBANK": {
     "side": "SELL",
@@ -1102,9 +1072,9 @@
     "t4": 1343.9966260349202,
     "t5": 1327.174001195271,
     "ts": 1798087925.5601976,
-    "last_alert_price": 1391.0999755859375,
+    "last_alert_price": 1380.9000244140625,
     "last_price_alert_ts": 1798100053.0836706,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 2396,
       "group": 577
@@ -1156,25 +1126,7 @@
     "last_news_title": "CG Power Q1FY27 profit surges 27% to \u20b9364 crore; auditor resigns"
   },
   "IDX:BANKNIFTY": {
-    "side": "BUY",
-    "entry": 63161.75,
-    "sl": 62848.086157485144,
-    "t1": 63412.68107401188,
-    "t2": 63600.8793795208,
-    "t3": 63789.07768502971,
-    "t4": 64040.00875904159,
-    "t5": 64353.67260155645,
-    "ts": 1798098989.7910848,
-    "last_alert_price": 62913.94921875,
-    "last_price_alert_ts": 1798098989.7910848,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 2969,
-      "group": 1150
-    },
-    "entry_date": "24 Dec 2026",
-    "entry_time": "01:25 PM IST",
-    "last_news_title": "Trading Plan: Will Nifty 50 break below 25,200, Bank Nifty remain below 63,000 amid ongoin..."
+    "cooldown_until": 1798431411.0442078
   },
   "IDX:SENSEX": {
     "side": "SELL",
