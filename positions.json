@@ -252,7 +252,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798455727.3001103,
+  "_meta_last_global_ts": 1798456489.6457083,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3624.39990234375,
@@ -284,8 +284,8 @@
     "t4": 82.9907755689805,
     "t5": 83.6410532118502,
     "ts": 1798449366.7857594,
-    "last_alert_price": 81.16999816894531,
-    "last_price_alert_ts": 1798449366.7857594,
+    "last_alert_price": 80.91999816894531,
+    "last_price_alert_ts": 1798456493.0520453,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 5682,
@@ -341,8 +341,8 @@
     "t4": 451.5381459301542,
     "t5": 446.05176947663784,
     "ts": 1798408870.5148783,
-    "last_alert_price": 454.6,
-    "last_price_alert_ts": 1798454213.6240067,
+    "last_alert_price": 456.8,
+    "last_price_alert_ts": 1798456500.2042665,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4295,
@@ -365,8 +365,8 @@
     "t4": 57.35998471777305,
     "t5": 56.87426497412057,
     "ts": 1798452167.4449127,
-    "last_alert_price": 58.52,
-    "last_price_alert_ts": 1798454217.0307336,
+    "last_alert_price": 58.86,
+    "last_price_alert_ts": 1798456504.2522213,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5826,
@@ -813,8 +813,8 @@
     "t4": 231.99739639781728,
     "t5": 215.6750379684663,
     "ts": 1798428685.4250934,
-    "last_alert_price": 273.2,
-    "last_price_alert_ts": 1798454395.4555964,
+    "last_alert_price": 274.0,
+    "last_price_alert_ts": 1798456286.6644619,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4375,
@@ -857,8 +857,8 @@
     "t4": 1518.1285128429931,
     "t5": 1495.7208388583479,
     "ts": 1798410821.9002657,
-    "last_alert_price": 1532.63,
-    "last_price_alert_ts": 1798454211.7760065,
+    "last_alert_price": 1539.5,
+    "last_price_alert_ts": 1798456497.8038623,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4299,
@@ -880,8 +880,8 @@
     "t4": 139442.07732425298,
     "t5": 136294.60494005762,
     "ts": 1798431212.6458125,
-    "last_alert_price": 148562.0,
-    "last_price_alert_ts": 1798446278.598646,
+    "last_alert_price": 149084.0,
+    "last_price_alert_ts": 1798456466.6465216,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4602,
@@ -901,8 +901,8 @@
     "t4": 40.020404467499056,
     "t5": 39.3312629334132,
     "ts": 1798429728.8444145,
-    "last_alert_price": 41.8650016784668,
-    "last_price_alert_ts": 1798454965.74741,
+    "last_alert_price": 41.994998931884766,
+    "last_price_alert_ts": 1798456492.2329464,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4459,
