@@ -9,7 +9,7 @@
     "t4": 119577.89656276227,
     "t5": 117996.78819232022,
     "ts": 1798430569.9847937,
-    "last_alert_price": 124970.0,
+    "last_alert_price": 125089.0,
     "last_price_alert_ts": 1798433922.7126176,
     "super_alerted": false,
     "entry_msg_id": {
@@ -18,7 +18,7 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "09:32 AM IST",
-    "last_news_title": "MCX gold rate today falls 1% to \u20b91.24 lakh/10 grams, silver price at \u20b91.48 lakh/kg; check ..."
+    "last_news_title": "Gold (XAUUSD) & Silver Price Forecast: Fed Minutes Loom, Can Gold Hold $3,595?"
   },
   "MCX_ANGEL:COPPER": {
     "side": "SELL",
@@ -71,8 +71,8 @@
     "t4": 1051.7871692476997,
     "t5": 1039.175452698329,
     "ts": 1798431548.783226,
-    "last_alert_price": 1087.0999755859375,
-    "last_price_alert_ts": 1798431548.783226,
+    "last_alert_price": 1082.4000244140625,
+    "last_price_alert_ts": 1798440182.7344592,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4624,
@@ -91,8 +91,8 @@
     "t4": 282.6184231779794,
     "t5": 276.42856995331806,
     "ts": 1798086473.7460027,
-    "last_alert_price": 295.1000061035156,
-    "last_price_alert_ts": 1798439406.263937,
+    "last_alert_price": 294.3500061035156,
+    "last_price_alert_ts": 1798440186.5039377,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2297,
@@ -134,8 +134,8 @@
     "t4": 530.5176744911064,
     "t5": 536.6489955286668,
     "ts": 1798439410.037857,
-    "last_alert_price": 513.0,
-    "last_price_alert_ts": 1798439410.037857,
+    "last_alert_price": 510.3999938964844,
+    "last_price_alert_ts": 1798440189.9115002,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 5179,
@@ -249,30 +249,9 @@
     "entry_time": "10:02 AM IST"
   },
   "NSE:LTF": {
-    "side": "BUY",
-    "entry": 261.1000061035156,
-    "sl": 265.8893641547746,
-    "t1": 263.0157493240192,
-    "t2": 264.4525567393969,
-    "t3": 265.8893641547746,
-    "t4": 267.8051073752782,
-    "t5": 270.1997864009077,
-    "ts": 1798099263.350918,
-    "last_alert_price": 266.6499938964844,
-    "last_price_alert_ts": 1798439673.9673533,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 2981,
-      "group": 1162
-    },
-    "entry_date": "24 Dec 2026",
-    "entry_time": "01:29 PM IST",
-    "t1_hit": true,
-    "t2_hit": true,
-    "t3_hit": true,
-    "t4_hit": true
+    "cooldown_until": 1798441998.8117025
   },
-  "_meta_last_global_ts": 1798439446.2814722,
+  "_meta_last_global_ts": 1798440228.486815,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3624.39990234375,
@@ -283,7 +262,7 @@
     "t4": 3519.7827047273654,
     "t5": 3482.419419864371,
     "ts": 1798423267.3253546,
-    "last_alert_price": 3616.5,
+    "last_alert_price": 3618.300048828125,
     "last_price_alert_ts": 1798436338.8072977,
     "super_alerted": true,
     "entry_msg_id": {
@@ -292,10 +271,27 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "07:31 AM IST",
-    "last_news_title": "MCX gold rate today falls 1% to \u20b91.24 lakh/10 grams, silver price at \u20b91.48 lakh/kg; check ..."
+    "last_news_title": "Gold (XAUUSD) & Silver Price Forecast: Fed Minutes Loom, Can Gold Hold $3,595?"
   },
   "GLOBAL:CRUDEOIL": {
-    "cooldown_until": 1798428498.7178206
+    "side": "BUY",
+    "entry": 81.13999938964844,
+    "sl": 80.7027372759377,
+    "t1": 81.48980908061704,
+    "t2": 81.75216634884347,
+    "t3": 82.01452361706993,
+    "t4": 82.36433330803852,
+    "t5": 82.80159542174927,
+    "ts": 1798440232.1808133,
+    "last_alert_price": 81.13999938964844,
+    "last_price_alert_ts": 1798440232.1808133,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 5232,
+      "group": 3411
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "12:11 PM IST"
   },
   "GLOBAL:NATGAS": {
     "side": "SELL",
@@ -317,14 +313,14 @@
   "GLOBAL:BTC": {
     "side": "SELL",
     "entry": 49500.24,
-    "sl": 49018.97387276357,
+    "sl": 48658.024277336255,
     "t1": 49018.97387276357,
     "t2": 48658.024277336255,
     "t3": 48297.07468190893,
     "t4": 47815.808554672505,
     "t5": 47214.22589562697,
     "ts": 1798410820.4989307,
-    "last_alert_price": 48369.16,
+    "last_alert_price": 48212.08,
     "last_price_alert_ts": 1798432218.903533,
     "super_alerted": true,
     "entry_msg_id": {
@@ -334,7 +330,8 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "04:03 AM IST",
     "t1_hit": true,
-    "t2_hit": true
+    "t2_hit": true,
+    "t3_hit": true
   },
   "GLOBAL:BNB": {
     "side": "SELL",
@@ -346,8 +343,8 @@
     "t4": 451.5381459301542,
     "t5": 446.05176947663784,
     "ts": 1798408870.5148783,
-    "last_alert_price": 458.9,
-    "last_price_alert_ts": 1798425981.0787482,
+    "last_alert_price": 457.2,
+    "last_price_alert_ts": 1798440242.992555,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4295,
@@ -369,8 +366,8 @@
     "t4": 57.43048805243994,
     "t5": 56.409233785454205,
     "ts": 1798407360.6465387,
-    "last_alert_price": 59.2,
-    "last_price_alert_ts": 1798431340.084788,
+    "last_alert_price": 58.87,
+    "last_price_alert_ts": 1798440246.6121101,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4293,
@@ -391,8 +388,8 @@
     "t4": 1280.0762029770067,
     "t5": 1295.781998473817,
     "ts": 1798435581.5194247,
-    "last_alert_price": 1229.5,
-    "last_price_alert_ts": 1798439397.5819693,
+    "last_alert_price": 1226.0999755859375,
+    "last_price_alert_ts": 1798440174.8783963,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4969,
@@ -454,8 +451,8 @@
     "t4": 1679.148438415852,
     "t5": 1694.9871489828975,
     "ts": 1798434258.0931437,
-    "last_alert_price": 1649.0999755859375,
-    "last_price_alert_ts": 1798437286.9270806,
+    "last_alert_price": 1639.0,
+    "last_price_alert_ts": 1798440179.3186922,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4875,
@@ -496,8 +493,8 @@
     "t4": 1132.2469174677099,
     "t5": 1150.549387991892,
     "ts": 1798435822.6549954,
-    "last_alert_price": 1081.699951171875,
-    "last_price_alert_ts": 1798438624.8264697,
+    "last_alert_price": 1077.9000244140625,
+    "last_price_alert_ts": 1798440200.1781838,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4987,
@@ -507,10 +504,44 @@
     "entry_time": "10:59 AM IST"
   },
   "NSE:MARUTI": {
-    "cooldown_until": 1798437400.8179543
+    "side": "SELL",
+    "entry": 13225.0,
+    "sl": 13335.121177010365,
+    "t1": 13136.903058391708,
+    "t2": 13070.830352185489,
+    "t3": 13004.757645979269,
+    "t4": 12916.660704370977,
+    "t5": 12806.539527360612,
+    "ts": 1798440203.310431,
+    "last_alert_price": 13225.0,
+    "last_price_alert_ts": 1798440203.310431,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 5224,
+      "group": 3403
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "12:11 PM IST"
   },
   "NSE:M&M": {
-    "cooldown_until": 1798436076.330875
+    "side": "SELL",
+    "entry": 3449.0,
+    "sl": 3480.2316223972493,
+    "t1": 3424.0147020822005,
+    "t2": 3405.275728643851,
+    "t3": 3386.5367552055013,
+    "t4": 3361.551457287702,
+    "t5": 3330.3198348904525,
+    "ts": 1798440463.958769,
+    "last_alert_price": 3449.0,
+    "last_price_alert_ts": 1798440463.958769,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 5238,
+      "group": 3417
+    },
+    "entry_date": "28 Dec 2026",
+    "entry_time": "12:16 PM IST"
   },
   "NSE:COALINDIA": {
     "side": "SELL",
@@ -543,8 +574,8 @@
     "t4": 176.67531022268568,
     "t5": 174.65577750541104,
     "ts": 1798094832.4094932,
-    "last_alert_price": 181.6699981689453,
-    "last_price_alert_ts": 1798437878.071379,
+    "last_alert_price": 181.1999969482422,
+    "last_price_alert_ts": 1798440208.2798753,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2779,
@@ -604,8 +635,8 @@
     "t4": 11201.70819151968,
     "t5": 11011.246831348137,
     "ts": 1798089609.647682,
-    "last_alert_price": 11804.0,
-    "last_price_alert_ts": 1798435040.3997416,
+    "last_alert_price": 11763.0,
+    "last_price_alert_ts": 1798440210.62472,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2477,
@@ -625,8 +656,8 @@
     "t4": 2372.7842052032097,
     "t5": 2331.9928499186417,
     "ts": 1798090174.5286808,
-    "last_alert_price": 2479.0,
-    "last_price_alert_ts": 1798439423.6426573,
+    "last_alert_price": 2471.60009765625,
+    "last_price_alert_ts": 1798440213.812181,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2534,
@@ -689,8 +720,8 @@
     "t4": 155.42555964135408,
     "t5": 159.56326082116246,
     "ts": 1798434015.8995159,
-    "last_alert_price": 142.82000732421875,
-    "last_price_alert_ts": 1798436556.1239548,
+    "last_alert_price": 142.0399932861328,
+    "last_price_alert_ts": 1798440217.5959334,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4864,
@@ -710,8 +741,8 @@
     "t4": 217.04008352216067,
     "t5": 215.63654148696693,
     "ts": 1798437883.4263966,
-    "last_alert_price": 222.36000061035156,
-    "last_price_alert_ts": 1798438634.4532762,
+    "last_alert_price": 221.8000030517578,
+    "last_price_alert_ts": 1798440220.8313732,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5106,
@@ -751,8 +782,8 @@
     "t4": 7171.859325052343,
     "t5": 7061.094798285322,
     "ts": 1798432205.6276536,
-    "last_alert_price": 7505.5,
-    "last_price_alert_ts": 1798433352.1605783,
+    "last_alert_price": 7482.0,
+    "last_price_alert_ts": 1798440224.4953,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4695,
@@ -761,7 +792,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "09:58 AM IST"
   },
-  "_meta_last_summary_ts": 1798439450.5493999,
+  "_meta_last_summary_ts": 1798440479.6270072,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1093.5,
@@ -834,8 +865,8 @@
     "t4": 231.99739639781728,
     "t5": 215.6750379684663,
     "ts": 1798428685.4250934,
-    "last_alert_price": 277.1,
-    "last_price_alert_ts": 1798437277.2435288,
+    "last_alert_price": 276.1,
+    "last_price_alert_ts": 1798440148.3353536,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4375,
@@ -887,14 +918,14 @@
   "GLOBAL:ETH": {
     "side": "SELL",
     "entry": 1580.87,
-    "sl": 1580.87,
+    "sl": 1562.9438608122837,
     "t1": 1562.9438608122837,
     "t2": 1549.4992564214965,
     "t3": 1536.0546520307093,
     "t4": 1518.1285128429931,
     "t5": 1495.7208388583479,
     "ts": 1798410821.9002657,
-    "last_alert_price": 1555.58,
+    "last_alert_price": 1545.25,
     "last_price_alert_ts": 1798434835.0938325,
     "super_alerted": true,
     "entry_msg_id": {
@@ -903,7 +934,8 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "04:03 AM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "MCX_ANGEL:SILVER": {
     "side": "SELL",
@@ -915,8 +947,8 @@
     "t4": 139442.07732425298,
     "t5": 136294.60494005762,
     "ts": 1798431212.6458125,
-    "last_alert_price": 148952.0,
-    "last_price_alert_ts": 1798435531.4938312,
+    "last_alert_price": 149363.0,
+    "last_price_alert_ts": 1798440427.0472684,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4602,
@@ -1083,8 +1115,8 @@
     "t4": 834.0306740280333,
     "t5": 825.255923471639,
     "ts": 1798085075.0988057,
-    "last_alert_price": 856.7999877929688,
-    "last_price_alert_ts": 1798439399.381803,
+    "last_alert_price": 854.6500244140625,
+    "last_price_alert_ts": 1798440176.196768,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2185,
@@ -1143,14 +1175,14 @@
   "NSE:AXISBANK": {
     "side": "SELL",
     "entry": 1387.5,
-    "sl": 1397.37076540723,
+    "sl": 1387.5,
     "t1": 1379.603387674216,
     "t2": 1373.680928429878,
     "t3": 1367.75846918554,
     "t4": 1359.861856859756,
     "t5": 1349.991091452526,
     "ts": 1798438871.6389728,
-    "last_alert_price": 1385.0999755859375,
+    "last_alert_price": 1378.5999755859375,
     "last_price_alert_ts": 1798438871.6389728,
     "super_alerted": true,
     "entry_msg_id": {
@@ -1159,7 +1191,8 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "11:49 AM IST",
-    "last_news_title": "Axis Bank says it detected cybersecurity incident but no impact on operations"
+    "last_news_title": "Axis Bank says it detected cybersecurity incident but no impact on operations",
+    "t1_hit": true
   },
   "NSE:TVSMOTOR": {
     "side": "SELL",
@@ -1230,14 +1263,14 @@
   "IDX:NIFTY": {
     "side": "SELL",
     "entry": 25346.19921875,
-    "sl": 25442.50365192318,
+    "sl": 25346.19921875,
     "t1": 25269.155672211455,
     "t2": 25211.373012307547,
     "t3": 25153.59035240364,
     "t4": 25076.546805865095,
     "t5": 24980.242372691915,
     "ts": 1798435566.8751354,
-    "last_alert_price": 25346.19921875,
+    "last_alert_price": 25244.5,
     "last_price_alert_ts": 1798435566.8751354,
     "super_alerted": false,
     "entry_msg_id": {
@@ -1245,6 +1278,7 @@
       "group": 3147
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "10:55 AM IST"
+    "entry_time": "10:55 AM IST",
+    "t1_hit": true
   }
 }
