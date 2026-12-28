@@ -253,7 +253,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798496315.0400727,
+  "_meta_last_global_ts": 1798497056.5337422,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3624.39990234375,
@@ -323,8 +323,8 @@
     "t4": 49869.36483526703,
     "t5": 50282.06299071954,
     "ts": 1798488501.1828017,
-    "last_alert_price": 48759.51,
-    "last_price_alert_ts": 1798492098.8120587,
+    "last_alert_price": 48556.56,
+    "last_price_alert_ts": 1798497060.7038922,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6075,
@@ -343,8 +343,8 @@
     "t4": 466.15835767923636,
     "t5": 468.71491399324935,
     "ts": 1798483559.9574215,
-    "last_alert_price": 461.3,
-    "last_price_alert_ts": 1798492105.1644301,
+    "last_alert_price": 460.0,
+    "last_price_alert_ts": 1798497062.8517687,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6065,
@@ -755,7 +755,7 @@
   "NSE:ABB": {
     "cooldown_until": 1798452601.6050642
   },
-  "_meta_last_summary_ts": 1798496001.7848845,
+  "_meta_last_summary_ts": 1798497069.25306,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1093.5,
