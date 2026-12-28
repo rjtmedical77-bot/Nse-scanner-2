@@ -253,7 +253,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798466036.1179376,
+  "_meta_last_global_ts": 1798466652.565256,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3624.39990234375,
@@ -307,8 +307,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 2.9030001163482666,
-    "last_price_alert_ts": 1798466039.736326,
+    "last_alert_price": 2.8940000534057617,
+    "last_price_alert_ts": 1798466654.259731,
     "super_alerted": true,
     "last_news_title": "Nat-Gas Prices Retreat as Warm US Temps Curb Heating Demand"
   },
@@ -334,8 +334,8 @@
     "t4": 7776.0493488578495,
     "t5": 7833.209830592796,
     "ts": 1798466027.5790107,
-    "last_alert_price": 7616.0,
-    "last_price_alert_ts": 1798466027.5790107,
+    "last_alert_price": 7582.0,
+    "last_price_alert_ts": 1798466645.325371,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5961,
@@ -758,8 +758,8 @@
     "t4": 231.99739639781728,
     "t5": 215.6750379684663,
     "ts": 1798428685.4250934,
-    "last_alert_price": 272.6,
-    "last_price_alert_ts": 1798466031.3550024,
+    "last_alert_price": 269.5,
+    "last_price_alert_ts": 1798466648.8639665,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4375,
