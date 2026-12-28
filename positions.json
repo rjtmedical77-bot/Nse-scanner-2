@@ -1,24 +1,6 @@
 {
   "MCX_ANGEL:GOLD": {
-    "side": "SELL",
-    "entry": 124005.0,
-    "sl": 125586.10837044205,
-    "t1": 122740.11330364636,
-    "t2": 121791.44828138113,
-    "t3": 120842.78325911591,
-    "t4": 119577.89656276227,
-    "t5": 117996.78819232022,
-    "ts": 1798430569.9847937,
-    "last_alert_price": 124676.0,
-    "last_price_alert_ts": 1798433922.7126176,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 4544,
-      "group": 2723
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "09:32 AM IST",
-    "last_news_title": "Gold price prediction 2027: MCX rate 8% down in 2026! \u20b91 lakh or \u20b91.50 lakh? Where will it..."
+    "cooldown_until": 1798455355.2701542
   },
   "MCX_ANGEL:COPPER": {
     "side": "SELL",
@@ -757,7 +739,7 @@
   "NSE:ABB": {
     "cooldown_until": 1798452601.6050642
   },
-  "_meta_last_summary_ts": 1798452809.733791,
+  "_meta_last_summary_ts": 1798453761.6898532,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1093.5,
