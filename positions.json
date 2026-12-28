@@ -1097,10 +1097,10 @@
   "MCX_NATGAS": {
     "side": "SELL",
     "entry": 271.1,
-    "sl": 271.1,
-    "next_tp": 266.863074014826,
+    "sl": 268.981537007413,
+    "next_tp": 264.744611022239,
     "step": 2.1184629925869856,
-    "tp_stage": 2,
+    "tp_stage": 3,
     "qty": 229,
     "opened_at": "28 Dec 19:36 IST",
     "msg_ids": {
