@@ -70,8 +70,8 @@
     "t4": 1051.7871692476997,
     "t5": 1039.175452698329,
     "ts": 1798431548.783226,
-    "last_alert_price": 1081.300048828125,
-    "last_price_alert_ts": 1798527449.332684,
+    "last_alert_price": 1078.5,
+    "last_price_alert_ts": 1798530957.5793366,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4624,
@@ -271,7 +271,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798530160.122553,
+  "_meta_last_global_ts": 1798530972.696522,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3619.89990234375,
@@ -293,24 +293,7 @@
     "entry_time": "08:08 AM IST"
   },
   "GLOBAL:CRUDEOIL": {
-    "side": "BUY",
-    "entry": 80.77999877929688,
-    "sl": 80.3247012992501,
-    "t1": 81.1442367633343,
-    "t2": 81.41741525136237,
-    "t3": 81.69059373939044,
-    "t4": 82.05483172342787,
-    "t5": 82.51012920347465,
-    "ts": 1798514018.4190433,
-    "last_alert_price": 80.83999633789062,
-    "last_price_alert_ts": 1798529412.7004483,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 6165,
-      "group": 4340
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "08:43 AM IST"
+    "cooldown_until": 1798532774.2200189
   },
   "GLOBAL:NATGAS": {
     "side": "SELL",
@@ -324,8 +307,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 2.749000072479248,
-    "last_price_alert_ts": 1798526397.4594638,
+    "last_alert_price": 2.7660000324249268,
+    "last_price_alert_ts": 1798530976.0567224,
     "super_alerted": true,
     "last_news_title": "Nat-Gas Prices Retreat as Warm US Temps Curb Heating Demand",
     "t1_hit": true
@@ -379,24 +362,7 @@
     "t1_hit": true
   },
   "MCX_ANGEL:CRUDEOIL": {
-    "side": "BUY",
-    "entry": 7595.0,
-    "sl": 7430.124293627998,
-    "t1": 7726.900565097601,
-    "t2": 7825.825988920803,
-    "t3": 7924.7514127440045,
-    "t4": 8056.651977841606,
-    "t5": 8221.527684213608,
-    "ts": 1798518524.7973921,
-    "last_alert_price": 7525.0,
-    "last_price_alert_ts": 1798530068.9980981,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 6420,
-      "group": 4595
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "09:58 AM IST"
+    "cooldown_until": 1798532449.7262745
   },
   "NSE:SUNPHARMA": {
     "cooldown_until": 1798531476.0925758
@@ -455,8 +421,8 @@
     "t4": 1132.2469174677099,
     "t5": 1150.549387991892,
     "ts": 1798435822.6549954,
-    "last_alert_price": 1085.199951171875,
-    "last_price_alert_ts": 1798527466.4781187,
+    "last_alert_price": 1089.4000244140625,
+    "last_price_alert_ts": 1798530963.8123503,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4987,
@@ -541,7 +507,7 @@
     "t4": 176.67531022268568,
     "t5": 174.65577750541104,
     "ts": 1798094832.4094932,
-    "last_alert_price": 181.85000610351562,
+    "last_alert_price": 181.91000366210938,
     "last_price_alert_ts": 1798442567.399516,
     "super_alerted": true,
     "entry_msg_id": {
@@ -763,7 +729,7 @@
     "entry_date": "29 Dec 2026",
     "entry_time": "10:12 AM IST"
   },
-  "_meta_last_summary_ts": 1798529421.8977146,
+  "_meta_last_summary_ts": 1798530722.3005545,
   "NSE:SBIN": {
     "side": "SELL",
     "entry": 1085.800048828125,
@@ -808,14 +774,14 @@
   "NSE:DLF": {
     "side": "SELL",
     "entry": 781.9500122070312,
-    "sl": 785.9843338554607,
+    "sl": 781.9500122070312,
     "t1": 778.7225548882877,
     "t2": 776.30196189923,
     "t3": 773.8813689101723,
     "t4": 770.6539115914288,
     "t5": 766.6195899429994,
     "ts": 1798521841.8964546,
-    "last_alert_price": 779.7000122070312,
+    "last_alert_price": 778.0,
     "last_price_alert_ts": 1798526384.2270765,
     "super_alerted": true,
     "entry_msg_id": {
@@ -823,7 +789,8 @@
       "group": 4771
     },
     "entry_date": "29 Dec 2026",
-    "entry_time": "10:51 AM IST"
+    "entry_time": "10:51 AM IST",
+    "t1_hit": true
   },
   "MCX_ANGEL:NATGAS": {
     "side": "SELL",
@@ -942,8 +909,8 @@
     "t4": 449.13655888140454,
     "t5": 456.43532555082356,
     "ts": 1798520726.4191527,
-    "last_alert_price": 430.1499938964844,
-    "last_price_alert_ts": 1798525531.548018,
+    "last_alert_price": 431.29998779296875,
+    "last_price_alert_ts": 1798530971.5588753,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6551,
@@ -984,8 +951,8 @@
     "t4": 4668.617889513624,
     "t5": 4493.838564339918,
     "ts": 1798432460.396432,
-    "last_alert_price": 5153.0,
-    "last_price_alert_ts": 1798521823.337596,
+    "last_alert_price": 5132.2001953125,
+    "last_price_alert_ts": 1798530696.6789134,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4705,
@@ -1109,8 +1076,8 @@
     "t4": 146.20280380928463,
     "t5": 144.92166471041028,
     "ts": 1798448579.8077688,
-    "last_alert_price": 149.6999969482422,
-    "last_price_alert_ts": 1798528740.460226,
+    "last_alert_price": 148.8800048828125,
+    "last_price_alert_ts": 1798530698.6406052,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5643,
