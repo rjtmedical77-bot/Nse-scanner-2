@@ -30,9 +30,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-          pip install smartapi-python pyotp logzero websocket-client pycryptodome yfinance pandas numpy requests
+          pip install --upgrade yfinance curl_cffi
+          pip install smartapi-python pyotp logzero websocket-client pycryptodome pandas numpy requests
 
-      - name: Run auto_alert.py (2.5-min loop for Indian & MCX | 10-min Global + Focus Desk)
+      - name: Run auto_alert.py (2000+ NSE Funnel + F&O Top Movers + Focus Desk)
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
