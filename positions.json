@@ -253,7 +253,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798506498.614873,
+  "_meta_last_global_ts": 1798507111.6095502,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3614.89990234375,
@@ -284,8 +284,8 @@
     "t4": 74.38652263188793,
     "t5": 72.50313654966598,
     "ts": 1798472038.469428,
-    "last_alert_price": 80.16999816894531,
-    "last_price_alert_ts": 1798489106.5788817,
+    "last_alert_price": 80.66000366210938,
+    "last_price_alert_ts": 1798507115.1705172,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6003,
@@ -306,8 +306,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 2.753000020980835,
-    "last_price_alert_ts": 1798505896.2568643,
+    "last_alert_price": 2.74399995803833,
+    "last_price_alert_ts": 1798507118.849739,
     "super_alerted": true,
     "last_news_title": "Nat-Gas Prices Retreat as Warm US Temps Curb Heating Demand",
     "t1_hit": true
@@ -322,8 +322,8 @@
     "t4": 49869.36483526703,
     "t5": 50282.06299071954,
     "ts": 1798488501.1828017,
-    "last_alert_price": 48955.13,
-    "last_price_alert_ts": 1798505898.6195328,
+    "last_alert_price": 49119.02,
+    "last_price_alert_ts": 1798507126.6507003,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6075,
@@ -365,8 +365,8 @@
     "t4": 61.30390064014258,
     "t5": 61.95529372590779,
     "ts": 1798489111.2805703,
-    "last_alert_price": 59.88,
-    "last_price_alert_ts": 1798503811.8984113,
+    "last_alert_price": 60.1,
+    "last_price_alert_ts": 1798507133.3095458,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6079,
@@ -830,35 +830,36 @@
   "GLOBAL:COPPER": {
     "side": "BUY",
     "entry": 5.478499889373779,
-    "sl": 5.463688642784054,
+    "sl": 5.478499889373779,
     "t1": 5.49034888664556,
     "t2": 5.499235634599395,
     "t3": 5.50812238255323,
     "t4": 5.5199713798250105,
     "t5": 5.534782626414736,
     "ts": 1798493469.6764095,
-    "last_alert_price": 5.4745001792907715,
+    "last_alert_price": 5.494999885559082,
     "last_price_alert_ts": 1798493469.6764095,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 6094,
       "group": 4269
     },
     "entry_date": "29 Dec 2026",
     "entry_time": "03:01 AM IST",
-    "last_news_title": "Copper Price Forecast: Supply Tightens Amid US Tariff Uncertainty"
+    "last_news_title": "Copper Price Forecast: Supply Tightens Amid US Tariff Uncertainty",
+    "t1_hit": true
   },
   "GLOBAL:ETH": {
     "side": "BUY",
     "entry": 1560.39,
-    "sl": 1538.9598815491856,
+    "sl": 1560.39,
     "t1": 1577.5340947606517,
     "t2": 1590.3921658311403,
     "t3": 1603.250236901629,
     "t4": 1620.3943316622806,
     "t5": 1641.824450113095,
     "ts": 1798492101.7349114,
-    "last_alert_price": 1569.69,
+    "last_alert_price": 1578.27,
     "last_price_alert_ts": 1798505901.5292494,
     "super_alerted": true,
     "entry_msg_id": {
@@ -866,7 +867,8 @@
       "group": 4263
     },
     "entry_date": "29 Dec 2026",
-    "entry_time": "02:38 AM IST"
+    "entry_time": "02:38 AM IST",
+    "t1_hit": true
   },
   "MCX_ANGEL:SILVER": {
     "side": "SELL",
@@ -891,14 +893,14 @@
   "GLOBAL:SILVER": {
     "side": "BUY",
     "entry": 42.099998474121094,
-    "sl": 42.099998474121094,
+    "sl": 42.36879454777265,
     "t1": 42.253596230493415,
     "t2": 42.36879454777265,
     "t3": 42.48399286505189,
     "t4": 42.63759062142421,
     "t5": 42.82958781688961,
     "ts": 1798497805.5541244,
-    "last_alert_price": 42.33000183105469,
+    "last_alert_price": 42.55500030517578,
     "last_price_alert_ts": 1798501259.9635956,
     "super_alerted": true,
     "entry_msg_id": {
@@ -908,7 +910,9 @@
     "entry_date": "29 Dec 2026",
     "entry_time": "04:13 AM IST",
     "last_news_title": "MCX gold rate today falls 1% to \u20b91.24 lakh/10 grams, silver price at \u20b91.48 lakh/kg; check ...",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true,
+    "t3_hit": true
   },
   "NSE:IRCTC": {
     "cooldown_until": 1798451854.9270923
