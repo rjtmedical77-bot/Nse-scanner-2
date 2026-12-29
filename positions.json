@@ -40,24 +40,7 @@
     "entry_time": "09:30 AM IST"
   },
   "NSE:TCS": {
-    "side": "BUY",
-    "entry": 2491.0,
-    "sl": 2468.444592388516,
-    "t1": 2509.044326089187,
-    "t2": 2522.5775706560776,
-    "t3": 2536.110815222968,
-    "t4": 2554.155141312155,
-    "t5": 2576.710548923639,
-    "ts": 1798522586.7569108,
-    "last_alert_price": 2473.89990234375,
-    "last_price_alert_ts": 1798526349.5051389,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 6635,
-      "group": 4810
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "11:03 AM IST"
+    "cooldown_until": 1798529583.1547477
   },
   "NSE:INFY": {
     "side": "SELL",
@@ -69,8 +52,8 @@
     "t4": 1051.7871692476997,
     "t5": 1039.175452698329,
     "ts": 1798431548.783226,
-    "last_alert_price": 1084.199951171875,
-    "last_price_alert_ts": 1798517495.9584086,
+    "last_alert_price": 1081.300048828125,
+    "last_price_alert_ts": 1798527449.332684,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4624,
@@ -124,26 +107,7 @@
     "t1_hit": true
   },
   "NSE:KOTAKBANK": {
-    "side": "BUY",
-    "entry": 513.3499755859375,
-    "sl": 513.3499755859375,
-    "t1": 518.2550324159857,
-    "t2": 521.933825038522,
-    "t3": 525.6126176610582,
-    "t4": 530.5176744911064,
-    "t5": 536.6489955286668,
-    "ts": 1798439410.037857,
-    "last_alert_price": 515.25,
-    "last_price_alert_ts": 1798524574.30768,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 5179,
-      "group": 3358
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "11:58 AM IST",
-    "last_news_title": "Trade Spotlight: How should you trade Kotak Mahindra Bank, Allied Blenders, Bajaj Healthca...",
-    "t1_hit": true
+    "cooldown_until": 1798529585.7379565
   },
   "NSE:TATASTEEL": {
     "cooldown_until": 1798451837.0167115
@@ -179,8 +143,8 @@
     "t4": 3379.229524718629,
     "t5": 3429.0257661080946,
     "ts": 1798519156.5849967,
-    "last_alert_price": 3248.300048828125,
-    "last_price_alert_ts": 1798520711.5695295,
+    "last_alert_price": 3237.10009765625,
+    "last_price_alert_ts": 1798527460.5031638,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6463,
@@ -253,7 +217,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798526390.7555158,
+  "_meta_last_global_ts": 1798527490.6264818,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3619.89990234375,
@@ -384,8 +348,8 @@
     "t4": 1195.4440954038146,
     "t5": 1185.7812723337483,
     "ts": 1798516614.8082376,
-    "last_alert_price": 1218.4000244140625,
-    "last_price_alert_ts": 1798522928.6837912,
+    "last_alert_price": 1215.0,
+    "last_price_alert_ts": 1798527444.9086387,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6282,
@@ -457,27 +421,7 @@
     "entry_time": "10:25 AM IST"
   },
   "NSE:ICICIBANK": {
-    "side": "BUY",
-    "entry": 1634.800048828125,
-    "sl": 1647.4710172817613,
-    "t1": 1647.4710172817613,
-    "t2": 1656.9742436219885,
-    "t3": 1666.4774699622158,
-    "t4": 1679.148438415852,
-    "t5": 1694.9871489828975,
-    "ts": 1798434258.0931437,
-    "last_alert_price": 1649.4000244140625,
-    "last_price_alert_ts": 1798526353.8879378,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 4875,
-      "group": 3054
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "10:33 AM IST",
-    "last_news_title": "ICICI Bank Share Price",
-    "t1_hit": true,
-    "t2_hit": true
+    "cooldown_until": 1798529246.5657473
   },
   "NSE:DRREDDY": {
     "side": "BUY",
@@ -510,8 +454,8 @@
     "t4": 1132.2469174677099,
     "t5": 1150.549387991892,
     "ts": 1798435822.6549954,
-    "last_alert_price": 1088.199951171875,
-    "last_price_alert_ts": 1798517517.1960812,
+    "last_alert_price": 1085.199951171875,
+    "last_price_alert_ts": 1798527466.4781187,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4987,
@@ -544,25 +488,7 @@
     "t1_hit": true
   },
   "NSE:M&M": {
-    "side": "BUY",
-    "entry": 3469.699951171875,
-    "sl": 3416.2569375699195,
-    "t1": 3512.4543620534396,
-    "t2": 3544.520170214613,
-    "t3": 3576.585978375786,
-    "t4": 3619.3403892573506,
-    "t5": 3672.783402859306,
-    "ts": 1798519164.9378366,
-    "last_alert_price": 3446.5,
-    "last_price_alert_ts": 1798524591.0372114,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 6465,
-      "group": 4640
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "10:07 AM IST",
-    "last_news_title": "M&M, Samvardhana Motherson, Tata Motors CV: BofA Picks Four Auto Stocks As Growth Moderate..."
+    "cooldown_until": 1798529591.7116163
   },
   "NSE:COALINDIA": {
     "side": "SELL",
@@ -616,8 +542,8 @@
     "t4": 1355.8354586675568,
     "t5": 1341.2052478959254,
     "ts": 1798522619.2691095,
-    "last_alert_price": 1396.800048828125,
-    "last_price_alert_ts": 1798522619.2691095,
+    "last_alert_price": 1392.5,
+    "last_price_alert_ts": 1798527472.2193365,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6645,
@@ -636,8 +562,8 @@
     "t4": 877.9721729116438,
     "t5": 871.3372390254564,
     "ts": 1798526380.5777767,
-    "last_alert_price": 896.5499877929688,
-    "last_price_alert_ts": 1798526380.5777767,
+    "last_alert_price": 893.5999755859375,
+    "last_price_alert_ts": 1798527473.527127,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6872,
@@ -656,8 +582,8 @@
     "t4": 11201.70819151968,
     "t5": 11011.246831348137,
     "ts": 1798089609.647682,
-    "last_alert_price": 11731.0,
-    "last_price_alert_ts": 1798524876.778657,
+    "last_alert_price": 11700.0,
+    "last_price_alert_ts": 1798527796.760288,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2477,
@@ -718,7 +644,7 @@
     "t4": 963.4184343309852,
     "t5": 951.1571608777656,
     "ts": 1798524604.9515471,
-    "last_alert_price": 998.5,
+    "last_alert_price": 999.25,
     "last_price_alert_ts": 1798524604.9515471,
     "super_alerted": false,
     "entry_msg_id": {
@@ -727,7 +653,7 @@
     },
     "entry_date": "29 Dec 2026",
     "entry_time": "11:38 AM IST",
-    "last_news_title": "Kotak Mahindra Bank Gets RBI Nod To Acquire Up To 9.99% Stake In IndusInd Bank"
+    "last_news_title": "IndusInd Bank Share Price"
   },
   "NSE:BANKBARODA": {
     "side": "SELL",
@@ -739,8 +665,8 @@
     "t4": 283.2945244735716,
     "t5": 280.32828103430586,
     "ts": 1798522629.0867872,
-    "last_alert_price": 290.54998779296875,
-    "last_price_alert_ts": 1798522629.0867872,
+    "last_alert_price": 289.6000061035156,
+    "last_price_alert_ts": 1798527480.3706841,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6648,
@@ -760,8 +686,8 @@
     "t4": 136.54618381792073,
     "t5": 134.598392324321,
     "ts": 1798519974.0763907,
-    "last_alert_price": 140.8699951171875,
-    "last_price_alert_ts": 1798525526.8202598,
+    "last_alert_price": 140.49000549316406,
+    "last_price_alert_ts": 1798527800.2850091,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6509,
@@ -835,7 +761,7 @@
     "entry_date": "29 Dec 2026",
     "entry_time": "10:12 AM IST"
   },
-  "_meta_last_summary_ts": 1798526643.563264,
+  "_meta_last_summary_ts": 1798527817.0817645,
   "NSE:SBIN": {
     "side": "SELL",
     "entry": 1085.800048828125,
@@ -846,8 +772,8 @@
     "t4": 1042.3136065913482,
     "t5": 1026.7827343639278,
     "ts": 1798523698.1487505,
-    "last_alert_price": 1085.800048828125,
-    "last_price_alert_ts": 1798523698.1487505,
+    "last_alert_price": 1081.5,
+    "last_price_alert_ts": 1798527452.7463455,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6702,
@@ -928,8 +854,8 @@
     "t4": 1262.3173907996897,
     "t5": 1248.6450390903155,
     "ts": 1798524598.974973,
-    "last_alert_price": 1300.5999755859375,
-    "last_price_alert_ts": 1798524598.974973,
+    "last_alert_price": 1304.9000244140625,
+    "last_price_alert_ts": 1798527793.4498508,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6774,
@@ -972,7 +898,7 @@
     "t4": 158993.96761331012,
     "t5": 161824.3131894923,
     "ts": 1798517440.0353858,
-    "last_alert_price": 151069.0,
+    "last_alert_price": 151105.0,
     "last_price_alert_ts": 1798517440.0353858,
     "super_alerted": false,
     "entry_msg_id": {
@@ -980,7 +906,8 @@
       "group": 4525
     },
     "entry_date": "29 Dec 2026",
-    "entry_time": "09:40 AM IST"
+    "entry_time": "09:40 AM IST",
+    "last_news_title": "Gold vs silver price prediction 2027: Which precious metal to buy for higher returns? Rate..."
   },
   "GLOBAL:SILVER": {
     "side": "BUY",
@@ -992,7 +919,7 @@
     "t4": 43.46376820811632,
     "t5": 43.84904316761029,
     "ts": 1798511902.4247904,
-    "last_alert_price": 42.599998474121094,
+    "last_alert_price": 42.720001220703125,
     "last_price_alert_ts": 1798526392.6751313,
     "super_alerted": true,
     "entry_msg_id": {
@@ -1001,7 +928,7 @@
     },
     "entry_date": "29 Dec 2026",
     "entry_time": "08:08 AM IST",
-    "last_news_title": "MCX gold rate today falls 1% to \u20b91.24 lakh/10 grams, silver price at \u20b91.48 lakh/kg; check ...",
+    "last_news_title": "Gold vs silver price prediction 2027: Which precious metal to buy for higher returns? Rate...",
     "t1_hit": true
   },
   "NSE:IRCTC": {
@@ -1162,8 +1089,8 @@
     "t4": 146.20280380928463,
     "t5": 144.92166471041028,
     "ts": 1798448579.8077688,
-    "last_alert_price": 149.52000427246094,
-    "last_price_alert_ts": 1798526371.9471707,
+    "last_alert_price": 149.11000061035156,
+    "last_price_alert_ts": 1798527464.6960459,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5643,
@@ -1183,8 +1110,8 @@
     "t4": 1430.3564127156797,
     "t5": 1442.8408371091143,
     "ts": 1798452998.3934464,
-    "last_alert_price": 1404.4000244140625,
-    "last_price_alert_ts": 1798519149.6783524,
+    "last_alert_price": 1399.5999755859375,
+    "last_price_alert_ts": 1798527457.3409433,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 5855,
@@ -1205,8 +1132,8 @@
     "t4": 4731.837773281342,
     "t5": 4867.815514576018,
     "ts": 1798518571.3261282,
-    "last_alert_price": 4304.2998046875,
-    "last_price_alert_ts": 1798519988.502251,
+    "last_alert_price": 4290.89990234375,
+    "last_price_alert_ts": 1798527487.4999,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6431,
@@ -1225,8 +1152,8 @@
     "t4": 732.2254942771322,
     "t5": 714.6988894500477,
     "ts": 1798089623.2820082,
-    "last_alert_price": 777.0499877929688,
-    "last_price_alert_ts": 1798526387.3717604,
+    "last_alert_price": 780.2999877929688,
+    "last_price_alert_ts": 1798527485.0811746,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2481,
@@ -1249,8 +1176,8 @@
     "t4": 79578.0727697602,
     "t5": 78663.59541074598,
     "ts": 1798106633.9549193,
-    "last_alert_price": 82379.390625,
-    "last_price_alert_ts": 1798522921.5666955,
+    "last_alert_price": 82109.65625,
+    "last_price_alert_ts": 1798527433.9682016,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 3366,
