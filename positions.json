@@ -49,8 +49,8 @@
     "t4": 2554.155141312155,
     "t5": 2576.710548923639,
     "ts": 1798522586.7569108,
-    "last_alert_price": 2491.0,
-    "last_price_alert_ts": 1798522586.7569108,
+    "last_alert_price": 2484.5,
+    "last_price_alert_ts": 1798524863.6829932,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6635,
@@ -69,7 +69,7 @@
     "t4": 1051.7871692476997,
     "t5": 1039.175452698329,
     "ts": 1798431548.783226,
-    "last_alert_price": 1084.0,
+    "last_alert_price": 1084.199951171875,
     "last_price_alert_ts": 1798517495.9584086,
     "super_alerted": true,
     "entry_msg_id": {
@@ -78,7 +78,7 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "09:48 AM IST",
-    "last_news_title": "IT Stocks Under Pressure: Infosys, Wipro Lead Losses; Fractal Analytics, Zensar Tech Buck ..."
+    "last_news_title": "Infosys Employees May Get Pay Hike, But Not Everyone Will Qualify. Here's Why"
   },
   "NSE:ITC": {
     "side": "SELL",
@@ -90,8 +90,8 @@
     "t4": 282.6184231779794,
     "t5": 276.42856995331806,
     "ts": 1798086473.7460027,
-    "last_alert_price": 297.29998779296875,
-    "last_price_alert_ts": 1798521809.957083,
+    "last_alert_price": 296.25,
+    "last_price_alert_ts": 1798524570.9267077,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2297,
@@ -133,8 +133,8 @@
     "t4": 530.5176744911064,
     "t5": 536.6489955286668,
     "ts": 1798439410.037857,
-    "last_alert_price": 516.9500122070312,
-    "last_price_alert_ts": 1798523699.8802311,
+    "last_alert_price": 515.25,
+    "last_price_alert_ts": 1798524574.30768,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5179,
@@ -158,7 +158,7 @@
     "t4": 4647.731099982043,
     "t5": 4608.34934997563,
     "ts": 1798521814.5533516,
-    "last_alert_price": 4758.0,
+    "last_alert_price": 4755.10009765625,
     "last_price_alert_ts": 1798521814.5533516,
     "super_alerted": false,
     "entry_msg_id": {
@@ -166,7 +166,8 @@
       "group": 4763
     },
     "entry_date": "29 Dec 2026",
-    "entry_time": "10:51 AM IST"
+    "entry_time": "10:51 AM IST",
+    "last_news_title": "Maitreyi Ramakrishnan celebrates 25th birthday with a trip to 'Attack on Titan' birthplace"
   },
   "NSE:TRENT": {
     "side": "BUY",
@@ -252,7 +253,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798523738.4426599,
+  "_meta_last_global_ts": 1798524615.2570484,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3619.89990234375,
@@ -305,8 +306,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 2.752000093460083,
-    "last_price_alert_ts": 1798523740.1753223,
+    "last_alert_price": 2.740999937057495,
+    "last_price_alert_ts": 1798524617.6539598,
     "super_alerted": true,
     "last_news_title": "Nat-Gas Prices Retreat as Warm US Temps Curb Heating Demand",
     "t1_hit": true
@@ -445,8 +446,8 @@
     "t4": 4846.887165911794,
     "t5": 4639.5254394517215,
     "ts": 1798520234.3666942,
-    "last_alert_price": 5441.0,
-    "last_price_alert_ts": 1798522601.9642618,
+    "last_alert_price": 5456.0,
+    "last_price_alert_ts": 1798524870.445586,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6514,
@@ -530,7 +531,7 @@
     "t4": 12916.660704370977,
     "t5": 12806.539527360612,
     "ts": 1798440203.310431,
-    "last_alert_price": 13127.0,
+    "last_alert_price": 13125.0,
     "last_price_alert_ts": 1798518323.8174744,
     "super_alerted": true,
     "entry_msg_id": {
@@ -539,7 +540,7 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "12:11 PM IST",
-    "last_news_title": "Second Hand 2022 Maruti Suzuki Eeco 5 STR AC (O) CNG for sale at Rs. 4,50,000 in Delhi.",
+    "last_news_title": "Second Hand 2017 Maruti Suzuki Wagon R 1.0 LXI CNG (O) for sale at Rs. 3,45,000 in Mumbai.",
     "t1_hit": true
   },
   "NSE:M&M": {
@@ -552,8 +553,8 @@
     "t4": 3619.3403892573506,
     "t5": 3672.783402859306,
     "ts": 1798519164.9378366,
-    "last_alert_price": 3457.60009765625,
-    "last_price_alert_ts": 1798523716.4043784,
+    "last_alert_price": 3446.5,
+    "last_price_alert_ts": 1798524591.0372114,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6465,
@@ -638,8 +639,8 @@
     "t4": 11201.70819151968,
     "t5": 11011.246831348137,
     "ts": 1798089609.647682,
-    "last_alert_price": 11764.0,
-    "last_price_alert_ts": 1798517521.606828,
+    "last_alert_price": 11731.0,
+    "last_price_alert_ts": 1798524876.778657,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2477,
@@ -652,14 +653,14 @@
   "NSE:ASIANPAINT": {
     "side": "SELL",
     "entry": 2487.0,
-    "sl": 2527.791355284568,
+    "sl": 2487.0,
     "t1": 2454.3669157723457,
     "t2": 2429.8921026016046,
     "t3": 2405.417289430864,
     "t4": 2372.7842052032097,
     "t5": 2331.9928499186417,
     "ts": 1798090174.5286808,
-    "last_alert_price": 2457.800048828125,
+    "last_alert_price": 2451.60009765625,
     "last_price_alert_ts": 1798522622.5053496,
     "super_alerted": true,
     "entry_msg_id": {
@@ -667,7 +668,8 @@
       "group": 715
     },
     "entry_date": "24 Dec 2026",
-    "entry_time": "10:58 AM IST"
+    "entry_time": "10:58 AM IST",
+    "t1_hit": true
   },
   "NSE:NESTLEIND": {
     "side": "SELL",
@@ -690,7 +692,25 @@
     "entry_time": "11:21 AM IST"
   },
   "NSE:INDUSINDBK": {
-    "cooldown_until": 1798524425.6991112
+    "side": "SELL",
+    "entry": 997.75,
+    "sl": 1010.0112734532196,
+    "t1": 987.9409812374244,
+    "t2": 980.5842171654925,
+    "t3": 973.2274530935608,
+    "t4": 963.4184343309852,
+    "t5": 951.1571608777656,
+    "ts": 1798524604.9515471,
+    "last_alert_price": 996.5999755859375,
+    "last_price_alert_ts": 1798524604.9515471,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 6776,
+      "group": 4951
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "11:38 AM IST",
+    "last_news_title": "IndusInd Bank Share Price"
   },
   "NSE:BANKBARODA": {
     "side": "SELL",
@@ -766,8 +786,8 @@
     "t4": 3905.0651852939473,
     "t5": 3960.6241800417856,
     "ts": 1798436316.9690409,
-    "last_alert_price": 3769.10009765625,
-    "last_price_alert_ts": 1798523734.7372487,
+    "last_alert_price": 3780.0,
+    "last_price_alert_ts": 1798524609.0540648,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5022,
@@ -829,8 +849,8 @@
     "t4": 882.201675593767,
     "t5": 871.6665553747441,
     "ts": 1798431565.182021,
-    "last_alert_price": 909.5,
-    "last_price_alert_ts": 1798523723.7438724,
+    "last_alert_price": 906.9000244140625,
+    "last_price_alert_ts": 1798524875.1595924,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4629,
@@ -882,7 +902,24 @@
     "t1_hit": true
   },
   "NSE:JSWSTEEL": {
-    "cooldown_until": 1798524415.7576892
+    "side": "SELL",
+    "entry": 1300.5999755859375,
+    "sl": 1314.2723272953117,
+    "t1": 1289.6620942184381,
+    "t2": 1281.4586831928136,
+    "t3": 1273.255272167189,
+    "t4": 1262.3173907996897,
+    "t5": 1248.6450390903155,
+    "ts": 1798524598.974973,
+    "last_alert_price": 1300.5999755859375,
+    "last_price_alert_ts": 1798524598.974973,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 6774,
+      "group": 4949
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "11:38 AM IST"
   },
   "GLOBAL:COPPER": {
     "side": "BUY",
@@ -977,8 +1014,8 @@
     "t4": 449.13655888140454,
     "t5": 456.43532555082356,
     "ts": 1798520726.4191527,
-    "last_alert_price": 428.70001220703125,
-    "last_price_alert_ts": 1798520726.4191527,
+    "last_alert_price": 426.8500061035156,
+    "last_price_alert_ts": 1798524612.1723223,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6551,
@@ -1051,7 +1088,24 @@
     "last_news_title": "ONGC Incorporates US Subsidiary Through Overseas Investment Arm"
   },
   "NSE:NTPC": {
-    "cooldown_until": 1798524408.9559002
+    "side": "SELL",
+    "entry": 315.0,
+    "sl": 318.4294311521145,
+    "t1": 312.2564550783084,
+    "t2": 310.1987963870397,
+    "t3": 308.141137695771,
+    "t4": 305.39759277407944,
+    "t5": 301.96816162196495,
+    "ts": 1798524594.463749,
+    "last_alert_price": 315.0,
+    "last_price_alert_ts": 1798524594.463749,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 6773,
+      "group": 4948
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "11:38 AM IST"
   },
   "NSE:POWERGRID": {
     "side": "BUY",
@@ -1084,8 +1138,8 @@
     "t4": 834.0306740280333,
     "t5": 825.255923471639,
     "ts": 1798085075.0988057,
-    "last_alert_price": 853.9000244140625,
-    "last_price_alert_ts": 1798520972.1467571,
+    "last_alert_price": 851.7000122070312,
+    "last_price_alert_ts": 1798524565.6298602,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2185,
@@ -1129,7 +1183,7 @@
     "t4": 1430.3564127156797,
     "t5": 1442.8408371091143,
     "ts": 1798452998.3934464,
-    "last_alert_price": 1401.699951171875,
+    "last_alert_price": 1399.5,
     "last_price_alert_ts": 1798519149.6783524,
     "super_alerted": false,
     "entry_msg_id": {
@@ -1271,8 +1325,8 @@
     "t4": 418.65705469519827,
     "t5": 421.9274313720548,
     "ts": 1798521816.8514464,
-    "last_alert_price": 408.29998779296875,
-    "last_price_alert_ts": 1798522599.5267751,
+    "last_alert_price": 407.20001220703125,
+    "last_price_alert_ts": 1798524584.5189147,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6589,
