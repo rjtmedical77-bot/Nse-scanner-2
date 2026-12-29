@@ -253,26 +253,9 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798540704.3873997,
+  "_meta_last_global_ts": 1798541364.2831562,
   "GLOBAL:GOLD": {
-    "side": "BUY",
-    "entry": 3619.89990234375,
-    "sl": 3604.0268361502626,
-    "t1": 3632.59835529854,
-    "t2": 3642.1221950146323,
-    "t3": 3651.6460347307248,
-    "t4": 3664.3444876855147,
-    "t5": 3680.217553879002,
-    "ts": 1798511900.902839,
-    "last_alert_price": 3629.300048828125,
-    "last_price_alert_ts": 1798525550.741454,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 6156,
-      "group": 4331
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "08:08 AM IST"
+    "cooldown_until": 1798543166.3339083
   },
   "GLOBAL:CRUDEOIL": {
     "side": "BUY",
@@ -315,14 +298,14 @@
   "GLOBAL:BTC": {
     "side": "SELL",
     "entry": 48613.0,
-    "sl": 48941.27999051481,
+    "sl": 48613.0,
     "t1": 48350.37600758815,
     "t2": 48153.40801327926,
     "t3": 47956.440018970374,
     "t4": 47693.816026558525,
     "t5": 47365.53603604371,
     "ts": 1798539498.5576491,
-    "last_alert_price": 48613.0,
+    "last_alert_price": 48262.75,
     "last_price_alert_ts": 1798539498.5576491,
     "super_alerted": true,
     "entry_msg_id": {
@@ -330,19 +313,20 @@
       "group": 6707
     },
     "entry_date": "29 Dec 2026",
-    "entry_time": "03:47 PM IST"
+    "entry_time": "03:47 PM IST",
+    "t1_hit": true
   },
   "GLOBAL:BNB": {
     "side": "SELL",
     "entry": 461.9,
-    "sl": 464.396965223618,
+    "sl": 461.9,
     "t1": 459.90242782110556,
     "t2": 458.40424868693475,
     "t3": 456.90606955276394,
     "t4": 454.9084973738695,
     "t5": 452.4115321502515,
     "ts": 1798540706.8601897,
-    "last_alert_price": 461.9,
+    "last_alert_price": 459.6,
     "last_price_alert_ts": 1798540706.8601897,
     "super_alerted": false,
     "entry_msg_id": {
@@ -350,28 +334,11 @@
       "group": 6721
     },
     "entry_date": "29 Dec 2026",
-    "entry_time": "04:07 PM IST"
+    "entry_time": "04:07 PM IST",
+    "t1_hit": true
   },
   "GLOBAL:SOL": {
-    "side": "BUY",
-    "entry": 59.48,
-    "sl": 59.48,
-    "t1": 60.001114468612165,
-    "t2": 60.39195032007129,
-    "t3": 60.78278617153041,
-    "t4": 61.30390064014258,
-    "t5": 61.95529372590779,
-    "ts": 1798489111.2805703,
-    "last_alert_price": 59.79,
-    "last_price_alert_ts": 1798530170.980671,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 6079,
-      "group": 4254
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "01:48 AM IST",
-    "t1_hit": true
+    "cooldown_until": 1798543178.0623536
   },
   "NSE:RELIANCE": {
     "side": "SELL",
@@ -945,27 +912,7 @@
     "last_news_title": "Gold vs silver price prediction 2027: Which precious metal to buy for higher returns? Rate..."
   },
   "GLOBAL:SILVER": {
-    "side": "BUY",
-    "entry": 42.3849983215332,
-    "sl": 42.69321828912838,
-    "t1": 42.69321828912838,
-    "t2": 42.92438326482476,
-    "t3": 43.15554824052114,
-    "t4": 43.46376820811632,
-    "t5": 43.84904316761029,
-    "ts": 1798511902.4247904,
-    "last_alert_price": 42.94499969482422,
-    "last_price_alert_ts": 1798526392.6751313,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 6157,
-      "group": 4332
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "08:08 AM IST",
-    "last_news_title": "Gold vs silver price prediction 2027: Which precious metal to buy for higher returns? Rate...",
-    "t1_hit": true,
-    "t2_hit": true
+    "cooldown_until": 1798543167.6278021
   },
   "NSE:IRCTC": {
     "side": "BUY",
