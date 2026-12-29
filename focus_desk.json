@@ -1,10 +1,11 @@
 {
   "date": "2026-12-29",
-  "daily_count": 3,
+  "daily_count": 4,
   "daily_symbols": [
     "GLOBAL:ETH",
     "MCX_ANGEL:GOLD",
-    "GLOBAL:SOL"
+    "GLOBAL:SOL",
+    "MCX_ANGEL:SILVER"
   ],
   "active": {
     "GLOBAL:ETH": {
@@ -36,12 +37,23 @@
       "htf_ok": true,
       "is_banned": false,
       "tp_stage": 0
+    },
+    "MCX_ANGEL:SILVER": {
+      "cat": "MCX",
+      "entry_ts": 1798551691.945044,
+      "entry_time": "07:11 PM IST",
+      "adx": 25.53,
+      "er": 0.391,
+      "htf_ok": false,
+      "is_banned": false,
+      "tp_stage": 0
     }
   },
   "msg_ids": {
     "GLOBAL:ETH": 8607,
     "MCX_ANGEL:GOLD": 8655,
-    "GLOBAL:SOL": 8672
+    "GLOBAL:SOL": 8672,
+    "MCX_ANGEL:SILVER": 8699
   },
   "cooldowns": {},
   "stats": {
