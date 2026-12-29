@@ -113,9 +113,9 @@
     "t4": 4141.333298079158,
     "t5": 4113.345120495822,
     "ts": 1798450282.3494766,
-    "last_alert_price": 4219.7001953125,
-    "last_price_alert_ts": 1798450282.3494766,
-    "super_alerted": false,
+    "last_alert_price": 4207.0,
+    "last_price_alert_ts": 1798519147.082089,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 5724,
       "group": 3903
@@ -168,19 +168,36 @@
     "entry_time": "03:31 PM IST"
   },
   "NSE:TRENT": {
-    "cooldown_until": 1798518735.019628
+    "side": "BUY",
+    "entry": 3239.800048828125,
+    "sl": 3190.0038074386594,
+    "t1": 3279.6370419396976,
+    "t2": 3309.5147867733767,
+    "t3": 3339.3925316070563,
+    "t4": 3379.229524718629,
+    "t5": 3429.0257661080946,
+    "ts": 1798519156.5849967,
+    "last_alert_price": 3239.800048828125,
+    "last_price_alert_ts": 1798519156.5849967,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 6463,
+      "group": 4638
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "10:07 AM IST"
   },
   "NSE:BEL": {
     "side": "SELL",
     "entry": 419.79998779296875,
-    "sl": 413.89786081888224,
+    "sl": 409.47126558831735,
     "t1": 413.89786081888224,
     "t2": 409.47126558831735,
     "t3": 405.04467035775247,
     "t4": 399.14254338366595,
     "t5": 391.7648846660578,
     "ts": 1798089373.3375962,
-    "last_alert_price": 407.5,
+    "last_alert_price": 405.0,
     "last_price_alert_ts": 1798518543.1655972,
     "super_alerted": true,
     "entry_msg_id": {
@@ -191,7 +208,8 @@
     "entry_time": "10:44 AM IST",
     "last_news_title": "Weekly Recap: BEL secures \u20b91,035 crore in orders and wins \u20b9440 crore Navy contract",
     "t1_hit": true,
-    "t2_hit": true
+    "t2_hit": true,
+    "t3_hit": true
   },
   "NSE:ADANIENT": {
     "side": "SELL",
@@ -233,7 +251,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798518347.2241344,
+  "_meta_last_global_ts": 1798519180.326698,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3619.89990234375,
@@ -421,14 +439,14 @@
   "NSE:ICICIBANK": {
     "side": "BUY",
     "entry": 1634.800048828125,
-    "sl": 1634.800048828125,
+    "sl": 1647.4710172817613,
     "t1": 1647.4710172817613,
     "t2": 1656.9742436219885,
     "t3": 1666.4774699622158,
     "t4": 1679.148438415852,
     "t5": 1694.9871489828975,
     "ts": 1798434258.0931437,
-    "last_alert_price": 1653.9000244140625,
+    "last_alert_price": 1658.5,
     "last_price_alert_ts": 1798516923.5364232,
     "super_alerted": true,
     "entry_msg_id": {
@@ -438,7 +456,8 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "10:33 AM IST",
     "last_news_title": "Moneyboxx adds ICICI Bank, widening lender base to 12 banks",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "NSE:DRREDDY": {
     "side": "BUY",
@@ -450,8 +469,8 @@
     "t4": 1482.4827109672851,
     "t5": 1527.9765450320522,
     "ts": 1798430627.9788964,
-    "last_alert_price": 1361.9000244140625,
-    "last_price_alert_ts": 1798517752.6674767,
+    "last_alert_price": 1356.0999755859375,
+    "last_price_alert_ts": 1798519153.1664162,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4551,
@@ -504,7 +523,25 @@
     "last_news_title": "Second Hand 2022 Maruti Suzuki Eeco 5 STR AC (O) CNG for sale at Rs. 4,50,000 in Delhi."
   },
   "NSE:M&M": {
-    "cooldown_until": 1798518742.97185
+    "side": "BUY",
+    "entry": 3469.699951171875,
+    "sl": 3416.2569375699195,
+    "t1": 3512.4543620534396,
+    "t2": 3544.520170214613,
+    "t3": 3576.585978375786,
+    "t4": 3619.3403892573506,
+    "t5": 3672.783402859306,
+    "ts": 1798519164.9378366,
+    "last_alert_price": 3468.0,
+    "last_price_alert_ts": 1798519164.9378366,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 6465,
+      "group": 4640
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "10:07 AM IST",
+    "last_news_title": "M&M, Samvardhana Motherson, Tata Motors CV: BofA Picks Four Auto Stocks As Growth Moderate..."
   },
   "NSE:COALINDIA": {
     "side": "SELL",
@@ -628,7 +665,7 @@
     "t4": 298.9849263883713,
     "t5": 301.1045473153008,
     "ts": 1798518561.1414268,
-    "last_alert_price": 293.04998779296875,
+    "last_alert_price": 292.70001220703125,
     "last_price_alert_ts": 1798518561.1414268,
     "super_alerted": false,
     "entry_msg_id": {
@@ -636,7 +673,8 @@
       "group": 4603
     },
     "entry_date": "29 Dec 2026",
-    "entry_time": "09:58 AM IST"
+    "entry_time": "09:58 AM IST",
+    "last_news_title": "Bank of Baroda Share Price"
   },
   "NSE:PNB": {
     "cooldown_until": 1798518478.1575778
@@ -644,16 +682,16 @@
   "NSE:VEDL": {
     "side": "BUY",
     "entry": 221.99000549316406,
-    "sl": 223.00822630655546,
+    "sl": 223.771891916599,
     "t1": 223.00822630655546,
     "t2": 223.771891916599,
     "t3": 224.53555752664255,
     "t4": 225.55377834003394,
     "t5": 226.8265543567732,
     "ts": 1798452155.3950133,
-    "last_alert_price": 223.82000732421875,
+    "last_alert_price": 224.94000244140625,
     "last_price_alert_ts": 1798452155.3950133,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 5823,
       "group": 4002
@@ -661,7 +699,8 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "03:31 PM IST",
     "t1_hit": true,
-    "t2_hit": true
+    "t2_hit": true,
+    "t3_hit": true
   },
   "NSE:SIEMENS": {
     "side": "BUY",
@@ -686,9 +725,26 @@
     "t1_hit": true
   },
   "NSE:ABB": {
-    "cooldown_until": 1798519333.375041
+    "side": "BUY",
+    "entry": 7615.0,
+    "sl": 7492.233701644697,
+    "t1": 7713.213038684242,
+    "t2": 7786.872817697424,
+    "t3": 7860.5325967106055,
+    "t4": 7958.745635394847,
+    "t5": 8081.51193375015,
+    "ts": 1798519402.7070312,
+    "last_alert_price": 7615.0,
+    "last_price_alert_ts": 1798519402.7070312,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 6475,
+      "group": 4650
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "10:12 AM IST"
   },
-  "_meta_last_summary_ts": 1798518354.658877,
+  "_meta_last_summary_ts": 1798519419.0410788,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1093.5,
@@ -921,7 +977,25 @@
     "entry_time": "10:02 AM IST"
   },
   "NSE:ONGC": {
-    "cooldown_until": 1798452595.847063
+    "side": "BUY",
+    "entry": 216.25999450683594,
+    "sl": 215.04360178253964,
+    "t1": 217.23310868627297,
+    "t2": 217.96294432085077,
+    "t3": 218.69277995542853,
+    "t4": 219.66589413486557,
+    "t5": 220.88228685916187,
+    "ts": 1798519167.494999,
+    "last_alert_price": 216.39999389648438,
+    "last_price_alert_ts": 1798519167.494999,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 6466,
+      "group": 4641
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "10:07 AM IST",
+    "last_news_title": "ONGC Incorporates US Subsidiary Through Overseas Investment Arm"
   },
   "NSE:NTPC": {
     "side": "BUY",
@@ -1015,8 +1089,8 @@
     "t4": 146.20280380928463,
     "t5": 144.92166471041028,
     "ts": 1798448579.8077688,
-    "last_alert_price": 149.60000610351562,
-    "last_price_alert_ts": 1798518320.8790963,
+    "last_alert_price": 150.25,
+    "last_price_alert_ts": 1798519390.9118526,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5643,
@@ -1036,8 +1110,8 @@
     "t4": 1430.3564127156797,
     "t5": 1442.8408371091143,
     "ts": 1798452998.3934464,
-    "last_alert_price": 1406.800048828125,
-    "last_price_alert_ts": 1798517503.9337838,
+    "last_alert_price": 1403.199951171875,
+    "last_price_alert_ts": 1798519149.6783524,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 5855,
@@ -1058,8 +1132,8 @@
     "t4": 4731.837773281342,
     "t5": 4867.815514576018,
     "ts": 1798518571.3261282,
-    "last_alert_price": 4351.10009765625,
-    "last_price_alert_ts": 1798518571.3261282,
+    "last_alert_price": 4320.5,
+    "last_price_alert_ts": 1798519177.56227,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6431,
