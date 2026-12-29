@@ -271,18 +271,18 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798557853.4708688,
+  "_meta_last_global_ts": 1798558474.482846,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3603.800048828125,
-    "sl": 3631.1004165019526,
+    "sl": 3603.800048828125,
     "t1": 3581.9597546890627,
     "t2": 3565.5795340847662,
     "t3": 3549.1993134804698,
     "t4": 3527.3590193414075,
     "t5": 3500.05865166758,
     "ts": 1798543736.824204,
-    "last_alert_price": 3603.800048828125,
+    "last_alert_price": 3576.300048828125,
     "last_price_alert_ts": 1798543736.824204,
     "super_alerted": true,
     "entry_msg_id": {
@@ -290,7 +290,8 @@
       "group": 6762
     },
     "entry_date": "29 Dec 2026",
-    "entry_time": "04:58 PM IST"
+    "entry_time": "04:58 PM IST",
+    "t1_hit": true
   },
   "GLOBAL:CRUDEOIL": {
     "side": "SELL",
