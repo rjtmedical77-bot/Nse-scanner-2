@@ -1,17 +1,24 @@
- name: NSE Auto Alert Scanner
+ name: LongTerm & Penny Scanner
 
 on:
   workflow_dispatch:
+  schedule:
+    # Chalu market ma dar 30 min e (9:17 AM thi 3:47 PM IST, Somvar-Shukravar)
+    - cron: "17,47 9-15 * * 1-5"
+      timezone: "Asia/Kolkata"
+    # Sanje EOD Final Scan (6:15 PM IST, Somvar-Shukravar)
+    - cron: "15 18 * * 1-5"
+      timezone: "Asia/Kolkata"
 
 concurrency:
-  group: nse-auto-alert
+  group: longterm-scanner
   cancel-in-progress: false
 
 permissions:
   contents: write
 
 jobs:
-  scan:
+  longterm_scan:
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -30,27 +37,22 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-          pip install smartapi-python pyotp logzero websocket-client pycryptodome yfinance pandas numpy requests
+          pip install yfinance pandas numpy requests
 
-      - name: Run auto_alert.py (2.5-min loop for Indian & MCX | 10-min Global + Focus Desk)
+      - name: Run longterm_scanner.py
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           FOCUS_CHAT_ID: ${{ secrets.FOCUS_CHAT_ID }}
-          ANGEL_API_KEY: ${{ secrets.ANGEL_API_KEY }}
-          ANGEL_CLIENT_ID: ${{ secrets.ANGEL_CLIENT_ID }}
-          ANGEL_PASSWORD: ${{ secrets.ANGEL_PASSWORD }}
-          ANGEL_TOTP_SECRET: ${{ secrets.ANGEL_TOTP_SECRET }}
-        run: python auto_alert.py
+        run: python longterm_scanner.py
 
-      - name: Commit updated state (positions, message log & focus desk)
+      - name: Commit updated longterm state
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add positions.json message_log.json
-          if [ -f focus_desk.json ]; then git add focus_desk.json; fi
+          git add -A *.json || true
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update scanner state [skip ci]"
+            git commit -m "chore: update longterm scanner state [skip ci]"
             git pull --rebase --autostash origin main || true
             git push origin main || true
           fi
