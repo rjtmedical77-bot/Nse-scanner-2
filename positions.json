@@ -95,8 +95,8 @@
     "t4": 4141.333298079158,
     "t5": 4113.345120495822,
     "ts": 1798450282.3494766,
-    "last_alert_price": 4195.7998046875,
-    "last_price_alert_ts": 1798519147.082089,
+    "last_alert_price": 4183.7001953125,
+    "last_price_alert_ts": 1798528456.8931274,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5724,
@@ -110,7 +110,24 @@
     "cooldown_until": 1798529585.7379565
   },
   "NSE:TATASTEEL": {
-    "cooldown_until": 1798451837.0167115
+    "side": "SELL",
+    "entry": 157.75,
+    "sl": 158.6490710774613,
+    "t1": 157.03074313803097,
+    "t2": 156.4913004915542,
+    "t3": 155.95185784507743,
+    "t4": 155.2326009831084,
+    "t5": 154.3335299056471,
+    "ts": 1798528459.8878362,
+    "last_alert_price": 157.75,
+    "last_price_alert_ts": 1798528459.8878362,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 6981,
+      "group": 5156
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "12:43 PM IST"
   },
   "NSE:TITAN": {
     "side": "SELL",
@@ -143,8 +160,8 @@
     "t4": 3379.229524718629,
     "t5": 3429.0257661080946,
     "ts": 1798519156.5849967,
-    "last_alert_price": 3237.10009765625,
-    "last_price_alert_ts": 1798527460.5031638,
+    "last_alert_price": 3255.60009765625,
+    "last_price_alert_ts": 1798528463.8508964,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6463,
@@ -217,7 +234,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798527490.6264818,
+  "_meta_last_global_ts": 1798528485.9759035,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3619.89990234375,
@@ -286,8 +303,8 @@
     "t4": 49869.36483526703,
     "t5": 50282.06299071954,
     "ts": 1798488501.1828017,
-    "last_alert_price": 49019.01,
-    "last_price_alert_ts": 1798523745.2152069,
+    "last_alert_price": 48876.66,
+    "last_price_alert_ts": 1798528488.9843366,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6075,
@@ -368,8 +385,8 @@
     "t4": 8056.651977841606,
     "t5": 8221.527684213608,
     "ts": 1798518524.7973921,
-    "last_alert_price": 7557.0,
-    "last_price_alert_ts": 1798525478.4098053,
+    "last_alert_price": 7579.0,
+    "last_price_alert_ts": 1798528422.3784924,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6420,
@@ -410,8 +427,8 @@
     "t4": 4846.887165911794,
     "t5": 4639.5254394517215,
     "ts": 1798520234.3666942,
-    "last_alert_price": 5436.0,
-    "last_price_alert_ts": 1798526365.8107169,
+    "last_alert_price": 5453.0,
+    "last_price_alert_ts": 1798528466.9132316,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6514,
@@ -468,14 +485,14 @@
   "NSE:MARUTI": {
     "side": "SELL",
     "entry": 13225.0,
-    "sl": 13225.0,
+    "sl": 13136.903058391708,
     "t1": 13136.903058391708,
     "t2": 13070.830352185489,
     "t3": 13004.757645979269,
     "t4": 12916.660704370977,
     "t5": 12806.539527360612,
     "ts": 1798440203.310431,
-    "last_alert_price": 13089.0,
+    "last_alert_price": 13066.0,
     "last_price_alert_ts": 1798526620.6948946,
     "super_alerted": true,
     "entry_msg_id": {
@@ -485,7 +502,8 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:11 PM IST",
     "last_news_title": "Second Hand 2017 Maruti Suzuki Wagon R 1.0 LXI CNG (O) for sale at Rs. 3,45,000 in Mumbai.",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "NSE:M&M": {
     "cooldown_until": 1798529591.7116163
@@ -500,8 +518,8 @@
     "t4": 373.41128988610535,
     "t5": 370.4867483798874,
     "ts": 1798096932.2830005,
-    "last_alert_price": 380.54998779296875,
-    "last_price_alert_ts": 1798523720.1797245,
+    "last_alert_price": 381.70001220703125,
+    "last_price_alert_ts": 1798528742.4950242,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2877,
@@ -542,8 +560,8 @@
     "t4": 1355.8354586675568,
     "t5": 1341.2052478959254,
     "ts": 1798522619.2691095,
-    "last_alert_price": 1392.5,
-    "last_price_alert_ts": 1798527472.2193365,
+    "last_alert_price": 1399.699951171875,
+    "last_price_alert_ts": 1798528477.333289,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6645,
@@ -603,8 +621,8 @@
     "t4": 2372.7842052032097,
     "t5": 2331.9928499186417,
     "ts": 1798090174.5286808,
-    "last_alert_price": 2451.60009765625,
-    "last_price_alert_ts": 1798522622.5053496,
+    "last_alert_price": 2444.89990234375,
+    "last_price_alert_ts": 1798528480.4600315,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2534,
@@ -679,14 +697,14 @@
   "NSE:PNB": {
     "side": "SELL",
     "entry": 142.0,
-    "sl": 143.94779149359974,
+    "sl": 142.0,
     "t1": 140.4417668051202,
     "t2": 139.27309190896037,
     "t3": 138.10441701280052,
     "t4": 136.54618381792073,
     "t5": 134.598392324321,
     "ts": 1798519974.0763907,
-    "last_alert_price": 140.49000549316406,
+    "last_alert_price": 140.39999389648438,
     "last_price_alert_ts": 1798527800.2850091,
     "super_alerted": true,
     "entry_msg_id": {
@@ -694,7 +712,8 @@
       "group": 4684
     },
     "entry_date": "29 Dec 2026",
-    "entry_time": "10:21 AM IST"
+    "entry_time": "10:21 AM IST",
+    "t1_hit": true
   },
   "NSE:VEDL": {
     "side": "BUY",
@@ -772,9 +791,9 @@
     "t4": 1042.3136065913482,
     "t5": 1026.7827343639278,
     "ts": 1798523698.1487505,
-    "last_alert_price": 1081.5,
+    "last_alert_price": 1082.0,
     "last_price_alert_ts": 1798527452.7463455,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 6702,
       "group": 4877
@@ -833,8 +852,8 @@
     "t4": 231.99739639781728,
     "t5": 215.6750379684663,
     "ts": 1798428685.4250934,
-    "last_alert_price": 258.6,
-    "last_price_alert_ts": 1798526590.8989239,
+    "last_alert_price": 259.8,
+    "last_price_alert_ts": 1798528427.5509357,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4375,
@@ -877,8 +896,8 @@
     "t4": 1620.3943316622806,
     "t5": 1641.824450113095,
     "ts": 1798492101.7349114,
-    "last_alert_price": 1576.2,
-    "last_price_alert_ts": 1798523748.5609367,
+    "last_alert_price": 1570.1,
+    "last_price_alert_ts": 1798528490.5453079,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6088,
@@ -994,7 +1013,25 @@
     "entry_time": "10:02 AM IST"
   },
   "NSE:ONGC": {
-    "cooldown_until": 1798528176.4286966
+    "side": "SELL",
+    "entry": 214.97999572753906,
+    "sl": 216.3282461395198,
+    "t1": 213.90139539795447,
+    "t2": 213.09244515076605,
+    "t3": 212.2834949035776,
+    "t4": 211.20489457399302,
+    "t5": 209.8566441620123,
+    "ts": 1798528474.0531187,
+    "last_alert_price": 214.97999572753906,
+    "last_price_alert_ts": 1798528474.0531187,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 6985,
+      "group": 5160
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "12:43 PM IST",
+    "last_news_title": "ONGC Incorporates US Subsidiary Through Overseas Investment Arm"
   },
   "NSE:NTPC": {
     "side": "SELL",
@@ -1047,7 +1084,7 @@
     "t4": 834.0306740280333,
     "t5": 825.255923471639,
     "ts": 1798085075.0988057,
-    "last_alert_price": 848.8499755859375,
+    "last_alert_price": 847.7000122070312,
     "last_price_alert_ts": 1798526350.4503245,
     "super_alerted": true,
     "entry_msg_id": {
@@ -1056,7 +1093,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "09:33 AM IST",
-    "last_news_title": "HDFC Bank Cyber Incident: What Happened And Are Other Banks At Risk?",
+    "last_news_title": "HDFC Bank shares falls, annual streak at risk",
     "t1_hit": true
   },
   "NSE:ADANIPORTS": {
@@ -1089,8 +1126,8 @@
     "t4": 146.20280380928463,
     "t5": 144.92166471041028,
     "ts": 1798448579.8077688,
-    "last_alert_price": 149.11000061035156,
-    "last_price_alert_ts": 1798527464.6960459,
+    "last_alert_price": 149.6999969482422,
+    "last_price_alert_ts": 1798528740.460226,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5643,
@@ -1164,7 +1201,25 @@
     "last_news_title": "CG Power & Industrial Solutions Sees Sharp Open Interest Surge Amid Bearish Technicals"
   },
   "IDX:BANKNIFTY": {
-    "cooldown_until": 1798528405.8695304
+    "side": "SELL",
+    "entry": 62781.69921875,
+    "sl": 63296.97960679256,
+    "t1": 62369.47490831595,
+    "t2": 62060.306675490414,
+    "t3": 61751.13844266487,
+    "t4": 61338.91413223082,
+    "t5": 60823.63374418826,
+    "ts": 1798528442.314612,
+    "last_alert_price": 62809.3984375,
+    "last_price_alert_ts": 1798528442.314612,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 6978,
+      "group": 5153
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "12:43 PM IST",
+    "last_news_title": "Trading Plan: Will Nifty 50 reclaim 25,400, Bank Nifty defend 63,200 on F&O expiry day?"
   },
   "IDX:SENSEX": {
     "side": "SELL",
