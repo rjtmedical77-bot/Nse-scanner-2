@@ -20,24 +20,7 @@
     "entry_time": "04:39 PM IST"
   },
   "MCX_ANGEL:COPPER": {
-    "side": "BUY",
-    "entry": 1154.95,
-    "sl": 1144.3330975634672,
-    "t1": 1163.4435219492264,
-    "t2": 1169.813663411146,
-    "t3": 1176.1838048730658,
-    "t4": 1184.6773268222921,
-    "t5": 1195.294229258825,
-    "ts": 1798516911.1176789,
-    "last_alert_price": 1151.8,
-    "last_price_alert_ts": 1798523683.1491609,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 6308,
-      "group": 4483
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "09:30 AM IST"
+    "cooldown_until": 1798550078.9407253
   },
   "NSE:TCS": {
     "side": "SELL",
@@ -797,7 +780,7 @@
     "entry_date": "29 Dec 2026",
     "entry_time": "10:12 AM IST"
   },
-  "_meta_last_summary_ts": 1798547346.7987175,
+  "_meta_last_summary_ts": 1798548284.4671345,
   "NSE:SBIN": {
     "side": "SELL",
     "entry": 1085.800048828125,
