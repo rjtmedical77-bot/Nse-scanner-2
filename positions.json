@@ -271,7 +271,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798530972.696522,
+  "_meta_last_global_ts": 1798539490.6921794,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3619.89990234375,
@@ -293,7 +293,24 @@
     "entry_time": "08:08 AM IST"
   },
   "GLOBAL:CRUDEOIL": {
-    "cooldown_until": 1798532774.2200189
+    "side": "BUY",
+    "entry": 80.94000244140625,
+    "sl": 80.3383530511034,
+    "t1": 81.42132195364853,
+    "t2": 81.78231158783025,
+    "t3": 82.14330122201196,
+    "t4": 82.62462073425424,
+    "t5": 83.22627012455709,
+    "ts": 1798539494.4951131,
+    "last_alert_price": 80.94000244140625,
+    "last_price_alert_ts": 1798539494.4951131,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 8604,
+      "group": 6706
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "03:47 PM IST"
   },
   "GLOBAL:NATGAS": {
     "side": "SELL",
@@ -314,7 +331,24 @@
     "t1_hit": true
   },
   "GLOBAL:BTC": {
-    "cooldown_until": 1798531963.1318684
+    "side": "SELL",
+    "entry": 48613.0,
+    "sl": 48941.27999051481,
+    "t1": 48350.37600758815,
+    "t2": 48153.40801327926,
+    "t3": 47956.440018970374,
+    "t4": 47693.816026558525,
+    "t5": 47365.53603604371,
+    "ts": 1798539498.5576491,
+    "last_alert_price": 48613.0,
+    "last_price_alert_ts": 1798539498.5576491,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 8605,
+      "group": 6707
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "03:47 PM IST"
   },
   "GLOBAL:BNB": {
     "cooldown_until": 1798531967.556523
@@ -362,7 +396,24 @@
     "t1_hit": true
   },
   "MCX_ANGEL:CRUDEOIL": {
-    "cooldown_until": 1798532449.7262745
+    "side": "BUY",
+    "entry": 7594.0,
+    "sl": 7519.60228799216,
+    "t1": 7653.518169606272,
+    "t2": 7698.156796810976,
+    "t3": 7742.79542401568,
+    "t4": 7802.313593621951,
+    "t5": 7876.711305629791,
+    "ts": 1798539449.7535572,
+    "last_alert_price": 7594.0,
+    "last_price_alert_ts": 1798539449.7535572,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 8601,
+      "group": 6703
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "03:47 PM IST"
   },
   "NSE:SUNPHARMA": {
     "cooldown_until": 1798531476.0925758
@@ -729,7 +780,7 @@
     "entry_date": "29 Dec 2026",
     "entry_time": "10:12 AM IST"
   },
-  "_meta_last_summary_ts": 1798530722.3005545,
+  "_meta_last_summary_ts": 1798539508.0930932,
   "NSE:SBIN": {
     "side": "SELL",
     "entry": 1085.800048828125,
@@ -854,7 +905,24 @@
     "entry_time": "12:57 PM IST"
   },
   "GLOBAL:ETH": {
-    "cooldown_until": 1798531964.104821
+    "side": "SELL",
+    "entry": 1557.7,
+    "sl": 1569.0722756130974,
+    "t1": 1548.602179509522,
+    "t2": 1541.7788141416638,
+    "t3": 1534.9554487738053,
+    "t4": 1525.8576282833274,
+    "t5": 1514.48535267023,
+    "ts": 1798539501.4666653,
+    "last_alert_price": 1557.7,
+    "last_price_alert_ts": 1798539501.4666653,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 8606,
+      "group": 6708
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "03:47 PM IST"
   },
   "MCX_ANGEL:SILVER": {
     "side": "BUY",
@@ -880,14 +948,14 @@
   "GLOBAL:SILVER": {
     "side": "BUY",
     "entry": 42.3849983215332,
-    "sl": 42.3849983215332,
+    "sl": 42.69321828912838,
     "t1": 42.69321828912838,
     "t2": 42.92438326482476,
     "t3": 43.15554824052114,
     "t4": 43.46376820811632,
     "t5": 43.84904316761029,
     "ts": 1798511902.4247904,
-    "last_alert_price": 42.720001220703125,
+    "last_alert_price": 42.94499969482422,
     "last_price_alert_ts": 1798526392.6751313,
     "super_alerted": true,
     "entry_msg_id": {
@@ -897,7 +965,8 @@
     "entry_date": "29 Dec 2026",
     "entry_time": "08:08 AM IST",
     "last_news_title": "Gold vs silver price prediction 2027: Which precious metal to buy for higher returns? Rate...",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "NSE:IRCTC": {
     "side": "BUY",
