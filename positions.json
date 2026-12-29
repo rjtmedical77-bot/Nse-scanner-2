@@ -148,24 +148,7 @@
     "cooldown_until": 1798451837.0167115
   },
   "NSE:TITAN": {
-    "side": "BUY",
-    "entry": 4786.7001953125,
-    "sl": 4760.879631689855,
-    "t1": 4807.3566462106155,
-    "t2": 4822.848984384203,
-    "t3": 4838.34132255779,
-    "t4": 4858.997773455905,
-    "t5": 4884.81833707855,
-    "ts": 1798452128.165083,
-    "last_alert_price": 4779.39990234375,
-    "last_price_alert_ts": 1798516932.5126657,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 5815,
-      "group": 3994
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "03:31 PM IST"
+    "cooldown_until": 1798521756.3542175
   },
   "NSE:TRENT": {
     "side": "BUY",
@@ -197,8 +180,8 @@
     "t4": 399.14254338366595,
     "t5": 391.7648846660578,
     "ts": 1798089373.3375962,
-    "last_alert_price": 405.0,
-    "last_price_alert_ts": 1798518543.1655972,
+    "last_alert_price": 402.54998779296875,
+    "last_price_alert_ts": 1798519958.1518228,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2468,
@@ -251,7 +234,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798519180.326698,
+  "_meta_last_global_ts": 1798519991.5896592,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3619.89990234375,
@@ -382,8 +365,8 @@
     "t4": 1195.4440954038146,
     "t5": 1185.7812723337483,
     "ts": 1798516614.8082376,
-    "last_alert_price": 1225.699951171875,
-    "last_price_alert_ts": 1798517488.2469096,
+    "last_alert_price": 1222.5999755859375,
+    "last_price_alert_ts": 1798519942.5426254,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6282,
@@ -434,7 +417,24 @@
     "t1_hit": true
   },
   "NSE:HAL": {
-    "cooldown_until": 1798520115.7307198
+    "side": "SELL",
+    "entry": 5427.5,
+    "sl": 5634.861726460073,
+    "t1": 5261.610618831941,
+    "t2": 5137.193582955897,
+    "t3": 5012.776547079853,
+    "t4": 4846.887165911794,
+    "t5": 4639.5254394517215,
+    "ts": 1798520234.3666942,
+    "last_alert_price": 5427.5,
+    "last_price_alert_ts": 1798520234.3666942,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 6514,
+      "group": 4689
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "10:25 AM IST"
   },
   "NSE:ICICIBANK": {
     "side": "BUY",
@@ -446,8 +446,8 @@
     "t4": 1679.148438415852,
     "t5": 1694.9871489828975,
     "ts": 1798434258.0931437,
-    "last_alert_price": 1658.5,
-    "last_price_alert_ts": 1798516923.5364232,
+    "last_alert_price": 1653.699951171875,
+    "last_price_alert_ts": 1798519947.3494568,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4875,
@@ -644,8 +644,8 @@
     "t4": 1047.8719152017254,
     "t5": 1061.9333134880558,
     "ts": 1798448856.5876267,
-    "last_alert_price": 1005.3499755859375,
-    "last_price_alert_ts": 1798518558.4505663,
+    "last_alert_price": 1002.5,
+    "last_price_alert_ts": 1798519969.2550743,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5651,
@@ -665,8 +665,8 @@
     "t4": 298.9849263883713,
     "t5": 301.1045473153008,
     "ts": 1798518561.1414268,
-    "last_alert_price": 292.70001220703125,
-    "last_price_alert_ts": 1798518561.1414268,
+    "last_alert_price": 291.8999938964844,
+    "last_price_alert_ts": 1798519970.5237565,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6428,
@@ -677,7 +677,24 @@
     "last_news_title": "Bank of Baroda Share Price"
   },
   "NSE:PNB": {
-    "cooldown_until": 1798518478.1575778
+    "side": "SELL",
+    "entry": 142.0,
+    "sl": 143.94779149359974,
+    "t1": 140.4417668051202,
+    "t2": 139.27309190896037,
+    "t3": 138.10441701280052,
+    "t4": 136.54618381792073,
+    "t5": 134.598392324321,
+    "ts": 1798519974.0763907,
+    "last_alert_price": 142.0,
+    "last_price_alert_ts": 1798519974.0763907,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 6509,
+      "group": 4684
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "10:21 AM IST"
   },
   "NSE:VEDL": {
     "side": "BUY",
@@ -689,8 +706,8 @@
     "t4": 225.55377834003394,
     "t5": 226.8265543567732,
     "ts": 1798452155.3950133,
-    "last_alert_price": 224.94000244140625,
-    "last_price_alert_ts": 1798452155.3950133,
+    "last_alert_price": 224.3300018310547,
+    "last_price_alert_ts": 1798519981.0777311,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5823,
@@ -712,8 +729,8 @@
     "t4": 3905.0651852939473,
     "t5": 3960.6241800417856,
     "ts": 1798436316.9690409,
-    "last_alert_price": 3780.0,
-    "last_price_alert_ts": 1798518564.949614,
+    "last_alert_price": 3769.5,
+    "last_price_alert_ts": 1798519984.5751286,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5022,
@@ -755,8 +772,8 @@
     "t4": 1125.8602093816255,
     "t5": 1137.4174270179203,
     "ts": 1798434259.2485058,
-    "last_alert_price": 1096.5999755859375,
-    "last_price_alert_ts": 1798518539.5064545,
+    "last_alert_price": 1091.5999755859375,
+    "last_price_alert_ts": 1798519951.1369255,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4876,
@@ -776,8 +793,8 @@
     "t4": 882.201675593767,
     "t5": 871.6665553747441,
     "ts": 1798431565.182021,
-    "last_alert_price": 915.5499877929688,
-    "last_price_alert_ts": 1798451026.7249954,
+    "last_alert_price": 912.6500244140625,
+    "last_price_alert_ts": 1798520243.6631677,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4629,
@@ -788,24 +805,7 @@
     "last_news_title": "HCC secures Rs 2.34 billion railway contract from IRCON"
   },
   "NSE:DLF": {
-    "side": "BUY",
-    "entry": 784.5,
-    "sl": 780.7737145255131,
-    "t1": 787.4810283795895,
-    "t2": 789.7167996642817,
-    "t3": 791.9525709489737,
-    "t4": 794.9335993285632,
-    "t5": 798.6598848030501,
-    "ts": 1798515146.482677,
-    "last_alert_price": 781.2000122070312,
-    "last_price_alert_ts": 1798518335.271448,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 6184,
-      "group": 4359
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "09:00 AM IST"
+    "cooldown_until": 1798521777.5674284
   },
   "MCX_ANGEL:NATGAS": {
     "side": "SELL",
@@ -966,8 +966,8 @@
     "t4": 4668.617889513624,
     "t5": 4493.838564339918,
     "ts": 1798432460.396432,
-    "last_alert_price": 5162.10009765625,
-    "last_price_alert_ts": 1798518316.7919989,
+    "last_alert_price": 5135.2998046875,
+    "last_price_alert_ts": 1798519961.2674556,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4705,
@@ -1007,8 +1007,8 @@
     "t4": 323.59239887940635,
     "t5": 325.6611171245626,
     "ts": 1798445127.870794,
-    "last_alert_price": 317.3999938964844,
-    "last_price_alert_ts": 1798518326.9723935,
+    "last_alert_price": 316.3999938964844,
+    "last_price_alert_ts": 1798520240.1052756,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 5507,
@@ -1047,8 +1047,8 @@
     "t4": 834.0306740280333,
     "t5": 825.255923471639,
     "ts": 1798085075.0988057,
-    "last_alert_price": 861.0,
-    "last_price_alert_ts": 1798517489.4742994,
+    "last_alert_price": 856.1500244140625,
+    "last_price_alert_ts": 1798519944.2258294,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2185,
@@ -1089,8 +1089,8 @@
     "t4": 146.20280380928463,
     "t5": 144.92166471041028,
     "ts": 1798448579.8077688,
-    "last_alert_price": 150.25,
-    "last_price_alert_ts": 1798519390.9118526,
+    "last_alert_price": 150.7899932861328,
+    "last_price_alert_ts": 1798520236.485471,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5643,
@@ -1132,8 +1132,8 @@
     "t4": 4731.837773281342,
     "t5": 4867.815514576018,
     "ts": 1798518571.3261282,
-    "last_alert_price": 4320.5,
-    "last_price_alert_ts": 1798519177.56227,
+    "last_alert_price": 4304.2998046875,
+    "last_price_alert_ts": 1798519988.502251,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6431,
@@ -1173,8 +1173,8 @@
     "t4": 64613.09110912591,
     "t5": 65124.73079095659,
     "ts": 1798444841.5804253,
-    "last_alert_price": 63386.75,
-    "last_price_alert_ts": 1798517473.8830864,
+    "last_alert_price": 63223.3984375,
+    "last_price_alert_ts": 1798519931.0934145,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 5489,
