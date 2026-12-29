@@ -253,7 +253,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798509846.6859088,
+  "_meta_last_global_ts": 1798510552.5620375,
   "GLOBAL:GOLD": {
     "cooldown_until": 1798511647.9464183
   },
@@ -289,8 +289,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 2.753000020980835,
-    "last_price_alert_ts": 1798509207.0030456,
+    "last_alert_price": 2.744999885559082,
+    "last_price_alert_ts": 1798510554.4449825,
     "super_alerted": true,
     "last_news_title": "Nat-Gas Prices Retreat as Warm US Temps Curb Heating Demand",
     "t1_hit": true
@@ -305,8 +305,8 @@
     "t4": 49869.36483526703,
     "t5": 50282.06299071954,
     "ts": 1798488501.1828017,
-    "last_alert_price": 48890.35,
-    "last_price_alert_ts": 1798509854.0415702,
+    "last_alert_price": 48753.08,
+    "last_price_alert_ts": 1798510556.4526026,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6075,
