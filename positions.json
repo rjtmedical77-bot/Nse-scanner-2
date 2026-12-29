@@ -73,8 +73,8 @@
     "t4": 282.6184231779794,
     "t5": 276.42856995331806,
     "ts": 1798086473.7460027,
-    "last_alert_price": 298.3500061035156,
-    "last_price_alert_ts": 1798516925.7269926,
+    "last_alert_price": 297.29998779296875,
+    "last_price_alert_ts": 1798521809.957083,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2297,
@@ -130,7 +130,24 @@
     "cooldown_until": 1798451837.0167115
   },
   "NSE:TITAN": {
-    "cooldown_until": 1798521756.3542175
+    "side": "SELL",
+    "entry": 4758.0,
+    "sl": 4797.381750006413,
+    "t1": 4726.4945999948695,
+    "t2": 4702.865549991021,
+    "t3": 4679.236499987173,
+    "t4": 4647.731099982043,
+    "t5": 4608.34934997563,
+    "ts": 1798521814.5533516,
+    "last_alert_price": 4758.0,
+    "last_price_alert_ts": 1798521814.5533516,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 6588,
+      "group": 4763
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "10:51 AM IST"
   },
   "NSE:TRENT": {
     "side": "BUY",
@@ -162,8 +179,8 @@
     "t4": 399.14254338366595,
     "t5": 391.7648846660578,
     "ts": 1798089373.3375962,
-    "last_alert_price": 402.54998779296875,
-    "last_price_alert_ts": 1798519958.1518228,
+    "last_alert_price": 403.6000061035156,
+    "last_price_alert_ts": 1798521515.8170555,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2468,
@@ -186,8 +203,8 @@
     "t4": 2130.108680591759,
     "t5": 2085.897529966048,
     "ts": 1798432462.4291842,
-    "last_alert_price": 2266.5,
-    "last_price_alert_ts": 1798518544.2905586,
+    "last_alert_price": 2260.699951171875,
+    "last_price_alert_ts": 1798521826.7488997,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4706,
@@ -216,7 +233,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798520742.3228633,
+  "_meta_last_global_ts": 1798521539.653914,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3619.89990234375,
@@ -408,8 +425,8 @@
     "t4": 4846.887165911794,
     "t5": 4639.5254394517215,
     "ts": 1798520234.3666942,
-    "last_alert_price": 5441.5,
-    "last_price_alert_ts": 1798520980.2366457,
+    "last_alert_price": 5456.0,
+    "last_price_alert_ts": 1798521820.2232401,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6514,
@@ -428,7 +445,7 @@
     "t4": 1679.148438415852,
     "t5": 1694.9871489828975,
     "ts": 1798434258.0931437,
-    "last_alert_price": 1654.5,
+    "last_alert_price": 1654.0999755859375,
     "last_price_alert_ts": 1798519947.3494568,
     "super_alerted": true,
     "entry_msg_id": {
@@ -437,7 +454,7 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "10:33 AM IST",
-    "last_news_title": "ICICI Bank Share Price",
+    "last_news_title": "Moneyboxx adds ICICI Bank, widening lender base to 12 banks",
     "t1_hit": true,
     "t2_hit": true
   },
@@ -493,7 +510,7 @@
     "t4": 12916.660704370977,
     "t5": 12806.539527360612,
     "ts": 1798440203.310431,
-    "last_alert_price": 13201.0,
+    "last_alert_price": 13168.0,
     "last_price_alert_ts": 1798518323.8174744,
     "super_alerted": true,
     "entry_msg_id": {
@@ -556,7 +573,7 @@
     "t4": 176.67531022268568,
     "t5": 174.65577750541104,
     "ts": 1798094832.4094932,
-    "last_alert_price": 181.9600067138672,
+    "last_alert_price": 182.19000244140625,
     "last_price_alert_ts": 1798442567.399516,
     "super_alerted": true,
     "entry_msg_id": {
@@ -564,7 +581,8 @@
       "group": 960
     },
     "entry_date": "24 Dec 2026",
-    "entry_time": "12:15 PM IST"
+    "entry_time": "12:15 PM IST",
+    "last_news_title": "TCS, Infosys, Wipro: Trump Turns Focus To Offshoring Of US Jobs, Kotak Warns Of Fresh Poli..."
   },
   "NSE:HCLTECH": {
     "cooldown_until": 1798448140.380699
@@ -603,8 +621,8 @@
     "t4": 2372.7842052032097,
     "t5": 2331.9928499186417,
     "ts": 1798090174.5286808,
-    "last_alert_price": 2470.699951171875,
-    "last_price_alert_ts": 1798517760.13855,
+    "last_alert_price": 2464.0,
+    "last_price_alert_ts": 1798521532.388391,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2534,
@@ -650,9 +668,9 @@
     "t4": 136.54618381792073,
     "t5": 134.598392324321,
     "ts": 1798519974.0763907,
-    "last_alert_price": 142.0,
+    "last_alert_price": 141.2899932861328,
     "last_price_alert_ts": 1798519974.0763907,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 6509,
       "group": 4684
@@ -725,27 +743,9 @@
     "entry_date": "29 Dec 2026",
     "entry_time": "10:12 AM IST"
   },
-  "_meta_last_summary_ts": 1798520750.0038183,
+  "_meta_last_summary_ts": 1798521858.4118094,
   "NSE:SBIN": {
-    "side": "BUY",
-    "entry": 1093.5,
-    "sl": 1081.9427823637052,
-    "t1": 1102.745774109036,
-    "t2": 1109.6801046908126,
-    "t3": 1116.6144352725896,
-    "t4": 1125.8602093816255,
-    "t5": 1137.4174270179203,
-    "ts": 1798434259.2485058,
-    "last_alert_price": 1091.5999755859375,
-    "last_price_alert_ts": 1798519951.1369255,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 4876,
-      "group": 3055
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "10:33 AM IST",
-    "last_news_title": "Weekly Recap: SBI foreign cap bill sent to committee and NCLAT orders bank fund transfer"
+    "cooldown_until": 1798523312.1717827
   },
   "NSE:HINDALCO": {
     "side": "SELL",
@@ -769,7 +769,24 @@
     "last_news_title": "HCC secures Rs 2.34 billion railway contract from IRCON"
   },
   "NSE:DLF": {
-    "cooldown_until": 1798521777.5674284
+    "side": "SELL",
+    "entry": 781.9500122070312,
+    "sl": 785.9843338554607,
+    "t1": 778.7225548882877,
+    "t2": 776.30196189923,
+    "t3": 773.8813689101723,
+    "t4": 770.6539115914288,
+    "t5": 766.6195899429994,
+    "ts": 1798521841.8964546,
+    "last_alert_price": 781.9500122070312,
+    "last_price_alert_ts": 1798521841.8964546,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 6596,
+      "group": 4771
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "10:51 AM IST"
   },
   "MCX_ANGEL:NATGAS": {
     "side": "SELL",
@@ -802,8 +819,8 @@
     "t4": 1329.0655263839628,
     "t5": 1336.3746516689719,
     "ts": 1798518555.7463264,
-    "last_alert_price": 1308.5999755859375,
-    "last_price_alert_ts": 1798518555.7463264,
+    "last_alert_price": 1303.0,
+    "last_price_alert_ts": 1798521835.61398,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6426,
@@ -947,8 +964,8 @@
     "t4": 4668.617889513624,
     "t5": 4493.838564339918,
     "ts": 1798432460.396432,
-    "last_alert_price": 5135.2998046875,
-    "last_price_alert_ts": 1798519961.2674556,
+    "last_alert_price": 5153.0,
+    "last_price_alert_ts": 1798521823.337596,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4705,
@@ -1008,7 +1025,7 @@
     "t4": 275.157517537939,
     "t5": 277.73162658469175,
     "ts": 1798444868.7831051,
-    "last_alert_price": 268.0,
+    "last_alert_price": 268.1499938964844,
     "last_price_alert_ts": 1798518330.4202998,
     "super_alerted": true,
     "entry_msg_id": {
@@ -1016,7 +1033,8 @@
       "group": 3672
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "01:29 PM IST"
+    "entry_time": "01:29 PM IST",
+    "last_news_title": "SPML Infra Secures INR 532 Crore POWERGRID Order for Gujarat GIS Substation"
   },
   "NSE:HDFCBANK": {
     "side": "SELL",
@@ -1049,8 +1067,8 @@
     "t4": 1885.5933015017608,
     "t5": 1906.44806947672,
     "ts": 1798437070.3997688,
-    "last_alert_price": 1829.0,
-    "last_price_alert_ts": 1798452132.931497,
+    "last_alert_price": 1824.0,
+    "last_price_alert_ts": 1798521517.516168,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5064,
@@ -1070,8 +1088,8 @@
     "t4": 146.20280380928463,
     "t5": 144.92166471041028,
     "ts": 1798448579.8077688,
-    "last_alert_price": 150.7899932861328,
-    "last_price_alert_ts": 1798520236.485471,
+    "last_alert_price": 149.97000122070312,
+    "last_price_alert_ts": 1798521520.3901384,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5643,
@@ -1222,5 +1240,25 @@
       "group": 4150
     },
     "sq_warned": false
+  },
+  "NSE:ETERNAL": {
+    "side": "BUY",
+    "entry": 409.5,
+    "sl": 406.22962332314347,
+    "t1": 412.1163013414852,
+    "t2": 414.07852734759916,
+    "t3": 416.04075335371306,
+    "t4": 418.65705469519827,
+    "t5": 421.9274313720548,
+    "ts": 1798521816.8514464,
+    "last_alert_price": 409.5,
+    "last_price_alert_ts": 1798521816.8514464,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 6589,
+      "group": 4764
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "10:51 AM IST"
   }
 }
