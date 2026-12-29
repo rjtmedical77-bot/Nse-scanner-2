@@ -1,24 +1,6 @@
 {
   "MCX_ANGEL:GOLD": {
-    "side": "BUY",
-    "entry": 125531.0,
-    "sl": 124424.09208776623,
-    "t1": 126416.52632978701,
-    "t2": 127080.67107712728,
-    "t3": 127744.81582446754,
-    "t4": 128630.34215425455,
-    "t5": 129737.25006648833,
-    "ts": 1798517431.7741008,
-    "last_alert_price": 125584.0,
-    "last_price_alert_ts": 1798517431.7741008,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 6349,
-      "group": 4524
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "09:40 AM IST",
-    "last_news_title": "Gold (XAUUSD) & Silver Price Forecast: Hike Odds Ease to 83%, Silver Eyes $43.02"
+    "cooldown_until": 1798542488.6415796
   },
   "MCX_ANGEL:COPPER": {
     "side": "BUY",
@@ -271,7 +253,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798540103.8172941,
+  "_meta_last_global_ts": 1798540704.3873997,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3619.89990234375,
@@ -351,7 +333,24 @@
     "entry_time": "03:47 PM IST"
   },
   "GLOBAL:BNB": {
-    "cooldown_until": 1798531967.556523
+    "side": "SELL",
+    "entry": 461.9,
+    "sl": 464.396965223618,
+    "t1": 459.90242782110556,
+    "t2": 458.40424868693475,
+    "t3": 456.90606955276394,
+    "t4": 454.9084973738695,
+    "t5": 452.4115321502515,
+    "ts": 1798540706.8601897,
+    "last_alert_price": 461.9,
+    "last_price_alert_ts": 1798540706.8601897,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 8622,
+      "group": 6721
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "04:07 PM IST"
   },
   "GLOBAL:SOL": {
     "side": "BUY",
@@ -780,7 +779,7 @@
     "entry_date": "29 Dec 2026",
     "entry_time": "10:12 AM IST"
   },
-  "_meta_last_summary_ts": 1798539508.0930932,
+  "_meta_last_summary_ts": 1798540711.3482609,
   "NSE:SBIN": {
     "side": "SELL",
     "entry": 1085.800048828125,
