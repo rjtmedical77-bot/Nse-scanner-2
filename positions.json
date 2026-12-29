@@ -1,6 +1,23 @@
 {
   "MCX_ANGEL:GOLD": {
-    "cooldown_until": 1798542488.6415796
+    "side": "SELL",
+    "entry": 124901.0,
+    "sl": 125593.41409995325,
+    "t1": 124347.0687200374,
+    "t2": 123931.62026006545,
+    "t3": 123516.17180009349,
+    "t4": 122962.24052013089,
+    "t5": 122269.82642017763,
+    "ts": 1798542560.7305195,
+    "last_alert_price": 124901.0,
+    "last_price_alert_ts": 1798542560.7305195,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 8654,
+      "group": 6750
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "04:39 PM IST"
   },
   "MCX_ANGEL:COPPER": {
     "side": "BUY",
@@ -253,29 +270,12 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798542028.269401,
+  "_meta_last_global_ts": 1798542833.398323,
   "GLOBAL:GOLD": {
     "cooldown_until": 1798543166.3339083
   },
   "GLOBAL:CRUDEOIL": {
-    "side": "BUY",
-    "entry": 80.94000244140625,
-    "sl": 80.3383530511034,
-    "t1": 81.42132195364853,
-    "t2": 81.78231158783025,
-    "t3": 82.14330122201196,
-    "t4": 82.62462073425424,
-    "t5": 83.22627012455709,
-    "ts": 1798539494.4951131,
-    "last_alert_price": 80.94000244140625,
-    "last_price_alert_ts": 1798539494.4951131,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 8604,
-      "group": 6706
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "03:47 PM IST"
+    "cooldown_until": 1798544635.2562108
   },
   "GLOBAL:NATGAS": {
     "side": "SELL",
@@ -362,24 +362,7 @@
     "t1_hit": true
   },
   "MCX_ANGEL:CRUDEOIL": {
-    "side": "BUY",
-    "entry": 7594.0,
-    "sl": 7519.60228799216,
-    "t1": 7653.518169606272,
-    "t2": 7698.156796810976,
-    "t3": 7742.79542401568,
-    "t4": 7802.313593621951,
-    "t5": 7876.711305629791,
-    "ts": 1798539449.7535572,
-    "last_alert_price": 7594.0,
-    "last_price_alert_ts": 1798539449.7535572,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 8601,
-      "group": 6703
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "03:47 PM IST"
+    "cooldown_until": 1798544370.284074
   },
   "NSE:SUNPHARMA": {
     "cooldown_until": 1798531476.0925758
