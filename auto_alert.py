@@ -79,10 +79,10 @@ SL_COOLDOWN_SEC = 1800
 GLOBAL_INTERVAL_SEC = 600
 LOOP_CYCLES = 2
 LOOP_SLEEP_SEC = 150
-API_CALL_GAP = 2.2                  # Deep-researched safe spacing for Angel One getCandleData AB1021 throttle
+API_CALL_GAP = 2.2                  # Safe spacing for Angel One getCandleData AB1021 throttle
 NSE_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 
-# Binance Official Public Market Data Endpoint (Keyless, Zero-Delay Crypto — Verified Dec 2026)
+# Binance Official Public Market Data Endpoint (Keyless, Zero-Delay Crypto)
 BINANCE_PUBLIC_BASE = "https://data-api.binance.vision/api/v3/klines"
 BINANCE_SYMBOL_MAP = {
     "BTC": "BTCUSDT",
@@ -96,7 +96,7 @@ WEB_HTTP.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64
 NEWS_CACHE = {}
 
 # ==============================================================================
-# 2. UNIVERSAL WATCHLISTS (NOTHING REMOVED + ETERNAL.NS ADDED FOR ZOMATO 2026)
+# 2. UNIVERSAL WATCHLISTS (ETERNAL.NS ADDED FOR ZOMATO 2026)
 # ==============================================================================
 INDIAN_INDICES = {
     "NIFTY": "^NSEI",
@@ -108,7 +108,7 @@ NSE_STOCKS = [
     "RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "ICICIBANK.NS", "INFY.NS",
     "SBIN.NS", "BHARTIARTL.NS", "ITC.NS", "LT.NS", "KOTAKBANK.NS",
     "AXISBANK.NS", "TATAMOTORS.NS", "TATASTEEL.NS", "SUNPHARMA.NS",
-    "DRREDDY.NS", "TITAN.NS", "TRENT.NS", "ZOMATO.NS", "ETERNAL.NS", "BEL.NS",
+    "DRREDDY.NS", "TITAN.NS", "TRENT.NS", "ETERNAL.NS", "BEL.NS",
     "HAL.NS", "DATAPATTNS.NS", "ADANIENT.NS", "ADANIPORTS.NS",
     "LTF.NS", "SAIL.NS", "BAJFINANCE.NS", "MARUTI.NS", "M&M.NS",
     "NTPC.NS", "POWERGRID.NS", "COALINDIA.NS", "ONGC.NS", "HINDALCO.NS",
@@ -222,7 +222,6 @@ def fetch_mcx_angel_df(smart, name, interval="FIFTEEN_MINUTE", days=7):
     }
     for attempt in range(3):
         try:
-            # Jittered pacing to reduce Angel One AB1021 false positives
             time.sleep(API_CALL_GAP + (attempt * 1.2) + random.uniform(0.15, 0.55))
             res = smart.getCandleData(params)
             if isinstance(res, dict) and not res.get("status"):
@@ -476,7 +475,6 @@ def _send_single_chat(url, chat_id, text, reply_id=None, topic_id=None, min_gap=
                 print(f"[{label} 429] Waiting {wait}s...", flush=True)
                 time.sleep(wait + 1)
             elif r.status_code == 400 and "can't parse entities" in r.text.lower():
-                # Safe plain-text fallback so no alert is ever dropped due to HTML tag issues
                 print(f"[{label} HTML FALLBACK] Retrying without HTML parse_mode", flush=True)
                 plain_payload = dict(payload)
                 plain_payload.pop("parse_mode", None)
@@ -1054,7 +1052,8 @@ def _route_to_focus_desk(key, cat_label, r, df, card_or_ev, is_entry=False, is_b
         url = f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage"
         if is_entry:
             er_val = calc_efficiency_ratio(df, period=20)
-            rr_val = abs(r["t2"] - r["price"]) / max(abs(r["price"] - r["sl"]), 0.01)
+            # Exact 1:2 R:R target = T3 (2.0 * risk)
+            rr_val = abs(r["t3"] - r["price"]) / max(abs(r["price"] - r["sl"]), 0.01)
             ok, reason = can_enter_focus(key, cat_label, r["score"], er_val, r["rvol"], rr_val, is_banned, f_state)
             if ok:
                 vt_qty = calc_van_tharp_qty(r["price"], r["sl"])
