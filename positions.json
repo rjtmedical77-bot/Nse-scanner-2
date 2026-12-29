@@ -945,14 +945,14 @@
   "MCX_ANGEL:SILVER": {
     "side": "SELL",
     "entry": 150188.0,
-    "sl": 151388.7723457047,
+    "sl": 150188.0,
     "t1": 149227.38212343625,
     "t2": 148506.91871601343,
     "t3": 147786.4553085906,
     "t4": 146825.83743202686,
     "t5": 145625.06508632217,
     "ts": 1798551690.4102738,
-    "last_alert_price": 150188.0,
+    "last_alert_price": 149182.0,
     "last_price_alert_ts": 1798551690.4102738,
     "super_alerted": false,
     "entry_msg_id": {
@@ -960,7 +960,8 @@
       "group": 6787
     },
     "entry_date": "29 Dec 2026",
-    "entry_time": "07:11 PM IST"
+    "entry_time": "07:11 PM IST",
+    "t1_hit": true
   },
   "GLOBAL:SILVER": {
     "cooldown_until": 1798543167.6278021
