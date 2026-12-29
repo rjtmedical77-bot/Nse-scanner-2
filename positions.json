@@ -253,7 +253,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798508597.926783,
+  "_meta_last_global_ts": 1798509202.6402442,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3614.89990234375,
@@ -285,8 +285,8 @@
     "t4": 74.38652263188793,
     "t5": 72.50313654966598,
     "ts": 1798472038.469428,
-    "last_alert_price": 80.87000274658203,
-    "last_price_alert_ts": 1798507864.3890135,
+    "last_alert_price": 80.62999725341797,
+    "last_price_alert_ts": 1798509205.3892918,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6003,
@@ -307,8 +307,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 2.74399995803833,
-    "last_price_alert_ts": 1798507118.849739,
+    "last_alert_price": 2.753000020980835,
+    "last_price_alert_ts": 1798509207.0030456,
     "super_alerted": true,
     "last_news_title": "Nat-Gas Prices Retreat as Warm US Temps Curb Heating Demand",
     "t1_hit": true
@@ -758,7 +758,7 @@
   "NSE:ABB": {
     "cooldown_until": 1798452601.6050642
   },
-  "_meta_last_summary_ts": 1798508300.0777774,
+  "_meta_last_summary_ts": 1798509213.873339,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1093.5,
