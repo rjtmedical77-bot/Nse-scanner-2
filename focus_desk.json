@@ -1,13 +1,7 @@
 {
-  "date": "2026-12-29",
-  "daily_count": 5,
-  "daily_symbols": [
-    "GLOBAL:ETH",
-    "MCX_ANGEL:GOLD",
-    "GLOBAL:SOL",
-    "MCX_ANGEL:SILVER",
-    "GLOBAL:SILVER"
-  ],
+  "date": "2026-12-30",
+  "daily_count": 0,
+  "daily_symbols": [],
   "active": {
     "GLOBAL:ETH": {
       "cat": "GLOBAL",
@@ -17,7 +11,7 @@
       "er": 0.463,
       "htf_ok": true,
       "is_banned": false,
-      "tp_stage": 3
+      "tp_stage": 4
     },
     "MCX_ANGEL:GOLD": {
       "cat": "MCX",
@@ -57,7 +51,7 @@
       "er": 0.319,
       "htf_ok": true,
       "is_banned": false,
-      "tp_stage": 0
+      "tp_stage": 2
     }
   },
   "msg_ids": {
