@@ -29,8 +29,8 @@
     "t4": 1184.6773268222921,
     "t5": 1195.294229258825,
     "ts": 1798516911.1176789,
-    "last_alert_price": 1154.95,
-    "last_price_alert_ts": 1798516911.1176789,
+    "last_alert_price": 1151.8,
+    "last_price_alert_ts": 1798523683.1491609,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6308,
@@ -133,8 +133,8 @@
     "t4": 530.5176744911064,
     "t5": 536.6489955286668,
     "ts": 1798439410.037857,
-    "last_alert_price": 518.5499877929688,
-    "last_price_alert_ts": 1798516928.535619,
+    "last_alert_price": 516.9500122070312,
+    "last_price_alert_ts": 1798523699.8802311,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5179,
@@ -198,8 +198,8 @@
     "t4": 399.14254338366595,
     "t5": 391.7648846660578,
     "ts": 1798089373.3375962,
-    "last_alert_price": 403.6000061035156,
-    "last_price_alert_ts": 1798521515.8170555,
+    "last_alert_price": 400.8999938964844,
+    "last_price_alert_ts": 1798523707.320177,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2468,
@@ -252,7 +252,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798522643.4706547,
+  "_meta_last_global_ts": 1798523738.4426599,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3619.89990234375,
@@ -305,8 +305,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 2.744999885559082,
-    "last_price_alert_ts": 1798520744.0698051,
+    "last_alert_price": 2.752000093460083,
+    "last_price_alert_ts": 1798523740.1753223,
     "super_alerted": true,
     "last_news_title": "Nat-Gas Prices Retreat as Warm US Temps Curb Heating Demand",
     "t1_hit": true
@@ -321,8 +321,8 @@
     "t4": 49869.36483526703,
     "t5": 50282.06299071954,
     "ts": 1798488501.1828017,
-    "last_alert_price": 49182.33,
-    "last_price_alert_ts": 1798515778.5548346,
+    "last_alert_price": 49019.01,
+    "last_price_alert_ts": 1798523745.2152069,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6075,
@@ -342,8 +342,8 @@
     "t4": 470.71835360069645,
     "t5": 473.6177656009452,
     "ts": 1798511913.274785,
-    "last_alert_price": 464.3,
-    "last_price_alert_ts": 1798515785.333577,
+    "last_alert_price": 462.7,
+    "last_price_alert_ts": 1798523752.4073026,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6160,
@@ -362,8 +362,8 @@
     "t4": 61.30390064014258,
     "t5": 61.95529372590779,
     "ts": 1798489111.2805703,
-    "last_alert_price": 60.38,
-    "last_price_alert_ts": 1798522649.905388,
+    "last_alert_price": 60.1,
+    "last_price_alert_ts": 1798523756.0640943,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6079,
@@ -523,14 +523,14 @@
   "NSE:MARUTI": {
     "side": "SELL",
     "entry": 13225.0,
-    "sl": 13335.121177010365,
+    "sl": 13225.0,
     "t1": 13136.903058391708,
     "t2": 13070.830352185489,
     "t3": 13004.757645979269,
     "t4": 12916.660704370977,
     "t5": 12806.539527360612,
     "ts": 1798440203.310431,
-    "last_alert_price": 13145.0,
+    "last_alert_price": 13127.0,
     "last_price_alert_ts": 1798518323.8174744,
     "super_alerted": true,
     "entry_msg_id": {
@@ -539,7 +539,8 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "12:11 PM IST",
-    "last_news_title": "Second Hand 2024 Maruti Suzuki Ertiga VXi (O) CNG for sale at Rs. 10,35,000 in Pune."
+    "last_news_title": "Second Hand 2022 Maruti Suzuki Eeco 5 STR AC (O) CNG for sale at Rs. 4,50,000 in Delhi.",
+    "t1_hit": true
   },
   "NSE:M&M": {
     "side": "BUY",
@@ -551,8 +552,8 @@
     "t4": 3619.3403892573506,
     "t5": 3672.783402859306,
     "ts": 1798519164.9378366,
-    "last_alert_price": 3468.0,
-    "last_price_alert_ts": 1798519164.9378366,
+    "last_alert_price": 3457.60009765625,
+    "last_price_alert_ts": 1798523716.4043784,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6465,
@@ -572,8 +573,8 @@
     "t4": 373.41128988610535,
     "t5": 370.4867483798874,
     "ts": 1798096932.2830005,
-    "last_alert_price": 381.75,
-    "last_price_alert_ts": 1798516664.4524832,
+    "last_alert_price": 380.54998779296875,
+    "last_price_alert_ts": 1798523720.1797245,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2877,
@@ -669,7 +670,24 @@
     "entry_time": "10:58 AM IST"
   },
   "NSE:NESTLEIND": {
-    "cooldown_until": 1798451849.663171
+    "side": "SELL",
+    "entry": 1278.800048828125,
+    "sl": 1293.9169940356148,
+    "t1": 1266.706492662133,
+    "t2": 1257.6363255376393,
+    "t3": 1248.5661584131453,
+    "t4": 1236.4726022471534,
+    "t5": 1221.3556570396636,
+    "ts": 1798523727.9508247,
+    "last_alert_price": 1278.800048828125,
+    "last_price_alert_ts": 1798523727.9508247,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 6711,
+      "group": 4886
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "11:21 AM IST"
   },
   "NSE:INDUSINDBK": {
     "cooldown_until": 1798524425.6991112
@@ -684,9 +702,9 @@
     "t4": 283.2945244735716,
     "t5": 280.32828103430586,
     "ts": 1798522629.0867872,
-    "last_alert_price": 291.5,
+    "last_alert_price": 290.54998779296875,
     "last_price_alert_ts": 1798522629.0867872,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 6648,
       "group": 4823
@@ -748,8 +766,8 @@
     "t4": 3905.0651852939473,
     "t5": 3960.6241800417856,
     "ts": 1798436316.9690409,
-    "last_alert_price": 3780.39990234375,
-    "last_price_alert_ts": 1798522635.9107604,
+    "last_alert_price": 3769.10009765625,
+    "last_price_alert_ts": 1798523734.7372487,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5022,
@@ -780,9 +798,26 @@
     "entry_date": "29 Dec 2026",
     "entry_time": "10:12 AM IST"
   },
-  "_meta_last_summary_ts": 1798522967.7638803,
+  "_meta_last_summary_ts": 1798523997.0932157,
   "NSE:SBIN": {
-    "cooldown_until": 1798523312.1717827
+    "side": "SELL",
+    "entry": 1085.800048828125,
+    "sl": 1101.3309210555453,
+    "t1": 1073.3753510461888,
+    "t2": 1064.0568277097366,
+    "t3": 1054.7383043732843,
+    "t4": 1042.3136065913482,
+    "t5": 1026.7827343639278,
+    "ts": 1798523698.1487505,
+    "last_alert_price": 1085.800048828125,
+    "last_price_alert_ts": 1798523698.1487505,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 6702,
+      "group": 4877
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "11:21 AM IST"
   },
   "NSE:HINDALCO": {
     "side": "SELL",
@@ -794,8 +829,8 @@
     "t4": 882.201675593767,
     "t5": 871.6665553747441,
     "ts": 1798431565.182021,
-    "last_alert_price": 912.6500244140625,
-    "last_price_alert_ts": 1798520243.6631677,
+    "last_alert_price": 909.5,
+    "last_price_alert_ts": 1798523723.7438724,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4629,
@@ -835,8 +870,8 @@
     "t4": 231.99739639781728,
     "t5": 215.6750379684663,
     "ts": 1798428685.4250934,
-    "last_alert_price": 260.5,
-    "last_price_alert_ts": 1798522905.905843,
+    "last_alert_price": 259.4,
+    "last_price_alert_ts": 1798523958.033731,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4375,
@@ -859,8 +894,8 @@
     "t4": 5.665136468050516,
     "t5": 5.728042405355196,
     "ts": 1798516696.6837342,
-    "last_alert_price": 5.488999843597412,
-    "last_price_alert_ts": 1798516696.6837342,
+    "last_alert_price": 5.4730000495910645,
+    "last_price_alert_ts": 1798523741.3315928,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6306,
@@ -879,8 +914,8 @@
     "t4": 1620.3943316622806,
     "t5": 1641.824450113095,
     "ts": 1798492101.7349114,
-    "last_alert_price": 1584.37,
-    "last_price_alert_ts": 1798515781.8726792,
+    "last_alert_price": 1576.2,
+    "last_price_alert_ts": 1798523748.5609367,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6088,
@@ -962,8 +997,8 @@
     "t4": 1874.65412638409,
     "t5": 1842.6734746741668,
     "ts": 1798084009.2765775,
-    "last_alert_price": 1948.0,
-    "last_price_alert_ts": 1798517745.8954613,
+    "last_alert_price": 1942.0,
+    "last_price_alert_ts": 1798523970.1237817,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2101,
@@ -1028,8 +1063,8 @@
     "t4": 275.157517537939,
     "t5": 277.73162658469175,
     "ts": 1798444868.7831051,
-    "last_alert_price": 268.1499938964844,
-    "last_price_alert_ts": 1798518330.4202998,
+    "last_alert_price": 267.45001220703125,
+    "last_price_alert_ts": 1798523978.9580202,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5493,
@@ -1061,25 +1096,7 @@
     "last_news_title": "10 big CEOs in 2026: Who is leading Apple, WhatsApp, HDFC Bank and other major companies?"
   },
   "NSE:ADANIPORTS": {
-    "side": "BUY",
-    "entry": 1827.199951171875,
-    "sl": 1806.3451831969157,
-    "t1": 1843.8837655518423,
-    "t2": 1856.396626336818,
-    "t3": 1868.9094871217935,
-    "t4": 1885.5933015017608,
-    "t5": 1906.44806947672,
-    "ts": 1798437070.3997688,
-    "last_alert_price": 1824.0,
-    "last_price_alert_ts": 1798521517.516168,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 5064,
-      "group": 3243
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "11:20 AM IST",
-    "last_news_title": "Stock Market Today: Sensex Falls, Nifty Around 25,200 As Metals, Banks Drag; BSE, Axis Ban..."
+    "cooldown_until": 1798525510.0711522
   },
   "NSE:SAIL": {
     "side": "SELL",
@@ -1112,7 +1129,7 @@
     "t4": 1430.3564127156797,
     "t5": 1442.8408371091143,
     "ts": 1798452998.3934464,
-    "last_alert_price": 1403.800048828125,
+    "last_alert_price": 1401.699951171875,
     "last_price_alert_ts": 1798519149.6783524,
     "super_alerted": false,
     "entry_msg_id": {
@@ -1175,8 +1192,8 @@
     "t4": 64613.09110912591,
     "t5": 65124.73079095659,
     "ts": 1798444841.5804253,
-    "last_alert_price": 63223.3984375,
-    "last_price_alert_ts": 1798519931.0934145,
+    "last_alert_price": 63027.1484375,
+    "last_price_alert_ts": 1798523685.7158945,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 5489,
