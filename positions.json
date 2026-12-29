@@ -49,8 +49,8 @@
     "t4": 2554.155141312155,
     "t5": 2576.710548923639,
     "ts": 1798522586.7569108,
-    "last_alert_price": 2484.5,
-    "last_price_alert_ts": 1798524863.6829932,
+    "last_alert_price": 2473.89990234375,
+    "last_price_alert_ts": 1798526349.5051389,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6635,
@@ -199,8 +199,8 @@
     "t4": 399.14254338366595,
     "t5": 391.7648846660578,
     "ts": 1798089373.3375962,
-    "last_alert_price": 402.0,
-    "last_price_alert_ts": 1798525514.0457523,
+    "last_alert_price": 400.95001220703125,
+    "last_price_alert_ts": 1798526617.748579,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2468,
@@ -223,8 +223,8 @@
     "t4": 2130.108680591759,
     "t5": 2085.897529966048,
     "ts": 1798432462.4291842,
-    "last_alert_price": 2260.699951171875,
-    "last_price_alert_ts": 1798521826.7488997,
+    "last_alert_price": 2254.60009765625,
+    "last_price_alert_ts": 1798526368.052441,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4706,
@@ -253,7 +253,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798525548.6352386,
+  "_meta_last_global_ts": 1798526390.7555158,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3619.89990234375,
@@ -284,8 +284,8 @@
     "t4": 82.05483172342787,
     "t5": 82.51012920347465,
     "ts": 1798514018.4190433,
-    "last_alert_price": 80.77999877929688,
-    "last_price_alert_ts": 1798514018.4190433,
+    "last_alert_price": 80.55999755859375,
+    "last_price_alert_ts": 1798526393.8340707,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6165,
@@ -306,8 +306,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 2.740999937057495,
-    "last_price_alert_ts": 1798524617.6539598,
+    "last_alert_price": 2.749000072479248,
+    "last_price_alert_ts": 1798526397.4594638,
     "super_alerted": true,
     "last_news_title": "Nat-Gas Prices Retreat as Warm US Temps Curb Heating Demand",
     "t1_hit": true
@@ -424,8 +424,8 @@
     "t4": 2189.0576226444127,
     "t5": 2202.5782195988904,
     "ts": 1798442004.5207822,
-    "last_alert_price": 2172.89990234375,
-    "last_price_alert_ts": 1798445121.5696168,
+    "last_alert_price": 2164.699951171875,
+    "last_price_alert_ts": 1798526362.0936584,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5317,
@@ -446,8 +446,8 @@
     "t4": 4846.887165911794,
     "t5": 4639.5254394517215,
     "ts": 1798520234.3666942,
-    "last_alert_price": 5456.0,
-    "last_price_alert_ts": 1798524870.445586,
+    "last_alert_price": 5436.0,
+    "last_price_alert_ts": 1798526365.8107169,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6514,
@@ -466,8 +466,8 @@
     "t4": 1679.148438415852,
     "t5": 1694.9871489828975,
     "ts": 1798434258.0931437,
-    "last_alert_price": 1653.9000244140625,
-    "last_price_alert_ts": 1798519947.3494568,
+    "last_alert_price": 1649.4000244140625,
+    "last_price_alert_ts": 1798526353.8879378,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4875,
@@ -531,8 +531,8 @@
     "t4": 12916.660704370977,
     "t5": 12806.539527360612,
     "ts": 1798440203.310431,
-    "last_alert_price": 13125.0,
-    "last_price_alert_ts": 1798518323.8174744,
+    "last_alert_price": 13089.0,
+    "last_price_alert_ts": 1798526620.6948946,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5224,
@@ -595,7 +595,7 @@
     "t4": 176.67531022268568,
     "t5": 174.65577750541104,
     "ts": 1798094832.4094932,
-    "last_alert_price": 182.19000244140625,
+    "last_alert_price": 181.85000610351562,
     "last_price_alert_ts": 1798442567.399516,
     "super_alerted": true,
     "entry_msg_id": {
@@ -604,7 +604,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "12:15 PM IST",
-    "last_news_title": "TCS, Infosys, Wipro: Trump Turns Focus To Offshoring Of US Jobs, Kotak Warns Of Fresh Poli..."
+    "last_news_title": "IT Stocks Under Pressure: Infosys, Wipro Lead Losses; Fractal Analytics, Zensar Tech Buck ..."
   },
   "NSE:HCLTECH": {
     "side": "SELL",
@@ -627,7 +627,24 @@
     "entry_time": "11:03 AM IST"
   },
   "NSE:TECHM": {
-    "cooldown_until": 1798518471.5965598
+    "side": "SELL",
+    "entry": 896.5499877929688,
+    "sl": 903.1849216791562,
+    "t1": 891.2420406840188,
+    "t2": 887.2610803523063,
+    "t3": 883.2801200205938,
+    "t4": 877.9721729116438,
+    "t5": 871.3372390254564,
+    "ts": 1798526380.5777767,
+    "last_alert_price": 896.5499877929688,
+    "last_price_alert_ts": 1798526380.5777767,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 6872,
+      "group": 5047
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "12:07 PM IST"
   },
   "NSE:ULTRACEMCO": {
     "side": "SELL",
@@ -701,7 +718,7 @@
     "t4": 963.4184343309852,
     "t5": 951.1571608777656,
     "ts": 1798524604.9515471,
-    "last_alert_price": 996.5999755859375,
+    "last_alert_price": 998.5,
     "last_price_alert_ts": 1798524604.9515471,
     "super_alerted": false,
     "entry_msg_id": {
@@ -710,7 +727,7 @@
     },
     "entry_date": "29 Dec 2026",
     "entry_time": "11:38 AM IST",
-    "last_news_title": "IndusInd Bank Share Price"
+    "last_news_title": "Kotak Mahindra Bank Gets RBI Nod To Acquire Up To 9.99% Stake In IndusInd Bank"
   },
   "NSE:BANKBARODA": {
     "side": "SELL",
@@ -818,7 +835,7 @@
     "entry_date": "29 Dec 2026",
     "entry_time": "10:12 AM IST"
   },
-  "_meta_last_summary_ts": 1798525562.79709,
+  "_meta_last_summary_ts": 1798526643.563264,
   "NSE:SBIN": {
     "side": "SELL",
     "entry": 1085.800048828125,
@@ -870,8 +887,8 @@
     "t4": 770.6539115914288,
     "t5": 766.6195899429994,
     "ts": 1798521841.8964546,
-    "last_alert_price": 781.9500122070312,
-    "last_price_alert_ts": 1798521841.8964546,
+    "last_alert_price": 779.7000122070312,
+    "last_price_alert_ts": 1798526384.2270765,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6596,
@@ -890,8 +907,8 @@
     "t4": 231.99739639781728,
     "t5": 215.6750379684663,
     "ts": 1798428685.4250934,
-    "last_alert_price": 259.4,
-    "last_price_alert_ts": 1798523958.033731,
+    "last_alert_price": 258.6,
+    "last_price_alert_ts": 1798526590.8989239,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4375,
@@ -922,24 +939,7 @@
     "entry_time": "11:38 AM IST"
   },
   "GLOBAL:COPPER": {
-    "side": "BUY",
-    "entry": 5.488999843597412,
-    "sl": 5.426093906292732,
-    "t1": 5.539324593441156,
-    "t2": 5.577068155823964,
-    "t3": 5.614811718206772,
-    "t4": 5.665136468050516,
-    "t5": 5.728042405355196,
-    "ts": 1798516696.6837342,
-    "last_alert_price": 5.487500190734863,
-    "last_price_alert_ts": 1798525556.1819925,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 6306,
-      "group": 4481
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "09:24 AM IST"
+    "cooldown_until": 1798528200.9415815
   },
   "GLOBAL:ETH": {
     "side": "BUY",
@@ -992,8 +992,8 @@
     "t4": 43.46376820811632,
     "t5": 43.84904316761029,
     "ts": 1798511902.4247904,
-    "last_alert_price": 42.75,
-    "last_price_alert_ts": 1798525552.4291685,
+    "last_alert_price": 42.599998474121094,
+    "last_price_alert_ts": 1798526392.6751313,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6157,
@@ -1034,8 +1034,8 @@
     "t4": 1874.65412638409,
     "t5": 1842.6734746741668,
     "ts": 1798084009.2765775,
-    "last_alert_price": 1942.0,
-    "last_price_alert_ts": 1798523970.1237817,
+    "last_alert_price": 1932.199951171875,
+    "last_price_alert_ts": 1798526358.0187094,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2101,
@@ -1067,25 +1067,7 @@
     "entry_time": "10:02 AM IST"
   },
   "NSE:ONGC": {
-    "side": "BUY",
-    "entry": 216.25999450683594,
-    "sl": 215.04360178253964,
-    "t1": 217.23310868627297,
-    "t2": 217.96294432085077,
-    "t3": 218.69277995542853,
-    "t4": 219.66589413486557,
-    "t5": 220.88228685916187,
-    "ts": 1798519167.494999,
-    "last_alert_price": 215.6999969482422,
-    "last_price_alert_ts": 1798522612.7001107,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 6466,
-      "group": 4641
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "10:07 AM IST",
-    "last_news_title": "ONGC Incorporates US Subsidiary Through Overseas Investment Arm"
+    "cooldown_until": 1798528176.4286966
   },
   "NSE:NTPC": {
     "side": "SELL",
@@ -1138,8 +1120,8 @@
     "t4": 834.0306740280333,
     "t5": 825.255923471639,
     "ts": 1798085075.0988057,
-    "last_alert_price": 851.0,
-    "last_price_alert_ts": 1798524565.6298602,
+    "last_alert_price": 848.8499755859375,
+    "last_price_alert_ts": 1798526350.4503245,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2185,
@@ -1180,8 +1162,8 @@
     "t4": 146.20280380928463,
     "t5": 144.92166471041028,
     "ts": 1798448579.8077688,
-    "last_alert_price": 149.97000122070312,
-    "last_price_alert_ts": 1798521520.3901384,
+    "last_alert_price": 149.52000427246094,
+    "last_price_alert_ts": 1798526371.9471707,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5643,
@@ -1243,8 +1225,8 @@
     "t4": 732.2254942771322,
     "t5": 714.6988894500477,
     "ts": 1798089623.2820082,
-    "last_alert_price": 779.2000122070312,
-    "last_price_alert_ts": 1798522639.6311533,
+    "last_alert_price": 777.0499877929688,
+    "last_price_alert_ts": 1798526387.3717604,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2481,
@@ -1255,25 +1237,7 @@
     "last_news_title": "CG Power & Industrial Solutions Sees Sharp Open Interest Surge Amid Bearish Technicals"
   },
   "IDX:BANKNIFTY": {
-    "side": "BUY",
-    "entry": 63180.5,
-    "sl": 62668.86031816932,
-    "t1": 63589.81174546455,
-    "t2": 63896.79555456295,
-    "t3": 64203.779363661364,
-    "t4": 64613.09110912591,
-    "t5": 65124.73079095659,
-    "ts": 1798444841.5804253,
-    "last_alert_price": 63027.1484375,
-    "last_price_alert_ts": 1798523685.7158945,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 5489,
-      "group": 3668
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "01:29 PM IST",
-    "last_news_title": "Banknifty 63600 PE 29 DEC 2026: Option Premium, OI & Price"
+    "cooldown_until": 1798528405.8695304
   },
   "IDX:SENSEX": {
     "side": "SELL",
@@ -1297,7 +1261,24 @@
     "last_news_title": "Sensex falls, snaps 2-day rally as RBI policy stance, high crude prices dent sentiment"
   },
   "IDX:NIFTY": {
-    "cooldown_until": 1798451806.384356
+    "side": "SELL",
+    "entry": 25247.44921875,
+    "sl": 25387.30665810871,
+    "t1": 25135.56326726303,
+    "t2": 25051.648803647804,
+    "t3": 24967.734340032577,
+    "t4": 24855.848388545608,
+    "t5": 24715.990949186897,
+    "ts": 1798526329.4169664,
+    "last_alert_price": 25247.44921875,
+    "last_price_alert_ts": 1798526329.4169664,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 6861,
+      "group": 5036
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "12:07 PM IST"
   },
   "MCX_NATGAS": {
     "side": "SELL",
