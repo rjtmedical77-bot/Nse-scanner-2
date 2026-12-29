@@ -253,27 +253,9 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798509202.6402442,
+  "_meta_last_global_ts": 1798509846.6859088,
   "GLOBAL:GOLD": {
-    "side": "BUY",
-    "entry": 3614.89990234375,
-    "sl": 3614.89990234375,
-    "t1": 3624.4082334728964,
-    "t2": 3631.5394818197565,
-    "t3": 3638.6707301666165,
-    "t4": 3648.179061295763,
-    "t5": 3660.064475207196,
-    "ts": 1798503806.8927033,
-    "last_alert_price": 3626.0,
-    "last_price_alert_ts": 1798503806.8927033,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 6123,
-      "group": 4298
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "05:53 AM IST",
-    "t1_hit": true
+    "cooldown_until": 1798511647.9464183
   },
   "GLOBAL:CRUDEOIL": {
     "side": "SELL",
@@ -323,8 +305,8 @@
     "t4": 49869.36483526703,
     "t5": 50282.06299071954,
     "ts": 1798488501.1828017,
-    "last_alert_price": 49119.02,
-    "last_price_alert_ts": 1798507126.6507003,
+    "last_alert_price": 48890.35,
+    "last_price_alert_ts": 1798509854.0415702,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6075,
@@ -335,26 +317,7 @@
     "t1_hit": true
   },
   "GLOBAL:BNB": {
-    "side": "BUY",
-    "entry": 459.0,
-    "sl": 461.0452450512104,
-    "t1": 461.0452450512104,
-    "t2": 462.5791788396182,
-    "t3": 464.113112628026,
-    "t4": 466.15835767923636,
-    "t5": 468.71491399324935,
-    "ts": 1798483559.9574215,
-    "last_alert_price": 461.8,
-    "last_price_alert_ts": 1798505240.7915666,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 6065,
-      "group": 4240
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "12:15 AM IST",
-    "t1_hit": true,
-    "t2_hit": true
+    "cooldown_until": 1798511660.2957323
   },
   "GLOBAL:SOL": {
     "side": "BUY",
@@ -366,8 +329,8 @@
     "t4": 61.30390064014258,
     "t5": 61.95529372590779,
     "ts": 1798489111.2805703,
-    "last_alert_price": 60.1,
-    "last_price_alert_ts": 1798507133.3095458,
+    "last_alert_price": 59.85,
+    "last_price_alert_ts": 1798509863.9244044,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6079,
@@ -841,8 +804,8 @@
     "t4": 1620.3943316622806,
     "t5": 1641.824450113095,
     "ts": 1798492101.7349114,
-    "last_alert_price": 1578.27,
-    "last_price_alert_ts": 1798505901.5292494,
+    "last_alert_price": 1570.37,
+    "last_price_alert_ts": 1798509856.6452882,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6088,
@@ -873,28 +836,7 @@
     "entry_time": "10:23 PM IST"
   },
   "GLOBAL:SILVER": {
-    "side": "BUY",
-    "entry": 42.099998474121094,
-    "sl": 42.36879454777265,
-    "t1": 42.253596230493415,
-    "t2": 42.36879454777265,
-    "t3": 42.48399286505189,
-    "t4": 42.63759062142421,
-    "t5": 42.82958781688961,
-    "ts": 1798497805.5541244,
-    "last_alert_price": 42.55500030517578,
-    "last_price_alert_ts": 1798501259.9635956,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 6105,
-      "group": 4280
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "04:13 AM IST",
-    "last_news_title": "MCX gold rate today falls 1% to \u20b91.24 lakh/10 grams, silver price at \u20b91.48 lakh/kg; check ...",
-    "t1_hit": true,
-    "t2_hit": true,
-    "t3_hit": true
+    "cooldown_until": 1798511649.2701151
   },
   "NSE:IRCTC": {
     "cooldown_until": 1798451854.9270923
