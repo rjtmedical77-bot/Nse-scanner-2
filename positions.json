@@ -40,7 +40,24 @@
     "entry_time": "09:30 AM IST"
   },
   "NSE:TCS": {
-    "cooldown_until": 1798522507.4519172
+    "side": "BUY",
+    "entry": 2491.0,
+    "sl": 2468.444592388516,
+    "t1": 2509.044326089187,
+    "t2": 2522.5775706560776,
+    "t3": 2536.110815222968,
+    "t4": 2554.155141312155,
+    "t5": 2576.710548923639,
+    "ts": 1798522586.7569108,
+    "last_alert_price": 2491.0,
+    "last_price_alert_ts": 1798522586.7569108,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 6635,
+      "group": 4810
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "11:03 AM IST"
   },
   "NSE:INFY": {
     "side": "SELL",
@@ -52,7 +69,7 @@
     "t4": 1051.7871692476997,
     "t5": 1039.175452698329,
     "ts": 1798431548.783226,
-    "last_alert_price": 1084.9000244140625,
+    "last_alert_price": 1084.0,
     "last_price_alert_ts": 1798517495.9584086,
     "super_alerted": true,
     "entry_msg_id": {
@@ -61,7 +78,7 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "09:48 AM IST",
-    "last_news_title": "TCS, Infosys, Wipro: Trump Turns Focus To Offshoring Of US Jobs, Kotak Warns Of Fresh Poli..."
+    "last_news_title": "IT Stocks Under Pressure: Infosys, Wipro Lead Losses; Fractal Analytics, Zensar Tech Buck ..."
   },
   "NSE:ITC": {
     "side": "SELL",
@@ -88,14 +105,14 @@
   "NSE:LT": {
     "side": "SELL",
     "entry": 4219.7001953125,
-    "sl": 4247.688372895836,
+    "sl": 4219.7001953125,
     "t1": 4197.309653245831,
     "t2": 4180.516746695829,
     "t3": 4163.723840145827,
     "t4": 4141.333298079158,
     "t5": 4113.345120495822,
     "ts": 1798450282.3494766,
-    "last_alert_price": 4207.0,
+    "last_alert_price": 4195.7998046875,
     "last_price_alert_ts": 1798519147.082089,
     "super_alerted": true,
     "entry_msg_id": {
@@ -103,19 +120,20 @@
       "group": 3903
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "03:00 PM IST"
+    "entry_time": "03:00 PM IST",
+    "t1_hit": true
   },
   "NSE:KOTAKBANK": {
     "side": "BUY",
     "entry": 513.3499755859375,
-    "sl": 507.2186545483772,
+    "sl": 513.3499755859375,
     "t1": 518.2550324159857,
     "t2": 521.933825038522,
     "t3": 525.6126176610582,
     "t4": 530.5176744911064,
     "t5": 536.6489955286668,
     "ts": 1798439410.037857,
-    "last_alert_price": 517.1500244140625,
+    "last_alert_price": 518.5499877929688,
     "last_price_alert_ts": 1798516928.535619,
     "super_alerted": true,
     "entry_msg_id": {
@@ -124,7 +142,8 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "11:58 AM IST",
-    "last_news_title": "Trade Spotlight: How should you trade Kotak Mahindra Bank, Allied Blenders, Bajaj Healthca..."
+    "last_news_title": "Trade Spotlight: How should you trade Kotak Mahindra Bank, Allied Blenders, Bajaj Healthca...",
+    "t1_hit": true
   },
   "NSE:TATASTEEL": {
     "cooldown_until": 1798451837.0167115
@@ -233,7 +252,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798521539.653914,
+  "_meta_last_global_ts": 1798522643.4706547,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3619.89990234375,
@@ -343,8 +362,8 @@
     "t4": 61.30390064014258,
     "t5": 61.95529372590779,
     "ts": 1798489111.2805703,
-    "last_alert_price": 60.22,
-    "last_price_alert_ts": 1798516701.3201232,
+    "last_alert_price": 60.38,
+    "last_price_alert_ts": 1798522649.905388,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6079,
@@ -364,8 +383,8 @@
     "t4": 1195.4440954038146,
     "t5": 1185.7812723337483,
     "ts": 1798516614.8082376,
-    "last_alert_price": 1222.5999755859375,
-    "last_price_alert_ts": 1798519942.5426254,
+    "last_alert_price": 1218.4000244140625,
+    "last_price_alert_ts": 1798522928.6837912,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6282,
@@ -397,14 +416,14 @@
   "NSE:SUNPHARMA": {
     "side": "BUY",
     "entry": 2151.199951171875,
-    "sl": 2151.199951171875,
+    "sl": 2162.0164287354573,
     "t1": 2162.0164287354573,
     "t2": 2170.128786908144,
     "t3": 2178.2411450808304,
     "t4": 2189.0576226444127,
     "t5": 2202.5782195988904,
     "ts": 1798442004.5207822,
-    "last_alert_price": 2162.199951171875,
+    "last_alert_price": 2172.89990234375,
     "last_price_alert_ts": 1798445121.5696168,
     "super_alerted": true,
     "entry_msg_id": {
@@ -413,7 +432,8 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "NSE:HAL": {
     "side": "SELL",
@@ -425,8 +445,8 @@
     "t4": 4846.887165911794,
     "t5": 4639.5254394517215,
     "ts": 1798520234.3666942,
-    "last_alert_price": 5456.0,
-    "last_price_alert_ts": 1798521820.2232401,
+    "last_alert_price": 5441.0,
+    "last_price_alert_ts": 1798522601.9642618,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6514,
@@ -445,7 +465,7 @@
     "t4": 1679.148438415852,
     "t5": 1694.9871489828975,
     "ts": 1798434258.0931437,
-    "last_alert_price": 1654.0999755859375,
+    "last_alert_price": 1653.9000244140625,
     "last_price_alert_ts": 1798519947.3494568,
     "super_alerted": true,
     "entry_msg_id": {
@@ -454,7 +474,7 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "10:33 AM IST",
-    "last_news_title": "Moneyboxx adds ICICI Bank, widening lender base to 12 banks",
+    "last_news_title": "ICICI Bank Share Price",
     "t1_hit": true,
     "t2_hit": true
   },
@@ -468,8 +488,8 @@
     "t4": 1482.4827109672851,
     "t5": 1527.9765450320522,
     "ts": 1798430627.9788964,
-    "last_alert_price": 1356.0999755859375,
-    "last_price_alert_ts": 1798519153.1664162,
+    "last_alert_price": 1359.5999755859375,
+    "last_price_alert_ts": 1798522943.8855536,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4551,
@@ -510,7 +530,7 @@
     "t4": 12916.660704370977,
     "t5": 12806.539527360612,
     "ts": 1798440203.310431,
-    "last_alert_price": 13168.0,
+    "last_alert_price": 13145.0,
     "last_price_alert_ts": 1798518323.8174744,
     "super_alerted": true,
     "entry_msg_id": {
@@ -519,7 +539,7 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "12:11 PM IST",
-    "last_news_title": "Second Hand 2022 Maruti Suzuki Eeco 5 STR AC (O) CNG for sale at Rs. 4,50,000 in Delhi."
+    "last_news_title": "Second Hand 2024 Maruti Suzuki Ertiga VXi (O) CNG for sale at Rs. 10,35,000 in Pune."
   },
   "NSE:M&M": {
     "side": "BUY",
@@ -585,7 +605,24 @@
     "last_news_title": "TCS, Infosys, Wipro: Trump Turns Focus To Offshoring Of US Jobs, Kotak Warns Of Fresh Poli..."
   },
   "NSE:HCLTECH": {
-    "cooldown_until": 1798448140.380699
+    "side": "SELL",
+    "entry": 1396.800048828125,
+    "sl": 1411.4302595997565,
+    "t1": 1385.0958802108198,
+    "t2": 1376.317753747841,
+    "t3": 1367.539627284862,
+    "t4": 1355.8354586675568,
+    "t5": 1341.2052478959254,
+    "ts": 1798522619.2691095,
+    "last_alert_price": 1396.800048828125,
+    "last_price_alert_ts": 1798522619.2691095,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 6645,
+      "group": 4820
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "11:03 AM IST"
   },
   "NSE:TECHM": {
     "cooldown_until": 1798518471.5965598
@@ -621,8 +658,8 @@
     "t4": 2372.7842052032097,
     "t5": 2331.9928499186417,
     "ts": 1798090174.5286808,
-    "last_alert_price": 2464.0,
-    "last_price_alert_ts": 1798521532.388391,
+    "last_alert_price": 2457.800048828125,
+    "last_price_alert_ts": 1798522622.5053496,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2534,
@@ -635,28 +672,28 @@
     "cooldown_until": 1798451849.663171
   },
   "NSE:INDUSINDBK": {
-    "side": "BUY",
-    "entry": 1008.5,
-    "sl": 994.4386017136695,
-    "t1": 1019.7491186290644,
-    "t2": 1028.1859576008626,
-    "t3": 1036.622796572661,
-    "t4": 1047.8719152017254,
-    "t5": 1061.9333134880558,
-    "ts": 1798448856.5876267,
-    "last_alert_price": 999.8499755859375,
-    "last_price_alert_ts": 1798520717.4536815,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 5651,
-      "group": 3830
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "02:35 PM IST",
-    "last_news_title": "IndusInd Bank Share Price"
+    "cooldown_until": 1798524425.6991112
   },
   "NSE:BANKBARODA": {
-    "cooldown_until": 1798522518.399725
+    "side": "SELL",
+    "entry": 291.6000061035156,
+    "sl": 294.56624954278135,
+    "t1": 289.22701135210303,
+    "t2": 287.44726528854363,
+    "t3": 285.6675192249842,
+    "t4": 283.2945244735716,
+    "t5": 280.32828103430586,
+    "ts": 1798522629.0867872,
+    "last_alert_price": 291.5,
+    "last_price_alert_ts": 1798522629.0867872,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 6648,
+      "group": 4823
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "11:03 AM IST",
+    "last_news_title": "Bank of Baroda Share Price"
   },
   "NSE:PNB": {
     "side": "SELL",
@@ -688,8 +725,8 @@
     "t4": 225.55377834003394,
     "t5": 226.8265543567732,
     "ts": 1798452155.3950133,
-    "last_alert_price": 225.2100067138672,
-    "last_price_alert_ts": 1798520722.314451,
+    "last_alert_price": 224.52000427246094,
+    "last_price_alert_ts": 1798522632.947565,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5823,
@@ -711,8 +748,8 @@
     "t4": 3905.0651852939473,
     "t5": 3960.6241800417856,
     "ts": 1798436316.9690409,
-    "last_alert_price": 3769.5,
-    "last_price_alert_ts": 1798519984.5751286,
+    "last_alert_price": 3780.39990234375,
+    "last_price_alert_ts": 1798522635.9107604,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5022,
@@ -743,7 +780,7 @@
     "entry_date": "29 Dec 2026",
     "entry_time": "10:12 AM IST"
   },
-  "_meta_last_summary_ts": 1798521858.4118094,
+  "_meta_last_summary_ts": 1798522967.7638803,
   "NSE:SBIN": {
     "cooldown_until": 1798523312.1717827
   },
@@ -798,8 +835,8 @@
     "t4": 231.99739639781728,
     "t5": 215.6750379684663,
     "ts": 1798428685.4250934,
-    "last_alert_price": 259.6,
-    "last_price_alert_ts": 1798520691.742058,
+    "last_alert_price": 260.5,
+    "last_price_alert_ts": 1798522905.905843,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4375,
@@ -810,24 +847,7 @@
     "t1_hit": true
   },
   "NSE:JSWSTEEL": {
-    "side": "BUY",
-    "entry": 1308.5999755859375,
-    "sl": 1301.2908503009285,
-    "t1": 1314.4472758139448,
-    "t2": 1318.83275098495,
-    "t3": 1323.2182261559556,
-    "t4": 1329.0655263839628,
-    "t5": 1336.3746516689719,
-    "ts": 1798518555.7463264,
-    "last_alert_price": 1303.0,
-    "last_price_alert_ts": 1798521835.61398,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 6426,
-      "group": 4601
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "09:58 AM IST"
+    "cooldown_until": 1798524415.7576892
   },
   "GLOBAL:COPPER": {
     "side": "BUY",
@@ -900,8 +920,8 @@
     "t4": 43.46376820811632,
     "t5": 43.84904316761029,
     "ts": 1798511902.4247904,
-    "last_alert_price": 42.724998474121094,
-    "last_price_alert_ts": 1798516694.5071774,
+    "last_alert_price": 42.584999084472656,
+    "last_price_alert_ts": 1798522645.2074006,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6157,
@@ -984,8 +1004,8 @@
     "t4": 219.66589413486557,
     "t5": 220.88228685916187,
     "ts": 1798519167.494999,
-    "last_alert_price": 216.39999389648438,
-    "last_price_alert_ts": 1798519167.494999,
+    "last_alert_price": 215.6999969482422,
+    "last_price_alert_ts": 1798522612.7001107,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6466,
@@ -996,24 +1016,7 @@
     "last_news_title": "ONGC Incorporates US Subsidiary Through Overseas Investment Arm"
   },
   "NSE:NTPC": {
-    "side": "BUY",
-    "entry": 317.79998779296875,
-    "sl": 315.7312695478125,
-    "t1": 319.4549623890938,
-    "t2": 320.69619333618755,
-    "t3": 321.9374242832813,
-    "t4": 323.59239887940635,
-    "t5": 325.6611171245626,
-    "ts": 1798445127.870794,
-    "last_alert_price": 316.3999938964844,
-    "last_price_alert_ts": 1798520240.1052756,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 5507,
-      "group": 3686
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "01:34 PM IST"
+    "cooldown_until": 1798524408.9559002
   },
   "NSE:POWERGRID": {
     "side": "BUY",
@@ -1109,7 +1112,7 @@
     "t4": 1430.3564127156797,
     "t5": 1442.8408371091143,
     "ts": 1798452998.3934464,
-    "last_alert_price": 1403.199951171875,
+    "last_alert_price": 1403.800048828125,
     "last_price_alert_ts": 1798519149.6783524,
     "super_alerted": false,
     "entry_msg_id": {
@@ -1118,7 +1121,7 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "03:45 PM IST",
-    "last_news_title": "Axis Bank latest to be hit as hackers gain AI tools",
+    "last_news_title": "Axis Bank reports cybersecurity incident, says no impact on operations",
     "t1_hit": true
   },
   "NSE:TVSMOTOR": {
@@ -1151,8 +1154,8 @@
     "t4": 732.2254942771322,
     "t5": 714.6988894500477,
     "ts": 1798089623.2820082,
-    "last_alert_price": 782.0499877929688,
-    "last_price_alert_ts": 1798518567.9355705,
+    "last_alert_price": 779.2000122070312,
+    "last_price_alert_ts": 1798522639.6311533,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2481,
@@ -1193,8 +1196,8 @@
     "t4": 79578.0727697602,
     "t5": 78663.59541074598,
     "ts": 1798106633.9549193,
-    "last_alert_price": 82589.0234375,
-    "last_price_alert_ts": 1798440930.6744184,
+    "last_alert_price": 82379.390625,
+    "last_price_alert_ts": 1798522921.5666955,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 3366,
@@ -1251,8 +1254,8 @@
     "t4": 418.65705469519827,
     "t5": 421.9274313720548,
     "ts": 1798521816.8514464,
-    "last_alert_price": 409.5,
-    "last_price_alert_ts": 1798521816.8514464,
+    "last_alert_price": 408.29998779296875,
+    "last_price_alert_ts": 1798522599.5267751,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6589,
