@@ -77,7 +77,7 @@ SL_COOLDOWN_SEC = 1800
 GLOBAL_INTERVAL_SEC = 600
 LOOP_CYCLES = 2
 LOOP_SLEEP_SEC = 150
-API_CALL_GAP = 2.2
+API_CALL_GAP = 2.5                  # Extra safe spacing for Angel One AB1021 throttle
 NSE_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 NSE_EQUITY_CSV_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
 
@@ -105,6 +105,13 @@ INDIAN_INDICES = {
     "SENSEX": "^BSESN",
 }
 
+# Dec 2026 SEBI Index Lot Sizes
+INDEX_LOT_SIZES = {
+    "NIFTY": 65,
+    "BANKNIFTY": 30,
+    "SENSEX": 20,
+}
+
 CORE_NSE_STOCKS = [
     "RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "ICICIBANK.NS", "INFY.NS",
     "SBIN.NS", "BHARTIARTL.NS", "ITC.NS", "LT.NS", "KOTAKBANK.NS",
@@ -126,7 +133,6 @@ CORE_NSE_STOCKS = [
     "FEDERALBNK.NS", "IDFCFIRSTB.NS", "RBLBANK.NS", "BANDHANBNK.NS",
 ]
 
-# Active BSE (.BO) Leaders & BSE-Exclusive Movers
 CORE_BSE_STOCKS = [
     "RELIANCE.BO", "TCS.BO", "HDFCBANK.BO", "ICICIBANK.BO", "SBIN.BO",
     "INFY.BO", "BHARTIARTL.BO", "LT.BO", "TATAPOWER.BO", "SUZLON.BO",
@@ -198,7 +204,6 @@ BEARISH_NEWS_WORDS = (
 # 3. LIVE FULL NSE (2000+) + BSE (.BO) UNIVERSE LOADER + ANGEL ONE + BINANCE
 # ==============================================================================
 def fetch_full_nse_bse_universe():
-    """Fetches full 2,000+ NSE EQ stocks + pairs active BSE (.BO) tickers."""
     nse_tickers = []
     try:
         r = WEB_HTTP.get(NSE_EQUITY_CSV_URL, timeout=12)
@@ -213,8 +218,7 @@ def fetch_full_nse_bse_universe():
         print(f"[NSE/BSE UNIVERSE WARN] {e}", flush=True)
 
     bse_broad = [t.replace(".NS", ".BO") for t in nse_tickers[:600]]
-    combined = list(dict.fromkeys(nse_tickers + CORE_BSE_STOCKS + bse_broad))
-    return combined
+    return list(dict.fromkeys(nse_tickers + CORE_BSE_STOCKS + bse_broad))
 
 
 def get_angel_session():
@@ -255,13 +259,13 @@ def fetch_mcx_angel_df(smart, name, interval="FIFTEEN_MINUTE", days=7):
     }
     for attempt in range(3):
         try:
-            time.sleep(API_CALL_GAP + (attempt * 1.2) + random.uniform(0.15, 0.55))
+            time.sleep(API_CALL_GAP + (attempt * 1.5) + random.uniform(0.2, 0.7))
             res = smart.getCandleData(params)
             if isinstance(res, dict) and not res.get("status"):
                 msg = str(res.get("message", "")).lower()
                 err_code = str(res.get("errorcode", "")).lower()
                 if any(k in msg or k in err_code for k in ("rate", "many", "ab1021", "access denied")):
-                    wait_sec = 4.0 * (2 ** attempt) + random.uniform(0.3, 1.0)
+                    wait_sec = 4.5 * (2 ** attempt) + random.uniform(0.3, 1.2)
                     print(f"[ANGEL AB1021] {name} — backing off {wait_sec:.1f}s", flush=True)
                     time.sleep(wait_sec)
                     continue
@@ -274,7 +278,7 @@ def fetch_mcx_angel_df(smart, name, interval="FIFTEEN_MINUTE", days=7):
             return contract["label"], df.dropna()
         except Exception as e:
             err_s = str(e).lower()
-            wait_sec = (4.0 * (2 ** attempt) if ("rate" in err_s or "access denied" in err_s) else 2.0 * (attempt + 1)) + random.uniform(0.2, 0.8)
+            wait_sec = (4.5 * (2 ** attempt) if ("rate" in err_s or "access denied" in err_s) else 2.5 * (attempt + 1)) + random.uniform(0.2, 0.8)
             print(f"[ANGEL MCX ERROR] {name}: {e} (wait {wait_sec:.1f}s)", flush=True)
             time.sleep(wait_sec)
     return name, None
@@ -789,7 +793,7 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0, data_src="YF"):
 
 
 # ==============================================================================
-# 8. FUTURES EXPIRY BADGE + CLEAN SIMPLE TELEGRAM CARDS + POSITION TRACKER
+# 8. TRIPLE-UPGRADED CARDS (EXPIRY + CLEAN DISPLAY + FULL PRICE ON T1-T5/SL)
 # ==============================================================================
 def _get_last_weekday_of_month(year, month, target_weekday):
     """Returns last Tuesday (1) for NSE or last Thursday (3) for BSE."""
@@ -914,34 +918,68 @@ def update_position(positions, key, r, ffn, lot_size=0):
         if (price <= pos["sl"]) if side == "BUY" else (price >= pos["sl"]):
             sl_label = "COST-TO-COST EXIT" if pos.get("t1_hit") else "SL HIT"
             positions[key] = {"cooldown_until": now_ts + SL_COOLDOWN_SEC}
-            return None, f"<blockquote>🛑 <b>{sl_label} — {r['name']}</b> ({pnl:+.2f}%)\nEntry: {ffn(entry)} → Exit: <b>{ffn(price)}</b> | {pts_info}</blockquote>", base_mid, base_stamp
+            return None, (
+                f"<blockquote>🛑 <b>{sl_label} — {r['name']}</b> ({pnl:+.2f}%)\n"
+                f"📍 Entry: <b>{ffn(entry)}</b> → Exit: <b>{ffn(price)}</b> (SL: {ffn(pos['sl'])})\n"
+                f"{pts_info}</blockquote>"
+            ), base_mid, base_stamp
 
         if r["side"] in ("BUY", "SELL") and r["side"] != side and r["score"] >= REVERSAL_MIN_SCORE:
             label = "CLOSE (PROFIT LOCK)" if pnl >= 0 else "EARLY EXIT (REVERSAL)"
             positions[key] = {"cooldown_until": now_ts + SL_COOLDOWN_SEC}
-            return None, f"<blockquote>🛡️💙 <b>{label}: {r['name']}</b> ({pnl:+.2f}%)\nEntry ({side}): {ffn(entry)} → Now: <b>{ffn(price)}</b> | Score: {r['score']}/100</blockquote>", base_mid, base_stamp
+            return None, (
+                f"<blockquote>🛡️💙 <b>{label}: {r['name']}</b> ({pnl:+.2f}%)\n"
+                f"📍 Entry ({side}): <b>{ffn(entry)}</b> → Exit: <b>{ffn(price)}</b>\n"
+                f"{pts_info} | Rev Score: {r['score']}/100</blockquote>"
+            ), base_mid, base_stamp
 
         events = []
         for i in range(1, 6):
-            if pos.get(f"t{i}_hit", False): continue
+            if pos.get(f"t{i}_hit", False):
+                continue
             tv = pos.get(f"t{i}", 0)
             if (price >= tv) if side == "BUY" else (price <= tv):
                 pos[f"t{i}_hit"] = True
                 if i == 1:
                     pos["sl"] = entry
-                    events.append(f"<blockquote>🎯🔥 <b>T1 HIT — {r['name']}</b> ({pnl:+.2f}%)\n{pts_info}\nAction: <b>Book 25% Profit</b> | 🛡️ SL → <b>Cost ({ffn(entry)})</b></blockquote>")
+                    events.append(
+                        f"<blockquote>🎯🔥 <b>T1 HIT — {r['name']}</b> ({pnl:+.2f}%)\n"
+                        f"📍 Entry: <b>{ffn(entry)}</b> → T1: <b>{ffn(tv)}</b> (Now: <b>{ffn(price)}</b>)\n"
+                        f"{pts_info}\n"
+                        f"Action: <b>Book 25% Profit</b> | 🛡️ SL → <b>Cost ({ffn(entry)})</b></blockquote>"
+                    )
                 elif i == 2:
                     pos["sl"] = pos["t1"]
-                    events.append(f"<blockquote>💰🔥 <b>T2 HIT — {r['name']}</b> ({pnl:+.2f}%)\n{pts_info}\nAction: <b>HALF BOOK (50%)</b> | 🛡️ Trail SL → <b>T1 ({ffn(pos['t1'])})</b></blockquote>")
+                    events.append(
+                        f"<blockquote>💰🔥 <b>T2 HIT — {r['name']}</b> ({pnl:+.2f}%)\n"
+                        f"📍 Entry: <b>{ffn(entry)}</b> → T2: <b>{ffn(tv)}</b> (Now: <b>{ffn(price)}</b>)\n"
+                        f"{pts_info}\n"
+                        f"Action: <b>HALF BOOK (50%)</b> | 🛡️ Trail SL → <b>T1 ({ffn(pos['t1'])})</b></blockquote>"
+                    )
                 elif i == 3:
                     pos["sl"] = pos["t2"]
-                    events.append(f"<blockquote>🚀🔥 <b>T3 HIT — {r['name']}</b> ({pnl:+.2f}%)\n{pts_info}\nAction: <b>Book 75%</b> | 🛡️ Trail SL → <b>T2 ({ffn(pos['t2'])})</b></blockquote>")
+                    events.append(
+                        f"<blockquote>🚀🔥 <b>T3 HIT — {r['name']}</b> ({pnl:+.2f}%)\n"
+                        f"📍 Entry: <b>{ffn(entry)}</b> → T3: <b>{ffn(tv)}</b> (Now: <b>{ffn(price)}</b>)\n"
+                        f"{pts_info}\n"
+                        f"Action: <b>Book 75%</b> | 🛡️ Trail SL → <b>T2 ({ffn(pos['t2'])})</b></blockquote>"
+                    )
                 elif i == 4:
                     pos["sl"] = pos["t3"]
-                    events.append(f"<blockquote>🔥🔥 <b>T4 HIT — {r['name']}</b> ({pnl:+.2f}%)\n{pts_info}\nAction: <b>Trail SL → T3 ({ffn(pos['t3'])})</b></blockquote>")
+                    events.append(
+                        f"<blockquote>🔥🔥 <b>T4 HIT — {r['name']}</b> ({pnl:+.2f}%)\n"
+                        f"📍 Entry: <b>{ffn(entry)}</b> → T4: <b>{ffn(tv)}</b> (Now: <b>{ffn(price)}</b>)\n"
+                        f"{pts_info}\n"
+                        f"Action: <b>Trail SL → T3 ({ffn(pos['t3'])})</b> | Hold for T5</blockquote>"
+                    )
                 elif i == 5:
                     positions[key] = {"cooldown_until": now_ts + SL_COOLDOWN_SEC}
-                    return None, f"<blockquote>🏆🔥 <b>T5 FULL HIT — {r['name']}</b> ({pnl:+.2f}%)\n{pts_info}\nAction: <b>FULL CLOSE</b></blockquote>", base_mid, base_stamp
+                    return None, (
+                        f"<blockquote>🏆🔥 <b>T5 FULL HIT — {r['name']}</b> ({pnl:+.2f}%)\n"
+                        f"📍 Entry: <b>{ffn(entry)}</b> → T5: <b>{ffn(tv)}</b> (Exit: <b>{ffn(price)}</b>)\n"
+                        f"{pts_info}\n"
+                        f"Action: <b>FULL CLOSE</b></blockquote>"
+                    ), base_mid, base_stamp
 
         if events:
             pos["last_alert_price"] = price
@@ -1053,8 +1091,9 @@ def run_scan(smart, positions, msg_log, broad_universe):
                 r = analyze_df(sym, ticker, i_df, data_src="YF")
                 if not r: continue
                 key = f"IDX:{sym}"
-                pos, ev, base_mid, base_stamp = update_position(positions, key, r, fmt_inr)
-                dispatch_event(positions, msg_log, key, "INDEX", r, fmt_inr, call_date, time_str, ev, base_mid, base_stamp, df=i_df)
+                lot_sz = INDEX_LOT_SIZES.get(sym.upper(), 0)
+                pos, ev, base_mid, base_stamp = update_position(positions, key, r, fmt_inr, lot_size=lot_sz)
+                dispatch_event(positions, msg_log, key, "INDEX", r, fmt_inr, call_date, time_str, ev, base_mid, base_stamp, lot_size=lot_sz, df=i_df)
                 nse_boxes.append(format_board_box(sym, r, fmt_inr, pos=pos))
 
         if "NSE" in open_cats:
@@ -1084,7 +1123,6 @@ def run_scan(smart, positions, msg_log, broad_universe):
                 if pos or r["side"]:
                     nse_boxes.append(format_board_box(r["name"], r, fmt_inr, pos=pos, is_banned=is_banned))
 
-            # Top 5 Gainers & Top 5 Losers (NSE + BSE) directly to DHAVAL FOCUS 5-8 every 30 min
             if FOCUS_CHAT_ID and nse_movers and (time.time() - positions.get("_meta_last_movers_ts", 0)) >= 1800:
                 positions["_meta_last_movers_ts"] = time.time()
                 gainers = sorted([x for x in nse_movers if x["day_pct"] > 0], key=lambda x: x["day_pct"], reverse=True)[:5]
@@ -1136,7 +1174,7 @@ def main():
     print(f"[UNIVERSE] Loaded {len(broad_universe)} NSE (.NS) + BSE (.BO) active stocks for full rotating scan.", flush=True)
 
     smart = get_angel_session()
-    print("[ANGEL ONE] Connected — Diamond Platinum NSE+BSE Engine Active!" if smart else "[ANGEL ONE] Not connected — MCX skipped safely.", flush=True)
+    print("[ANGEL ONE] Connected — Triple-Upgraded Diamond Platinum Engine Active!" if smart else "[ANGEL ONE] Not connected — MCX skipped safely.", flush=True)
 
     for i in range(LOOP_CYCLES):
         print(f"[CYCLE {i + 1}/{LOOP_CYCLES}] Running scan...", flush=True)
