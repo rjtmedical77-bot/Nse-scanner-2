@@ -3,16 +3,6 @@
   "daily_count": 0,
   "daily_symbols": [],
   "active": {
-    "GLOBAL:ETH": {
-      "cat": "GLOBAL",
-      "entry_ts": 1798539504.968986,
-      "entry_time": "03:48 PM IST",
-      "adx": 28.8,
-      "er": 0.463,
-      "htf_ok": true,
-      "is_banned": false,
-      "tp_stage": 4
-    },
     "MCX_ANGEL:GOLD": {
       "cat": "MCX",
       "entry_ts": 1798542562.580133,
@@ -55,16 +45,17 @@
     }
   },
   "msg_ids": {
-    "GLOBAL:ETH": 8607,
     "MCX_ANGEL:GOLD": 8655,
     "GLOBAL:SOL": 8672,
     "MCX_ANGEL:SILVER": 8699,
     "GLOBAL:SILVER": 8721
   },
-  "cooldowns": {},
+  "cooldowns": {
+    "GLOBAL:ETH": 1798580021.57082
+  },
   "stats": {
-    "wins": 0,
+    "wins": 1,
     "losses": 0,
-    "total_exits": 0
+    "total_exits": 1
   }
 }
