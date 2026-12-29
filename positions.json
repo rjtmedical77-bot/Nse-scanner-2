@@ -270,7 +270,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798543735.5818915,
+  "_meta_last_global_ts": 1798544444.7015934,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3603.800048828125,
@@ -396,7 +396,24 @@
     "t1_hit": true
   },
   "MCX_ANGEL:CRUDEOIL": {
-    "cooldown_until": 1798544370.284074
+    "side": "SELL",
+    "entry": 7503.0,
+    "sl": 7610.988468872754,
+    "t1": 7416.609224901797,
+    "t2": 7351.816143578144,
+    "t3": 7287.023062254491,
+    "t4": 7200.632287156288,
+    "t5": 7092.643818283534,
+    "ts": 1798544426.9893973,
+    "last_alert_price": 7503.0,
+    "last_price_alert_ts": 1798544426.9893973,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 8679,
+      "group": 6768
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "05:10 PM IST"
   },
   "NSE:SUNPHARMA": {
     "cooldown_until": 1798531476.0925758
@@ -763,7 +780,7 @@
     "entry_date": "29 Dec 2026",
     "entry_time": "10:12 AM IST"
   },
-  "_meta_last_summary_ts": 1798543165.0288389,
+  "_meta_last_summary_ts": 1798544265.0568125,
   "NSE:SBIN": {
     "side": "SELL",
     "entry": 1085.800048828125,
