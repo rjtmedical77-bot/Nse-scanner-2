@@ -212,7 +212,6 @@ def fetch_full_nse_bse_universe():
     except Exception as e:
         print(f"[NSE/BSE UNIVERSE WARN] {e}", flush=True)
 
-    # Include BSE (.BO) counterparts for broad coverage without flooding dead penny scripts
     bse_broad = [t.replace(".NS", ".BO") for t in nse_tickers[:600]]
     combined = list(dict.fromkeys(nse_tickers + CORE_BSE_STOCKS + bse_broad))
     return combined
@@ -790,8 +789,40 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0, data_src="YF"):
 
 
 # ==============================================================================
-# 8. TELEGRAM CARDS & POSITION TRACKER
+# 8. FUTURES EXPIRY BADGE + CLEAN SIMPLE TELEGRAM CARDS + POSITION TRACKER
 # ==============================================================================
+def _get_last_weekday_of_month(year, month, target_weekday):
+    """Returns last Tuesday (1) for NSE or last Thursday (3) for BSE."""
+    if month == 12:
+        last_day = datetime(year + 1, 1, 1, tzinfo=IST) - timedelta(days=1)
+    else:
+        last_day = datetime(year, month + 1, 1, tzinfo=IST) - timedelta(days=1)
+    offset = (last_day.weekday() - target_weekday) % 7
+    return last_day - timedelta(days=offset)
+
+
+def get_futures_expiry_badge(cat_label, ticker_name, is_banned=False):
+    clean_sym = ticker_name.replace(" (BSE)", "").strip()
+    if cat_label == "MCX":
+        return "📊 <b>MCX FUT (Live Expiry Contract)</b>"
+    if cat_label not in ("NSE", "BSE", "INDEX"):
+        return "🌐 <b>GLOBAL / SPOT</b>"
+
+    is_fo = (cat_label == "INDEX") or (f"{clean_sym}.NS" in CORE_NSE_STOCKS)
+    if not is_fo:
+        return "💵 <b>CASH ONLY</b>"
+    if is_banned:
+        return "🚫 <b>F&O BAN • CASH ONLY</b>"
+
+    now = get_ist_now()
+    target_wd = 3 if (cat_label == "BSE" or clean_sym == "SENSEX") else 1
+    exp_dt = _get_last_weekday_of_month(now.year, now.month, target_wd)
+    if now.date() > exp_dt.date():
+        nm, ny = (1, now.year + 1) if now.month == 12 else (now.month + 1, now.year)
+        exp_dt = _get_last_weekday_of_month(ny, nm, target_wd)
+    return f"📊 <b>FUT/F&O OK • Exp: {exp_dt.strftime('%d %b %Y')}</b>"
+
+
 def get_pro_tag(side, score, is_extended=False):
     if is_extended and not side:
         return "🟠⏳ <b>WAIT (EXT)</b>"
@@ -839,25 +870,33 @@ def format_board_box(sym, r, ffn, pos=None, is_banned=False):
 
 def build_ultra_signal_card(s, cat_label, fmt_fn, call_date, call_time, is_banned=False, lot_size=0):
     tag = get_pro_tag(s["side"], s["score"])
-    ban_badge = " | ⚠️ <b>F&O BAN</b>" if is_banned else ""
-    qty_line = f" | Safe Qty: <b>{s['safe_qty']}</b> (1% Risk)" if cat_label in ("NSE", "BSE") and s.get("safe_qty", 0) > 0 else ""
-    lot_line = f" | Lot Size: <b>{lot_size}</b>" if lot_size and lot_size > 0 else ""
-    vwap_side = "↑ ABOVE VWAP" if s["price"] >= s["vwap"] else "↓ BELOW VWAP"
-    st_txt = "BULLISH ↑" if s.get("st_dir") == 1 else ("BEARISH ↓" if s.get("st_dir") == -1 else "FLAT")
+    fo_badge = get_futures_expiry_badge(cat_label, s["name"], is_banned=is_banned)
+    qty_txt = f" | 📦 Qty: <b>{s['safe_qty']}</b>" if cat_label in ("NSE", "BSE") and s.get("safe_qty", 0) > 0 else ""
+    lot_txt = f" | 📦 Lot: <b>{lot_size}</b>" if lot_size and lot_size > 0 else ""
     news_line = format_news_badge(get_latest_news_title(s["ticker"], s["name"]))
-    return (
-        f"<blockquote>{tag} — <b>[{cat_label}] {s['name']}</b>{ban_badge}\n"
-        f"🏆 Score: <b>{s['score']}/100</b> | Day: <b>{s.get('day_pct', 0):+.2f}%</b> | Feed: <b>{s.get('data_src', 'YF')}</b>\n"
-        f"📅 Base Call: <b>{call_date} • {call_time}</b>\n"
-        f"📍 Entry: <b>{fmt_fn(s['price'])}</b> | 🛡️ SL: <b>{fmt_fn(s['sl'])}</b>{qty_line}{lot_line}\n"
-        f"🎯 T1: {fmt_fn(s['t1'])} | T2: {fmt_fn(s['t2'])} | T3: {fmt_fn(s['t3'])}\n"
-        f"🚀 T4: {fmt_fn(s['t4'])} | 🏆 T5: {fmt_fn(s['t5'])}</blockquote>\n"
-        f"<blockquote expandable>🔬 <b>PRO QUANT DESK (Tap to Expand)</b>\n"
-        f"• SuperTrend(25,3.5): <b>{st_txt}</b> | VWAP: <b>{fmt_fn(s['vwap'])}</b> ({vwap_side})\n"
-        f"• RVOL: <b>{s['rvol']:.2f}x</b> | RSI(14): <b>{s['rsi']:.1f}</b> | ADX(14): <b>{s['adx']:.1f}</b>\n"
-        f"• EMA50: {fmt_fn(s['ema50'])} | EMA200: {fmt_fn(s['ema200'])} | Trend: <b>{s['lt_status']}</b>\n"
-        f"• Google News: {news_line if news_line else 'No breaking headline in last 24h.'}</blockquote>"
+    vwap_side = "↑VWAP" if s["price"] >= s["vwap"] else "↓VWAP"
+    st_txt = "ST↑" if s.get("st_dir") == 1 else ("ST↓" if s.get("st_dir") == -1 else "ST-")
+
+    main_card = (
+        f"<blockquote>"
+        f"{tag} — <b>{s['name']} ({cat_label})</b>\n"
+        f"{fo_badge}\n"
+        f"🏆 Score: <b>{s['score']}/100</b> | Day: <b>{s.get('day_pct', 0):+.2f}%</b> | {call_time}\n\n"
+        f"📍 Entry: <b>{fmt_fn(s['price'])}</b>\n"
+        f"🛑 SL: <b>{fmt_fn(s['sl'])}</b>{qty_txt}{lot_txt}\n\n"
+        f"🎯 T1: <b>{fmt_fn(s['t1'])}</b> | T2: <b>{fmt_fn(s['t2'])}</b> | T3: <b>{fmt_fn(s['t3'])}</b>\n"
+        f"🚀 T4: {fmt_fn(s['t4'])} | 🏆 T5: {fmt_fn(s['t5'])}"
+        f"</blockquote>"
     )
+    details = (
+        f"<blockquote expandable>"
+        f"📋 <b>DETAILS & NEWS (Tap to Expand)</b>\n"
+        f"• Tech: {st_txt} | {vwap_side} | RSI: {s['rsi']:.1f} | ADX: {s['adx']:.1f} | RVOL: {s['rvol']:.2f}x\n"
+        f"• Trend: {s['lt_status']} | Feed: {s.get('data_src', 'YF')}\n"
+        f"• News: {news_line if news_line else 'No breaking news in last 24h.'}"
+        f"</blockquote>"
+    )
+    return f"{main_card}\n{details}"
 
 
 def update_position(positions, key, r, ffn, lot_size=0):
@@ -938,12 +977,13 @@ def _route_to_focus_desk(key, cat_label, r, df, card_or_ev, is_entry=False, is_b
                 vt_qty = calc_van_tharp_qty(r["price"], r["sl"])
                 htf_ok = (r["side"] == "BUY" and r["price"] > r["ema200"]) or (r["side"] == "SELL" and r["price"] < r["ema200"])
                 mode_txt = get_hold_or_intraday_verdict(r["adx"], er_val, htf_ok, tp_stage=1, is_banned=is_banned)
-                comp_txt = get_expiry_and_compliance_note(cat_label, is_banned=is_banned)
+                grade_short = reason.split("|")[0].strip() if "|" in reason else reason
                 f_txt = (
-                    f"🔥 <b>[{reason}]</b>\n"
-                    f"🛡️ <b>Van Tharp 1% Qty:</b> <code>{vt_qty}</code> | <b>R:R 1:{rr_val:.1f}</b>\n"
-                    f"🧭 <b>Mode:</b> {mode_txt}\n"
-                    f"⚖️ <b>Rules:</b> <i>{comp_txt}</i>\n\n{card_or_ev}"
+                    f"{card_or_ev}\n"
+                    f"<blockquote>"
+                    f"⭐ <b>{grade_short}</b> | R:R <b>1:{rr_val:.1f}</b> | 1% Qty: <b>{vt_qty}</b>\n"
+                    f"🧭 <b>{mode_txt}</b>"
+                    f"</blockquote>"
                 )
                 f_mid = _send_single_chat(url, FOCUS_CHAT_ID, f_txt, min_gap=3.1, label="FOCUS_DESK")
                 record_focus_entry(key, cat_label, f_mid, r["adx"], er_val, htf_ok, is_banned, f_state)
