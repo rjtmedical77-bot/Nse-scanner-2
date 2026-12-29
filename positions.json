@@ -1,46 +1,9 @@
 {
   "MCX_ANGEL:GOLD": {
-    "side": "SELL",
-    "entry": 124859.0,
-    "sl": 124859.0,
-    "t1": 124621.0411854855,
-    "t2": 124442.57207459962,
-    "t3": 124264.10296371375,
-    "t4": 124026.14414919926,
-    "t5": 123728.69563105614,
-    "ts": 1798460050.6101077,
-    "last_alert_price": 124610.0,
-    "last_price_alert_ts": 1798460050.6101077,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 5909,
-      "group": 4088
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "05:44 PM IST",
-    "last_news_title": "Gold price prediction 2027: MCX rate 8% down in 2026! \u20b91 lakh or \u20b91.50 lakh? Where will it...",
-    "t1_hit": true
+    "cooldown_until": 1798516866.0848594
   },
   "MCX_ANGEL:COPPER": {
-    "side": "SELL",
-    "entry": 1147.8,
-    "sl": 1156.6568100434408,
-    "t1": 1140.7145519652472,
-    "t2": 1135.4004659391828,
-    "t3": 1130.0863799131182,
-    "t4": 1123.0009318783655,
-    "t5": 1114.1441218349246,
-    "ts": 1798428693.1204162,
-    "last_alert_price": 1146.15,
-    "last_price_alert_ts": 1798477565.7188807,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 4376,
-      "group": 2555
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "09:00 AM IST",
-    "last_news_title": "Copper Price Forecast: Supply Tightens Amid US Tariff Uncertainty"
+    "cooldown_until": 1798516882.9678352
   },
   "NSE:TCS": {
     "side": "SELL",
@@ -52,7 +15,7 @@
     "t4": 2394.13419963262,
     "t5": 2367.5749852156987,
     "ts": 1798435807.3774467,
-    "last_alert_price": 2476.800048828125,
+    "last_alert_price": 2480.5,
     "last_price_alert_ts": 1798450021.8593538,
     "super_alerted": true,
     "entry_msg_id": {
@@ -61,7 +24,7 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "10:59 AM IST",
-    "last_news_title": "TCS and TPG invest Rs 8.5 billion in HyperVault AI Data Centre Venture"
+    "last_news_title": "TCS, Infosys, Wipro: Trump Turns Focus To Offshoring Of US Jobs, Kotak Warns Of Fresh Poli..."
   },
   "NSE:INFY": {
     "side": "SELL",
@@ -73,7 +36,7 @@
     "t4": 1051.7871692476997,
     "t5": 1039.175452698329,
     "ts": 1798431548.783226,
-    "last_alert_price": 1090.199951171875,
+    "last_alert_price": 1088.699951171875,
     "last_price_alert_ts": 1798451477.666375,
     "super_alerted": true,
     "entry_msg_id": {
@@ -82,7 +45,7 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "09:48 AM IST",
-    "last_news_title": "Infosys may give average salary hikes of 4-6% across job levels, pay arrears in January"
+    "last_news_title": "TCS, Infosys, Wipro: Trump Turns Focus To Offshoring Of US Jobs, Kotak Warns Of Fresh Poli..."
   },
   "NSE:ITC": {
     "side": "SELL",
@@ -145,7 +108,7 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "11:58 AM IST",
-    "last_news_title": "Weekly Recap: Kotak shareholders approve Saha as CEO and RBI clears up to 9.99% IndusInd s..."
+    "last_news_title": "Kotak Mahindra Bank Gets RBI Nod To Acquire Up To 9.99% Stake In IndusInd Bank"
   },
   "NSE:TATASTEEL": {
     "cooldown_until": 1798451837.0167115
@@ -387,8 +350,8 @@
     "t4": 6928.005195927937,
     "t5": 6740.864194473629,
     "ts": 1798471723.1052997,
-    "last_alert_price": 7475.0,
-    "last_price_alert_ts": 1798480560.8223886,
+    "last_alert_price": 7569.0,
+    "last_price_alert_ts": 1798515077.2129173,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6000,
@@ -448,7 +411,7 @@
     "t4": 1679.148438415852,
     "t5": 1694.9871489828975,
     "ts": 1798434258.0931437,
-    "last_alert_price": 1651.4000244140625,
+    "last_alert_price": 1649.5,
     "last_price_alert_ts": 1798449338.821401,
     "super_alerted": true,
     "entry_msg_id": {
@@ -457,7 +420,7 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "10:33 AM IST",
-    "last_news_title": "ICICI Bank at Critical Phase: Time Cycle + Volume Profile Cannot Miss!",
+    "last_news_title": "Moneyboxx adds ICICI Bank, widening lender base to 12 banks",
     "t1_hit": true
   },
   "NSE:DRREDDY": {
@@ -470,7 +433,7 @@
     "t4": 1482.4827109672851,
     "t5": 1527.9765450320522,
     "ts": 1798430627.9788964,
-    "last_alert_price": 1356.800048828125,
+    "last_alert_price": 1358.4000244140625,
     "last_price_alert_ts": 1798452125.0633428,
     "super_alerted": true,
     "entry_msg_id": {
@@ -478,7 +441,8 @@
       "group": 2730
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "09:32 AM IST"
+    "entry_time": "09:32 AM IST",
+    "last_news_title": "RDY: SEC Form 6-K filed by Dr. Reddy's Laboratories Ltd"
   },
   "NSE:BAJFINANCE": {
     "side": "BUY",
@@ -518,7 +482,8 @@
       "group": 3403
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "12:11 PM IST"
+    "entry_time": "12:11 PM IST",
+    "last_news_title": "Second Hand 2024 Maruti Suzuki Fronx Delta 1.2 CNG for sale at Rs. 8,25,000 in Delhi."
   },
   "NSE:M&M": {
     "side": "SELL",
@@ -530,7 +495,7 @@
     "t4": 3361.551457287702,
     "t5": 3330.3198348904525,
     "ts": 1798440463.958769,
-    "last_alert_price": 3439.39990234375,
+    "last_alert_price": 3438.699951171875,
     "last_price_alert_ts": 1798451025.0656574,
     "super_alerted": true,
     "entry_msg_id": {
@@ -538,7 +503,8 @@
       "group": 3417
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "12:16 PM IST"
+    "entry_time": "12:16 PM IST",
+    "last_news_title": "M&M, Samvardhana Motherson, Tata Motors CV: BofA Picks Four Auto Stocks As Growth Moderate..."
   },
   "NSE:COALINDIA": {
     "side": "SELL",
@@ -594,7 +560,7 @@
     "t4": 919.1178207087802,
     "t5": 925.6241765283222,
     "ts": 1798452148.827661,
-    "last_alert_price": 900.9000244140625,
+    "last_alert_price": 901.0,
     "last_price_alert_ts": 1798452148.827661,
     "super_alerted": false,
     "entry_msg_id": {
@@ -603,7 +569,7 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "03:31 PM IST",
-    "last_news_title": "Weekly Recap: Tech Mahindra revenue grows 7.2% and average deal wins top $1 billion"
+    "last_news_title": "Top gainers and losers, Dec 28: Dr Reddy\u2019s, Max Health, Adani Ports surge up to 2%, Tata C..."
   },
   "NSE:ULTRACEMCO": {
     "side": "SELL",
@@ -659,7 +625,7 @@
     "t4": 1047.8719152017254,
     "t5": 1061.9333134880558,
     "ts": 1798448856.5876267,
-    "last_alert_price": 1010.6500244140625,
+    "last_alert_price": 1008.2000122070312,
     "last_price_alert_ts": 1798448856.5876267,
     "super_alerted": true,
     "entry_msg_id": {
@@ -668,7 +634,7 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "02:35 PM IST",
-    "last_news_title": "Weekly Recap: IndusInd Bank's stake deal approved and targets ROA above 1.5% by FY30"
+    "last_news_title": "IndusInd Bank Share Price"
   },
   "NSE:BANKBARODA": {
     "side": "BUY",
@@ -688,7 +654,8 @@
       "group": 3769
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "02:07 PM IST"
+    "entry_time": "02:07 PM IST",
+    "last_news_title": "Bank of Baroda Share Price"
   },
   "NSE:PNB": {
     "side": "BUY",
@@ -799,7 +766,24 @@
     "last_news_title": "HCC secures Rs 2.34 billion railway contract from IRCON"
   },
   "NSE:DLF": {
-    "cooldown_until": 1798453953.0302706
+    "side": "BUY",
+    "entry": 784.5,
+    "sl": 780.7737145255131,
+    "t1": 787.4810283795895,
+    "t2": 789.7167996642817,
+    "t3": 791.9525709489737,
+    "t4": 794.9335993285632,
+    "t5": 798.6598848030501,
+    "ts": 1798515146.482677,
+    "last_alert_price": 784.5,
+    "last_price_alert_ts": 1798515146.482677,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 6184,
+      "group": 4359
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "09:00 AM IST"
   },
   "MCX_ANGEL:NATGAS": {
     "side": "SELL",
@@ -811,8 +795,8 @@
     "t4": 231.99739639781728,
     "t5": 215.6750379684663,
     "ts": 1798428685.4250934,
-    "last_alert_price": 259.4,
-    "last_price_alert_ts": 1798482071.5417633,
+    "last_alert_price": 258.7,
+    "last_price_alert_ts": 1798515326.087258,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4375,
@@ -823,7 +807,24 @@
     "t1_hit": true
   },
   "NSE:JSWSTEEL": {
-    "cooldown_until": 1798453945.4219213
+    "side": "BUY",
+    "entry": 1307.699951171875,
+    "sl": 1301.5179725236762,
+    "t1": 1312.645534090434,
+    "t2": 1316.3547212793533,
+    "t3": 1320.0639084682725,
+    "t4": 1325.0094913868315,
+    "t5": 1331.1914700350303,
+    "ts": 1798515132.942315,
+    "last_alert_price": 1307.699951171875,
+    "last_price_alert_ts": 1798515132.942315,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 6180,
+      "group": 4355
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "09:00 AM IST"
   },
   "GLOBAL:COPPER": {
     "cooldown_until": 1798515820.2936459
@@ -850,24 +851,7 @@
     "t1_hit": true
   },
   "MCX_ANGEL:SILVER": {
-    "side": "SELL",
-    "entry": 148668.0,
-    "sl": 149304.23578117092,
-    "t1": 148159.01137506327,
-    "t2": 147777.2699063607,
-    "t3": 147395.52843765815,
-    "t4": 146886.53981272143,
-    "t5": 146250.3040315505,
-    "ts": 1798476833.2008934,
-    "last_alert_price": 148668.0,
-    "last_price_alert_ts": 1798476833.2008934,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 6042,
-      "group": 4217
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "10:23 PM IST"
+    "cooldown_until": 1798516870.0545542
   },
   "GLOBAL:SILVER": {
     "side": "BUY",
@@ -997,7 +981,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "09:33 AM IST",
-    "last_news_title": "HDFC Bank Outage: What Works, Which Service Is Down And What Customers Must Know"
+    "last_news_title": "10 big CEOs in 2026: Who is leading Apple, WhatsApp, HDFC Bank and other major companies?"
   },
   "NSE:ADANIPORTS": {
     "side": "BUY",
@@ -1059,7 +1043,8 @@
       "group": 4034
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "03:45 PM IST"
+    "entry_time": "03:45 PM IST",
+    "last_news_title": "Axis Bank latest to be hit as hackers gain AI tools"
   },
   "NSE:TVSMOTOR": {
     "side": "SELL",
@@ -1134,7 +1119,7 @@
     "t4": 79578.0727697602,
     "t5": 78663.59541074598,
     "ts": 1798106633.9549193,
-    "last_alert_price": 82302.5234375,
+    "last_alert_price": 82479.21875,
     "last_price_alert_ts": 1798440930.6744184,
     "super_alerted": false,
     "entry_msg_id": {
@@ -1143,7 +1128,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "03:33 PM IST",
-    "last_news_title": "Market Midday, 28 December 2026: BSE Sensex and Nifty 50 Pare Early Losses; Move into Posi..."
+    "last_news_title": "Sensex rebounds 430 points, Nifty tops 25,650 as RBI\u2019s rate hike boosts sentiment"
   },
   "IDX:NIFTY": {
     "cooldown_until": 1798451806.384356
