@@ -2,14 +2,14 @@
   "MCX_ANGEL:GOLD": {
     "side": "SELL",
     "entry": 124901.0,
-    "sl": 124901.0,
+    "sl": 124347.0687200374,
     "t1": 124347.0687200374,
     "t2": 123931.62026006545,
     "t3": 123516.17180009349,
     "t4": 122962.24052013089,
     "t5": 122269.82642017763,
     "ts": 1798542560.7305195,
-    "last_alert_price": 124100.0,
+    "last_alert_price": 123915.0,
     "last_price_alert_ts": 1798542560.7305195,
     "super_alerted": false,
     "entry_msg_id": {
@@ -18,7 +18,8 @@
     },
     "entry_date": "29 Dec 2026",
     "entry_time": "04:39 PM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "MCX_ANGEL:COPPER": {
     "side": "SELL",
