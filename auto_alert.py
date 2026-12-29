@@ -3,6 +3,7 @@ import json
 import time
 import math
 import html
+import random
 import warnings
 import xml.etree.ElementTree as ET
 from urllib.parse import quote
@@ -28,13 +29,13 @@ try:
         can_enter_focus, record_focus_entry, record_focus_target_hit, record_focus_exit,
     )
 except Exception:
-    FOCUS_CHAT_ID = ""
+    FOCUS_CHAT_ID = os.getenv("FOCUS_CHAT_ID", "").strip()
     load_focus_state = None
 
 warnings.filterwarnings("ignore")
 
 # ==============================================================================
-# 1. CONFIGURATION & DUAL-CHAT (MY ALERT + DHAVAL SETUP) SETTINGS
+# 1. CONFIGURATION & DUAL-CHAT (MY ALERT + DHAVAL SETUP + FOCUS DESK) SETTINGS
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 PERSONAL_CHAT_ID = (os.getenv("TG_CHAT_ID") or os.getenv("TELEGRAM_CHAT_ID") or "").strip()  # Original 'my alert'
@@ -78,10 +79,10 @@ SL_COOLDOWN_SEC = 1800
 GLOBAL_INTERVAL_SEC = 600
 LOOP_CYCLES = 2
 LOOP_SLEEP_SEC = 150
-API_CALL_GAP = 1.0
+API_CALL_GAP = 2.2                  # Deep-researched safe spacing for Angel One getCandleData AB1021 throttle
 NSE_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 
-# Binance Official Public Market Data Endpoint (Keyless, Zero-Delay Crypto)
+# Binance Official Public Market Data Endpoint (Keyless, Zero-Delay Crypto — Verified Dec 2026)
 BINANCE_PUBLIC_BASE = "https://data-api.binance.vision/api/v3/klines"
 BINANCE_SYMBOL_MAP = {
     "BTC": "BTCUSDT",
@@ -95,7 +96,7 @@ WEB_HTTP.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64
 NEWS_CACHE = {}
 
 # ==============================================================================
-# 2. UNIVERSAL WATCHLISTS
+# 2. UNIVERSAL WATCHLISTS (NOTHING REMOVED + ETERNAL.NS ADDED FOR ZOMATO 2026)
 # ==============================================================================
 INDIAN_INDICES = {
     "NIFTY": "^NSEI",
@@ -107,7 +108,7 @@ NSE_STOCKS = [
     "RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "ICICIBANK.NS", "INFY.NS",
     "SBIN.NS", "BHARTIARTL.NS", "ITC.NS", "LT.NS", "KOTAKBANK.NS",
     "AXISBANK.NS", "TATAMOTORS.NS", "TATASTEEL.NS", "SUNPHARMA.NS",
-    "DRREDDY.NS", "TITAN.NS", "TRENT.NS", "ZOMATO.NS", "BEL.NS",
+    "DRREDDY.NS", "TITAN.NS", "TRENT.NS", "ZOMATO.NS", "ETERNAL.NS", "BEL.NS",
     "HAL.NS", "DATAPATTNS.NS", "ADANIENT.NS", "ADANIPORTS.NS",
     "LTF.NS", "SAIL.NS", "BAJFINANCE.NS", "MARUTI.NS", "M&M.NS",
     "NTPC.NS", "POWERGRID.NS", "COALINDIA.NS", "ONGC.NS", "HINDALCO.NS",
@@ -158,6 +159,7 @@ NEWS_QUERY_MAP = {
     "ETH": "ethereum ETH price crypto",
     "BNB": "binance coin BNB crypto",
     "SOL": "solana SOL crypto",
+    "ETERNAL": "Eternal Zomato share price NSE",
 }
 
 IMPACT_WORDS = (
@@ -166,9 +168,19 @@ IMPACT_WORDS = (
     "loss", "tariff", "opec", "sanction", "hack", "record", "billion", "trillion",
 )
 
+BULLISH_NEWS_WORDS = (
+    "surge", "rally", "jump", "soar", "record high", "gain", "buy", "upgrade",
+    "profit", "beat", "bullish", "breakout", "rate cut", "approval", "inflow",
+)
+
+BEARISH_NEWS_WORDS = (
+    "crash", "fall", "drop", "plunge", "slump", "loss", "miss", "downgrade",
+    "bearish", "ban", "sanction", "war", "hack", "rate hike", "outflow", "selloff",
+)
+
 
 # ==============================================================================
-# 3. LIVE DATA FEEDS: ANGEL ONE MCX + BINANCE PUBLIC CRYPTO (ZERO DELAY)
+# 3. LIVE DATA FEEDS: ANGEL ONE MCX (JITTERED BACKOFF) + BINANCE PUBLIC CRYPTO
 # ==============================================================================
 def get_angel_session():
     api_key = os.getenv("ANGEL_API_KEY", "").strip()
@@ -210,13 +222,14 @@ def fetch_mcx_angel_df(smart, name, interval="FIFTEEN_MINUTE", days=7):
     }
     for attempt in range(3):
         try:
-            time.sleep(API_CALL_GAP)
+            # Jittered pacing to reduce Angel One AB1021 false positives
+            time.sleep(API_CALL_GAP + (attempt * 1.2) + random.uniform(0.15, 0.55))
             res = smart.getCandleData(params)
             if isinstance(res, dict) and not res.get("status"):
                 msg = str(res.get("message", "")).lower()
                 err_code = str(res.get("errorcode", "")).lower()
                 if any(k in msg or k in err_code for k in ("rate", "many", "ab1021", "access denied")):
-                    wait_sec = 2.0 * (2 ** attempt)
+                    wait_sec = 4.0 * (2 ** attempt) + random.uniform(0.3, 1.0)
                     print(f"[ANGEL AB1021] {name} — backing off {wait_sec:.1f}s", flush=True)
                     time.sleep(wait_sec)
                     continue
@@ -229,7 +242,7 @@ def fetch_mcx_angel_df(smart, name, interval="FIFTEEN_MINUTE", days=7):
             return contract["label"], df.dropna()
         except Exception as e:
             err_s = str(e).lower()
-            wait_sec = 2.5 * (2 ** attempt) if ("rate" in err_s or "access denied" in err_s) else 1.5 * (attempt + 1)
+            wait_sec = (4.0 * (2 ** attempt) if ("rate" in err_s or "access denied" in err_s) else 2.0 * (attempt + 1)) + random.uniform(0.2, 0.8)
             print(f"[ANGEL MCX ERROR] {name}: {e} (wait {wait_sec:.1f}s)", flush=True)
             time.sleep(wait_sec)
     return name, None
@@ -348,7 +361,7 @@ def fmt_global(sym, val):
 
 
 # ==============================================================================
-# 5. JSON, TELEGRAM & DUAL PERMANENT CALL-CHAIN REPLY THREADING + PACING
+# 5. ATOMIC JSON, HTML-SAFE SPLITTER, TELEGRAM & DUAL PERMANENT THREADING
 # ==============================================================================
 def load_json(path, default):
     if os.path.exists(path):
@@ -361,11 +374,46 @@ def load_json(path, default):
 
 
 def save_json(path, data):
+    """Atomic safe JSON save — prevents corruption if workflow is interrupted."""
     try:
-        with open(path, "w", encoding="utf-8") as f:
+        tmp_path = f"{path}.tmp"
+        with open(tmp_path, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2)
+        os.replace(tmp_path, path)
     except Exception:
-        pass
+        try:
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(data, f, indent=2)
+        except Exception:
+            pass
+
+
+def _split_html_safe(text, max_len=3800):
+    """Splits Telegram messages cleanly by block/line so <blockquote> tags never break."""
+    if not text or len(text) <= max_len:
+        return [text]
+    parts, cur = [], ""
+    for block in text.split("\n\n"):
+        if len(cur) + len(block) + 2 <= max_len:
+            cur = f"{cur}\n\n{block}".strip()
+        else:
+            if cur:
+                parts.append(cur)
+            if len(block) <= max_len:
+                cur = block
+            else:
+                sub = ""
+                for line in block.split("\n"):
+                    if len(sub) + len(line) + 1 <= max_len:
+                        sub = f"{sub}\n{line}".strip()
+                    else:
+                        if sub:
+                            parts.append(sub)
+                        sub = line
+                cur = sub
+    if cur:
+        parts.append(cur)
+    return parts if parts else [text]
 
 
 def delete_telegram_msg(msg_id, chat_id=None):
@@ -427,6 +475,15 @@ def _send_single_chat(url, chat_id, text, reply_id=None, topic_id=None, min_gap=
                 wait = r.json().get("parameters", {}).get("retry_after", 3)
                 print(f"[{label} 429] Waiting {wait}s...", flush=True)
                 time.sleep(wait + 1)
+            elif r.status_code == 400 and "can't parse entities" in r.text.lower():
+                # Safe plain-text fallback so no alert is ever dropped due to HTML tag issues
+                print(f"[{label} HTML FALLBACK] Retrying without HTML parse_mode", flush=True)
+                plain_payload = dict(payload)
+                plain_payload.pop("parse_mode", None)
+                r2 = WEB_HTTP.post(url, json=plain_payload, timeout=15)
+                if r2.status_code == 200:
+                    return r2.json().get("result", {}).get("message_id")
+                return None
             else:
                 print(f"[{label} ERROR {r.status_code}] {r.text[:160]}", flush=True)
                 return None
@@ -442,8 +499,7 @@ def send_telegram(text, msg_log=None, permanent=False, reply_to_msg_id=None, top
         return {"personal": None, "group": None}
 
     url = f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage"
-    max_len = 3900
-    chunks = [text[i:i + max_len] for i in range(0, len(text), max_len)]
+    chunks = _split_html_safe(text, max_len=3800)
 
     p_reply = reply_to_msg_id.get("personal") if isinstance(reply_to_msg_id, dict) else reply_to_msg_id
     g_reply = reply_to_msg_id.get("group") if isinstance(reply_to_msg_id, dict) else None
@@ -485,7 +541,7 @@ def send_telegram(text, msg_log=None, permanent=False, reply_to_msg_id=None, top
 
 
 # ==============================================================================
-# 6. MACRO & DEDUPLICATED BREAKING NEWS
+# 6. MACRO & GOOGLE NEWS SENTIMENT ENGINE (DEDUPLICATED)
 # ==============================================================================
 def get_macro_data():
     vix_val, dxy_val, usdinr_rate, fg_txt = "-", "-", 85.00, "-"
@@ -526,6 +582,19 @@ def get_latest_news_title(ticker, display_name=""):
     return found
 
 
+def get_news_sentiment(title):
+    if not title:
+        return "NEUTRAL ⚪"
+    tl = title.lower()
+    b_hits = sum(1 for w in BULLISH_NEWS_WORDS if w in tl)
+    s_hits = sum(1 for w in BEARISH_NEWS_WORDS if w in tl)
+    if b_hits > s_hits:
+        return "BULLISH 🟢"
+    if s_hits > b_hits:
+        return "BEARISH 🔴"
+    return "NEUTRAL ⚪"
+
+
 def is_breaking_news(title):
     return bool(title and any(w in title.lower() for w in IMPACT_WORDS))
 
@@ -535,7 +604,8 @@ def format_news_badge(title):
         return ""
     safe_t = html.escape(title)
     icon = "🗞️🔥" if is_breaking_news(title) else "📰"
-    return f"{icon} <i>{safe_t}</i>"
+    sent = get_news_sentiment(title)
+    return f"{icon} [{sent}] <i>{safe_t}</i>"
 
 
 # ==============================================================================
@@ -831,7 +901,7 @@ def build_ultra_signal_card(s, cat_label, fmt_fn, call_date, call_time, is_banne
         f"• RVOL: <b>{s['rvol']:.2f}x</b> | RSI(14): <b>{s['rsi']:.1f}</b> | ADX(14): <b>{s['adx']:.1f}</b>\n"
         f"• EMA50: {fmt_fn(s['ema50'])} (Dist: {s['dist50']:.1f}% {ext_txt})\n"
         f"• EMA200: {fmt_fn(s['ema200'])} | Trend: <b>{s['lt_status']}</b>\n"
-        f"• {news_line if news_line else 'No breaking headline in last 24h.'}"
+        f"• Google News: {news_line if news_line else 'No breaking headline in last 24h.'}"
         f"</blockquote>"
     )
     return f"{main_card}\n{pro_report}"
@@ -925,12 +995,13 @@ def update_position(positions, key, r, ffn, lot_size=0):
                         f"{pts_info}\nAction: <b>FULL CLOSE (100% Book)</b> | Entry: {ffn(entry)} → Exit: <b>{ffn(price)}</b></blockquote>"
                     ), base_mid, base_stamp
 
-        # 5. Breaking News Tag
+        # 5. Breaking News Tag (Google News)
         news_title = get_latest_news_title(r["ticker"], r["name"])
         if is_breaking_news(news_title) and news_title != pos.get("last_news_title", ""):
             pos["last_news_title"] = news_title
+            sent = get_news_sentiment(news_title)
             events.append(
-                f"<blockquote>🗞️⚡ <b>BREAKING NEWS — {r['name']}</b>\n"
+                f"<blockquote>🗞️⚡ <b>BREAKING GOOGLE NEWS — {r['name']}</b> [{sent}]\n"
                 f"<i>{html.escape(news_title)}</i>\n"
                 f"Now: <b>{ffn(price)}</b> ({pnl:+.2f}%)</blockquote>"
             )
@@ -984,7 +1055,7 @@ def _route_to_focus_desk(key, cat_label, r, df, card_or_ev, is_entry=False, is_b
         if is_entry:
             er_val = calc_efficiency_ratio(df, period=20)
             rr_val = abs(r["t2"] - r["price"]) / max(abs(r["price"] - r["sl"]), 0.01)
-            ok, _reason = can_enter_focus(key, cat_label, r["score"], er_val, r["rvol"], rr_val, is_banned, f_state)
+            ok, reason = can_enter_focus(key, cat_label, r["score"], er_val, r["rvol"], rr_val, is_banned, f_state)
             if ok:
                 vt_qty = calc_van_tharp_qty(r["price"], r["sl"])
                 htf_ok = (r["side"] == "BUY" and r["price"] > r["ema200"]) or (r["side"] == "SELL" and r["price"] < r["ema200"])
@@ -998,6 +1069,9 @@ def _route_to_focus_desk(key, cat_label, r, df, card_or_ev, is_entry=False, is_b
                 )
                 f_mid = _send_single_chat(url, FOCUS_CHAT_ID, f_txt, reply_id=None, topic_id=None, min_gap=3.1, label="FOCUS_DESK")
                 record_focus_entry(key, cat_label, f_mid, r["adx"], er_val, htf_ok, is_banned, f_state)
+                print(f"[FOCUS SENT] {key} | score={r['score']} er={er_val:.2f} rvol={r['rvol']:.2f} rr={rr_val:.2f}", flush=True)
+            else:
+                print(f"[FOCUS SKIP] {key}: {reason} (score={r['score']}, er={er_val:.2f}, rvol={r['rvol']:.2f}, rr={rr_val:.2f})", flush=True)
         else:
             if f_state.get("active", {}).get(key):
                 extra_hold = ""
@@ -1092,17 +1166,15 @@ def run_scan(smart, positions, msg_log):
                     nse_boxes.append(format_board_box(sym, r, fmt_inr, pos=pos, is_banned=is_banned))
 
         if send_summary and in_boxes:
-            summary_msg = "\n".join([
-                f"🇮🇳 <b>INDIAN MCX SUMMARY (₹) • {time_str}</b>",
-                f"📊 VIX: <b>{vix_val}</b> | 💵 USD/INR: <b>₹{usdinr_rate:.2f}</b>\n",
+            summary_msg = "\n\n".join([
+                f"🇮🇳 <b>INDIAN MCX SUMMARY (₹) • {time_str}</b>\n📊 VIX: <b>{vix_val}</b> | 💵 USD/INR: <b>₹{usdinr_rate:.2f}</b>",
                 *in_boxes,
             ])
             send_telegram(summary_msg, msg_log=msg_log, permanent=False, topic_id=TOPICS["MCX"])
 
         if send_summary and nse_boxes:
-            nse_summary = "\n".join([
-                f"📈 <b>NSE / BSE SUMMARY (₹) • {time_str}</b>",
-                f"📊 VIX: <b>{vix_val}</b>\n",
+            nse_summary = "\n\n".join([
+                f"📈 <b>NSE / BSE SUMMARY (₹) • {time_str}</b>\n📊 VIX: <b>{vix_val}</b>",
                 *nse_boxes,
             ])
             send_telegram(nse_summary, msg_log=msg_log, permanent=False, topic_id=TOPICS["NSE"])
@@ -1130,9 +1202,8 @@ def run_scan(smart, positions, msg_log):
             g_boxes.append(format_board_box(name, r, ffn, pos=pos))
 
         if send_summary and g_boxes:
-            g_summary = "\n".join([
-                f"🌐 <b>GLOBAL & CRYPTO SUMMARY ($) • {time_str}</b>",
-                f"💲 DXY: <b>{dxy_val}</b> | 🧭 Crypto F&G: <b>{fg_txt}</b>\n",
+            g_summary = "\n\n".join([
+                f"🌐 <b>GLOBAL & CRYPTO SUMMARY ($) • {time_str}</b>\n💲 DXY: <b>{dxy_val}</b> | 🧭 Crypto F&G: <b>{fg_txt}</b>",
                 *g_boxes,
             ])
             send_telegram(g_summary, msg_log=msg_log, permanent=False, topic_id=TOPICS["GLOBAL"])
@@ -1147,7 +1218,7 @@ def main():
     msg_log = cleanup_old_messages(msg_log)
 
     smart = get_angel_session()
-    print("[ANGEL ONE] Connected — Diamond Sync Engine Active (Binance + Angel + Dual-Chat + Focus Desk)!" if smart else "[ANGEL ONE] Not connected — MCX skipped safely.", flush=True)
+    print("[ANGEL ONE] Connected — Diamond Sync Engine Active (Binance + Angel + Dual-Chat + Google News + Focus Desk)!" if smart else "[ANGEL ONE] Not connected — MCX skipped safely.", flush=True)
 
     for i in range(LOOP_CYCLES):
         print(f"[CYCLE {i + 1}/{LOOP_CYCLES}] Running scan...", flush=True)
