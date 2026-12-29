@@ -36,8 +36,8 @@
     "t4": 1051.7871692476997,
     "t5": 1039.175452698329,
     "ts": 1798431548.783226,
-    "last_alert_price": 1088.699951171875,
-    "last_price_alert_ts": 1798451477.666375,
+    "last_alert_price": 1084.9000244140625,
+    "last_price_alert_ts": 1798515980.0190248,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4624,
@@ -108,7 +108,7 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "11:58 AM IST",
-    "last_news_title": "Kotak Mahindra Bank Gets RBI Nod To Acquire Up To 9.99% Stake In IndusInd Bank"
+    "last_news_title": "Trade Spotlight: How should you trade Kotak Mahindra Bank, Allied Blenders, Bajaj Healthca..."
   },
   "NSE:TATASTEEL": {
     "cooldown_until": 1798451837.0167115
@@ -123,8 +123,8 @@
     "t4": 4858.997773455905,
     "t5": 4884.81833707855,
     "ts": 1798452128.165083,
-    "last_alert_price": 4786.7001953125,
-    "last_price_alert_ts": 1798452128.165083,
+    "last_alert_price": 4766.0,
+    "last_price_alert_ts": 1798515984.9764874,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 5815,
@@ -143,8 +143,8 @@
     "t4": 3135.3639925221605,
     "t5": 3112.8511675858786,
     "ts": 1798437871.0272312,
-    "last_alert_price": 3198.5,
-    "last_price_alert_ts": 1798451480.8923569,
+    "last_alert_price": 3208.60009765625,
+    "last_price_alert_ts": 1798515988.3617015,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5102,
@@ -163,8 +163,8 @@
     "t4": 399.14254338366595,
     "t5": 391.7648846660578,
     "ts": 1798089373.3375962,
-    "last_alert_price": 412.70001220703125,
-    "last_price_alert_ts": 1798435813.4739263,
+    "last_alert_price": 410.0,
+    "last_price_alert_ts": 1798515992.047333,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2468,
@@ -216,7 +216,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798514762.2885575,
+  "_meta_last_global_ts": 1798515774.4757376,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3619.89990234375,
@@ -269,8 +269,8 @@
     "ts": 1798017407.149265,
     "entry_msg_id": 1262,
     "entry_date": "23 Dec 2026",
-    "last_alert_price": 2.752000093460083,
-    "last_price_alert_ts": 1798512524.234583,
+    "last_alert_price": 2.744999885559082,
+    "last_price_alert_ts": 1798515776.3921156,
     "super_alerted": true,
     "last_news_title": "Nat-Gas Prices Retreat as Warm US Temps Curb Heating Demand",
     "t1_hit": true
@@ -285,8 +285,8 @@
     "t4": 49869.36483526703,
     "t5": 50282.06299071954,
     "ts": 1798488501.1828017,
-    "last_alert_price": 48962.77,
-    "last_price_alert_ts": 1798511304.2847245,
+    "last_alert_price": 49182.33,
+    "last_price_alert_ts": 1798515778.5548346,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6075,
@@ -306,8 +306,8 @@
     "t4": 470.71835360069645,
     "t5": 473.6177656009452,
     "ts": 1798511913.274785,
-    "last_alert_price": 462.6,
-    "last_price_alert_ts": 1798511913.274785,
+    "last_alert_price": 464.3,
+    "last_price_alert_ts": 1798515785.333577,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6160,
@@ -326,8 +326,8 @@
     "t4": 61.30390064014258,
     "t5": 61.95529372590779,
     "ts": 1798489111.2805703,
-    "last_alert_price": 60.06,
-    "last_price_alert_ts": 1798511307.8750257,
+    "last_alert_price": 60.39,
+    "last_price_alert_ts": 1798515789.0384233,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6079,
@@ -341,56 +341,40 @@
     "cooldown_until": 1798450373.7993453
   },
   "MCX_ANGEL:CRUDEOIL": {
-    "side": "SELL",
-    "entry": 7452.0,
-    "sl": 7639.141001454308,
-    "t1": 7302.287198836553,
-    "t2": 7190.002597963969,
-    "t3": 7077.717997091384,
-    "t4": 6928.005195927937,
-    "t5": 6740.864194473629,
-    "ts": 1798471723.1052997,
-    "last_alert_price": 7569.0,
-    "last_price_alert_ts": 1798515077.2129173,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 6000,
-      "group": 4176
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "08:58 PM IST"
+    "cooldown_until": 1798517757.6538749
   },
   "NSE:SUNPHARMA": {
     "side": "BUY",
     "entry": 2151.199951171875,
-    "sl": 2137.6793542173973,
+    "sl": 2151.199951171875,
     "t1": 2162.0164287354573,
     "t2": 2170.128786908144,
     "t3": 2178.2411450808304,
     "t4": 2189.0576226444127,
     "t5": 2202.5782195988904,
     "ts": 1798442004.5207822,
-    "last_alert_price": 2149.89990234375,
+    "last_alert_price": 2162.199951171875,
     "last_price_alert_ts": 1798445121.5696168,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 5317,
       "group": 3496
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "12:42 PM IST"
+    "entry_time": "12:42 PM IST",
+    "t1_hit": true
   },
   "NSE:HAL": {
     "side": "SELL",
     "entry": 5641.0,
-    "sl": 5641.0,
+    "sl": 5551.741750369925,
     "t1": 5605.29670014797,
     "t2": 5578.519225258948,
     "t3": 5551.741750369925,
     "t4": 5516.038450517895,
     "t5": 5471.409325702858,
     "ts": 1798447315.2277482,
-    "last_alert_price": 5605.0,
+    "last_alert_price": 5509.0,
     "last_price_alert_ts": 1798447315.2277482,
     "super_alerted": true,
     "entry_msg_id": {
@@ -399,7 +383,10 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "02:10 PM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true,
+    "t3_hit": true,
+    "t4_hit": true
   },
   "NSE:ICICIBANK": {
     "side": "BUY",
@@ -454,8 +441,8 @@
     "t4": 1132.2469174677099,
     "t5": 1150.549387991892,
     "ts": 1798435822.6549954,
-    "last_alert_price": 1084.0999755859375,
-    "last_price_alert_ts": 1798448036.1731443,
+    "last_alert_price": 1090.300048828125,
+    "last_price_alert_ts": 1798516006.7758691,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4987,
@@ -495,8 +482,8 @@
     "t4": 3361.551457287702,
     "t5": 3330.3198348904525,
     "ts": 1798440463.958769,
-    "last_alert_price": 3438.699951171875,
-    "last_price_alert_ts": 1798451025.0656574,
+    "last_alert_price": 3447.699951171875,
+    "last_price_alert_ts": 1798516010.7465565,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5238,
@@ -581,8 +568,8 @@
     "t4": 11201.70819151968,
     "t5": 11011.246831348137,
     "ts": 1798089609.647682,
-    "last_alert_price": 11760.0,
-    "last_price_alert_ts": 1798447068.8657892,
+    "last_alert_price": 11729.0,
+    "last_price_alert_ts": 1798516015.63802,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2477,
@@ -602,8 +589,8 @@
     "t4": 2372.7842052032097,
     "t5": 2331.9928499186417,
     "ts": 1798090174.5286808,
-    "last_alert_price": 2466.300048828125,
-    "last_price_alert_ts": 1798450048.8636158,
+    "last_alert_price": 2460.0,
+    "last_price_alert_ts": 1798516017.576876,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2534,
@@ -646,8 +633,8 @@
     "t4": 301.3372429998027,
     "t5": 304.2076912879577,
     "ts": 1798447073.805649,
-    "last_alert_price": 293.29998779296875,
-    "last_price_alert_ts": 1798447073.805649,
+    "last_alert_price": 292.45001220703125,
+    "last_price_alert_ts": 1798516021.4018042,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 5590,
@@ -708,8 +695,8 @@
     "t4": 3905.0651852939473,
     "t5": 3960.6241800417856,
     "ts": 1798436316.9690409,
-    "last_alert_price": 3779.0,
-    "last_price_alert_ts": 1798452158.7882812,
+    "last_alert_price": 3761.699951171875,
+    "last_price_alert_ts": 1798516025.4336736,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5022,
@@ -722,7 +709,7 @@
   "NSE:ABB": {
     "cooldown_until": 1798452601.6050642
   },
-  "_meta_last_summary_ts": 1798514453.35356,
+  "_meta_last_summary_ts": 1798515795.865266,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1093.5,
@@ -839,8 +826,8 @@
     "t4": 1620.3943316622806,
     "t5": 1641.824450113095,
     "ts": 1798492101.7349114,
-    "last_alert_price": 1575.85,
-    "last_price_alert_ts": 1798511910.879413,
+    "last_alert_price": 1584.37,
+    "last_price_alert_ts": 1798515781.8726792,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6088,
@@ -909,8 +896,8 @@
     "t4": 4668.617889513624,
     "t5": 4493.838564339918,
     "ts": 1798432460.396432,
-    "last_alert_price": 5178.5,
-    "last_price_alert_ts": 1798451677.321344,
+    "last_alert_price": 5160.0,
+    "last_price_alert_ts": 1798515999.4041085,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4705,
@@ -1014,8 +1001,8 @@
     "t4": 146.20280380928463,
     "t5": 144.92166471041028,
     "ts": 1798448579.8077688,
-    "last_alert_price": 149.25999450683594,
-    "last_price_alert_ts": 1798450789.2943575,
+    "last_alert_price": 150.07000732421875,
+    "last_price_alert_ts": 1798516003.7131867,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5643,
@@ -1056,8 +1043,8 @@
     "t4": 4099.328717274708,
     "t5": 4047.553328912996,
     "ts": 1798088657.2076392,
-    "last_alert_price": 4248.0,
-    "last_price_alert_ts": 1798452791.7360013,
+    "last_alert_price": 4273.2001953125,
+    "last_price_alert_ts": 1798516028.6616135,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2445,
@@ -1128,7 +1115,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "03:33 PM IST",
-    "last_news_title": "Sensex rebounds 430 points, Nifty tops 25,650 as RBI\u2019s rate hike boosts sentiment"
+    "last_news_title": "Sensex falls, snaps 2-day rally as RBI policy stance, high crude prices dent sentiment"
   },
   "IDX:NIFTY": {
     "cooldown_until": 1798451806.384356
