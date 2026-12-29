@@ -91,7 +91,7 @@
     "t4": 282.6184231779794,
     "t5": 276.42856995331806,
     "ts": 1798086473.7460027,
-    "last_alert_price": 297.3500061035156,
+    "last_alert_price": 298.3500061035156,
     "last_price_alert_ts": 1798516925.7269926,
     "super_alerted": true,
     "entry_msg_id": {
@@ -100,7 +100,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "09:56 AM IST",
-    "last_news_title": "GST ITC on Solar Panels: Captive Consumption, Section 17(2) and Wheeling & Banking",
+    "last_news_title": "GST ITC Not Available on Pre-Fabricated Warehouse Shed Construction: AAAR Telangana",
     "t1_hit": true
   },
   "NSE:LT": {
@@ -180,8 +180,8 @@
     "t4": 399.14254338366595,
     "t5": 391.7648846660578,
     "ts": 1798089373.3375962,
-    "last_alert_price": 408.8500061035156,
-    "last_price_alert_ts": 1798517507.2151399,
+    "last_alert_price": 407.5,
+    "last_price_alert_ts": 1798518543.1655972,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2468,
@@ -203,8 +203,8 @@
     "t4": 2130.108680591759,
     "t5": 2085.897529966048,
     "ts": 1798432462.4291842,
-    "last_alert_price": 2273.5,
-    "last_price_alert_ts": 1798517512.9916627,
+    "last_alert_price": 2266.5,
+    "last_price_alert_ts": 1798518544.2905586,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4706,
@@ -223,8 +223,8 @@
     "t4": 272.8916270711485,
     "t5": 275.44220816798725,
     "ts": 1798442010.6225917,
-    "last_alert_price": 267.25,
-    "last_price_alert_ts": 1798516939.9186006,
+    "last_alert_price": 266.45001220703125,
+    "last_price_alert_ts": 1798518547.7395718,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5318,
@@ -233,7 +233,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798517537.1695743,
+  "_meta_last_global_ts": 1798518347.2241344,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3619.89990234375,
@@ -375,7 +375,24 @@
     "entry_time": "09:24 AM IST"
   },
   "MCX_ANGEL:CRUDEOIL": {
-    "cooldown_until": 1798517757.6538749
+    "side": "BUY",
+    "entry": 7595.0,
+    "sl": 7430.124293627998,
+    "t1": 7726.900565097601,
+    "t2": 7825.825988920803,
+    "t3": 7924.7514127440045,
+    "t4": 8056.651977841606,
+    "t5": 8221.527684213608,
+    "ts": 1798518524.7973921,
+    "last_alert_price": 7595.0,
+    "last_price_alert_ts": 1798518524.7973921,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 6420,
+      "group": 4595
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "09:58 AM IST"
   },
   "NSE:SUNPHARMA": {
     "side": "BUY",
@@ -399,28 +416,7 @@
     "t1_hit": true
   },
   "NSE:HAL": {
-    "side": "SELL",
-    "entry": 5641.0,
-    "sl": 5551.741750369925,
-    "t1": 5605.29670014797,
-    "t2": 5578.519225258948,
-    "t3": 5551.741750369925,
-    "t4": 5516.038450517895,
-    "t5": 5471.409325702858,
-    "ts": 1798447315.2277482,
-    "last_alert_price": 5488.0,
-    "last_price_alert_ts": 1798516636.5048904,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 5594,
-      "group": 3773
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "02:10 PM IST",
-    "t1_hit": true,
-    "t2_hit": true,
-    "t3_hit": true,
-    "t4_hit": true
+    "cooldown_until": 1798520115.7307198
   },
   "NSE:ICICIBANK": {
     "side": "BUY",
@@ -475,7 +471,7 @@
     "t4": 1132.2469174677099,
     "t5": 1150.549387991892,
     "ts": 1798435822.6549954,
-    "last_alert_price": 1087.5999755859375,
+    "last_alert_price": 1088.199951171875,
     "last_price_alert_ts": 1798517517.1960812,
     "super_alerted": true,
     "entry_msg_id": {
@@ -483,7 +479,8 @@
       "group": 3166
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "10:59 AM IST"
+    "entry_time": "10:59 AM IST",
+    "last_news_title": "Bajaj Finance closes higher amid rally in Indian stock market"
   },
   "NSE:MARUTI": {
     "side": "SELL",
@@ -495,8 +492,8 @@
     "t4": 12916.660704370977,
     "t5": 12806.539527360612,
     "ts": 1798440203.310431,
-    "last_alert_price": 13155.0,
-    "last_price_alert_ts": 1798446329.5888467,
+    "last_alert_price": 13201.0,
+    "last_price_alert_ts": 1798518323.8174744,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5224,
@@ -610,8 +607,8 @@
     "t4": 1047.8719152017254,
     "t5": 1061.9333134880558,
     "ts": 1798448856.5876267,
-    "last_alert_price": 1008.2000122070312,
-    "last_price_alert_ts": 1798448856.5876267,
+    "last_alert_price": 1005.3499755859375,
+    "last_price_alert_ts": 1798518558.4505663,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5651,
@@ -622,7 +619,24 @@
     "last_news_title": "IndusInd Bank Share Price"
   },
   "NSE:BANKBARODA": {
-    "cooldown_until": 1798518475.42903
+    "side": "BUY",
+    "entry": 293.04998779296875,
+    "sl": 290.93036686603926,
+    "t1": 294.74568453451235,
+    "t2": 296.01745709067,
+    "t3": 297.2892296468277,
+    "t4": 298.9849263883713,
+    "t5": 301.1045473153008,
+    "ts": 1798518561.1414268,
+    "last_alert_price": 293.04998779296875,
+    "last_price_alert_ts": 1798518561.1414268,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 6428,
+      "group": 4603
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "09:58 AM IST"
   },
   "NSE:PNB": {
     "cooldown_until": 1798518478.1575778
@@ -659,8 +673,8 @@
     "t4": 3905.0651852939473,
     "t5": 3960.6241800417856,
     "ts": 1798436316.9690409,
-    "last_alert_price": 3795.0,
-    "last_price_alert_ts": 1798516025.4336736,
+    "last_alert_price": 3780.0,
+    "last_price_alert_ts": 1798518564.949614,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5022,
@@ -674,7 +688,7 @@
   "NSE:ABB": {
     "cooldown_until": 1798519333.375041
   },
-  "_meta_last_summary_ts": 1798516962.5148842,
+  "_meta_last_summary_ts": 1798518354.658877,
   "NSE:SBIN": {
     "side": "BUY",
     "entry": 1093.5,
@@ -685,8 +699,8 @@
     "t4": 1125.8602093816255,
     "t5": 1137.4174270179203,
     "ts": 1798434259.2485058,
-    "last_alert_price": 1099.800048828125,
-    "last_price_alert_ts": 1798517499.3612838,
+    "last_alert_price": 1096.5999755859375,
+    "last_price_alert_ts": 1798518539.5064545,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4876,
@@ -727,8 +741,8 @@
     "t4": 794.9335993285632,
     "t5": 798.6598848030501,
     "ts": 1798515146.482677,
-    "last_alert_price": 784.4000244140625,
-    "last_price_alert_ts": 1798517523.6100476,
+    "last_alert_price": 781.2000122070312,
+    "last_price_alert_ts": 1798518335.271448,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6184,
@@ -759,7 +773,24 @@
     "t1_hit": true
   },
   "NSE:JSWSTEEL": {
-    "cooldown_until": 1798518468.1411095
+    "side": "BUY",
+    "entry": 1308.5999755859375,
+    "sl": 1301.2908503009285,
+    "t1": 1314.4472758139448,
+    "t2": 1318.83275098495,
+    "t3": 1323.2182261559556,
+    "t4": 1329.0655263839628,
+    "t5": 1336.3746516689719,
+    "ts": 1798518555.7463264,
+    "last_alert_price": 1308.5999755859375,
+    "last_price_alert_ts": 1798518555.7463264,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 6426,
+      "group": 4601
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "09:58 AM IST"
   },
   "GLOBAL:COPPER": {
     "side": "BUY",
@@ -825,14 +856,14 @@
   "GLOBAL:SILVER": {
     "side": "BUY",
     "entry": 42.3849983215332,
-    "sl": 41.999723362039234,
+    "sl": 42.3849983215332,
     "t1": 42.69321828912838,
     "t2": 42.92438326482476,
     "t3": 43.15554824052114,
     "t4": 43.46376820811632,
     "t5": 43.84904316761029,
     "ts": 1798511902.4247904,
-    "last_alert_price": 42.60499954223633,
+    "last_alert_price": 42.724998474121094,
     "last_price_alert_ts": 1798516694.5071774,
     "super_alerted": true,
     "entry_msg_id": {
@@ -841,7 +872,8 @@
     },
     "entry_date": "29 Dec 2026",
     "entry_time": "08:08 AM IST",
-    "last_news_title": "MCX gold rate today falls 1% to \u20b91.24 lakh/10 grams, silver price at \u20b91.48 lakh/kg; check ..."
+    "last_news_title": "MCX gold rate today falls 1% to \u20b91.24 lakh/10 grams, silver price at \u20b91.48 lakh/kg; check ...",
+    "t1_hit": true
   },
   "NSE:IRCTC": {
     "cooldown_until": 1798451854.9270923
@@ -878,8 +910,8 @@
     "t4": 4668.617889513624,
     "t5": 4493.838564339918,
     "ts": 1798432460.396432,
-    "last_alert_price": 5147.89990234375,
-    "last_price_alert_ts": 1798517509.9141924,
+    "last_alert_price": 5162.10009765625,
+    "last_price_alert_ts": 1798518316.7919989,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 4705,
@@ -901,8 +933,8 @@
     "t4": 323.59239887940635,
     "t5": 325.6611171245626,
     "ts": 1798445127.870794,
-    "last_alert_price": 316.1000061035156,
-    "last_price_alert_ts": 1798516657.1362844,
+    "last_alert_price": 317.3999938964844,
+    "last_price_alert_ts": 1798518326.9723935,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 5507,
@@ -921,8 +953,8 @@
     "t4": 275.157517537939,
     "t5": 277.73162658469175,
     "ts": 1798444868.7831051,
-    "last_alert_price": 266.75,
-    "last_price_alert_ts": 1798516661.009722,
+    "last_alert_price": 268.0,
+    "last_price_alert_ts": 1798518330.4202998,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5493,
@@ -983,8 +1015,8 @@
     "t4": 146.20280380928463,
     "t5": 144.92166471041028,
     "ts": 1798448579.8077688,
-    "last_alert_price": 150.75,
-    "last_price_alert_ts": 1798516644.1191,
+    "last_alert_price": 149.60000610351562,
+    "last_price_alert_ts": 1798518320.8790963,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5643,
@@ -1017,7 +1049,24 @@
     "t1_hit": true
   },
   "NSE:TVSMOTOR": {
-    "cooldown_until": 1798518488.7009623
+    "side": "BUY",
+    "entry": 4351.10009765625,
+    "sl": 4215.122356361574,
+    "t1": 4459.88229069199,
+    "t2": 4541.468935468796,
+    "t3": 4623.055580245602,
+    "t4": 4731.837773281342,
+    "t5": 4867.815514576018,
+    "ts": 1798518571.3261282,
+    "last_alert_price": 4351.10009765625,
+    "last_price_alert_ts": 1798518571.3261282,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 6431,
+      "group": 4606
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "09:58 AM IST"
   },
   "NSE:CGPOWER": {
     "side": "SELL",
@@ -1029,8 +1078,8 @@
     "t4": 732.2254942771322,
     "t5": 714.6988894500477,
     "ts": 1798089623.2820082,
-    "last_alert_price": 784.5999755859375,
-    "last_price_alert_ts": 1798517762.02824,
+    "last_alert_price": 782.0499877929688,
+    "last_price_alert_ts": 1798518567.9355705,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2481,
@@ -1071,7 +1120,7 @@
     "t4": 79578.0727697602,
     "t5": 78663.59541074598,
     "ts": 1798106633.9549193,
-    "last_alert_price": 82493.921875,
+    "last_alert_price": 82589.0234375,
     "last_price_alert_ts": 1798440930.6744184,
     "super_alerted": false,
     "entry_msg_id": {
@@ -1080,7 +1129,7 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "03:33 PM IST",
-    "last_news_title": "Sensex rebounds 430 points, Nifty tops 25,650 as RBI\u2019s rate hike boosts sentiment"
+    "last_news_title": "Sensex falls, snaps 2-day rally as RBI policy stance, high crude prices dent sentiment"
   },
   "IDX:NIFTY": {
     "cooldown_until": 1798451806.384356
