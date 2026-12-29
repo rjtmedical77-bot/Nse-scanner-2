@@ -273,7 +273,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798562356.9731305,
+  "_meta_last_global_ts": 1798563082.134937,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3603.800048828125,
@@ -805,7 +805,7 @@
     "entry_date": "29 Dec 2026",
     "entry_time": "10:12 AM IST"
   },
-  "_meta_last_summary_ts": 1798562076.4706047,
+  "_meta_last_summary_ts": 1798563089.676432,
   "NSE:SBIN": {
     "side": "SELL",
     "entry": 1085.800048828125,
@@ -977,14 +977,14 @@
   "GLOBAL:SILVER": {
     "side": "SELL",
     "entry": 42.18000030517578,
-    "sl": 42.83124606421315,
+    "sl": 42.18000030517578,
     "t1": 41.65900369794589,
     "t2": 41.26825624252347,
     "t3": 40.87750878710105,
     "t4": 40.35651217987116,
     "t5": 39.705266420833794,
     "ts": 1798555759.3019807,
-    "last_alert_price": 42.18000030517578,
+    "last_alert_price": 41.650001525878906,
     "last_price_alert_ts": 1798555759.3019807,
     "super_alerted": true,
     "entry_msg_id": {
@@ -992,7 +992,8 @@
       "group": 6807
     },
     "entry_date": "29 Dec 2026",
-    "entry_time": "08:18 PM IST"
+    "entry_time": "08:18 PM IST",
+    "t1_hit": true
   },
   "NSE:IRCTC": {
     "side": "BUY",
