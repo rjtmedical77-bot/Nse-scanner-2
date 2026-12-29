@@ -270,7 +270,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798547164.91205,
+  "_meta_last_global_ts": 1798547767.0187843,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3603.800048828125,
@@ -902,24 +902,7 @@
     "entry_time": "11:38 AM IST"
   },
   "GLOBAL:COPPER": {
-    "side": "BUY",
-    "entry": 5.498000144958496,
-    "sl": 5.457114493819489,
-    "t1": 5.530708665869701,
-    "t2": 5.555240056553106,
-    "t3": 5.57977144723651,
-    "t4": 5.612479968147715,
-    "t5": 5.653365619286722,
-    "ts": 1798529415.2447834,
-    "last_alert_price": 5.498000144958496,
-    "last_price_alert_ts": 1798529415.2447834,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 7039,
-      "group": 5213
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "12:57 PM IST"
+    "cooldown_until": 1798549569.0698102
   },
   "GLOBAL:ETH": {
     "side": "SELL",
