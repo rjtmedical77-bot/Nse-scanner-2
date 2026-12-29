@@ -106,14 +106,14 @@
   "NSE:LT": {
     "side": "SELL",
     "entry": 4219.7001953125,
-    "sl": 4219.7001953125,
+    "sl": 4197.309653245831,
     "t1": 4197.309653245831,
     "t2": 4180.516746695829,
     "t3": 4163.723840145827,
     "t4": 4141.333298079158,
     "t5": 4113.345120495822,
     "ts": 1798450282.3494766,
-    "last_alert_price": 4183.7001953125,
+    "last_alert_price": 4179.39990234375,
     "last_price_alert_ts": 1798528456.8931274,
     "super_alerted": true,
     "entry_msg_id": {
@@ -122,7 +122,8 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "03:00 PM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "NSE:KOTAKBANK": {
     "side": "SELL",
@@ -134,7 +135,7 @@
     "t4": 492.29436667261933,
     "t5": 485.22093491786285,
     "ts": 1798529669.6595232,
-    "last_alert_price": 512.0999755859375,
+    "last_alert_price": 513.0,
     "last_price_alert_ts": 1798529669.6595232,
     "super_alerted": false,
     "entry_msg_id": {
@@ -142,7 +143,8 @@
       "group": 5220
     },
     "entry_date": "29 Dec 2026",
-    "entry_time": "01:02 PM IST"
+    "entry_time": "01:02 PM IST",
+    "last_news_title": "Trade Spotlight: How should you trade Kotak Mahindra Bank, Allied Blenders, Bajaj Healthca..."
   },
   "NSE:TATASTEEL": {
     "side": "SELL",
@@ -269,7 +271,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798529411.2187552,
+  "_meta_last_global_ts": 1798530160.122553,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3619.89990234375,
@@ -329,45 +331,10 @@
     "t1_hit": true
   },
   "GLOBAL:BTC": {
-    "side": "BUY",
-    "entry": 48713.81,
-    "sl": 48713.81,
-    "t1": 49043.968524362004,
-    "t2": 49291.58741763351,
-    "t3": 49539.20631090502,
-    "t4": 49869.36483526703,
-    "t5": 50282.06299071954,
-    "ts": 1798488501.1828017,
-    "last_alert_price": 48876.66,
-    "last_price_alert_ts": 1798528488.9843366,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 6075,
-      "group": 4250
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "01:38 AM IST",
-    "t1_hit": true
+    "cooldown_until": 1798531963.1318684
   },
   "GLOBAL:BNB": {
-    "side": "BUY",
-    "entry": 462.6,
-    "sl": 459.7005879997513,
-    "t1": 464.919529600199,
-    "t2": 466.65917680034823,
-    "t3": 468.3988240004975,
-    "t4": 470.71835360069645,
-    "t5": 473.6177656009452,
-    "ts": 1798511913.274785,
-    "last_alert_price": 462.7,
-    "last_price_alert_ts": 1798523752.4073026,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 6160,
-      "group": 4335
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "08:08 AM IST"
+    "cooldown_until": 1798531967.556523
   },
   "GLOBAL:SOL": {
     "side": "BUY",
@@ -379,8 +346,8 @@
     "t4": 61.30390064014258,
     "t5": 61.95529372590779,
     "ts": 1798489111.2805703,
-    "last_alert_price": 60.1,
-    "last_price_alert_ts": 1798523756.0640943,
+    "last_alert_price": 59.79,
+    "last_price_alert_ts": 1798530170.980671,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6079,
@@ -421,8 +388,8 @@
     "t4": 8056.651977841606,
     "t5": 8221.527684213608,
     "ts": 1798518524.7973921,
-    "last_alert_price": 7558.0,
-    "last_price_alert_ts": 1798529312.5563004,
+    "last_alert_price": 7525.0,
+    "last_price_alert_ts": 1798530068.9980981,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6420,
@@ -532,7 +499,7 @@
     "t4": 3359.335104206075,
     "t5": 3331.59764142253,
     "ts": 1798529684.2086213,
-    "last_alert_price": 3437.0,
+    "last_alert_price": 3438.39990234375,
     "last_price_alert_ts": 1798529684.2086213,
     "super_alerted": false,
     "entry_msg_id": {
@@ -540,7 +507,8 @@
       "group": 5224
     },
     "entry_date": "29 Dec 2026",
-    "entry_time": "01:02 PM IST"
+    "entry_time": "01:02 PM IST",
+    "last_news_title": "M&M, Samvardhana Motherson, Tata Motors CV: BofA Picks Four Auto Stocks As Growth Moderate..."
   },
   "NSE:COALINDIA": {
     "side": "SELL",
@@ -594,8 +562,8 @@
     "t4": 1355.8354586675568,
     "t5": 1341.2052478959254,
     "ts": 1798522619.2691095,
-    "last_alert_price": 1395.0,
-    "last_price_alert_ts": 1798529385.6244986,
+    "last_alert_price": 1391.5,
+    "last_price_alert_ts": 1798530153.0421944,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6645,
@@ -634,8 +602,8 @@
     "t4": 11201.70819151968,
     "t5": 11011.246831348137,
     "ts": 1798089609.647682,
-    "last_alert_price": 11698.0,
-    "last_price_alert_ts": 1798527796.760288,
+    "last_alert_price": 11728.0,
+    "last_price_alert_ts": 1798529891.7224996,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2477,
@@ -751,27 +719,7 @@
     "t1_hit": true
   },
   "NSE:VEDL": {
-    "side": "BUY",
-    "entry": 221.99000549316406,
-    "sl": 223.771891916599,
-    "t1": 223.00822630655546,
-    "t2": 223.771891916599,
-    "t3": 224.53555752664255,
-    "t4": 225.55377834003394,
-    "t5": 226.8265543567732,
-    "ts": 1798452155.3950133,
-    "last_alert_price": 223.8699951171875,
-    "last_price_alert_ts": 1798529391.3642902,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 5823,
-      "group": 4002
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "03:31 PM IST",
-    "t1_hit": true,
-    "t2_hit": true,
-    "t3_hit": true
+    "cooldown_until": 1798531694.1608438
   },
   "NSE:SIEMENS": {
     "side": "BUY",
@@ -846,8 +794,8 @@
     "t4": 882.201675593767,
     "t5": 871.6665553747441,
     "ts": 1798431565.182021,
-    "last_alert_price": 906.9000244140625,
-    "last_price_alert_ts": 1798524875.1595924,
+    "last_alert_price": 904.4000244140625,
+    "last_price_alert_ts": 1798530151.2529564,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4629,
@@ -939,25 +887,7 @@
     "entry_time": "12:57 PM IST"
   },
   "GLOBAL:ETH": {
-    "side": "BUY",
-    "entry": 1560.39,
-    "sl": 1560.39,
-    "t1": 1577.5340947606517,
-    "t2": 1590.3921658311403,
-    "t3": 1603.250236901629,
-    "t4": 1620.3943316622806,
-    "t5": 1641.824450113095,
-    "ts": 1798492101.7349114,
-    "last_alert_price": 1570.1,
-    "last_price_alert_ts": 1798528490.5453079,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 6088,
-      "group": 4263
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "02:38 AM IST",
-    "t1_hit": true
+    "cooldown_until": 1798531964.104821
   },
   "MCX_ANGEL:SILVER": {
     "side": "BUY",
@@ -1012,9 +942,9 @@
     "t4": 449.13655888140454,
     "t5": 456.43532555082356,
     "ts": 1798520726.4191527,
-    "last_alert_price": 429.20001220703125,
+    "last_alert_price": 430.1499938964844,
     "last_price_alert_ts": 1798525531.548018,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 6551,
       "group": 4726
@@ -1032,8 +962,8 @@
     "t4": 1874.65412638409,
     "t5": 1842.6734746741668,
     "ts": 1798084009.2765775,
-    "last_alert_price": 1932.199951171875,
-    "last_price_alert_ts": 1798526358.0187094,
+    "last_alert_price": 1937.199951171875,
+    "last_price_alert_ts": 1798530139.4122026,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2101,
@@ -1129,14 +1059,14 @@
   "NSE:HDFCBANK": {
     "side": "SELL",
     "entry": 858.5999755859375,
-    "sl": 858.5999755859375,
+    "sl": 851.580175140822,
     "t1": 851.580175140822,
     "t2": 846.3153248069855,
     "t3": 841.0504744731488,
     "t4": 834.0306740280333,
     "t5": 825.255923471639,
     "ts": 1798085075.0988057,
-    "last_alert_price": 847.7000122070312,
+    "last_alert_price": 846.2999877929688,
     "last_price_alert_ts": 1798526350.4503245,
     "super_alerted": true,
     "entry_msg_id": {
@@ -1146,7 +1076,8 @@
     "entry_date": "24 Dec 2026",
     "entry_time": "09:33 AM IST",
     "last_news_title": "HDFC Bank shares falls, annual streak at risk",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "NSE:ADANIPORTS": {
     "side": "SELL",
