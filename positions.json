@@ -780,7 +780,7 @@
     "entry_date": "29 Dec 2026",
     "entry_time": "10:12 AM IST"
   },
-  "_meta_last_summary_ts": 1798548284.4671345,
+  "_meta_last_summary_ts": 1798549303.735767,
   "NSE:SBIN": {
     "side": "SELL",
     "entry": 1085.800048828125,
@@ -909,25 +909,7 @@
     "t1_hit": true
   },
   "MCX_ANGEL:SILVER": {
-    "side": "BUY",
-    "entry": 151069.0,
-    "sl": 148238.65442381782,
-    "t1": 153333.27646094575,
-    "t2": 155031.48380665504,
-    "t3": 156729.69115236436,
-    "t4": 158993.96761331012,
-    "t5": 161824.3131894923,
-    "ts": 1798517440.0353858,
-    "last_alert_price": 151105.0,
-    "last_price_alert_ts": 1798517440.0353858,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 6350,
-      "group": 4525
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "09:40 AM IST",
-    "last_news_title": "Gold vs silver price prediction 2027: Which precious metal to buy for higher returns? Rate..."
+    "cooldown_until": 1798551262.1921613
   },
   "GLOBAL:SILVER": {
     "cooldown_until": 1798543167.6278021
