@@ -9,7 +9,7 @@
     "t4": 128630.34215425455,
     "t5": 129737.25006648833,
     "ts": 1798517431.7741008,
-    "last_alert_price": 125531.0,
+    "last_alert_price": 125584.0,
     "last_price_alert_ts": 1798517431.7741008,
     "super_alerted": false,
     "entry_msg_id": {
@@ -17,7 +17,8 @@
       "group": 4524
     },
     "entry_date": "29 Dec 2026",
-    "entry_time": "09:40 AM IST"
+    "entry_time": "09:40 AM IST",
+    "last_news_title": "Gold (XAUUSD) & Silver Price Forecast: Hike Odds Ease to 83%, Silver Eyes $43.02"
   },
   "MCX_ANGEL:COPPER": {
     "side": "BUY",
@@ -40,7 +41,24 @@
     "entry_time": "09:30 AM IST"
   },
   "NSE:TCS": {
-    "cooldown_until": 1798529583.1547477
+    "side": "SELL",
+    "entry": 2467.199951171875,
+    "sl": 2493.9286001525725,
+    "t1": 2445.817031987317,
+    "t2": 2429.7798425988985,
+    "t3": 2413.74265321048,
+    "t4": 2392.359734025922,
+    "t5": 2365.6310850452246,
+    "ts": 1798529661.9259079,
+    "last_alert_price": 2467.199951171875,
+    "last_price_alert_ts": 1798529661.9259079,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 7044,
+      "group": 5218
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "01:02 PM IST"
   },
   "NSE:INFY": {
     "side": "SELL",
@@ -107,7 +125,24 @@
     "t1_hit": true
   },
   "NSE:KOTAKBANK": {
-    "cooldown_until": 1798529585.7379565
+    "side": "SELL",
+    "entry": 512.0999755859375,
+    "sl": 519.173407340694,
+    "t1": 506.4412301821323,
+    "t2": 502.19717112927844,
+    "t3": 497.95311207642453,
+    "t4": 492.29436667261933,
+    "t5": 485.22093491786285,
+    "ts": 1798529669.6595232,
+    "last_alert_price": 512.0999755859375,
+    "last_price_alert_ts": 1798529669.6595232,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 7046,
+      "group": 5220
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "01:02 PM IST"
   },
   "NSE:TATASTEEL": {
     "side": "SELL",
@@ -204,8 +239,8 @@
     "t4": 2130.108680591759,
     "t5": 2085.897529966048,
     "ts": 1798432462.4291842,
-    "last_alert_price": 2254.60009765625,
-    "last_price_alert_ts": 1798526368.052441,
+    "last_alert_price": 2247.60009765625,
+    "last_price_alert_ts": 1798529681.1095886,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4706,
@@ -234,7 +269,7 @@
     "entry_date": "28 Dec 2026",
     "entry_time": "12:42 PM IST"
   },
-  "_meta_last_global_ts": 1798528485.9759035,
+  "_meta_last_global_ts": 1798529411.2187552,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3619.89990234375,
@@ -265,8 +300,8 @@
     "t4": 82.05483172342787,
     "t5": 82.51012920347465,
     "ts": 1798514018.4190433,
-    "last_alert_price": 80.55999755859375,
-    "last_price_alert_ts": 1798526393.8340707,
+    "last_alert_price": 80.83999633789062,
+    "last_price_alert_ts": 1798529412.7004483,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6165,
@@ -358,14 +393,14 @@
   "NSE:RELIANCE": {
     "side": "SELL",
     "entry": 1222.5,
-    "sl": 1232.1628230700662,
+    "sl": 1222.5,
     "t1": 1214.769741543947,
     "t2": 1208.9720477019073,
     "t3": 1203.1743538598676,
     "t4": 1195.4440954038146,
     "t5": 1185.7812723337483,
     "ts": 1798516614.8082376,
-    "last_alert_price": 1215.0,
+    "last_alert_price": 1213.4000244140625,
     "last_price_alert_ts": 1798527444.9086387,
     "super_alerted": true,
     "entry_msg_id": {
@@ -373,7 +408,8 @@
       "group": 4457
     },
     "entry_date": "29 Dec 2026",
-    "entry_time": "09:24 AM IST"
+    "entry_time": "09:24 AM IST",
+    "t1_hit": true
   },
   "MCX_ANGEL:CRUDEOIL": {
     "side": "BUY",
@@ -385,8 +421,8 @@
     "t4": 8056.651977841606,
     "t5": 8221.527684213608,
     "ts": 1798518524.7973921,
-    "last_alert_price": 7579.0,
-    "last_price_alert_ts": 1798528422.3784924,
+    "last_alert_price": 7558.0,
+    "last_price_alert_ts": 1798529312.5563004,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6420,
@@ -396,26 +432,7 @@
     "entry_time": "09:58 AM IST"
   },
   "NSE:SUNPHARMA": {
-    "side": "BUY",
-    "entry": 2151.199951171875,
-    "sl": 2162.0164287354573,
-    "t1": 2162.0164287354573,
-    "t2": 2170.128786908144,
-    "t3": 2178.2411450808304,
-    "t4": 2189.0576226444127,
-    "t5": 2202.5782195988904,
-    "ts": 1798442004.5207822,
-    "last_alert_price": 2164.699951171875,
-    "last_price_alert_ts": 1798526362.0936584,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 5317,
-      "group": 3496
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "12:42 PM IST",
-    "t1_hit": true,
-    "t2_hit": true
+    "cooldown_until": 1798531476.0925758
   },
   "NSE:HAL": {
     "side": "SELL",
@@ -450,8 +467,8 @@
     "t4": 1482.4827109672851,
     "t5": 1527.9765450320522,
     "ts": 1798430627.9788964,
-    "last_alert_price": 1359.5999755859375,
-    "last_price_alert_ts": 1798522943.8855536,
+    "last_alert_price": 1353.5999755859375,
+    "last_price_alert_ts": 1798529376.9294949,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 4551,
@@ -506,7 +523,24 @@
     "t2_hit": true
   },
   "NSE:M&M": {
-    "cooldown_until": 1798529591.7116163
+    "side": "SELL",
+    "entry": 3437.0,
+    "sl": 3464.7374627835447,
+    "t1": 3414.8100297731644,
+    "t2": 3398.1675521030375,
+    "t3": 3381.5250744329105,
+    "t4": 3359.335104206075,
+    "t5": 3331.59764142253,
+    "ts": 1798529684.2086213,
+    "last_alert_price": 3437.0,
+    "last_price_alert_ts": 1798529684.2086213,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 7050,
+      "group": 5224
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "01:02 PM IST"
   },
   "NSE:COALINDIA": {
     "side": "SELL",
@@ -518,8 +552,8 @@
     "t4": 373.41128988610535,
     "t5": 370.4867483798874,
     "ts": 1798096932.2830005,
-    "last_alert_price": 381.70001220703125,
-    "last_price_alert_ts": 1798528742.4950242,
+    "last_alert_price": 380.6499938964844,
+    "last_price_alert_ts": 1798529690.176657,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 2877,
@@ -560,8 +594,8 @@
     "t4": 1355.8354586675568,
     "t5": 1341.2052478959254,
     "ts": 1798522619.2691095,
-    "last_alert_price": 1399.699951171875,
-    "last_price_alert_ts": 1798528477.333289,
+    "last_alert_price": 1395.0,
+    "last_price_alert_ts": 1798529385.6244986,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6645,
@@ -600,9 +634,9 @@
     "t4": 11201.70819151968,
     "t5": 11011.246831348137,
     "ts": 1798089609.647682,
-    "last_alert_price": 11700.0,
+    "last_alert_price": 11698.0,
     "last_price_alert_ts": 1798527796.760288,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 2477,
       "group": 658
@@ -642,8 +676,8 @@
     "t4": 1236.4726022471534,
     "t5": 1221.3556570396636,
     "ts": 1798523727.9508247,
-    "last_alert_price": 1283.4000244140625,
-    "last_price_alert_ts": 1798525789.700622,
+    "last_alert_price": 1280.0999755859375,
+    "last_price_alert_ts": 1798529695.5581303,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6711,
@@ -662,9 +696,9 @@
     "t4": 963.4184343309852,
     "t5": 951.1571608777656,
     "ts": 1798524604.9515471,
-    "last_alert_price": 999.25,
+    "last_alert_price": 994.0499877929688,
     "last_price_alert_ts": 1798524604.9515471,
-    "super_alerted": false,
+    "super_alerted": true,
     "entry_msg_id": {
       "personal": 6776,
       "group": 4951
@@ -676,14 +710,14 @@
   "NSE:BANKBARODA": {
     "side": "SELL",
     "entry": 291.6000061035156,
-    "sl": 294.56624954278135,
+    "sl": 291.6000061035156,
     "t1": 289.22701135210303,
     "t2": 287.44726528854363,
     "t3": 285.6675192249842,
     "t4": 283.2945244735716,
     "t5": 280.32828103430586,
     "ts": 1798522629.0867872,
-    "last_alert_price": 289.6000061035156,
+    "last_alert_price": 289.1000061035156,
     "last_price_alert_ts": 1798527480.3706841,
     "super_alerted": true,
     "entry_msg_id": {
@@ -692,7 +726,8 @@
     },
     "entry_date": "29 Dec 2026",
     "entry_time": "11:03 AM IST",
-    "last_news_title": "Bank of Baroda Share Price"
+    "last_news_title": "Bank of Baroda Share Price",
+    "t1_hit": true
   },
   "NSE:PNB": {
     "side": "SELL",
@@ -725,8 +760,8 @@
     "t4": 225.55377834003394,
     "t5": 226.8265543567732,
     "ts": 1798452155.3950133,
-    "last_alert_price": 224.52000427246094,
-    "last_price_alert_ts": 1798522632.947565,
+    "last_alert_price": 223.8699951171875,
+    "last_price_alert_ts": 1798529391.3642902,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5823,
@@ -780,7 +815,7 @@
     "entry_date": "29 Dec 2026",
     "entry_time": "10:12 AM IST"
   },
-  "_meta_last_summary_ts": 1798527817.0817645,
+  "_meta_last_summary_ts": 1798529421.8977146,
   "NSE:SBIN": {
     "side": "SELL",
     "entry": 1085.800048828125,
@@ -791,8 +826,8 @@
     "t4": 1042.3136065913482,
     "t5": 1026.7827343639278,
     "ts": 1798523698.1487505,
-    "last_alert_price": 1082.0,
-    "last_price_alert_ts": 1798527452.7463455,
+    "last_alert_price": 1079.0,
+    "last_price_alert_ts": 1798529665.9365203,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6702,
@@ -884,7 +919,24 @@
     "entry_time": "11:38 AM IST"
   },
   "GLOBAL:COPPER": {
-    "cooldown_until": 1798528200.9415815
+    "side": "BUY",
+    "entry": 5.498000144958496,
+    "sl": 5.457114493819489,
+    "t1": 5.530708665869701,
+    "t2": 5.555240056553106,
+    "t3": 5.57977144723651,
+    "t4": 5.612479968147715,
+    "t5": 5.653365619286722,
+    "ts": 1798529415.2447834,
+    "last_alert_price": 5.498000144958496,
+    "last_price_alert_ts": 1798529415.2447834,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 7039,
+      "group": 5213
+    },
+    "entry_date": "29 Dec 2026",
+    "entry_time": "12:57 PM IST"
   },
   "GLOBAL:ETH": {
     "side": "BUY",
@@ -1063,8 +1115,8 @@
     "t4": 275.157517537939,
     "t5": 277.73162658469175,
     "ts": 1798444868.7831051,
-    "last_alert_price": 268.1499938964844,
-    "last_price_alert_ts": 1798525522.6426327,
+    "last_alert_price": 267.3999938964844,
+    "last_price_alert_ts": 1798529686.7955804,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 5493,
@@ -1138,26 +1190,7 @@
     "last_news_title": "Modi govt Banking Bill stops short of being bold. Half a reform won\u2019t perform or transform"
   },
   "NSE:AXISBANK": {
-    "side": "BUY",
-    "entry": 1395.4000244140625,
-    "sl": 1395.4000244140625,
-    "t1": 1405.3875639288103,
-    "t2": 1412.878218564871,
-    "t3": 1420.3688732009318,
-    "t4": 1430.3564127156797,
-    "t5": 1442.8408371091143,
-    "ts": 1798452998.3934464,
-    "last_alert_price": 1399.5999755859375,
-    "last_price_alert_ts": 1798527457.3409433,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 5855,
-      "group": 4034
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "03:45 PM IST",
-    "last_news_title": "Axis Bank Share Price",
-    "t1_hit": true
+    "cooldown_until": 1798531472.363455
   },
   "NSE:TVSMOTOR": {
     "side": "BUY",
@@ -1169,8 +1202,8 @@
     "t4": 4731.837773281342,
     "t5": 4867.815514576018,
     "ts": 1798518571.3261282,
-    "last_alert_price": 4290.89990234375,
-    "last_price_alert_ts": 1798527487.4999,
+    "last_alert_price": 4280.0,
+    "last_price_alert_ts": 1798529705.9012606,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 6431,
@@ -1189,8 +1222,8 @@
     "t4": 732.2254942771322,
     "t5": 714.6988894500477,
     "ts": 1798089623.2820082,
-    "last_alert_price": 780.2999877929688,
-    "last_price_alert_ts": 1798527485.0811746,
+    "last_alert_price": 776.5999755859375,
+    "last_price_alert_ts": 1798529394.2247014,
     "super_alerted": true,
     "entry_msg_id": {
       "personal": 2481,
@@ -1252,8 +1285,8 @@
     "t4": 24855.848388545608,
     "t5": 24715.990949186897,
     "ts": 1798526329.4169664,
-    "last_alert_price": 25247.44921875,
-    "last_price_alert_ts": 1798526329.4169664,
+    "last_alert_price": 25174.25,
+    "last_price_alert_ts": 1798529653.846024,
     "super_alerted": false,
     "entry_msg_id": {
       "personal": 6861,
