@@ -74,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798671968.9636726,
+  "_meta_last_global_ts": 1798672705.94458,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3548.39990234375,
@@ -121,25 +121,7 @@
     "t4_hit": true
   },
   "GLOBAL:NATGAS": {
-    "side": "SELL",
-    "entry": 2.740999937057495,
-    "sl": 2.7807987847324016,
-    "t1": 2.7091608589175697,
-    "t2": 2.685281550312626,
-    "t3": 2.661402241707682,
-    "t4": 2.6295631635677568,
-    "t5": 2.5897643158928503,
-    "is_carry": false,
-    "ts": 1798645585.2342076,
-    "last_alert_price": 2.740999937057495,
-    "last_price_alert_ts": 1798645585.2342076,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 14001,
-      "group": 11877
-    },
-    "entry_date": "30 Dec 2026",
-    "entry_time": "09:15 PM IST"
+    "cooldown_until": 1798674507.845385
   },
   "GLOBAL:BTC": {
     "side": "BUY",
