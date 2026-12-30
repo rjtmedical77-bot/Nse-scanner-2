@@ -10,26 +10,6 @@
     "GLOBAL:COPPER"
   ],
   "active": {
-    "MCX_ANGEL:GOLD": {
-      "cat": "MCX",
-      "entry_ts": 1798542562.580133,
-      "entry_time": "04:39 PM IST",
-      "adx": 31.45,
-      "er": 0.373,
-      "htf_ok": true,
-      "is_banned": false,
-      "tp_stage": 4
-    },
-    "GLOBAL:SILVER": {
-      "cat": "GLOBAL",
-      "entry_ts": 1798555761.176985,
-      "entry_time": "08:19 PM IST",
-      "adx": 18.97,
-      "er": 0.319,
-      "htf_ok": true,
-      "is_banned": false,
-      "tp_stage": 3
-    },
     "NSE:VEDL": {
       "cat": "NSE",
       "entry_ts": 1798619238.461667,
@@ -72,8 +52,6 @@
     }
   },
   "msg_ids": {
-    "MCX_ANGEL:GOLD": 8655,
-    "GLOBAL:SILVER": 8721,
     "NSE:VEDL": 12671,
     "NSE:CROMPTON": 12676,
     "NSE:POLYCAB": 12681,
@@ -84,11 +62,13 @@
     "GLOBAL:SOL": 1798596350.066387,
     "NSE:GLENMARK": 1798626439.401505,
     "NSE:VOLTAS": 1798626446.742936,
-    "MCX_ANGEL:SILVER": 1798638841.271128
+    "MCX_ANGEL:SILVER": 1798638841.271128,
+    "MCX_ANGEL:GOLD": 1798641840.836401,
+    "GLOBAL:SILVER": 1798641862.436148
   },
   "stats": {
-    "wins": 5,
+    "wins": 7,
     "losses": 0,
-    "total_exits": 5
+    "total_exits": 7
   }
 }
