@@ -74,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798666848.616267,
+  "_meta_last_global_ts": 1798667457.1351004,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3548.39990234375,
@@ -145,47 +145,10 @@
     "cooldown_until": 1798668651.0900233
   },
   "GLOBAL:BNB": {
-    "side": "SELL",
-    "entry": 457.5,
-    "sl": 461.9001654353559,
-    "t1": 453.97986765171527,
-    "t2": 451.3397683905017,
-    "t3": 448.69966912928817,
-    "t4": 445.17953678100343,
-    "t5": 440.7793713456475,
-    "is_carry": false,
-    "ts": 1798651284.1870763,
-    "last_alert_price": 457.5,
-    "last_price_alert_ts": 1798651284.1870763,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 14024,
-      "group": 11899
-    },
-    "entry_date": "30 Dec 2026",
-    "entry_time": "10:50 PM IST"
+    "cooldown_until": 1798669261.3709917
   },
   "GLOBAL:SOL": {
-    "side": "SELL",
-    "entry": 59.49,
-    "sl": 59.49,
-    "t1": 58.54710535309749,
-    "t2": 57.839934367920605,
-    "t3": 57.132763382743725,
-    "t4": 56.189868735841216,
-    "t5": 55.01125042721308,
-    "is_carry": true,
-    "ts": 1798649200.5775907,
-    "last_alert_price": 58.53,
-    "last_price_alert_ts": 1798649200.5775907,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 14016,
-      "group": 11892
-    },
-    "entry_date": "30 Dec 2026",
-    "entry_time": "10:16 PM IST",
-    "t1_hit": true
+    "cooldown_until": 1798669264.4697578
   },
   "NSE:RELIANCE": {
     "cooldown_until": 1798626314.5382452
@@ -310,7 +273,7 @@
   "NSE:ABB": {
     "cooldown_until": 1798621041.5982885
   },
-  "_meta_last_summary_ts": 1798666412.9252746,
+  "_meta_last_summary_ts": 1798667471.4355428,
   "NSE:SBIN": {
     "cooldown_until": 1798626322.4182703
   },
@@ -366,25 +329,7 @@
     "entry_time": "11:23 PM IST"
   },
   "GLOBAL:ETH": {
-    "side": "SELL",
-    "entry": 1555.61,
-    "sl": 1582.9825995837666,
-    "t1": 1533.7119203329864,
-    "t2": 1517.2883605827265,
-    "t3": 1500.8648008324665,
-    "t4": 1478.966721165453,
-    "t5": 1451.5941215816863,
-    "is_carry": false,
-    "ts": 1798653870.94366,
-    "last_alert_price": 1555.61,
-    "last_price_alert_ts": 1798653870.94366,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 14031,
-      "group": 11906
-    },
-    "entry_date": "30 Dec 2026",
-    "entry_time": "11:34 PM IST"
+    "cooldown_until": 1798669258.9981673
   },
   "MCX_ANGEL:SILVER": {
     "side": "SELL",
