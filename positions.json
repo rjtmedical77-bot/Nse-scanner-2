@@ -38,28 +38,9 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798640058.1110506,
+  "_meta_last_global_ts": 1798640776.2266138,
   "GLOBAL:GOLD": {
-    "side": "SELL",
-    "entry": 3559.300048828125,
-    "sl": 3559.300048828125,
-    "t1": 3542.0081076365936,
-    "t2": 3529.039151742945,
-    "t3": 3516.0701958492964,
-    "t4": 3498.778254657765,
-    "t5": 3477.1633281683507,
-    "is_carry": false,
-    "ts": 1798624717.527674,
-    "last_alert_price": 3537.699951171875,
-    "last_price_alert_ts": 1798624717.527674,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 13694,
-      "group": 11608
-    },
-    "entry_date": "30 Dec 2026",
-    "entry_time": "03:23 PM IST",
-    "t1_hit": true
+    "cooldown_until": 1798642577.9560757
   },
   "GLOBAL:CRUDEOIL": {
     "side": "SELL",
@@ -314,7 +295,7 @@
   "GLOBAL:ETH": {
     "side": "BUY",
     "entry": 1578.38,
-    "sl": 1566.2456410441962,
+    "sl": 1578.38,
     "t1": 1588.0874871646433,
     "t2": 1595.3681025381256,
     "t3": 1602.648717911608,
@@ -322,7 +303,7 @@
     "t5": 1624.490564032055,
     "is_carry": true,
     "ts": 1798635099.5900886,
-    "last_alert_price": 1578.38,
+    "last_alert_price": 1589.99,
     "last_price_alert_ts": 1798635099.5900886,
     "super_alerted": true,
     "entry_msg_id": {
@@ -330,7 +311,8 @@
       "group": 11839
     },
     "entry_date": "30 Dec 2026",
-    "entry_time": "06:21 PM IST"
+    "entry_time": "06:21 PM IST",
+    "t1_hit": true
   },
   "MCX_ANGEL:SILVER": {
     "side": "SELL",
