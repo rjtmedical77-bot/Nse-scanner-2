@@ -1,0 +1,56 @@
+name: Swing FUT & Cash Scanner
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Mon-Fri 9:30 AM IST = 4:00 AM UTC
+    - cron: "0 4 * * 1-5"
+    # Mon-Fri 3:35 PM IST (EOD Swing Check) = 10:05 AM UTC
+    - cron: "5 10 * * 1-5"
+
+concurrency:
+  group: swing-fut-scanner
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  swing_scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --upgrade yfinance curl_cffi
+          pip install pandas numpy requests
+
+      - name: Run swing_fut_scanner.py
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          FOCUS_CHAT_ID: ${{ secrets.FOCUS_CHAT_ID }}
+        run: python swing_fut_scanner.py
+
+      - name: Commit swing state
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A swing_fut_state.json || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update swing fut state [skip ci]"
+            git pull --rebase --autostash origin main || true
+            git push origin main || true
+          fi
