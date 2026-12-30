@@ -2,14 +2,14 @@
   "MCX_ANGEL:GOLD": {
     "side": "SELL",
     "entry": 124901.0,
-    "sl": 123931.62026006545,
+    "sl": 123516.17180009349,
     "t1": 124347.0687200374,
     "t2": 123931.62026006545,
     "t3": 123516.17180009349,
     "t4": 122962.24052013089,
     "t5": 122269.82642017763,
     "ts": 1798542560.7305195,
-    "last_alert_price": 123450.0,
+    "last_alert_price": 122957.0,
     "last_price_alert_ts": 1798542560.7305195,
     "super_alerted": false,
     "entry_msg_id": {
@@ -20,7 +20,8 @@
     "entry_time": "04:39 PM IST",
     "t1_hit": true,
     "t2_hit": true,
-    "t3_hit": true
+    "t3_hit": true,
+    "t4_hit": true
   },
   "MCX_ANGEL:COPPER": {
     "side": "BUY",
@@ -340,25 +341,7 @@
     "cooldown_until": 1798626420.6653013
   },
   "MCX_ANGEL:NATGAS": {
-    "side": "SELL",
-    "entry": 277.7,
-    "sl": 277.7,
-    "t1": 264.6421132565192,
-    "t2": 254.84869819890864,
-    "t3": 245.05528314129805,
-    "t4": 231.99739639781728,
-    "t5": 215.6750379684663,
-    "ts": 1798428685.4250934,
-    "last_alert_price": 259.8,
-    "last_price_alert_ts": 1798528427.5509357,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 4375,
-      "group": 2554
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "09:00 AM IST",
-    "t1_hit": true
+    "cooldown_until": 1798633747.607375
   },
   "NSE:JSWSTEEL": {
     "cooldown_until": 1798626395.0628533
