@@ -3,18 +3,23 @@ import io
 import json
 import time
 import math
+import random
 import warnings
 from datetime import datetime, timezone, timedelta
 
+import pyotp
 import requests
 import numpy as np
 import pandas as pd
 import yfinance as yf
+from SmartApi import SmartConnect
+
+from contract_resolver import resolve_mcx_contract
 
 warnings.filterwarnings("ignore")
 
 # ==============================================================================
-# DHAVAL OPTIONS LION KING — MASTER EDITION (FULL 225+ F&O + INDICES + MCX)
+# DHAVAL OPTIONS LION KING — INDIAN MCX (₹) ANGEL ONE + 225+ F&O + INDICES
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 OPTIONS_CHAT_ID = (
@@ -29,16 +34,39 @@ IST = timezone(timedelta(hours=5, minutes=30))
 NSE_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 NSE_FO_LOTS_URL = "https://nsearchives.nseindia.com/content/fo/fo_mktlots.csv"
 
-# Quality Gate (No artificial 2-3 cap; only high-conviction setups enter)
-MIN_LION_SCORE = 80          # Out of 100
-MIN_ADX = 24.0               # Filters out sideways theta decay
-MIN_RVOL = 1.25              # Institutional volume surge
-COOLDOWN_SEC = 1800          # 30 min cooldown after SL/Exit
-CHUNK_SIZE = 40              # Safe yfinance batch size (avoids 429)
+# Strict Pro-King Quality Rules (No Sideways Theta Decay!)
+MIN_LION_SCORE = 80
+MIN_ADX = 24.0
+MIN_RVOL = 1.25
+COOLDOWN_SEC = 1800
+API_CALL_GAP = 2.5
+CHUNK_SIZE = 40
 CHUNK_SLEEP_SEC = 1.2
-ROTATE_BATCH_SIZE = 120      # Scans active open positions + 120 rotating F&O stocks per run
+ROTATE_BATCH_SIZE = 120
 
-# Fallback core F&O lot sizes (Dec 2026 / Jan 2027 verified)
+# Angel One MCX Mapping (Indian ₹ Futures)
+ANGEL_MCX_MAP = {
+    "GOLD": "GOLD",
+    "SILVER": "SILVER",
+    "CRUDEOIL": "CRUDEOIL",
+    "NATGAS": "NATURALGAS",
+    "COPPER": "COPPER",
+}
+
+MCX_SPECS = {
+    "GOLD": {"step": 100, "lot": 100, "note": "MCX Opt (ITM devolves to FUT)"},
+    "SILVER": {"step": 500, "lot": 30, "note": "MCX Opt (ITM devolves to FUT)"},
+    "CRUDEOIL": {"step": 50, "lot": 100, "note": "MCX Opt (ITM devolves to FUT)"},
+    "NATGAS": {"step": 5, "lot": 1250, "note": "MCX Opt (ITM devolves to FUT)"},
+    "COPPER": {"step": 5, "lot": 2500, "note": "MCX Opt (ITM devolves to FUT)"},
+}
+
+INDEX_SPECS = {
+    "NIFTY": {"ticker": "^NSEI", "step": 50, "lot": 65},
+    "BANKNIFTY": {"ticker": "^NSEBANK", "step": 100, "lot": 30},
+    "SENSEX": {"ticker": "^BSESN", "step": 100, "lot": 25},
+}
+
 FALLBACK_FO_LOTS = {
     "ADANIENT": 309, "ADANIPORTS": 475, "RELIANCE": 250, "HDFCBANK": 550,
     "ICICIBANK": 700, "SBIN": 750, "TCS": 175, "INFY": 400, "AXISBANK": 625,
@@ -49,29 +77,6 @@ FALLBACK_FO_LOTS = {
     "KOTAKBANK": 400, "ITC": 1600, "NTPC": 1500, "POWERGRID": 1800,
     "COALINDIA": 1350, "ONGC": 2250, "JSWSTEEL": 675, "WIPRO": 3000,
     "HCLTECH": 400, "TECHM": 600, "ULTRACEMCO": 50, "ASIANPAINT": 250,
-    "NESTLEIND": 200, "INDUSINDBK": 500, "BANKBARODA": 2925, "PNB": 8000,
-    "VEDL": 1150, "SIEMENS": 125, "ABB": 125, "IRCTC": 875, "TVSMOTOR": 350,
-    "TATAPOWER": 1450, "BHEL": 1250, "SAIL": 4700, "PFC": 1300, "RECLTD": 1400,
-    "JIOFIN": 2350, "POLYCAB": 125, "VOLTAS": 375, "HAVELLS": 500, "LUPIN": 425,
-    "CIPLA": 425, "AUROPHARMA": 550, "PERSISTENT": 100, "COFORGE": 475,
-    "MUTHOOTFIN": 275, "CHOLAFIN": 300, "SHRIRAMFIN": 825,
-    "CUPID": 1200, "TDPOWERSYS": 800,
-}
-
-# Verified Dec 2026 / Jan 2027 Index Specs (NSE=Tuesday, BSE=Thursday)
-INDEX_SPECS = {
-    "NIFTY": {"ticker": "^NSEI", "step": 50, "lot": 65},
-    "BANKNIFTY": {"ticker": "^NSEBANK", "step": 100, "lot": 30},
-    "SENSEX": {"ticker": "^BSESN", "step": 100, "lot": 25},
-}
-
-# MCX Commodity Options
-MCX_SPECS = {
-    "GOLD": {"ticker": "GC=F", "step": 100, "lot": 100, "note": "MCX Opt (ITM devolves to FUT)"},
-    "SILVER": {"ticker": "SI=F", "step": 500, "lot": 30, "note": "MCX Opt (ITM devolves to FUT)"},
-    "CRUDEOIL": {"ticker": "CL=F", "step": 50, "lot": 100, "note": "MCX Opt (ITM devolves to FUT)"},
-    "NATGAS": {"ticker": "NG=F", "step": 5, "lot": 1250, "note": "MCX Opt (ITM devolves to FUT)"},
-    "COPPER": {"ticker": "HG=F", "step": 5, "lot": 2500, "note": "MCX Opt (ITM devolves to FUT)"},
 }
 
 HTTP = requests.Session()
@@ -101,8 +106,62 @@ def auto_strike_step(price):
     return 2
 
 
+def get_angel_session():
+    api_key = os.getenv("ANGEL_API_KEY", "").strip()
+    client_id = os.getenv("ANGEL_CLIENT_ID", "").strip()
+    password = os.getenv("ANGEL_PASSWORD", "").strip()
+    totp_secret = os.getenv("ANGEL_TOTP_SECRET", "").replace(" ", "").upper()
+    if not (api_key and client_id and password and totp_secret):
+        return None
+    try:
+        smart = SmartConnect(api_key=api_key)
+        data = smart.generateSession(client_id, password, pyotp.TOTP(totp_secret).now())
+        if data and data.get("status"):
+            return smart
+    except Exception as e:
+        print(f"[ANGEL LOGIN ERR] {e}", flush=True)
+    return None
+
+
+def fetch_mcx_angel_df(smart, name, interval="FIFTEEN_MINUTE", days=7):
+    if not smart:
+        return name, None
+    base = ANGEL_MCX_MAP.get(name.upper())
+    if not base:
+        return name, None
+    contract = resolve_mcx_contract(base)
+    if not contract:
+        return name, None
+    now_ist = get_ist_now().replace(tzinfo=None)
+    params = {
+        "exchange": contract["exchange"],
+        "symboltoken": contract["token"],
+        "interval": interval,
+        "fromdate": (now_ist - timedelta(days=days)).strftime("%Y-%m-%d %H:%M"),
+        "todate": now_ist.strftime("%Y-%m-%d %H:%M"),
+    }
+    for attempt in range(3):
+        try:
+            time.sleep(API_CALL_GAP + (attempt * 1.5) + random.uniform(0.2, 0.7))
+            res = smart.getCandleData(params)
+            if isinstance(res, dict) and not res.get("status"):
+                msg = str(res.get("message", "")).lower()
+                if any(k in msg for k in ("rate", "many", "ab1021", "access denied")):
+                    time.sleep(4.5 * (2 ** attempt) + random.uniform(0.3, 1.2))
+                    continue
+            rows = res.get("data") if isinstance(res, dict) else None
+            if not rows:
+                continue
+            df = pd.DataFrame(rows, columns=["DateTime", "Open", "High", "Low", "Close", "Volume"])
+            for col in ["Open", "High", "Low", "Close", "Volume"]:
+                df[col] = pd.to_numeric(df[col], errors="coerce")
+            return contract["label"], df.dropna()
+        except Exception:
+            time.sleep(2.5 * (attempt + 1))
+    return name, None
+
+
 def fetch_all_fo_lots():
-    """Fetches LIVE 225+ NSE F&O stock list + exact lot sizes."""
     lots = dict(FALLBACK_FO_LOTS)
     try:
         r = HTTP.get(NSE_FO_LOTS_URL, timeout=12)
@@ -124,8 +183,8 @@ def fetch_all_fo_lots():
                                 break
                         except Exception:
                             continue
-    except Exception as e:
-        print(f"[FO LOTS WARN] Using fallback list: {e}", flush=True)
+    except Exception:
+        pass
     return lots
 
 
@@ -235,8 +294,8 @@ def chunked_download(tickers, period="10d", interval="15m"):
                     if t in lvl0:
                         df = raw[t].dropna()
                         if not df.empty: out[t] = df
-        except Exception as e:
-            print(f"[DL WARN] {e}", flush=True)
+        except Exception:
+            pass
         time.sleep(CHUNK_SLEEP_SEC)
     return out
 
@@ -266,7 +325,7 @@ def send_tg(text, reply_to_msg_id=None):
     return None
 
 
-def analyze_lion_option(sym, df, step, lot, category, is_banned=False):
+def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_label=""):
     if df is None or len(df) < 60:
         return None
     if isinstance(df.columns, pd.MultiIndex):
@@ -303,13 +362,13 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False):
     opt_type, score, bias = None, max(bull, bear), ""
     if bull >= MIN_LION_SCORE and bull > bear + 15 and cur_adx >= MIN_ADX and rvol >= MIN_RVOL:
         opt_type, score, bias = "CE", min(100, bull), "BULLISH RALLY"
-        strike = int(math.floor(price / step) * step)   # ATM / 1-ITM CE
+        strike = int(math.floor(price / step) * step)
         sl = price - 1.5 * cur_atr
         t1, t2, t3, t4 = price + 1.5 * cur_atr, price + 2.5 * cur_atr, price + 3.5 * cur_atr, price + 4.8 * cur_atr
         htf_ok = price > e200
     elif bear >= MIN_LION_SCORE and bear > bull + 15 and cur_adx >= MIN_ADX and rvol >= MIN_RVOL:
         opt_type, score, bias = "PE", min(100, bear), "BEARISH CRASH"
-        strike = int(math.ceil(price / step) * step)    # ATM / 1-ITM PE
+        strike = int(math.ceil(price / step) * step)
         sl = price + 1.5 * cur_atr
         t1, t2, t3, t4 = price - 1.5 * cur_atr, price - 2.5 * cur_atr, price - 3.5 * cur_atr, price - 4.8 * cur_atr
         htf_ok = price < e200
@@ -317,6 +376,8 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False):
         return None
 
     exp_lbl, is_e4 = get_expiry_info(sym, category)
+    if category == "MCX" and contract_label:
+        exp_lbl = f"{contract_label} • {exp_lbl}"
     is_carry = bool(htf_ok and cur_adx >= 26 and score >= 85 and not is_banned and not is_e4)
 
     return {
@@ -341,7 +402,6 @@ def manage_position(positions, key, cur_price, cur_sig, is_eod_window, now_ts):
         full = (f"↩️ <i>Base Call: {base_stamp}</i>\n" if base_stamp else "") + msg
         send_tg(full, reply_to_msg_id=base_mid)
 
-    # 1. 3:15 PM IST Smart Split: Close INTRADAY only; CARRY FORWARD stays open!
     if is_eod_window and pos["category"] in ("INDEX", "STOCK_OPT") and not is_carry:
         positions[key] = {"cooldown_until": now_ts + COOLDOWN_SEC}
         reply(
@@ -351,7 +411,6 @@ def manage_position(positions, key, cur_price, cur_sig, is_eod_window, now_ts):
         )
         return
 
-    # 2. Stop Loss / Cost-to-Cost Hit
     if (cur_price <= sl) if opt_type == "CE" else (cur_price >= sl):
         sl_lbl = "COST-TO-COST EXIT" if pos.get("t1_hit") else "SL HIT"
         positions[key] = {"cooldown_until": now_ts + COOLDOWN_SEC}
@@ -361,7 +420,6 @@ def manage_position(positions, key, cur_price, cur_sig, is_eod_window, now_ts):
         )
         return
 
-    # 3. Opposite High-Score Reversal Exit
     if cur_sig and cur_sig["opt_type"] != opt_type and cur_sig["score"] >= 85:
         lbl = "CLOSE (PROFIT LOCK)" if pnl_pct >= 0 else "EARLY EXIT (REVERSAL)"
         positions[key] = {"cooldown_until": now_ts + COOLDOWN_SEC}
@@ -372,7 +430,6 @@ def manage_position(positions, key, cur_price, cur_sig, is_eod_window, now_ts):
         )
         return
 
-    # 4. Target Trailing (T1 -> T4)
     for i in range(1, 5):
         if pos.get(f"t{i}_hit"): continue
         tv = pos[f"t{i}"]
@@ -393,6 +450,36 @@ def manage_position(positions, key, cur_price, cur_sig, is_eod_window, now_ts):
                 return
 
 
+def _process_signal(positions, key, sym, cat, cur_price, sig, is_eod_window, now_ts, stamp, unit="₹"):
+    if positions.get(key, {}).get("status") == "OPEN":
+        manage_position(positions, key, cur_price, sig, is_eod_window, now_ts)
+        return
+    if sig and not is_eod_window and positions.get(key, {}).get("cooldown_until", 0) <= now_ts:
+        label = f"{sym} {sig['strike']} {sig['opt_type']}"
+        icon = "👑🦁🟢" if sig["opt_type"] == "CE" else "👑🦁🔴"
+        mode_lbl = "🦁🔥 <b>STRONG HOLD / CARRY FORWARD</b>" if sig["is_carry"] else "⚡ <b>INTRADAY ONLY (3:15 PM EXIT)</b>"
+        card = (
+            f"<blockquote>"
+            f"{icon} <b>BUY {label}</b> ({cat})\n"
+            f"{mode_lbl}\n"
+            f"🏆 Score: <b>{sig['score']}/100</b> | 📅 Exp: <b>{sig['exp_lbl']}</b> | 📦 Lot: <b>{sig['lot']}</b>\n"
+            f"🔥 {sig['bias']} | ADX: <b>{sig['adx']:.1f}</b> | RVOL: <b>{sig['rvol']:.2f}x</b>\n\n"
+            f"📍 Futures/Spot Entry: <b>{unit}{sig['spot']:,.2f}</b>\n"
+            f"🛑 SL: <b>{unit}{sig['sl']:,.2f}</b>\n"
+            f"🎯 T1: <b>{unit}{sig['t1']:,.2f}</b> | T2: <b>{unit}{sig['t2']:,.2f}</b>\n"
+            f"🚀 T3: <b>{unit}{sig['t3']:,.2f}</b> | 🏆 T4: <b>{unit}{sig['t4']:,.2f}</b>"
+            f"</blockquote>"
+        )
+        mid = send_tg(card)
+        positions[key] = {
+            "status": "OPEN", "category": cat, "label": label, "unit": unit,
+            "opt_type": sig["opt_type"], "entry": sig["spot"], "sl": sig["sl"],
+            "t1": sig["t1"], "t2": sig["t2"], "t3": sig["t3"], "t4": sig["t4"],
+            "is_carry": sig["is_carry"], "msg_id": mid, "stamp": stamp,
+        }
+        print(f"[LION SENT] {label} | Score {sig['score']}", flush=True)
+
+
 def main():
     now_ist = get_ist_now()
     hhmm = now_ist.hour * 100 + now_ist.minute
@@ -405,74 +492,49 @@ def main():
     offset = int(state.get("offset", 0))
     ban_set = get_fo_ban_set()
 
-    fo_lots = fetch_all_fo_lots()
-    all_fo_syms = sorted(fo_lots.keys())
-    active_stock_syms = [k.split(":", 1)[1] for k, v in positions.items() if k.startswith("STOCK_OPT:") and v.get("status") == "OPEN"]
-    rot_slice = all_fo_syms[offset:offset + ROTATE_BATCH_SIZE]
-    state["offset"] = 0 if (offset + ROTATE_BATCH_SIZE >= len(all_fo_syms)) else (offset + ROTATE_BATCH_SIZE)
+    # 1. INDIAN MCX (₹) LIVE VIA ANGEL ONE (Mon-Fri 9:00 AM - 11:30 PM IST)
+    mcx_scanned = 0
+    if now_ist.weekday() < 5 and 900 <= hhmm <= 2330:
+        smart = get_angel_session()
+        if smart:
+            for sym, spec in MCX_SPECS.items():
+                c_label, m_df = fetch_mcx_angel_df(smart, sym)
+                if m_df is None or len(m_df) < 60:
+                    continue
+                mcx_scanned += 1
+                cur_price = float(m_df["Close"].iloc[-1])
+                sig = analyze_lion_option(sym, m_df, spec["step"], spec["lot"], "MCX", contract_label=c_label)
+                _process_signal(positions, f"MCX:{sym}", sym, "MCX", cur_price, sig, False, now_ts, stamp, unit="₹")
+        else:
+            print("[MCX WARN] Angel One not connected — check ANGEL_* secrets in options_king.yml", flush=True)
 
-    scan_items = []
+    # 2. NSE/BSE INDICES & 225+ F&O STOCKS (Mon-Fri 9:15 AM - 3:35 PM IST)
+    nse_scanned = 0
     if now_ist.weekday() < 5 and 915 <= hhmm <= 1535:
-        for sym, spec in INDEX_SPECS.items():
-            scan_items.append((sym, spec["ticker"], spec["step"], spec["lot"], "INDEX"))
+        fo_lots = fetch_all_fo_lots()
+        all_fo_syms = sorted(fo_lots.keys())
+        active_stock_syms = [k.split(":", 1)[1] for k, v in positions.items() if k.startswith("STOCK_OPT:") and v.get("status") == "OPEN"]
+        rot_slice = all_fo_syms[offset:offset + ROTATE_BATCH_SIZE]
+        state["offset"] = 0 if (offset + ROTATE_BATCH_SIZE >= len(all_fo_syms)) else (offset + ROTATE_BATCH_SIZE)
+
+        scan_items = [(sym, spec["ticker"], spec["step"], spec["lot"], "INDEX") for sym, spec in INDEX_SPECS.items()]
         for sym in list(dict.fromkeys(active_stock_syms + rot_slice)):
             if sym in ban_set and sym not in active_stock_syms:
                 continue
             scan_items.append((sym, f"{sym}.NS", None, fo_lots.get(sym, 0), "STOCK_OPT"))
 
-    if now_ist.weekday() < 5 and 915 <= hhmm <= 2320:
-        for sym, spec in MCX_SPECS.items():
-            scan_items.append((sym, spec["ticker"], spec["step"], spec["lot"], "MCX"))
+        df_map = chunked_download([x[1] for x in scan_items], period="10d", interval="15m")
+        nse_scanned = len(df_map)
+        for sym, ticker, fixed_step, lot, cat in scan_items:
+            df = df_map.get(ticker)
+            if df is None or len(df) < 60:
+                continue
+            cur_price = float(df["Close"].iloc[-1])
+            step = fixed_step if fixed_step else auto_strike_step(cur_price)
+            sig = analyze_lion_option(sym, df, step, lot, cat, is_banned=(sym in ban_set))
+            _process_signal(positions, f"{cat}:{sym}", sym, cat, cur_price, sig, is_eod_window, now_ts, stamp, unit="₹")
 
-    if not scan_items:
-        print("[OPTIONS LION KING] Market closed. Holding carry-forward positions safely.", flush=True)
-        save_state(state)
-        return
-
-    df_map = chunked_download([x[1] for x in scan_items], period="10d", interval="15m")
-    print(f"[OPTIONS LION KING] Scanned {len(df_map)}/{len(scan_items)} instruments.", flush=True)
-
-    for sym, ticker, fixed_step, lot, cat in scan_items:
-        df = df_map.get(ticker)
-        if df is None or len(df) < 60:
-            continue
-        cur_price = float(df["Close"].iloc[-1])
-        step = fixed_step if fixed_step else auto_strike_step(cur_price)
-        key = f"{cat}:{sym}"
-        is_banned = sym in ban_set
-        sig = analyze_lion_option(sym, df, step, lot, cat, is_banned=is_banned)
-
-        if positions.get(key, {}).get("status") == "OPEN":
-            manage_position(positions, key, cur_price, sig, is_eod_window, now_ts)
-            continue
-
-        if sig and not is_eod_window and positions.get(key, {}).get("cooldown_until", 0) <= now_ts:
-            unit = "$" if cat == "MCX" else "₹"
-            label = f"{sym} {sig['opt_type']}" if cat == "MCX" else f"{sym} {sig['strike']} {sig['opt_type']}"
-            icon = "👑🦁🟢" if sig["opt_type"] == "CE" else "👑🦁🔴"
-            mode_lbl = "🦁🔥 <b>STRONG HOLD / CARRY FORWARD</b>" if sig["is_carry"] else "⚡ <b>INTRADAY ONLY (3:15 PM EXIT)</b>"
-
-            card = (
-                f"<blockquote>"
-                f"{icon} <b>BUY {label}</b> ({cat})\n"
-                f"{mode_lbl}\n"
-                f"🏆 Score: <b>{sig['score']}/100</b> | 📅 Exp: <b>{sig['exp_lbl']}</b> | 📦 Lot: <b>{sig['lot']}</b>\n"
-                f"🔥 {sig['bias']} | ADX: <b>{sig['adx']:.1f}</b> | RVOL: <b>{sig['rvol']:.2f}x</b>\n\n"
-                f"📍 Spot Entry: <b>{unit}{sig['spot']:,.2f}</b>\n"
-                f"🛑 Spot SL: <b>{unit}{sig['sl']:,.2f}</b>\n"
-                f"🎯 T1: <b>{unit}{sig['t1']:,.2f}</b> | T2: <b>{unit}{sig['t2']:,.2f}</b>\n"
-                f"🚀 T3: <b>{unit}{sig['t3']:,.2f}</b> | 🏆 T4: <b>{unit}{sig['t4']:,.2f}</b>"
-                f"</blockquote>"
-            )
-            mid = send_tg(card)
-            positions[key] = {
-                "status": "OPEN", "category": cat, "label": label, "unit": unit,
-                "opt_type": sig["opt_type"], "entry": sig["spot"], "sl": sig["sl"],
-                "t1": sig["t1"], "t2": sig["t2"], "t3": sig["t3"], "t4": sig["t4"],
-                "is_carry": sig["is_carry"], "msg_id": mid, "stamp": stamp,
-            }
-            print(f"[LION SENT] {label} | Score {sig['score']}", flush=True)
-
+    print(f"[OPTIONS LION KING] Done — MCX(₹): {mcx_scanned}/5 | NSE/IDX: {nse_scanned}", flush=True)
     save_state(state)
 
 
