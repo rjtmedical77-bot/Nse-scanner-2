@@ -43,24 +43,7 @@
     "t1_hit": true
   },
   "NSE:TCS": {
-    "side": "SELL",
-    "entry": 2467.199951171875,
-    "sl": 2493.9286001525725,
-    "t1": 2445.817031987317,
-    "t2": 2429.7798425988985,
-    "t3": 2413.74265321048,
-    "t4": 2392.359734025922,
-    "t5": 2365.6310850452246,
-    "ts": 1798529661.9259079,
-    "last_alert_price": 2467.199951171875,
-    "last_price_alert_ts": 1798529661.9259079,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 7044,
-      "group": 5218
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "01:02 PM IST"
+    "cooldown_until": 1798620949.2503583
   },
   "NSE:INFY": {
     "side": "SELL",
@@ -149,24 +132,7 @@
     "last_news_title": "Trade Spotlight: How should you trade Kotak Mahindra Bank, Allied Blenders, Bajaj Healthca..."
   },
   "NSE:TATASTEEL": {
-    "side": "SELL",
-    "entry": 157.75,
-    "sl": 158.6490710774613,
-    "t1": 157.03074313803097,
-    "t2": 156.4913004915542,
-    "t3": 155.95185784507743,
-    "t4": 155.2326009831084,
-    "t5": 154.3335299056471,
-    "ts": 1798528459.8878362,
-    "last_alert_price": 157.75,
-    "last_price_alert_ts": 1798528459.8878362,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 6981,
-      "group": 5156
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "12:43 PM IST"
+    "cooldown_until": 1798621533.6697798
   },
   "NSE:TITAN": {
     "side": "SELL",
@@ -192,14 +158,14 @@
   "NSE:TRENT": {
     "side": "BUY",
     "entry": 3239.800048828125,
-    "sl": 3190.0038074386594,
+    "sl": 3279.6370419396976,
     "t1": 3279.6370419396976,
     "t2": 3309.5147867733767,
     "t3": 3339.3925316070563,
     "t4": 3379.229524718629,
     "t5": 3429.0257661080946,
     "ts": 1798519156.5849967,
-    "last_alert_price": 3255.60009765625,
+    "last_alert_price": 3318.699951171875,
     "last_price_alert_ts": 1798528463.8508964,
     "super_alerted": true,
     "entry_msg_id": {
@@ -207,19 +173,21 @@
       "group": 4638
     },
     "entry_date": "29 Dec 2026",
-    "entry_time": "10:07 AM IST"
+    "entry_time": "10:07 AM IST",
+    "t1_hit": true,
+    "t2_hit": true
   },
   "NSE:BEL": {
     "side": "SELL",
     "entry": 419.79998779296875,
-    "sl": 409.47126558831735,
+    "sl": 405.04467035775247,
     "t1": 413.89786081888224,
     "t2": 409.47126558831735,
     "t3": 405.04467035775247,
     "t4": 399.14254338366595,
     "t5": 391.7648846660578,
     "ts": 1798089373.3375962,
-    "last_alert_price": 400.95001220703125,
+    "last_alert_price": 396.25,
     "last_price_alert_ts": 1798526617.748579,
     "super_alerted": true,
     "entry_msg_id": {
@@ -231,19 +199,20 @@
     "last_news_title": "Weekly Recap: BEL secures \u20b91,035 crore in orders and wins \u20b9440 crore Navy contract",
     "t1_hit": true,
     "t2_hit": true,
-    "t3_hit": true
+    "t3_hit": true,
+    "t4_hit": true
   },
   "NSE:ADANIENT": {
     "side": "SELL",
     "entry": 2253.89990234375,
-    "sl": 2298.111052969461,
+    "sl": 2253.89990234375,
     "t1": 2218.530981843181,
     "t2": 2192.0042914677547,
     "t3": 2165.477601092328,
     "t4": 2130.108680591759,
     "t5": 2085.897529966048,
     "ts": 1798432462.4291842,
-    "last_alert_price": 2247.60009765625,
+    "last_alert_price": 2208.0,
     "last_price_alert_ts": 1798529681.1095886,
     "super_alerted": true,
     "entry_msg_id": {
@@ -251,51 +220,15 @@
       "group": 2885
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "10:02 AM IST"
+    "entry_time": "10:02 AM IST",
+    "t1_hit": true
   },
   "NSE:LTF": {
-    "side": "BUY",
-    "entry": 265.75,
-    "sl": 263.19941890316124,
-    "t1": 267.790464877471,
-    "t2": 269.32081353557425,
-    "t3": 270.8511621936775,
-    "t4": 272.8916270711485,
-    "t5": 275.44220816798725,
-    "ts": 1798442010.6225917,
-    "last_alert_price": 265.75,
-    "last_price_alert_ts": 1798520981.8965325,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 5318,
-      "group": 3497
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "12:42 PM IST"
+    "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798601305.5650666,
+  "_meta_last_global_ts": 1798619451.5141132,
   "GLOBAL:GOLD": {
-    "side": "SELL",
-    "entry": 3603.800048828125,
-    "sl": 3565.5795340847662,
-    "t1": 3581.9597546890627,
-    "t2": 3565.5795340847662,
-    "t3": 3549.1993134804698,
-    "t4": 3527.3590193414075,
-    "t5": 3500.05865166758,
-    "ts": 1798543736.824204,
-    "last_alert_price": 3546.699951171875,
-    "last_price_alert_ts": 1798543736.824204,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 8670,
-      "group": 6762
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "04:58 PM IST",
-    "t1_hit": true,
-    "t2_hit": true,
-    "t3_hit": true
+    "cooldown_until": 1798621252.9734855
   },
   "GLOBAL:CRUDEOIL": {
     "side": "SELL",
@@ -320,62 +253,64 @@
     "t2_hit": true
   },
   "GLOBAL:NATGAS": {
-    "side": "BUY",
-    "entry": 2.7980000972747803,
-    "sl": 2.7288138263553963,
-    "t1": 2.8533491140102876,
-    "t2": 2.8948608765619177,
-    "t3": 2.9363726391135483,
-    "t4": 2.9917216558490556,
-    "t5": 3.0609079267684396,
-    "ts": 1798557855.1650226,
-    "last_alert_price": 2.7980000972747803,
-    "last_price_alert_ts": 1798557855.1650226,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 8728,
-      "group": 6813
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "08:53 PM IST"
+    "cooldown_until": 1798621255.1671057
   },
   "GLOBAL:BTC": {
-    "cooldown_until": 1798584668.5008109
-  },
-  "GLOBAL:BNB": {
-    "side": "SELL",
-    "entry": 457.4,
-    "sl": 460.21279785185425,
-    "t1": 455.1497617185166,
-    "t2": 453.462083007404,
-    "t3": 451.77440429629144,
-    "t4": 449.52416601480803,
-    "t5": 446.71136816295376,
-    "ts": 1798586318.440901,
-    "last_alert_price": 457.4,
-    "last_price_alert_ts": 1798586318.440901,
-    "super_alerted": false,
+    "side": "BUY",
+    "entry": 48700.0,
+    "sl": 48356.53440122525,
+    "t1": 48974.7724790198,
+    "t2": 49180.851838284645,
+    "t3": 49386.93119754949,
+    "t4": 49661.70367656929,
+    "t5": 50005.16927534404,
+    "is_carry": true,
+    "ts": 1798619462.5896122,
+    "last_alert_price": 48700.0,
+    "last_price_alert_ts": 1798619462.5896122,
+    "super_alerted": true,
     "entry_msg_id": {
-      "personal": 8776,
-      "group": 6851
+      "personal": 12742,
+      "group": 10675
     },
     "entry_date": "30 Dec 2026",
-    "entry_time": "04:48 AM IST"
+    "entry_time": "01:53 PM IST"
+  },
+  "GLOBAL:BNB": {
+    "cooldown_until": 1798621268.9421885
   },
   "GLOBAL:SOL": {
-    "cooldown_until": 1798596348.191473
+    "side": "BUY",
+    "entry": 60.37,
+    "sl": 59.7303792951367,
+    "t1": 60.881696563890635,
+    "t2": 61.265468986808614,
+    "t3": 61.64924140972659,
+    "t4": 62.16093797361723,
+    "t5": 62.80055867848053,
+    "is_carry": false,
+    "ts": 1798619472.3675516,
+    "last_alert_price": 60.37,
+    "last_price_alert_ts": 1798619472.3675516,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12745,
+      "group": 10678
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
   },
   "NSE:RELIANCE": {
     "side": "SELL",
     "entry": 1222.5,
-    "sl": 1222.5,
+    "sl": 1214.769741543947,
     "t1": 1214.769741543947,
     "t2": 1208.9720477019073,
     "t3": 1203.1743538598676,
     "t4": 1195.4440954038146,
     "t5": 1185.7812723337483,
     "ts": 1798516614.8082376,
-    "last_alert_price": 1213.4000244140625,
+    "last_alert_price": 1208.300048828125,
     "last_price_alert_ts": 1798527444.9086387,
     "super_alerted": true,
     "entry_msg_id": {
@@ -384,19 +319,20 @@
     },
     "entry_date": "29 Dec 2026",
     "entry_time": "09:24 AM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "MCX_ANGEL:CRUDEOIL": {
     "side": "SELL",
     "entry": 7503.0,
-    "sl": 7610.988468872754,
+    "sl": 7416.609224901797,
     "t1": 7416.609224901797,
     "t2": 7351.816143578144,
     "t3": 7287.023062254491,
     "t4": 7200.632287156288,
     "t5": 7092.643818283534,
     "ts": 1798544426.9893973,
-    "last_alert_price": 7503.0,
+    "last_alert_price": 7320.0,
     "last_price_alert_ts": 1798544426.9893973,
     "super_alerted": true,
     "entry_msg_id": {
@@ -404,10 +340,30 @@
       "group": 6768
     },
     "entry_date": "29 Dec 2026",
-    "entry_time": "05:10 PM IST"
+    "entry_time": "05:10 PM IST",
+    "t1_hit": true,
+    "t2_hit": true
   },
   "NSE:SUNPHARMA": {
-    "cooldown_until": 1798531476.0925758
+    "side": "SELL",
+    "entry": 2142.10009765625,
+    "sl": 2155.869363512942,
+    "t1": 2131.0846849708964,
+    "t2": 2122.823125456881,
+    "t3": 2114.561565942866,
+    "t4": 2103.5461532575123,
+    "t5": 2089.77688740082,
+    "is_carry": false,
+    "ts": 1798619169.701019,
+    "last_alert_price": 2142.10009765625,
+    "last_price_alert_ts": 1798619169.701019,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12651,
+      "group": 10590
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
   },
   "NSE:HAL": {
     "side": "SELL",
@@ -430,49 +386,31 @@
     "entry_time": "10:25 AM IST"
   },
   "NSE:ICICIBANK": {
-    "cooldown_until": 1798529246.5657473
+    "side": "SELL",
+    "entry": 1630.199951171875,
+    "sl": 1645.3255675957805,
+    "t1": 1618.0994580327506,
+    "t2": 1609.0240881784073,
+    "t3": 1599.948718324064,
+    "t4": 1587.8482251849396,
+    "t5": 1572.722608761034,
+    "is_carry": true,
+    "ts": 1798619156.0539849,
+    "last_alert_price": 1630.199951171875,
+    "last_price_alert_ts": 1798619156.0539849,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12647,
+      "group": 10586
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
   },
   "NSE:DRREDDY": {
-    "side": "BUY",
-    "entry": 1355.0999755859375,
-    "sl": 1309.6061415211705,
-    "t1": 1391.495042837751,
-    "t2": 1418.7913432766113,
-    "t3": 1446.0876437154716,
-    "t4": 1482.4827109672851,
-    "t5": 1527.9765450320522,
-    "ts": 1798430627.9788964,
-    "last_alert_price": 1353.5999755859375,
-    "last_price_alert_ts": 1798529376.9294949,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 4551,
-      "group": 2730
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "09:32 AM IST",
-    "last_news_title": "RDY: SEC Form 6-K filed by Dr. Reddy's Laboratories Ltd"
+    "cooldown_until": 1798620973.093655
   },
   "NSE:BAJFINANCE": {
-    "side": "BUY",
-    "entry": 1081.0,
-    "sl": 1062.6975294758179,
-    "t1": 1095.6419764193456,
-    "t2": 1106.623458733855,
-    "t3": 1117.6049410483643,
-    "t4": 1132.2469174677099,
-    "t5": 1150.549387991892,
-    "ts": 1798435822.6549954,
-    "last_alert_price": 1089.4000244140625,
-    "last_price_alert_ts": 1798530963.8123503,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 4987,
-      "group": 3166
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "10:59 AM IST",
-    "last_news_title": "Bajaj Finance closes higher amid rally in Indian stock market"
+    "cooldown_until": 1798620990.0896924
   },
   "NSE:MARUTI": {
     "side": "SELL",
@@ -521,14 +459,14 @@
   "NSE:COALINDIA": {
     "side": "SELL",
     "entry": 381.6000061035156,
-    "sl": 384.5245476097336,
+    "sl": 381.6000061035156,
     "t1": 379.2603728985413,
     "t2": 377.5056479948105,
     "t3": 375.7509230910797,
     "t4": 373.41128988610535,
     "t5": 370.4867483798874,
     "ts": 1798096932.2830005,
-    "last_alert_price": 380.6499938964844,
+    "last_alert_price": 379.20001220703125,
     "last_price_alert_ts": 1798529690.176657,
     "super_alerted": false,
     "entry_msg_id": {
@@ -537,7 +475,8 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "12:50 PM IST",
-    "last_news_title": "Coal India production, dispatch set to accelerate as monsoon weakens"
+    "last_news_title": "Coal India production, dispatch set to accelerate as monsoon weakens",
+    "t1_hit": true
   },
   "NSE:WIPRO": {
     "side": "SELL",
@@ -561,44 +500,10 @@
     "last_news_title": "IT Stocks Under Pressure: Infosys, Wipro Lead Losses; Fractal Analytics, Zensar Tech Buck ..."
   },
   "NSE:HCLTECH": {
-    "side": "SELL",
-    "entry": 1396.800048828125,
-    "sl": 1411.4302595997565,
-    "t1": 1385.0958802108198,
-    "t2": 1376.317753747841,
-    "t3": 1367.539627284862,
-    "t4": 1355.8354586675568,
-    "t5": 1341.2052478959254,
-    "ts": 1798522619.2691095,
-    "last_alert_price": 1391.5,
-    "last_price_alert_ts": 1798530153.0421944,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 6645,
-      "group": 4820
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "11:03 AM IST"
+    "cooldown_until": 1798621014.3408875
   },
   "NSE:TECHM": {
-    "side": "SELL",
-    "entry": 896.5499877929688,
-    "sl": 903.1849216791562,
-    "t1": 891.2420406840188,
-    "t2": 887.2610803523063,
-    "t3": 883.2801200205938,
-    "t4": 877.9721729116438,
-    "t5": 871.3372390254564,
-    "ts": 1798526380.5777767,
-    "last_alert_price": 893.5999755859375,
-    "last_price_alert_ts": 1798527473.527127,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 6872,
-      "group": 5047
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "12:07 PM IST"
+    "cooldown_until": 1798621017.7133977
   },
   "NSE:ULTRACEMCO": {
     "side": "SELL",
@@ -624,14 +529,14 @@
   "NSE:ASIANPAINT": {
     "side": "SELL",
     "entry": 2487.0,
-    "sl": 2487.0,
+    "sl": 2454.3669157723457,
     "t1": 2454.3669157723457,
     "t2": 2429.8921026016046,
     "t3": 2405.417289430864,
     "t4": 2372.7842052032097,
     "t5": 2331.9928499186417,
     "ts": 1798090174.5286808,
-    "last_alert_price": 2444.89990234375,
+    "last_alert_price": 2428.0,
     "last_price_alert_ts": 1798528480.4600315,
     "super_alerted": true,
     "entry_msg_id": {
@@ -640,7 +545,8 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "10:58 AM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "NSE:NESTLEIND": {
     "side": "SELL",
@@ -665,14 +571,14 @@
   "NSE:INDUSINDBK": {
     "side": "SELL",
     "entry": 997.75,
-    "sl": 1010.0112734532196,
+    "sl": 997.75,
     "t1": 987.9409812374244,
     "t2": 980.5842171654925,
     "t3": 973.2274530935608,
     "t4": 963.4184343309852,
     "t5": 951.1571608777656,
     "ts": 1798524604.9515471,
-    "last_alert_price": 994.0499877929688,
+    "last_alert_price": 986.2999877929688,
     "last_price_alert_ts": 1798524604.9515471,
     "super_alerted": true,
     "entry_msg_id": {
@@ -681,19 +587,20 @@
     },
     "entry_date": "29 Dec 2026",
     "entry_time": "11:38 AM IST",
-    "last_news_title": "IndusInd Bank Share Price"
+    "last_news_title": "IndusInd Bank Share Price",
+    "t1_hit": true
   },
   "NSE:BANKBARODA": {
     "side": "SELL",
     "entry": 291.6000061035156,
-    "sl": 291.6000061035156,
+    "sl": 289.22701135210303,
     "t1": 289.22701135210303,
     "t2": 287.44726528854363,
     "t3": 285.6675192249842,
     "t4": 283.2945244735716,
     "t5": 280.32828103430586,
     "ts": 1798522629.0867872,
-    "last_alert_price": 289.1000061035156,
+    "last_alert_price": 286.95001220703125,
     "last_price_alert_ts": 1798527480.3706841,
     "super_alerted": true,
     "entry_msg_id": {
@@ -703,86 +610,51 @@
     "entry_date": "29 Dec 2026",
     "entry_time": "11:03 AM IST",
     "last_news_title": "Bank of Baroda Share Price",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "NSE:PNB": {
-    "side": "SELL",
-    "entry": 142.0,
-    "sl": 142.0,
-    "t1": 140.4417668051202,
-    "t2": 139.27309190896037,
-    "t3": 138.10441701280052,
-    "t4": 136.54618381792073,
-    "t5": 134.598392324321,
-    "ts": 1798519974.0763907,
-    "last_alert_price": 140.39999389648438,
-    "last_price_alert_ts": 1798527800.2850091,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 6509,
-      "group": 4684
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "10:21 AM IST",
-    "t1_hit": true
+    "cooldown_until": 1798621537.9948032
   },
   "NSE:VEDL": {
-    "cooldown_until": 1798531694.1608438
+    "side": "SELL",
+    "entry": 217.85000610351562,
+    "sl": 221.41105805673794,
+    "t1": 215.00116454093776,
+    "t2": 212.8645333690044,
+    "t3": 210.727902197071,
+    "t4": 207.87906063449313,
+    "t5": 204.3180086812708,
+    "is_carry": true,
+    "ts": 1798619234.7978468,
+    "last_alert_price": 217.85000610351562,
+    "last_price_alert_ts": 1798619234.7978468,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12670,
+      "group": 10609
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
   },
   "NSE:SIEMENS": {
-    "side": "BUY",
-    "entry": 3749.5,
-    "sl": 3749.5,
-    "t1": 3793.9471957982705,
-    "t2": 3827.2825926469736,
-    "t3": 3860.6179894956767,
-    "t4": 3905.0651852939473,
-    "t5": 3960.6241800417856,
-    "ts": 1798436316.9690409,
-    "last_alert_price": 3780.0,
-    "last_price_alert_ts": 1798524609.0540648,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 5022,
-      "group": 3201
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "11:07 AM IST",
-    "last_news_title": "Weekly Recap: Siemens Energy orders rise 19% and expects new turbine-slot customer",
-    "t1_hit": true
+    "cooldown_until": 1798621038.467584
   },
   "NSE:ABB": {
-    "side": "BUY",
-    "entry": 7615.0,
-    "sl": 7492.233701644697,
-    "t1": 7713.213038684242,
-    "t2": 7786.872817697424,
-    "t3": 7860.5325967106055,
-    "t4": 7958.745635394847,
-    "t5": 8081.51193375015,
-    "ts": 1798519402.7070312,
-    "last_alert_price": 7636.5,
-    "last_price_alert_ts": 1798525528.553562,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 6475,
-      "group": 4650
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "10:12 AM IST"
+    "cooldown_until": 1798621041.5982885
   },
-  "_meta_last_summary_ts": 1798600723.0969195,
+  "_meta_last_summary_ts": 1798619479.0207353,
   "NSE:SBIN": {
     "side": "SELL",
     "entry": 1085.800048828125,
-    "sl": 1101.3309210555453,
+    "sl": 1085.800048828125,
     "t1": 1073.3753510461888,
     "t2": 1064.0568277097366,
     "t3": 1054.7383043732843,
     "t4": 1042.3136065913482,
     "t5": 1026.7827343639278,
     "ts": 1798523698.1487505,
-    "last_alert_price": 1079.0,
+    "last_alert_price": 1073.0,
     "last_price_alert_ts": 1798529665.9365203,
     "super_alerted": true,
     "entry_msg_id": {
@@ -790,19 +662,20 @@
       "group": 4877
     },
     "entry_date": "29 Dec 2026",
-    "entry_time": "11:21 AM IST"
+    "entry_time": "11:21 AM IST",
+    "t1_hit": true
   },
   "NSE:HINDALCO": {
     "side": "SELL",
     "entry": 911.7000122070312,
-    "sl": 922.2351324260542,
+    "sl": 890.6297717689854,
     "t1": 903.2719160318129,
     "t2": 896.9508439003991,
     "t3": 890.6297717689854,
     "t4": 882.201675593767,
     "t5": 871.6665553747441,
     "ts": 1798431565.182021,
-    "last_alert_price": 904.4000244140625,
+    "last_alert_price": 877.75,
     "last_price_alert_ts": 1798530151.2529564,
     "super_alerted": true,
     "entry_msg_id": {
@@ -811,19 +684,23 @@
     },
     "entry_date": "28 Dec 2026",
     "entry_time": "09:48 AM IST",
-    "last_news_title": "HCC secures Rs 2.34 billion railway contract from IRCON"
+    "last_news_title": "HCC secures Rs 2.34 billion railway contract from IRCON",
+    "t1_hit": true,
+    "t2_hit": true,
+    "t3_hit": true,
+    "t4_hit": true
   },
   "NSE:DLF": {
     "side": "SELL",
     "entry": 781.9500122070312,
-    "sl": 781.9500122070312,
+    "sl": 776.30196189923,
     "t1": 778.7225548882877,
     "t2": 776.30196189923,
     "t3": 773.8813689101723,
     "t4": 770.6539115914288,
     "t5": 766.6195899429994,
     "ts": 1798521841.8964546,
-    "last_alert_price": 778.0,
+    "last_alert_price": 771.0,
     "last_price_alert_ts": 1798526384.2270765,
     "super_alerted": true,
     "entry_msg_id": {
@@ -832,7 +709,9 @@
     },
     "entry_date": "29 Dec 2026",
     "entry_time": "10:51 AM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true,
+    "t3_hit": true
   },
   "MCX_ANGEL:NATGAS": {
     "side": "SELL",
@@ -858,14 +737,14 @@
   "NSE:JSWSTEEL": {
     "side": "SELL",
     "entry": 1300.5999755859375,
-    "sl": 1314.2723272953117,
+    "sl": 1300.5999755859375,
     "t1": 1289.6620942184381,
     "t2": 1281.4586831928136,
     "t3": 1273.255272167189,
     "t4": 1262.3173907996897,
     "t5": 1248.6450390903155,
     "ts": 1798524598.974973,
-    "last_alert_price": 1304.9000244140625,
+    "last_alert_price": 1289.0,
     "last_price_alert_ts": 1798527793.4498508,
     "super_alerted": true,
     "entry_msg_id": {
@@ -873,30 +752,32 @@
       "group": 4949
     },
     "entry_date": "29 Dec 2026",
-    "entry_time": "11:38 AM IST"
+    "entry_time": "11:38 AM IST",
+    "t1_hit": true
   },
   "GLOBAL:COPPER": {
-    "side": "SELL",
-    "entry": 5.462500095367432,
-    "sl": 5.515072946323315,
-    "t1": 5.420441814602725,
-    "t2": 5.388898104029195,
-    "t3": 5.357354393455665,
-    "t4": 5.315296112690959,
-    "t5": 5.262723261735076,
-    "ts": 1798550363.0488887,
-    "last_alert_price": 5.462500095367432,
-    "last_price_alert_ts": 1798550363.0488887,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 8694,
-      "group": 6783
-    },
-    "entry_date": "29 Dec 2026",
-    "entry_time": "06:49 PM IST"
+    "cooldown_until": 1798621258.5572417
   },
   "GLOBAL:ETH": {
-    "cooldown_until": 1798599659.941426
+    "side": "BUY",
+    "entry": 1575.4,
+    "sl": 1562.3368010312188,
+    "t1": 1585.8505591750252,
+    "t2": 1593.6884785562938,
+    "t3": 1601.5263979375627,
+    "t4": 1611.9769571125878,
+    "t5": 1625.040156081369,
+    "is_carry": true,
+    "ts": 1798619465.556315,
+    "last_alert_price": 1575.4,
+    "last_price_alert_ts": 1798619465.556315,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12743,
+      "group": 10676
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
   },
   "MCX_ANGEL:SILVER": {
     "side": "SELL",
@@ -988,14 +869,14 @@
   "NSE:DATAPATTNS": {
     "side": "SELL",
     "entry": 5158.0,
-    "sl": 5332.779325173706,
+    "sl": 5018.176539861035,
     "t1": 5018.176539861035,
     "t2": 4913.308944756812,
     "t3": 4808.4413496525885,
     "t4": 4668.617889513624,
     "t5": 4493.838564339918,
     "ts": 1798432460.396432,
-    "last_alert_price": 5132.2001953125,
+    "last_alert_price": 4907.7998046875,
     "last_price_alert_ts": 1798530696.6789134,
     "super_alerted": false,
     "entry_msg_id": {
@@ -1003,19 +884,21 @@
       "group": 2884
     },
     "entry_date": "28 Dec 2026",
-    "entry_time": "10:02 AM IST"
+    "entry_time": "10:02 AM IST",
+    "t1_hit": true,
+    "t2_hit": true
   },
   "NSE:ONGC": {
     "side": "SELL",
     "entry": 214.97999572753906,
-    "sl": 216.3282461395198,
+    "sl": 214.97999572753906,
     "t1": 213.90139539795447,
     "t2": 213.09244515076605,
     "t3": 212.2834949035776,
     "t4": 211.20489457399302,
     "t5": 209.8566441620123,
     "ts": 1798528474.0531187,
-    "last_alert_price": 214.97999572753906,
+    "last_alert_price": 213.32000732421875,
     "last_price_alert_ts": 1798528474.0531187,
     "super_alerted": true,
     "entry_msg_id": {
@@ -1024,19 +907,20 @@
     },
     "entry_date": "29 Dec 2026",
     "entry_time": "12:43 PM IST",
-    "last_news_title": "ONGC Incorporates US Subsidiary Through Overseas Investment Arm"
+    "last_news_title": "ONGC Incorporates US Subsidiary Through Overseas Investment Arm",
+    "t1_hit": true
   },
   "NSE:NTPC": {
     "side": "SELL",
     "entry": 315.0,
-    "sl": 318.4294311521145,
+    "sl": 315.0,
     "t1": 312.2564550783084,
     "t2": 310.1987963870397,
     "t3": 308.141137695771,
     "t4": 305.39759277407944,
     "t5": 301.96816162196495,
     "ts": 1798524594.463749,
-    "last_alert_price": 315.0,
+    "last_alert_price": 311.75,
     "last_price_alert_ts": 1798524594.463749,
     "super_alerted": true,
     "entry_msg_id": {
@@ -1044,40 +928,23 @@
       "group": 4948
     },
     "entry_date": "29 Dec 2026",
-    "entry_time": "11:38 AM IST"
+    "entry_time": "11:38 AM IST",
+    "t1_hit": true
   },
   "NSE:POWERGRID": {
-    "side": "BUY",
-    "entry": 267.95001220703125,
-    "sl": 265.3759031602785,
-    "t1": 270.00929944443345,
-    "t2": 271.55376487248515,
-    "t3": 273.0982303005368,
-    "t4": 275.157517537939,
-    "t5": 277.73162658469175,
-    "ts": 1798444868.7831051,
-    "last_alert_price": 267.3999938964844,
-    "last_price_alert_ts": 1798529686.7955804,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 5493,
-      "group": 3672
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "01:29 PM IST",
-    "last_news_title": "SPML Infra Secures INR 532 Crore POWERGRID Order for Gujarat GIS Substation"
+    "cooldown_until": 1798620997.0704796
   },
   "NSE:HDFCBANK": {
     "side": "SELL",
     "entry": 858.5999755859375,
-    "sl": 851.580175140822,
+    "sl": 846.3153248069855,
     "t1": 851.580175140822,
     "t2": 846.3153248069855,
     "t3": 841.0504744731488,
     "t4": 834.0306740280333,
     "t5": 825.255923471639,
     "ts": 1798085075.0988057,
-    "last_alert_price": 846.2999877929688,
+    "last_alert_price": 835.2000122070312,
     "last_price_alert_ts": 1798526350.4503245,
     "super_alerted": true,
     "entry_msg_id": {
@@ -1088,7 +955,8 @@
     "entry_time": "09:33 AM IST",
     "last_news_title": "HDFC Bank shares falls, annual streak at risk",
     "t1_hit": true,
-    "t2_hit": true
+    "t2_hit": true,
+    "t3_hit": true
   },
   "NSE:ADANIPORTS": {
     "side": "SELL",
@@ -1111,28 +979,28 @@
     "entry_time": "11:53 AM IST"
   },
   "NSE:SAIL": {
-    "side": "SELL",
-    "entry": 149.7899932861328,
-    "sl": 151.07113238500716,
-    "t1": 148.76508200703333,
-    "t2": 147.99639854770874,
-    "t3": 147.22771508838412,
-    "t4": 146.20280380928463,
-    "t5": 144.92166471041028,
-    "ts": 1798448579.8077688,
-    "last_alert_price": 148.8800048828125,
-    "last_price_alert_ts": 1798530698.6406052,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 5643,
-      "group": 3822
-    },
-    "entry_date": "28 Dec 2026",
-    "entry_time": "02:31 PM IST",
-    "last_news_title": "Modi govt Banking Bill stops short of being bold. Half a reform won\u2019t perform or transform"
+    "cooldown_until": 1798621110.2616782
   },
   "NSE:AXISBANK": {
-    "cooldown_until": 1798531472.363455
+    "side": "SELL",
+    "entry": 1388.4000244140625,
+    "sl": 1401.1501273873805,
+    "t1": 1378.1999420354082,
+    "t2": 1370.5498802514173,
+    "t3": 1362.8998184674265,
+    "t4": 1352.6997360887722,
+    "t5": 1339.9496331154542,
+    "is_carry": false,
+    "ts": 1798619162.894932,
+    "last_alert_price": 1388.4000244140625,
+    "last_price_alert_ts": 1798619162.894932,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12649,
+      "group": 10588
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
   },
   "NSE:TVSMOTOR": {
     "side": "BUY",
@@ -1157,14 +1025,14 @@
   "NSE:CGPOWER": {
     "side": "SELL",
     "entry": 781.2999877929688,
-    "sl": 798.8265926200532,
+    "sl": 767.2787039313012,
     "t1": 767.2787039313012,
     "t2": 756.7627410350505,
     "t3": 746.2467781387998,
     "t4": 732.2254942771322,
     "t5": 714.6988894500477,
     "ts": 1798089623.2820082,
-    "last_alert_price": 776.5999755859375,
+    "last_alert_price": 752.0999755859375,
     "last_price_alert_ts": 1798529394.2247014,
     "super_alerted": true,
     "entry_msg_id": {
@@ -1173,7 +1041,9 @@
     },
     "entry_date": "24 Dec 2026",
     "entry_time": "10:49 AM IST",
-    "last_news_title": "CG Power & Industrial Solutions Sees Sharp Open Interest Surge Amid Bearish Technicals"
+    "last_news_title": "CG Power & Industrial Solutions Sees Sharp Open Interest Surge Amid Bearish Technicals",
+    "t1_hit": true,
+    "t2_hit": true
   },
   "IDX:BANKNIFTY": {
     "side": "SELL",
@@ -1220,14 +1090,14 @@
   "IDX:NIFTY": {
     "side": "SELL",
     "entry": 25247.44921875,
-    "sl": 25387.30665810871,
+    "sl": 25247.44921875,
     "t1": 25135.56326726303,
     "t2": 25051.648803647804,
     "t3": 24967.734340032577,
     "t4": 24855.848388545608,
     "t5": 24715.990949186897,
     "ts": 1798526329.4169664,
-    "last_alert_price": 25174.25,
+    "last_alert_price": 25065.30078125,
     "last_price_alert_ts": 1798529653.846024,
     "super_alerted": false,
     "entry_msg_id": {
@@ -1235,7 +1105,8 @@
       "group": 5036
     },
     "entry_date": "29 Dec 2026",
-    "entry_time": "12:07 PM IST"
+    "entry_time": "12:07 PM IST",
+    "t1_hit": true
   },
   "MCX_NATGAS": {
     "side": "SELL",
@@ -1274,14 +1145,14 @@
   "NSE:ETERNAL": {
     "side": "BUY",
     "entry": 409.5,
-    "sl": 406.22962332314347,
+    "sl": 409.5,
     "t1": 412.1163013414852,
     "t2": 414.07852734759916,
     "t3": 416.04075335371306,
     "t4": 418.65705469519827,
     "t5": 421.9274313720548,
     "ts": 1798521816.8514464,
-    "last_alert_price": 408.3500061035156,
+    "last_alert_price": 412.75,
     "last_price_alert_ts": 1798525511.7998333,
     "super_alerted": false,
     "entry_msg_id": {
@@ -1289,6 +1160,1143 @@
       "group": 4764
     },
     "entry_date": "29 Dec 2026",
-    "entry_time": "10:51 AM IST"
-  }
+    "entry_time": "10:51 AM IST",
+    "t1_hit": true
+  },
+  "_meta_broad_offset": 0,
+  "NSE:CROMPTON": {
+    "side": "SELL",
+    "entry": 212.60000610351562,
+    "sl": 216.0966432008511,
+    "t1": 209.80269642564724,
+    "t2": 207.70471416724595,
+    "t3": 205.60673190884467,
+    "t4": 202.80942223097628,
+    "t5": 199.3127851336408,
+    "is_carry": true,
+    "ts": 1798619248.4449499,
+    "last_alert_price": 212.60000610351562,
+    "last_price_alert_ts": 1798619248.4449499,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12675,
+      "group": 10613
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:GLENMARK": {
+    "side": "BUY",
+    "entry": 3344.39990234375,
+    "sl": 3301.8136365308537,
+    "t1": 3378.468914994067,
+    "t2": 3404.0206744818047,
+    "t3": 3429.5724339695425,
+    "t4": 3463.6414466198594,
+    "t5": 3506.2277124327557,
+    "is_carry": false,
+    "ts": 1798619252.5367336,
+    "last_alert_price": 3344.39990234375,
+    "last_price_alert_ts": 1798619252.5367336,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12677,
+      "group": 10614
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:DIXON": {
+    "side": "SELL",
+    "entry": 11495.0,
+    "sl": 11804.60688960048,
+    "t1": 11247.314488319616,
+    "t2": 11061.550354559327,
+    "t3": 10875.78622079904,
+    "t4": 10628.100709118657,
+    "t5": 10318.493819518177,
+    "is_carry": false,
+    "ts": 1798619256.098563,
+    "last_alert_price": 11495.0,
+    "last_price_alert_ts": 1798619256.098563,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12679,
+      "group": 10615
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:POLYCAB": {
+    "side": "SELL",
+    "entry": 6844.5,
+    "sl": 6953.023177752127,
+    "t1": 6757.681457798299,
+    "t2": 6692.567551147023,
+    "t3": 6627.453644495747,
+    "t4": 6540.635102294045,
+    "t5": 6432.111924541919,
+    "is_carry": true,
+    "ts": 1798619259.232957,
+    "last_alert_price": 6844.5,
+    "last_price_alert_ts": 1798619259.232957,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12680,
+      "group": 10616
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:VOLTAS": {
+    "side": "SELL",
+    "entry": 1116.800048828125,
+    "sl": 1131.0716846243806,
+    "t1": 1105.3827401911205,
+    "t2": 1096.819758713367,
+    "t3": 1088.2567772356138,
+    "t4": 1076.8394685986093,
+    "t5": 1062.5678328023537,
+    "is_carry": false,
+    "ts": 1798619262.8949795,
+    "last_alert_price": 1116.800048828125,
+    "last_price_alert_ts": 1798619262.8949795,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12682,
+      "group": 10617
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:HAVELLS": {
+    "side": "SELL",
+    "entry": 1013.2000122070312,
+    "sl": 1021.1194608228232,
+    "t1": 1006.8644533143977,
+    "t2": 1002.1127841449226,
+    "t3": 997.3611149754474,
+    "t4": 991.0255560828139,
+    "t5": 983.106107467022,
+    "is_carry": true,
+    "ts": 1798619266.3005664,
+    "last_alert_price": 1013.2000122070312,
+    "last_price_alert_ts": 1798619266.3005664,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12684,
+      "group": 10618
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:CUMMINSIND": {
+    "side": "SELL",
+    "entry": 4171.0,
+    "sl": 4215.032422556423,
+    "t1": 4135.774061954862,
+    "t2": 4109.354608421008,
+    "t3": 4082.9351548871546,
+    "t4": 4047.7092168420163,
+    "t5": 4003.6767942855936,
+    "is_carry": true,
+    "ts": 1798619269.4193451,
+    "last_alert_price": 4171.0,
+    "last_price_alert_ts": 1798619269.4193451,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12685,
+      "group": 10619
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:LUPIN": {
+    "side": "SELL",
+    "entry": 2090.199951171875,
+    "sl": 2108.7285421210495,
+    "t1": 2075.3770784125354,
+    "t2": 2064.2599238430307,
+    "t3": 2053.142769273526,
+    "t4": 2038.3198965141864,
+    "t5": 2019.791305565012,
+    "is_carry": false,
+    "ts": 1798619272.8229454,
+    "last_alert_price": 2090.199951171875,
+    "last_price_alert_ts": 1798619272.8229454,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12686,
+      "group": 10620
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:CIPLA": {
+    "side": "SELL",
+    "entry": 1508.699951171875,
+    "sl": 1520.9443721950001,
+    "t1": 1498.904414353375,
+    "t2": 1491.5577617394997,
+    "t3": 1484.2111091256247,
+    "t4": 1474.4155723071246,
+    "t5": 1462.1711512839995,
+    "is_carry": false,
+    "ts": 1798619276.202355,
+    "last_alert_price": 1508.699951171875,
+    "last_price_alert_ts": 1798619276.202355,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12687,
+      "group": 10621
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:PERSISTENT": {
+    "side": "BUY",
+    "entry": 6209.0,
+    "sl": 6151.261031311657,
+    "t1": 6255.191174950674,
+    "t2": 6289.834556163681,
+    "t3": 6324.477937376687,
+    "t4": 6370.669112327361,
+    "t5": 6428.408081015705,
+    "is_carry": true,
+    "ts": 1798619279.6219416,
+    "last_alert_price": 6209.0,
+    "last_price_alert_ts": 1798619279.6219416,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12688,
+      "group": 10622
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:COFORGE": {
+    "side": "BUY",
+    "entry": 2263.5,
+    "sl": 2241.380925582031,
+    "t1": 2281.195259534375,
+    "t2": 2294.4667041851567,
+    "t3": 2307.738148835938,
+    "t4": 2325.433408370313,
+    "t5": 2347.552482788282,
+    "is_carry": true,
+    "ts": 1798619283.0130112,
+    "last_alert_price": 2263.5,
+    "last_price_alert_ts": 1798619283.0130112,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12689,
+      "group": 10623
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:MUTHOOTFIN": {
+    "side": "SELL",
+    "entry": 2418.60009765625,
+    "sl": 2475.4463435279613,
+    "t1": 2373.123100958881,
+    "t2": 2339.015353435854,
+    "t3": 2304.9076059128274,
+    "t4": 2259.4306092154584,
+    "t5": 2202.584363343747,
+    "is_carry": true,
+    "ts": 1798619286.4202096,
+    "last_alert_price": 2418.60009765625,
+    "last_price_alert_ts": 1798619286.4202096,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12690,
+      "group": 10624
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:CHOLAFIN": {
+    "side": "SELL",
+    "entry": 1710.0,
+    "sl": 1732.3345027985172,
+    "t1": 1692.1323977611862,
+    "t2": 1678.731696082076,
+    "t3": 1665.3309944029656,
+    "t4": 1647.4633921641519,
+    "t5": 1625.1288893656347,
+    "is_carry": true,
+    "ts": 1798619289.8486438,
+    "last_alert_price": 1710.0,
+    "last_price_alert_ts": 1798619289.8486438,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12691,
+      "group": 10625
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:SHRIRAMFIN": {
+    "side": "SELL",
+    "entry": 828.5,
+    "sl": 842.3251798153426,
+    "t1": 817.4398561477259,
+    "t2": 809.1447482585204,
+    "t3": 800.8496403693148,
+    "t4": 789.7894965170407,
+    "t5": 775.9643167016981,
+    "is_carry": true,
+    "ts": 1798619293.262668,
+    "last_alert_price": 828.5,
+    "last_price_alert_ts": 1798619293.262668,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12692,
+      "group": 10626
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:PFC": {
+    "side": "SELL",
+    "entry": 302.8500061035156,
+    "sl": 307.322327139098,
+    "t1": 299.27214927504974,
+    "t2": 296.58875665370033,
+    "t3": 293.9053640323509,
+    "t4": 290.32750720388503,
+    "t5": 285.8551861683027,
+    "is_carry": true,
+    "ts": 1798619296.6718836,
+    "last_alert_price": 302.8500061035156,
+    "last_price_alert_ts": 1798619296.6718836,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12693,
+      "group": 10627
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:RECLTD": {
+    "side": "SELL",
+    "entry": 273.20001220703125,
+    "sl": 277.59206502223856,
+    "t1": 269.6863699548654,
+    "t2": 267.05113826574103,
+    "t3": 264.41590657661663,
+    "t4": 260.9022643244508,
+    "t5": 256.5102115092435,
+    "is_carry": true,
+    "ts": 1798619300.072288,
+    "last_alert_price": 273.20001220703125,
+    "last_price_alert_ts": 1798619300.072288,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12694,
+      "group": 10628
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:TATAPOWER": {
+    "side": "SELL",
+    "entry": 316.04998779296875,
+    "sl": 319.9124221329979,
+    "t1": 312.96004032094544,
+    "t2": 310.6425797169279,
+    "t3": 308.32511911291044,
+    "t4": 305.23517164088713,
+    "t5": 301.372737300858,
+    "is_carry": false,
+    "ts": 1798619303.452115,
+    "last_alert_price": 316.04998779296875,
+    "last_price_alert_ts": 1798619303.452115,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12695,
+      "group": 10629
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:BHEL": {
+    "side": "SELL",
+    "entry": 432.25,
+    "sl": 439.30617856043193,
+    "t1": 426.6050571516545,
+    "t2": 422.3713500153953,
+    "t3": 418.13764287913614,
+    "t4": 412.4927000307906,
+    "t5": 405.4365214703587,
+    "is_carry": true,
+    "ts": 1798619306.8450363,
+    "last_alert_price": 432.25,
+    "last_price_alert_ts": 1798619306.8450363,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12696,
+      "group": 10630
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:BSE": {
+    "side": "SELL",
+    "entry": 4046.199951171875,
+    "sl": 4110.335522292632,
+    "t1": 3994.8914942752695,
+    "t2": 3956.410151602815,
+    "t3": 3917.928808930361,
+    "t4": 3866.6203520337554,
+    "t5": 3802.4847809129983,
+    "is_carry": true,
+    "ts": 1798619321.1586516,
+    "last_alert_price": 4046.199951171875,
+    "last_price_alert_ts": 1798619321.1586516,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12700,
+      "group": 10634
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:CDSL": {
+    "side": "SELL",
+    "entry": 1310.0,
+    "sl": 1327.3199463853077,
+    "t1": 1296.1440428917538,
+    "t2": 1285.7520750605693,
+    "t3": 1275.3601072293845,
+    "t4": 1261.5041501211383,
+    "t5": 1244.1842037358306,
+    "is_carry": true,
+    "ts": 1798619324.5511007,
+    "last_alert_price": 1310.0,
+    "last_price_alert_ts": 1798619324.5511007,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12701,
+      "group": 10635
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:JIOFIN": {
+    "side": "SELL",
+    "entry": 195.2100067138672,
+    "sl": 200.85320921976867,
+    "t1": 190.695444709146,
+    "t2": 187.3095232056051,
+    "t3": 183.92360170206422,
+    "t4": 179.40903969734302,
+    "t5": 173.76583719144153,
+    "is_carry": true,
+    "ts": 1798619327.9680488,
+    "last_alert_price": 195.2100067138672,
+    "last_price_alert_ts": 1798619327.9680488,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12702,
+      "group": 10636
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:SUZLON": {
+    "side": "SELL",
+    "entry": 30.360000610351562,
+    "sl": 30.96124663128485,
+    "t1": 29.87900379360493,
+    "t2": 29.518256181044958,
+    "t3": 29.157508568484985,
+    "t4": 28.676511751738353,
+    "t5": 28.075265730805064,
+    "is_carry": true,
+    "ts": 1798619331.3516326,
+    "last_alert_price": 30.360000610351562,
+    "last_price_alert_ts": 1798619331.3516326,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12703,
+      "group": 10637
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:LAURUSLABS": {
+    "side": "SELL",
+    "entry": 2655.5,
+    "sl": 2706.080267131138,
+    "t1": 2615.0357862950896,
+    "t2": 2584.6876260164067,
+    "t3": 2554.339465737724,
+    "t4": 2513.8752520328135,
+    "t5": 2463.2949849016754,
+    "is_carry": true,
+    "ts": 1798619334.7632504,
+    "last_alert_price": 2655.5,
+    "last_price_alert_ts": 1798619334.7632504,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12704,
+      "group": 10638
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:BIOCON": {
+    "side": "SELL",
+    "entry": 424.70001220703125,
+    "sl": 429.725484281489,
+    "t1": 420.67963454746507,
+    "t2": 417.6643513027904,
+    "t3": 414.64906805811574,
+    "t4": 410.62869039854957,
+    "t5": 405.6032183240918,
+    "is_carry": true,
+    "ts": 1798619338.1651905,
+    "last_alert_price": 424.70001220703125,
+    "last_price_alert_ts": 1798619338.1651905,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12705,
+      "group": 10639
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:MANAPPURAM": {
+    "side": "SELL",
+    "entry": 238.8000030517578,
+    "sl": 242.82802713668522,
+    "t1": 235.5775837838159,
+    "t2": 233.16076933285945,
+    "t3": 230.743954881903,
+    "t4": 227.52153561396108,
+    "t5": 223.49351152903367,
+    "is_carry": true,
+    "ts": 1798619341.570851,
+    "last_alert_price": 238.8000030517578,
+    "last_price_alert_ts": 1798619341.570851,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12706,
+      "group": 10640
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:NATIONALUM": {
+    "side": "SELL",
+    "entry": 272.3500061035156,
+    "sl": 281.10230264992293,
+    "t1": 265.34816886638976,
+    "t2": 260.0967909385454,
+    "t3": 254.845413010701,
+    "t4": 247.84357577357517,
+    "t5": 239.09127922716786,
+    "is_carry": true,
+    "ts": 1798619344.9853299,
+    "last_alert_price": 272.3500061035156,
+    "last_price_alert_ts": 1798619344.9853299,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12707,
+      "group": 10641
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:CANBK": {
+    "side": "SELL",
+    "entry": 120.0,
+    "sl": 122.0335316638546,
+    "t1": 118.37317466891632,
+    "t2": 117.15305567060355,
+    "t3": 115.9329366722908,
+    "t4": 114.30611134120711,
+    "t5": 112.27257967735251,
+    "is_carry": true,
+    "ts": 1798619348.3883374,
+    "last_alert_price": 120.0,
+    "last_price_alert_ts": 1798619348.3883374,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12708,
+      "group": 10642
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:IDFCFIRSTB": {
+    "side": "BUY",
+    "entry": 80.69999694824219,
+    "sl": 80.0489918029027,
+    "t1": 81.22080106451378,
+    "t2": 81.61140415171747,
+    "t3": 82.00200723892115,
+    "t4": 82.52281135519274,
+    "t5": 83.17381650053223,
+    "is_carry": false,
+    "ts": 1798619351.8484247,
+    "last_alert_price": 80.69999694824219,
+    "last_price_alert_ts": 1798619351.8484247,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12709,
+      "group": 10643
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:RBLBANK": {
+    "side": "SELL",
+    "entry": 404.0,
+    "sl": 409.2494342384942,
+    "t1": 399.8004526092046,
+    "t2": 396.6507920661081,
+    "t3": 393.5011315230116,
+    "t4": 389.30158413221625,
+    "t5": 384.05214989372206,
+    "is_carry": false,
+    "ts": 1798619355.3041966,
+    "last_alert_price": 404.0,
+    "last_price_alert_ts": 1798619355.3041966,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12710,
+      "group": 10644
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:BANDHANBNK": {
+    "side": "SELL",
+    "entry": 145.6300048828125,
+    "sl": 147.55381978298257,
+    "t1": 144.09095296267645,
+    "t2": 142.9366640225744,
+    "t3": 141.78237508247236,
+    "t4": 140.2433231623363,
+    "t5": 138.31950826216624,
+    "is_carry": true,
+    "ts": 1798619358.7029455,
+    "last_alert_price": 145.6300048828125,
+    "last_price_alert_ts": 1798619358.7029455,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12711,
+      "group": 10645
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "NSE:DABUR": {
+    "side": "SELL",
+    "entry": 365.1499938964844,
+    "sl": 372.66412786782064,
+    "t1": 359.1386867194154,
+    "t2": 354.6302063366136,
+    "t3": 350.12172595381185,
+    "t4": 344.11041877674285,
+    "t5": 336.5962848054066,
+    "is_carry": true,
+    "ts": 1798619362.2284524,
+    "last_alert_price": 365.1499938964844,
+    "last_price_alert_ts": 1798619362.2284524,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12712,
+      "group": 10646
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "BSE:RELIANCE": {
+    "side": "SELL",
+    "entry": 1212.0,
+    "sl": 1227.4382290926467,
+    "t1": 1199.6494167258827,
+    "t2": 1190.3864792702946,
+    "t3": 1181.1235418147066,
+    "t4": 1168.7729585405893,
+    "t5": 1153.3347294479427,
+    "is_carry": true,
+    "ts": 1798619365.619044,
+    "last_alert_price": 1212.0,
+    "last_price_alert_ts": 1798619365.619044,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12713,
+      "group": 10647
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "BSE:TCS": {
+    "side": "BUY",
+    "entry": 2499.60009765625,
+    "sl": 2479.032762890728,
+    "t1": 2516.0539654686677,
+    "t2": 2528.3943663279806,
+    "t3": 2540.734767187294,
+    "t4": 2557.1886349997117,
+    "t5": 2577.7559697652337,
+    "is_carry": false,
+    "ts": 1798619369.021056,
+    "last_alert_price": 2499.60009765625,
+    "last_price_alert_ts": 1798619369.021056,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12714,
+      "group": 10648
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "BSE:HDFCBANK": {
+    "side": "SELL",
+    "entry": 835.0999755859375,
+    "sl": 845.0508534787772,
+    "t1": 827.1392732716657,
+    "t2": 821.168746535962,
+    "t3": 815.1982198002581,
+    "t4": 807.2375174859864,
+    "t5": 797.2866395931467,
+    "is_carry": true,
+    "ts": 1798619372.5042832,
+    "last_alert_price": 835.0999755859375,
+    "last_price_alert_ts": 1798619372.5042832,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12715,
+      "group": 10649
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "BSE:ICICIBANK": {
+    "side": "SELL",
+    "entry": 1629.449951171875,
+    "sl": 1647.7574354179987,
+    "t1": 1614.803963774976,
+    "t2": 1603.8194732273018,
+    "t3": 1592.8349826796275,
+    "t4": 1578.1889952827285,
+    "t5": 1559.8815110366047,
+    "is_carry": true,
+    "ts": 1798619375.8925638,
+    "last_alert_price": 1629.449951171875,
+    "last_price_alert_ts": 1798619375.8925638,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12716,
+      "group": 10650
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "BSE:SBIN": {
+    "side": "SELL",
+    "entry": 1072.5,
+    "sl": 1086.8935319846116,
+    "t1": 1060.9851744123107,
+    "t2": 1052.3490552215437,
+    "t3": 1043.7129360307767,
+    "t4": 1032.1981104430874,
+    "t5": 1017.8045784584758,
+    "is_carry": true,
+    "ts": 1798619379.4896955,
+    "last_alert_price": 1072.5,
+    "last_price_alert_ts": 1798619379.4896955,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12717,
+      "group": 10651
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "BSE:INFY": {
+    "side": "SELL",
+    "entry": 1086.0,
+    "sl": 1093.6901763672818,
+    "t1": 1079.8478589061747,
+    "t2": 1075.2337530858056,
+    "t3": 1070.6196472654365,
+    "t4": 1064.4675061716111,
+    "t5": 1056.7773298043294,
+    "is_carry": false,
+    "ts": 1798619382.8842578,
+    "last_alert_price": 1086.0,
+    "last_price_alert_ts": 1798619382.8842578,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12718,
+      "group": 10652
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "BSE:BHARTIARTL": {
+    "side": "SELL",
+    "entry": 1947.4000244140625,
+    "sl": 1974.9287806672683,
+    "t1": 1925.377019411498,
+    "t2": 1908.8597656595744,
+    "t3": 1892.342511907651,
+    "t4": 1870.3195069050864,
+    "t5": 1842.7907506518807,
+    "is_carry": true,
+    "ts": 1798619386.2878535,
+    "last_alert_price": 1947.4000244140625,
+    "last_price_alert_ts": 1798619386.2878535,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12719,
+      "group": 10653
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "BSE:LT": {
+    "side": "SELL",
+    "entry": 4175.60009765625,
+    "sl": 4204.794990815139,
+    "t1": 4152.244183129139,
+    "t2": 4134.727247233806,
+    "t3": 4117.210311338473,
+    "t4": 4093.8543968113618,
+    "t5": 4064.659503652473,
+    "is_carry": true,
+    "ts": 1798619389.6869695,
+    "last_alert_price": 4175.60009765625,
+    "last_price_alert_ts": 1798619389.6869695,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12720,
+      "group": 10654
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "BSE:TATAPOWER": {
+    "side": "SELL",
+    "entry": 316.0,
+    "sl": 320.47192873828914,
+    "t1": 312.4224570093687,
+    "t2": 309.7392997663952,
+    "t3": 307.0561425234217,
+    "t4": 303.47859953279044,
+    "t5": 299.0066707945013,
+    "is_carry": true,
+    "ts": 1798619393.0752885,
+    "last_alert_price": 316.0,
+    "last_price_alert_ts": 1798619393.0752885,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12721,
+      "group": 10655
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "BSE:SUZLON": {
+    "side": "SELL",
+    "entry": 30.450000762939453,
+    "sl": 31.065118196424283,
+    "t1": 29.95790681615159,
+    "t2": 29.588836356060693,
+    "t3": 29.219765895969793,
+    "t4": 28.72767194918193,
+    "t5": 28.1125545156971,
+    "is_carry": true,
+    "ts": 1798619396.5068734,
+    "last_alert_price": 30.450000762939453,
+    "last_price_alert_ts": 1798619396.5068734,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12722,
+      "group": 10656
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "BSE:JIOFIN": {
+    "side": "SELL",
+    "entry": 195.14999389648438,
+    "sl": 201.41609864034515,
+    "t1": 190.13711010139576,
+    "t2": 186.3774472550793,
+    "t3": 182.61778440876282,
+    "t4": 177.6049006136742,
+    "t5": 171.33879586981342,
+    "is_carry": true,
+    "ts": 1798619399.891686,
+    "last_alert_price": 195.14999389648438,
+    "last_price_alert_ts": 1798619399.891686,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12723,
+      "group": 10657
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "BSE:ETERNAL": {
+    "side": "BUY",
+    "entry": 412.0,
+    "sl": 408.81352864422337,
+    "t1": 414.5491770846213,
+    "t2": 416.4610598980873,
+    "t3": 418.37294271155326,
+    "t4": 420.92211979617457,
+    "t5": 424.1085911519512,
+    "is_carry": false,
+    "ts": 1798619403.287745,
+    "last_alert_price": 412.0,
+    "last_price_alert_ts": 1798619403.287745,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12724,
+      "group": 10658
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "BSE:TRENT": {
+    "side": "BUY",
+    "entry": 3303.14990234375,
+    "sl": 3273.141619506395,
+    "t1": 3327.1565286136342,
+    "t2": 3345.161498316047,
+    "t3": 3363.1664680184604,
+    "t4": 3387.1730942883446,
+    "t5": 3417.1813771257,
+    "is_carry": true,
+    "ts": 1798619406.6970322,
+    "last_alert_price": 3303.14990234375,
+    "last_price_alert_ts": 1798619406.6970322,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12725,
+      "group": 10659
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "BSE:DIXON": {
+    "side": "SELL",
+    "entry": 11476.400390625,
+    "sl": 11813.365528586926,
+    "t1": 11206.828280255459,
+    "t2": 11004.649197478304,
+    "t3": 10802.470114701147,
+    "t4": 10532.898004331606,
+    "t5": 10195.93286636968,
+    "is_carry": false,
+    "ts": 1798619410.1292152,
+    "last_alert_price": 11476.400390625,
+    "last_price_alert_ts": 1798619410.1292152,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12726,
+      "group": 10660
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "BSE:HAL": {
+    "side": "SELL",
+    "entry": 5410.89990234375,
+    "sl": 5450.521398105094,
+    "t1": 5379.202705734675,
+    "t2": 5355.429808277869,
+    "t3": 5331.656910821062,
+    "t4": 5299.959714211987,
+    "t5": 5260.338218450644,
+    "is_carry": true,
+    "ts": 1798619413.5466254,
+    "last_alert_price": 5410.89990234375,
+    "last_price_alert_ts": 1798619413.5466254,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12727,
+      "group": 10661
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "BSE:BEL": {
+    "side": "SELL",
+    "entry": 396.8999938964844,
+    "sl": 403.68600709705566,
+    "t1": 391.47118333602737,
+    "t2": 387.3995754156846,
+    "t3": 383.3279674953418,
+    "t4": 377.8991569348848,
+    "t5": 371.1131437343135,
+    "is_carry": true,
+    "ts": 1798619416.9566803,
+    "last_alert_price": 396.8999938964844,
+    "last_price_alert_ts": 1798619416.9566803,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12728,
+      "group": 10662
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "BSE:MCX": {
+    "side": "SELL",
+    "entry": 3795.0,
+    "sl": 3837.895217529768,
+    "t1": 3760.6838259761853,
+    "t2": 3734.9466954583245,
+    "t3": 3709.2095649404637,
+    "t4": 3674.893390916649,
+    "t5": 3631.998173386881,
+    "is_carry": false,
+    "ts": 1798619420.345044,
+    "last_alert_price": 3795.0,
+    "last_price_alert_ts": 1798619420.345044,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12729,
+      "group": 10663
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "BSE:IRCTC": {
+    "side": "SELL",
+    "entry": 425.29998779296875,
+    "sl": 429.2617893134459,
+    "t1": 422.13054657658705,
+    "t2": 419.75346566430073,
+    "t3": 417.3763847520145,
+    "t4": 414.2069435356328,
+    "t5": 410.24514201515564,
+    "is_carry": false,
+    "ts": 1798619423.8424428,
+    "last_alert_price": 425.29998779296875,
+    "last_price_alert_ts": 1798619423.8424428,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12730,
+      "group": 10664
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "BSE:PFC": {
+    "side": "SELL",
+    "entry": 302.8500061035156,
+    "sl": 307.4823427247257,
+    "t1": 299.1441368065476,
+    "t2": 296.3647348338215,
+    "t3": 293.5853328610955,
+    "t4": 289.87946356412743,
+    "t5": 285.24712694291736,
+    "is_carry": false,
+    "ts": 1798619427.2288396,
+    "last_alert_price": 302.8500061035156,
+    "last_price_alert_ts": 1798619427.2288396,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12731,
+      "group": 10665
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "BSE:RECLTD": {
+    "side": "SELL",
+    "entry": 272.8999938964844,
+    "sl": 277.7301503149195,
+    "t1": 269.03586876173625,
+    "t2": 266.1377749106752,
+    "t3": 263.2396810596141,
+    "t4": 259.375555924866,
+    "t5": 254.54539950643084,
+    "is_carry": true,
+    "ts": 1798619430.6430418,
+    "last_alert_price": 272.8999938964844,
+    "last_price_alert_ts": 1798619430.6430418,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12732,
+      "group": 10666
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "BSE:CROMPTON": {
+    "side": "SELL",
+    "entry": 212.8000030517578,
+    "sl": 216.06998087085182,
+    "t1": 210.1840207964826,
+    "t2": 208.2220341050262,
+    "t3": 206.2600474135698,
+    "t4": 203.64406515829458,
+    "t5": 200.37408733920057,
+    "is_carry": true,
+    "ts": 1798619434.033928,
+    "last_alert_price": 212.8000030517578,
+    "last_price_alert_ts": 1798619434.033928,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12733,
+      "group": 10667
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "BSE:DIVISLAB": {
+    "side": "SELL",
+    "entry": 13054.0,
+    "sl": 13189.699285471512,
+    "t1": 12945.44057162279,
+    "t2": 12864.021000339884,
+    "t3": 12782.601429056976,
+    "t4": 12674.042000679767,
+    "t5": 12538.342715208255,
+    "is_carry": false,
+    "ts": 1798619437.4773006,
+    "last_alert_price": 13054.0,
+    "last_price_alert_ts": 1798619437.4773006,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 12734,
+      "group": 10668
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "BSE:GLENMARK": {
+    "side": "BUY",
+    "entry": 3338.89990234375,
+    "sl": 3278.5525136605183,
+    "t1": 3387.1778132903355,
+    "t2": 3423.3862465002744,
+    "t3": 3459.5946797102133,
+    "t4": 3507.872590656799,
+    "t5": 3568.2199793400305,
+    "is_carry": false,
+    "ts": 1798619441.0348928,
+    "last_alert_price": 3338.89990234375,
+    "last_price_alert_ts": 1798619441.0348928,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 12735,
+      "group": 10669
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "01:53 PM IST"
+  },
+  "_meta_last_movers_ts": 1798619444.4432056
 }

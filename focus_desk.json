@@ -1,7 +1,13 @@
 {
   "date": "2026-12-30",
-  "daily_count": 0,
-  "daily_symbols": [],
+  "daily_count": 5,
+  "daily_symbols": [
+    "NSE:VEDL",
+    "NSE:CROMPTON",
+    "NSE:GLENMARK",
+    "NSE:POLYCAB",
+    "NSE:VOLTAS"
+  ],
   "active": {
     "MCX_ANGEL:GOLD": {
       "cat": "MCX",
@@ -32,12 +38,67 @@
       "htf_ok": true,
       "is_banned": false,
       "tp_stage": 2
+    },
+    "NSE:VEDL": {
+      "cat": "NSE",
+      "entry_ts": 1798619238.461667,
+      "entry_time": "01:57 PM IST",
+      "adx": 29.83,
+      "er": 0.489,
+      "htf_ok": true,
+      "is_banned": false,
+      "tp_stage": 0
+    },
+    "NSE:CROMPTON": {
+      "cat": "NSE",
+      "entry_ts": 1798619252.521048,
+      "entry_time": "01:57 PM IST",
+      "adx": 44.09,
+      "er": 0.782,
+      "htf_ok": true,
+      "is_banned": false,
+      "tp_stage": 0
+    },
+    "NSE:GLENMARK": {
+      "cat": "NSE",
+      "entry_ts": 1798619256.088205,
+      "entry_time": "01:57 PM IST",
+      "adx": 14.25,
+      "er": 0.279,
+      "htf_ok": true,
+      "is_banned": false,
+      "tp_stage": 0
+    },
+    "NSE:POLYCAB": {
+      "cat": "NSE",
+      "entry_ts": 1798619262.889136,
+      "entry_time": "01:57 PM IST",
+      "adx": 48.77,
+      "er": 0.843,
+      "htf_ok": true,
+      "is_banned": false,
+      "tp_stage": 0
+    },
+    "NSE:VOLTAS": {
+      "cat": "NSE",
+      "entry_ts": 1798619266.294607,
+      "entry_time": "01:57 PM IST",
+      "adx": 20.77,
+      "er": 0.38,
+      "htf_ok": true,
+      "is_banned": false,
+      "tp_stage": 0
     }
   },
   "msg_ids": {
     "MCX_ANGEL:GOLD": 8655,
     "MCX_ANGEL:SILVER": 8699,
-    "GLOBAL:SILVER": 8721
+    "GLOBAL:SILVER": 8721,
+    "NSE:VEDL": 12671,
+    "NSE:CROMPTON": 12676,
+    "NSE:GLENMARK": 12678,
+    "NSE:POLYCAB": 12681,
+    "NSE:VOLTAS": 12683
   },
   "cooldowns": {
     "GLOBAL:ETH": 1798580021.57082,
