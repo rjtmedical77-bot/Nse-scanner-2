@@ -76,7 +76,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798630873.803977,
+  "_meta_last_global_ts": 1798631499.0100324,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3559.300048828125,
@@ -212,14 +212,14 @@
   "MCX_ANGEL:CRUDEOIL": {
     "side": "SELL",
     "entry": 7503.0,
-    "sl": 7351.816143578144,
+    "sl": 7287.023062254491,
     "t1": 7416.609224901797,
     "t2": 7351.816143578144,
     "t3": 7287.023062254491,
     "t4": 7200.632287156288,
     "t5": 7092.643818283534,
     "ts": 1798544426.9893973,
-    "last_alert_price": 7258.0,
+    "last_alert_price": 7194.0,
     "last_price_alert_ts": 1798544426.9893973,
     "super_alerted": true,
     "entry_msg_id": {
@@ -230,7 +230,8 @@
     "entry_time": "05:10 PM IST",
     "t1_hit": true,
     "t2_hit": true,
-    "t3_hit": true
+    "t3_hit": true,
+    "t4_hit": true
   },
   "NSE:SUNPHARMA": {
     "cooldown_until": 1798626344.429481
@@ -328,7 +329,7 @@
   "NSE:ABB": {
     "cooldown_until": 1798621041.5982885
   },
-  "_meta_last_summary_ts": 1798630474.710862,
+  "_meta_last_summary_ts": 1798631502.6482534,
   "NSE:SBIN": {
     "cooldown_until": 1798626322.4182703
   },
