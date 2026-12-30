@@ -1,12 +1,13 @@
 {
   "date": "2026-12-30",
-  "daily_count": 5,
+  "daily_count": 6,
   "daily_symbols": [
     "NSE:VEDL",
     "NSE:CROMPTON",
     "NSE:GLENMARK",
     "NSE:POLYCAB",
-    "NSE:VOLTAS"
+    "NSE:VOLTAS",
+    "GLOBAL:COPPER"
   ],
   "active": {
     "MCX_ANGEL:GOLD": {
@@ -17,7 +18,7 @@
       "er": 0.373,
       "htf_ok": true,
       "is_banned": false,
-      "tp_stage": 2
+      "tp_stage": 3
     },
     "MCX_ANGEL:SILVER": {
       "cat": "MCX",
@@ -27,7 +28,7 @@
       "er": 0.391,
       "htf_ok": false,
       "is_banned": false,
-      "tp_stage": 3
+      "tp_stage": 4
     },
     "GLOBAL:SILVER": {
       "cat": "GLOBAL",
@@ -59,16 +60,6 @@
       "is_banned": false,
       "tp_stage": 0
     },
-    "NSE:GLENMARK": {
-      "cat": "NSE",
-      "entry_ts": 1798619256.088205,
-      "entry_time": "01:57 PM IST",
-      "adx": 14.25,
-      "er": 0.279,
-      "htf_ok": true,
-      "is_banned": false,
-      "tp_stage": 0
-    },
     "NSE:POLYCAB": {
       "cat": "NSE",
       "entry_ts": 1798619262.889136,
@@ -79,12 +70,12 @@
       "is_banned": false,
       "tp_stage": 0
     },
-    "NSE:VOLTAS": {
-      "cat": "NSE",
-      "entry_ts": 1798619266.294607,
-      "entry_time": "01:57 PM IST",
-      "adx": 20.77,
-      "er": 0.38,
+    "GLOBAL:COPPER": {
+      "cat": "GLOBAL",
+      "entry_ts": 1798624729.722378,
+      "entry_time": "03:28 PM IST",
+      "adx": 38.86,
+      "er": 0.611,
       "htf_ok": true,
       "is_banned": false,
       "tp_stage": 0
@@ -96,17 +87,18 @@
     "GLOBAL:SILVER": 8721,
     "NSE:VEDL": 12671,
     "NSE:CROMPTON": 12676,
-    "NSE:GLENMARK": 12678,
     "NSE:POLYCAB": 12681,
-    "NSE:VOLTAS": 12683
+    "GLOBAL:COPPER": 13698
   },
   "cooldowns": {
     "GLOBAL:ETH": 1798580021.57082,
-    "GLOBAL:SOL": 1798596350.066387
+    "GLOBAL:SOL": 1798596350.066387,
+    "NSE:GLENMARK": 1798626439.401505,
+    "NSE:VOLTAS": 1798626446.742936
   },
   "stats": {
-    "wins": 2,
+    "wins": 4,
     "losses": 0,
-    "total_exits": 2
+    "total_exits": 4
   }
 }
