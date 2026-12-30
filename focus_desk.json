@@ -1,8 +1,9 @@
 {
   "date": "2026-12-31",
-  "daily_count": 1,
+  "daily_count": 2,
   "daily_symbols": [
-    "GLOBAL:BTC"
+    "GLOBAL:BTC",
+    "GLOBAL:BNB"
   ],
   "active": {
     "NSE:VEDL": {
@@ -44,13 +45,24 @@
       "htf_ok": true,
       "is_banned": false,
       "tp_stage": 0
+    },
+    "GLOBAL:BNB": {
+      "cat": "GLOBAL",
+      "entry_ts": 1798669412.576582,
+      "entry_time": "03:53 AM IST",
+      "adx": 32.61,
+      "er": 0.313,
+      "htf_ok": true,
+      "is_banned": false,
+      "tp_stage": 0
     }
   },
   "msg_ids": {
     "NSE:VEDL": 12671,
     "NSE:CROMPTON": 12676,
     "NSE:POLYCAB": 12681,
-    "GLOBAL:BTC": 14050
+    "GLOBAL:BTC": 14050,
+    "GLOBAL:BNB": 14053
   },
   "cooldowns": {
     "GLOBAL:ETH": 1798669261.25661,
