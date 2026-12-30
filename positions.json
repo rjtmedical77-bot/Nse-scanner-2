@@ -1,6 +1,24 @@
 {
   "MCX_ANGEL:GOLD": {
-    "cooldown_until": 1798641838.8040462
+    "side": "BUY",
+    "entry": 123995.0,
+    "sl": 122605.75078969047,
+    "t1": 125106.39936824763,
+    "t2": 125939.94889443334,
+    "t3": 126773.49842061906,
+    "t4": 127884.89778886669,
+    "t5": 129274.14699917621,
+    "is_carry": false,
+    "ts": 1798642870.9042366,
+    "last_alert_price": 123995.0,
+    "last_price_alert_ts": 1798642870.9042366,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 13989,
+      "group": 11866
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "08:30 PM IST"
   },
   "MCX_ANGEL:COPPER": {
     "side": "BUY",
@@ -56,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798642165.6449227,
+  "_meta_last_global_ts": 1798642888.5443654,
   "GLOBAL:GOLD": {
     "cooldown_until": 1798642577.9560757
   },
@@ -89,7 +107,7 @@
   "GLOBAL:BTC": {
     "side": "BUY",
     "entry": 48700.0,
-    "sl": 48356.53440122525,
+    "sl": 48700.0,
     "t1": 48974.7724790198,
     "t2": 49180.851838284645,
     "t3": 49386.93119754949,
@@ -97,7 +115,7 @@
     "t5": 50005.16927534404,
     "is_carry": true,
     "ts": 1798619462.5896122,
-    "last_alert_price": 48700.0,
+    "last_alert_price": 49082.97,
     "last_price_alert_ts": 1798619462.5896122,
     "super_alerted": true,
     "entry_msg_id": {
@@ -105,7 +123,8 @@
       "group": 10675
     },
     "entry_date": "30 Dec 2026",
-    "entry_time": "01:53 PM IST"
+    "entry_time": "01:53 PM IST",
+    "t1_hit": true
   },
   "GLOBAL:BNB": {
     "side": "BUY",
@@ -289,26 +308,7 @@
     "cooldown_until": 1798626395.0628533
   },
   "GLOBAL:COPPER": {
-    "side": "BUY",
-    "entry": 5.5229997634887695,
-    "sl": 5.5229997634887695,
-    "t1": 5.56029556398248,
-    "t2": 5.588267414352763,
-    "t3": 5.6162392647230455,
-    "t4": 5.653535065216756,
-    "t5": 5.700154815833894,
-    "is_carry": true,
-    "ts": 1798624725.966675,
-    "last_alert_price": 5.563000202178955,
-    "last_price_alert_ts": 1798624725.966675,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 13697,
-      "group": 11611
-    },
-    "entry_date": "30 Dec 2026",
-    "entry_time": "03:23 PM IST",
-    "t1_hit": true
+    "cooldown_until": 1798644690.9160438
   },
   "GLOBAL:ETH": {
     "side": "BUY",
