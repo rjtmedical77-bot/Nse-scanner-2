@@ -74,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798650551.981078,
+  "_meta_last_global_ts": 1798651280.2131617,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3548.39990234375,
@@ -144,7 +144,25 @@
     "cooldown_until": 1798650995.3402288
   },
   "GLOBAL:BNB": {
-    "cooldown_until": 1798650996.8724675
+    "side": "SELL",
+    "entry": 457.5,
+    "sl": 461.9001654353559,
+    "t1": 453.97986765171527,
+    "t2": 451.3397683905017,
+    "t3": 448.69966912928817,
+    "t4": 445.17953678100343,
+    "t5": 440.7793713456475,
+    "is_carry": false,
+    "ts": 1798651284.1870763,
+    "last_alert_price": 457.5,
+    "last_price_alert_ts": 1798651284.1870763,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 14024,
+      "group": 11899
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "10:50 PM IST"
   },
   "GLOBAL:SOL": {
     "side": "SELL",
@@ -325,25 +343,7 @@
     "cooldown_until": 1798626395.0628533
   },
   "GLOBAL:COPPER": {
-    "side": "BUY",
-    "entry": 5.525000095367432,
-    "sl": 5.495819632486716,
-    "t1": 5.548344465672004,
-    "t2": 5.565852743400433,
-    "t3": 5.583361021128862,
-    "t4": 5.606705391433435,
-    "t5": 5.63588585431415,
-    "is_carry": true,
-    "ts": 1798644866.8382583,
-    "last_alert_price": 5.525000095367432,
-    "last_price_alert_ts": 1798644866.8382583,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 13996,
-      "group": 11872
-    },
-    "entry_date": "30 Dec 2026",
-    "entry_time": "09:04 PM IST"
+    "cooldown_until": 1798653081.839741
   },
   "GLOBAL:ETH": {
     "cooldown_until": 1798647389.452895
