@@ -21,7 +21,25 @@
     "entry_time": "10:16 PM IST"
   },
   "MCX_ANGEL:COPPER": {
-    "cooldown_until": 1798650392.307239
+    "side": "SELL",
+    "entry": 1150.2,
+    "sl": 1155.3924089803402,
+    "t1": 1146.046072815728,
+    "t2": 1142.9306274275239,
+    "t3": 1139.8151820393198,
+    "t4": 1135.6612548550477,
+    "t5": 1130.4688458747075,
+    "is_carry": true,
+    "ts": 1798650547.0375664,
+    "last_alert_price": 1150.2,
+    "last_price_alert_ts": 1798650547.0375664,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 14020,
+      "group": 11895
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "10:38 PM IST"
   },
   "NSE:TCS": {
     "cooldown_until": 1798620949.2503583
@@ -56,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798649946.6732252,
+  "_meta_last_global_ts": 1798650551.981078,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3548.39990234375,
@@ -272,7 +290,7 @@
   "NSE:ABB": {
     "cooldown_until": 1798621041.5982885
   },
-  "_meta_last_summary_ts": 1798649479.4138749,
+  "_meta_last_summary_ts": 1798650556.03217,
   "NSE:SBIN": {
     "cooldown_until": 1798626322.4182703
   },
