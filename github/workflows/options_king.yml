@@ -1,0 +1,55 @@
+name: Options King Scanner
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Mon-Fri dar 15 min e (UTC 3:45 AM thi 17:45 PM = IST 9:15 AM thi 11:15 PM)
+    - cron: "*/15 3-17 * * 1-5"
+
+concurrency:
+  group: options-king-scanner
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  options_scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --upgrade yfinance curl_cffi
+          pip install pandas numpy requests
+
+      - name: Run options_king_scanner.py
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          FOCUS_CHAT_ID: ${{ secrets.FOCUS_CHAT_ID }}
+          OPTIONS_CHAT_ID: ${{ secrets.OPTIONS_CHAT_ID }}
+        run: python options_king_scanner.py
+
+      - name: Commit options king state
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A options_king_state.json || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update options king state [skip ci]"
+            git pull --rebase --autostash origin main || true
+            git push origin main || true
+          fi
