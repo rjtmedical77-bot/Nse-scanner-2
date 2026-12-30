@@ -56,7 +56,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798647081.7364745,
+  "_meta_last_global_ts": 1798647842.673692,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3548.39990234375,
@@ -352,7 +352,7 @@
   "MCX_ANGEL:SILVER": {
     "side": "SELL",
     "entry": 146853.0,
-    "sl": 146853.0,
+    "sl": 146150.82573838555,
     "t1": 146150.82573838555,
     "t2": 145624.19504217472,
     "t3": 145097.56434596388,
@@ -360,7 +360,7 @@
     "t5": 143517.67225733137,
     "is_carry": false,
     "ts": 1798638848.9947443,
-    "last_alert_price": 146100.0,
+    "last_alert_price": 145573.0,
     "last_price_alert_ts": 1798638848.9947443,
     "super_alerted": false,
     "entry_msg_id": {
@@ -369,7 +369,8 @@
     },
     "entry_date": "30 Dec 2026",
     "entry_time": "07:23 PM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "GLOBAL:SILVER": {
     "side": "SELL",
