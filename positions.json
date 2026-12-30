@@ -23,7 +23,25 @@
     "t3_hit": true
   },
   "MCX_ANGEL:COPPER": {
-    "cooldown_until": 1798626259.8450058
+    "side": "BUY",
+    "entry": 1150.8,
+    "sl": 1147.6746741664992,
+    "t1": 1153.3002606668006,
+    "t2": 1155.1754561669009,
+    "t3": 1157.0506516670014,
+    "t4": 1159.550912333802,
+    "t5": 1162.6762381673027,
+    "is_carry": true,
+    "ts": 1798626551.8316557,
+    "last_alert_price": 1150.8,
+    "last_price_alert_ts": 1798626551.8316557,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 13885,
+      "group": 11789
+    },
+    "entry_date": "30 Dec 2026",
+    "entry_time": "03:58 PM IST"
   },
   "NSE:TCS": {
     "cooldown_until": 1798620949.2503583
@@ -58,7 +76,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798625986.120718,
+  "_meta_last_global_ts": 1798626753.3610246,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3559.300048828125,
