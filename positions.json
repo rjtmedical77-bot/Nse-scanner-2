@@ -77,7 +77,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798637184.7709007,
+  "_meta_last_global_ts": 1798637947.1063302,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3559.300048828125,
@@ -294,7 +294,7 @@
   "NSE:ABB": {
     "cooldown_until": 1798621041.5982885
   },
-  "_meta_last_summary_ts": 1798636880.193027,
+  "_meta_last_summary_ts": 1798637954.2639008,
   "NSE:SBIN": {
     "cooldown_until": 1798626322.4182703
   },
@@ -376,14 +376,14 @@
   "GLOBAL:SILVER": {
     "side": "SELL",
     "entry": 42.18000030517578,
-    "sl": 41.65900369794589,
+    "sl": 41.26825624252347,
     "t1": 41.65900369794589,
     "t2": 41.26825624252347,
     "t3": 40.87750878710105,
     "t4": 40.35651217987116,
     "t5": 39.705266420833794,
     "ts": 1798555759.3019807,
-    "last_alert_price": 41.20500183105469,
+    "last_alert_price": 40.83000183105469,
     "last_price_alert_ts": 1798555759.3019807,
     "super_alerted": true,
     "entry_msg_id": {
@@ -393,7 +393,8 @@
     "entry_date": "29 Dec 2026",
     "entry_time": "08:18 PM IST",
     "t1_hit": true,
-    "t2_hit": true
+    "t2_hit": true,
+    "t3_hit": true
   },
   "NSE:IRCTC": {
     "cooldown_until": 1798626427.865175
