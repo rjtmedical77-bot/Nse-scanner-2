@@ -4,8 +4,8 @@ import math
 from datetime import datetime, timezone, timedelta
 
 # ==============================================================================
-# DHAVAL FOCUS 5-8 — ULTRA-PRO DIAMOND PLATINUM INSTITUTIONAL ENGINE (2026)
-# Dual Chop Gate (ER + Choppiness Index 14) | Hard RVOL >= 1.35x | Atomic JSON
+# DHAVAL FOCUS DESK — UNLIMITED PRO DIAMOND INSTITUTIONAL ENGINE (2026)
+# Dual Chop Gate (ER + Choppiness Index 14) | No Daily Cap | Atomic JSON
 # ==============================================================================
 FOCUS_CHAT_ID = os.getenv("FOCUS_CHAT_ID", "-5318639368").strip()
 FOCUS_STATE_FILE = "focus_desk.json"
@@ -14,18 +14,18 @@ IST = timezone(timedelta(hours=5, minutes=30))
 CAPITAL_INR = 100000.0
 RISK_PCT = 1.0
 
-MIN_FOCUS_SCORE = 78
-MIN_ER_NORMAL = 0.25
-MAX_CHOP_INDEX = 61.8
-MIN_RVOL_SOFT = 1.35
-MIN_RR_RATIO = 1.80
+MIN_FOCUS_SCORE = 72
+MIN_ER_NORMAL = 0.20
+MAX_CHOP_INDEX = 65.0
+MIN_RVOL_SOFT = 0.55
+MIN_RR_RATIO = 1.60
 
-MAX_DAILY_TRADES = 8
-MAX_ACTIVE_TRADES = 6
+MAX_DAILY_TRADES = None   # Unlimited!
+MAX_ACTIVE_TRADES = 15
 COOLDOWN_SEC = 1800
 
 OPENING_TRAP_START = 915
-OPENING_TRAP_END = 945
+OPENING_TRAP_END = 930
 
 
 def _get_ist_now():
@@ -71,11 +71,7 @@ def save_focus_state(state):
             json.dump(state, f, indent=2)
         os.replace(tmp, FOCUS_STATE_FILE)
     except Exception:
-        try:
-            with open(FOCUS_STATE_FILE, "w", encoding="utf-8") as f:
-                json.dump(state, f, indent=2)
-        except Exception:
-            pass
+        pass
 
 
 def calc_efficiency_ratio(df, period=20):
@@ -134,9 +130,9 @@ def calc_van_tharp_qty(entry_price, stop_loss, capital=CAPITAL_INR, risk_pct=RIS
 
 
 def get_conviction_grade(score, er_val, rvol_val, rr_val, chop_val=50.0):
-    if score >= 85 and er_val >= 0.30 and chop_val <= 45.0 and rvol_val >= 1.50 and rr_val >= 2.0:
+    if score >= 85 and er_val >= 0.30 and chop_val <= 45.0 and rvol_val >= 1.10 and rr_val >= 2.0:
         return "💎 PLATINUM (A+ INSTITUTIONAL)"
-    if score >= 80 and er_val >= 0.25 and chop_val <= 55.0:
+    if score >= 78 and er_val >= 0.25 and chop_val <= 55.0:
         return "🔥 DIAMOND (HIGH CONVICTION)"
     return "⭐ GOLD (CLEAN TREND SETUP)"
 
@@ -176,12 +172,12 @@ def can_enter_focus(key, cat_label, score, er_val, rvol_val, rr_val, is_banned, 
     hhmm = now_ist.hour * 100 + now_ist.minute
 
     if cat_label in ("NSE", "INDEX") and OPENING_TRAP_START <= hhmm <= OPENING_TRAP_END:
-        return False, "Opening VWAP noise block (9:15-9:45 AM IST)"
+        return False, "Opening trap filter (9:15-9:30 AM IST)"
     if state.get("active", {}).get(key):
         return False, "Already active in Focus Desk"
     if state.get("cooldowns", {}).get(key, 0) > now_ts:
         return False, "Post-exit cooldown active"
-    if state.get("daily_count", 0) >= MAX_DAILY_TRADES:
+    if MAX_DAILY_TRADES is not None and state.get("daily_count", 0) >= MAX_DAILY_TRADES:
         return False, f"Daily Focus cap reached ({MAX_DAILY_TRADES})"
     if len(state.get("active", {})) >= MAX_ACTIVE_TRADES:
         return False, f"Active Focus cap reached ({MAX_ACTIVE_TRADES})"
@@ -194,7 +190,7 @@ def can_enter_focus(key, cat_label, score, er_val, rvol_val, rr_val, is_banned, 
     if er_val < MIN_ER_NORMAL:
         return False, f"Choppy ER {er_val:.2f} < {MIN_ER_NORMAL}"
     if chop_val > MAX_CHOP_INDEX:
-        return False, f"High CHOP {chop_val:.1f} > {MAX_CHOP_INDEX} (consolidation)"
+        return False, f"High CHOP {chop_val:.1f} > {MAX_CHOP_INDEX}"
     if norm_rvol < MIN_RVOL_SOFT:
         return False, f"Low Norm-RVOL {norm_rvol:.2f}x < {MIN_RVOL_SOFT}x"
     if rr_val < MIN_RR_RATIO:
