@@ -65,6 +65,20 @@ def _calc_hma(series: pd.Series, period: int = 55) -> pd.Series:
     return _calc_wma(2 * wma_half - wma_full, sqrt_len)
 
 
+def _calc_adx(h: pd.Series, l: pd.Series, c: pd.Series, period: int = 14) -> pd.Series:
+    up = h.diff()
+    dn = -l.diff()
+    pdm = np.where((up > dn) & (up > 0), up, 0.0)
+    mdm = np.where((dn > up) & (dn > 0), dn, 0.0)
+    prev_c = c.shift(1)
+    tr = pd.concat([(h - l), (h - prev_c).abs(), (l - prev_c).abs()], axis=1).max(axis=1)
+    trs = tr.ewm(alpha=1 / period, adjust=False).mean().replace(0, np.nan)
+    pdi = 100 * pd.Series(pdm, index=c.index).ewm(alpha=1 / period, adjust=False).mean() / trs
+    mdi = 100 * pd.Series(mdm, index=c.index).ewm(alpha=1 / period, adjust=False).mean() / trs
+    dx = 100 * (pdi - mdi).abs() / (pdi + mdi).replace(0, np.nan)
+    return dx.ewm(alpha=1 / period, adjust=False).mean()
+
+
 def _calc_supertrend(df: pd.DataFrame, period: int = 10, multiplier: float = 3.0) -> pd.Series:
     h, l, c = df["high"].astype(float), df["low"].astype(float), df["close"].astype(float)
     prev_c = c.shift(1)
@@ -117,10 +131,11 @@ def analyze_stock(symbol: str, df_daily: pd.DataFrame) -> dict | None:
     loss = (-delta.clip(upper=0)).ewm(alpha=1 / 14, adjust=False).mean().replace(0, np.nan)
     df["rsi"] = 100 - (100 / (1 + gain / loss))
 
-    # ATR (14) & Volume Spike
+    # ATR (14), ADX (14) & Volume Spike (RVOL)
     prev_c = c.shift(1)
     tr = pd.concat([(h - l), (h - prev_c).abs(), (l - prev_c).abs()], axis=1).max(axis=1)
     df["atr"] = tr.ewm(alpha=1 / 14, adjust=False).mean()
+    df["adx"] = _calc_adx(h, l, c, period=14)
     df["vol_avg20"] = v.rolling(20).mean()
     df["st_dir"] = _calc_supertrend(df, period=10, multiplier=3.0)
 
@@ -133,9 +148,11 @@ def analyze_stock(symbol: str, df_daily: pd.DataFrame) -> dict | None:
     ema200 = float(last["ema200"])
     hma55 = float(last["hma55"]) if pd.notna(last["hma55"]) else ema50
     rsi_val = float(last["rsi"]) if pd.notna(last["rsi"]) else 50.0
+    adx_val = float(last["adx"]) if pd.notna(last["adx"]) else 15.0
     atr_val = float(last["atr"]) if pd.notna(last["atr"]) and float(last["atr"]) > 0 else price * 0.015
     vol_avg = float(last["vol_avg20"]) if pd.notna(last["vol_avg20"]) else 0.0
-    vol_spike = vol_avg > 0 and float(v.iloc[-1]) >= vol_avg * 1.3
+    rvol = (float(v.iloc[-1]) / vol_avg) if vol_avg > 0 else 1.0
+    vol_spike = vol_avg > 0 and rvol >= 1.35
     st_dir = int(last["st_dir"]) if pd.notna(last["st_dir"]) else 0
 
     day_chg_pct = ((price - prev_close) / prev_close * 100.0) if prev_close > 0 else 0.0
@@ -192,13 +209,13 @@ def analyze_stock(symbol: str, df_daily: pd.DataFrame) -> dict | None:
 
     # Signal + Anti-Stop-Hunt SL & T1–T5 Targets
     if bull_ema and st_dir == 1 and rsi_val >= 52 and hma_bull:
-        signal = "SUPER BUY" if vol_spike else "BUY"
+        signal = "SUPER BUY" if (vol_spike and adx_val >= 22.0) else "BUY"
         score = min(100, bull_score)
         sl = price - 2.0 * atr_val
         risk = max(price - sl, atr_val)
         targets = [price + k * risk for k in (1.0, 1.8, 2.5, 3.5, 4.5)]
     elif bear_ema and st_dir == -1 and rsi_val <= 48 and not hma_bull:
-        signal = "SUPER SELL" if vol_spike else "SELL"
+        signal = "SUPER SELL" if (vol_spike and adx_val >= 22.0) else "SELL"
         score = min(100, bear_score)
         sl = price + 2.0 * atr_val
         risk = max(sl - price, atr_val)
@@ -222,6 +239,8 @@ def analyze_stock(symbol: str, df_daily: pd.DataFrame) -> dict | None:
         "ema200": round(ema200, 2),
         "hma55": round(hma55, 2),
         "rsi": round(rsi_val, 1),
+        "adx": round(adx_val, 1),
+        "rvol": round(rvol, 2),
         "supertrend": "BULL" if st_dir == 1 else ("BEAR" if st_dir == -1 else "FLAT"),
         "vol_spike": vol_spike,
         "high_52w": round(high_52w, 2),
