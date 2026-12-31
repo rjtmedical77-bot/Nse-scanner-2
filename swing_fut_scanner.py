@@ -11,10 +11,16 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
+try:
+    from diamond_filters import get_nifty_regime, check_minervini_sepa
+except Exception:
+    get_nifty_regime = None
+    check_minervini_sepa = None
+
 warnings.filterwarnings("ignore")
 
 # ==============================================================================
-# DHAVAL SWING FUTURES & CASH SCANNER — FULL MARKET MTF EDITION (2026)
+# DHAVAL SWING FUTURES & CASH SCANNER — DIAMOND MTF + SEPA EDITION (2026)
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 PERSONAL_CHAT_ID = (os.getenv("TG_CHAT_ID") or os.getenv("TELEGRAM_CHAT_ID") or "").strip()
@@ -28,6 +34,8 @@ NSE_EQUITY_CSV_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L
 CAPITAL_INR = 100000.0
 RISK_PCT = 1.0
 COOLDOWN_DAYS = 5
+MIN_RVOL_SWING = 1.35
+MIN_ADX_SWING = 22.0
 
 BROAD_BATCH_SIZE = 250
 DOWNLOAD_CHUNK_SIZE = 45
@@ -77,7 +85,9 @@ def fetch_full_nse_universe():
 
 
 def _last_weekday_of_month(year, month, target_weekday):
-    last_day = (datetime(year + 1, 1, 1, tzinfo=IST) if month == 12 else datetime(year, month + 1, 1, tzinfo=IST)) - timedelta(days=1)
+    last_day = (
+        datetime(year + 1, 1, 1, tzinfo=IST) if month == 12 else datetime(year, month + 1, 1, tzinfo=IST)
+    ) - timedelta(days=1)
     return last_day - timedelta(days=(last_day.weekday() - target_weekday) % 7)
 
 
@@ -90,6 +100,9 @@ def get_instrument_badge(sym, is_banned=False):
     now = get_ist_now()
     target_wd = 3 if clean == "SENSEX" else 1
     exp_dt = _last_weekday_of_month(now.year, now.month, target_wd)
+    # Republic Day holiday adjustment (Tue 26 Jan 2027 -> Mon 25 Jan 2027)
+    if exp_dt.year == 2027 and exp_dt.month == 1 and exp_dt.day == 26:
+        exp_dt = exp_dt - timedelta(days=1)
     if (exp_dt.date() - now.date()).days <= 5:
         nm, ny = (1, now.year + 1) if now.month == 12 else (now.month + 1, now.year)
         exp_dt = _last_weekday_of_month(ny, nm, target_wd)
@@ -123,8 +136,10 @@ def load_state():
 
 def save_state(state):
     try:
-        with open(STATE_FILE, "w", encoding="utf-8") as f:
+        tmp = f"{STATE_FILE}.tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
             json.dump(state, f, indent=2)
+        os.replace(tmp, STATE_FILE)
     except Exception:
         pass
 
@@ -174,14 +189,19 @@ def chunked_download(tickers, period, interval):
 def send_tg(chat_id, text):
     if not (TG_TOKEN and chat_id): return
     try:
-        requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage", json={"chat_id": chat_id, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True}, timeout=15)
+        requests.post(
+            f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage",
+            json={"chat_id": chat_id, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True},
+            timeout=15,
+        )
         time.sleep(1.5)
     except Exception:
         pass
 
 
-def analyze_swing_mtf(sym, d_df, w_df):
-    if d_df is None or len(d_df) < 120 or w_df is None or len(w_df) < 30: return None
+def analyze_swing_mtf(sym, d_df, w_df, regime="CHOP"):
+    if d_df is None or len(d_df) < 120 or w_df is None or len(w_df) < 30:
+        return None
     if isinstance(d_df.columns, pd.MultiIndex): d_df = d_df.droplevel(0, axis=1)
     if isinstance(w_df.columns, pd.MultiIndex): w_df = w_df.droplevel(0, axis=1)
     dc, wc = d_df["Close"], w_df["Close"]
@@ -194,21 +214,30 @@ def analyze_swing_mtf(sym, d_df, w_df):
     avg_vol = float(d_df["Volume"].iloc[-21:-1].mean()) if len(d_df) > 21 else float(d_df["Volume"].mean())
     rvol = (float(d_df["Volume"].iloc[-1]) / avg_vol) if avg_vol > 0 else 1.0
 
+    # Dead volume filter
+    if rvol < MIN_RVOL_SWING:
+        return None
+
     near_demand = price <= float(d_df["Low"].iloc[-21:-1].min()) * 1.035
     near_supply = price >= float(d_df["High"].iloc[-21:-1].max()) * 0.965
     bull_candle = float(dc.iloc[-1]) > float(d_df["Open"].iloc[-1])
     bear_candle = float(dc.iloc[-1]) < float(d_df["Open"].iloc[-1])
 
     side, setup_name = None, ""
-    if w_bull and de50 >= de200 and price > de20 and d_adx >= 20 and 50 <= d_rsi <= 72 and rvol >= 1.1:
+    if w_bull and de50 >= de200 and price > de20 and d_adx >= MIN_ADX_SWING and 50 <= d_rsi <= 72:
         side, setup_name = "BUY", "POSITIONAL BREAKOUT"
     elif near_demand and d_rsi <= 40 and bull_candle and price >= de200 * 0.94:
         side, setup_name = "BUY", "DEMAND ZONE REVERSAL"
-    elif w_bear and de50 <= de200 and price < de20 and d_adx >= 20 and 28 <= d_rsi <= 50 and rvol >= 1.1:
+    elif w_bear and de50 <= de200 and price < de20 and d_adx >= MIN_ADX_SWING and 28 <= d_rsi <= 50:
         side, setup_name = "SELL", "POSITIONAL BREAKDOWN"
     elif near_supply and d_rsi >= 64 and bear_candle and price <= de200 * 1.06:
         side, setup_name = "SELL", "SUPPLY ZONE REJECTION"
-    if not side: return None
+    if not side:
+        return None
+
+    # Regime check (block counter-trend sells in BULL market)
+    if side == "SELL" and regime == "BULL":
+        return None
 
     if side == "BUY":
         sl = min(price - 1.8 * d_atr, float(d_df["Low"].iloc[-10:].min()) - 0.3 * d_atr)
@@ -219,13 +248,20 @@ def analyze_swing_mtf(sym, d_df, w_df):
         risk = max(sl - price, 0.5 * d_atr)
         t1, t2, t3 = price - 1.5 * risk, price - 2.5 * risk, price - 3.5 * risk
     qty = max(1, math.floor((CAPITAL_INR * (RISK_PCT / 100.0)) / max(risk, 0.01)))
-    return {"sym": sym, "side": side, "setup": setup_name, "price": price, "sl": sl, "t1": t1, "t2": t2, "t3": t3, "qty": qty, "rsi": d_rsi, "adx": d_adx, "rvol": rvol}
+    return {
+        "sym": sym, "side": side, "setup": setup_name, "price": price,
+        "sl": sl, "t1": t1, "t2": t2, "t3": t3, "qty": qty,
+        "rsi": d_rsi, "adx": d_adx, "rvol": rvol,
+    }
 
 
 def main():
     state = load_state()
     alerted, offset, now_ts = state.setdefault("alerted", {}), int(state.get("_meta_offset", 0)), time.time()
     ban_set = get_fo_ban_set()
+    regime = get_nifty_regime() if get_nifty_regime else "CHOP"
+    print(f"[SWING MTF] NIFTY Regime: {regime}", flush=True)
+
     broad_universe = fetch_full_nse_universe()
     broad_slice = broad_universe[offset:offset + BROAD_BATCH_SIZE]
     state["_meta_offset"] = 0 if (offset + BROAD_BATCH_SIZE >= len(broad_universe)) else (offset + BROAD_BATCH_SIZE)
@@ -237,9 +273,17 @@ def main():
     hits = []
     for t in all_tickers:
         sym = t.replace(".NS", "").replace("^NSEI", "NIFTY").replace("^NSEBANK", "BANKNIFTY").replace("^BSESN", "SENSEX")
-        if alerted.get(sym, 0) > now_ts: continue
-        res = analyze_swing_mtf(sym, d_map.get(t), w_map.get(t))
-        if res: hits.append(res)
+        if alerted.get(sym, 0) > now_ts:
+            continue
+        res = analyze_swing_mtf(sym, d_map.get(t), w_map.get(t), regime=regime)
+        if not res:
+            continue
+        if res["side"] == "BUY" and check_minervini_sepa and not t.startswith("^"):
+            ok_sepa, sepa_reason = check_minervini_sepa(t)
+            if not ok_sepa:
+                print(f"[SEPA BLOCK] {sym}: {sepa_reason}", flush=True)
+                continue
+        hits.append(res)
 
     now_str = get_ist_now().strftime("%d %b %Y • %I:%M %p IST")
     for h in hits[:10]:
@@ -248,7 +292,7 @@ def main():
             f"<blockquote>{'🦁🟢' if h['side'] == 'BUY' else '🦁🔴'} <b>SWING {h['side']} — {h['sym']}</b>\n"
             f"{inst_badge}\n"
             f"🧠 Setup: <b>{h['setup']}</b> (Daily + Weekly Aligned)\n"
-            f"📅 {now_str}\n\n"
+            f"🌐 NIFTY Regime: <b>{regime}</b> | 📅 {now_str}\n\n"
             f"📍 Entry: <b>₹{h['price']:,.2f}</b>\n"
             f"🛑 Daily Closing SL: <b>₹{h['sl']:,.2f}</b> | 📦 1% Qty: <b>{h['qty']}</b>\n\n"
             f"🎯 T1: <b>₹{h['t1']:,.2f}</b> | T2: <b>₹{h['t2']:,.2f}</b> | T3: <b>₹{h['t3']:,.2f}</b>\n"
