@@ -74,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798733662.754791,
+  "_meta_last_global_ts": 1798734383.6855514,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3583.60009765625,
@@ -119,35 +119,31 @@
     "t1_hit": true
   },
   "GLOBAL:NATGAS": {
-    "side": "SELL",
-    "entry": 2.7090001106262207,
-    "sl": 2.6634410715108237,
-    "t1": 2.690776494980062,
-    "t2": 2.6771087832454428,
-    "t3": 2.6634410715108237,
-    "t4": 2.645217455864665,
-    "t5": 2.6224379363069663,
-    "is_carry": true,
-    "ts": 1798713027.083822,
-    "last_alert_price": 2.625,
-    "last_price_alert_ts": 1798713027.083822,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 18870,
-      "group": 16504
-    },
-    "entry_date": "31 Dec 2026",
-    "entry_time": "03:59 PM IST",
-    "t1_hit": true,
-    "t2_hit": true,
-    "t3_hit": true,
-    "t4_hit": true
+    "cooldown_until": 1798736186.795765
   },
   "GLOBAL:BTC": {
     "cooldown_until": 1798734719.1920834
   },
   "GLOBAL:BNB": {
-    "cooldown_until": 1798733981.3878675
+    "side": "SELL",
+    "entry": 462.1,
+    "sl": 475.6618799753417,
+    "t1": 451.25049601972665,
+    "t2": 443.11336803452167,
+    "t3": 434.97624004931663,
+    "t4": 424.12673606904326,
+    "t5": 410.56485609370156,
+    "is_carry": true,
+    "ts": 1798734394.5356684,
+    "last_alert_price": 462.1,
+    "last_price_alert_ts": 1798734394.5356684,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 18993,
+      "group": 16596
+    },
+    "entry_date": "31 Dec 2026",
+    "entry_time": "09:55 PM IST"
   },
   "GLOBAL:SOL": {
     "side": "SELL",
@@ -329,7 +325,25 @@
     "entry_time": "08:45 PM IST"
   },
   "GLOBAL:ETH": {
-    "cooldown_until": 1798733978.28049
+    "side": "SELL",
+    "entry": 1593.28,
+    "sl": 1656.8610725890564,
+    "t1": 1542.4151419287548,
+    "t2": 1504.266498375321,
+    "t3": 1466.117854821887,
+    "t4": 1415.2529967506418,
+    "t5": 1351.6719241615854,
+    "is_carry": false,
+    "ts": 1798734392.0214407,
+    "last_alert_price": 1593.28,
+    "last_price_alert_ts": 1798734392.0214407,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 18991,
+      "group": 16595
+    },
+    "entry_date": "31 Dec 2026",
+    "entry_time": "09:55 PM IST"
   },
   "MCX_ANGEL:SILVER": {
     "side": "BUY",
@@ -353,28 +367,7 @@
     "entry_time": "09:48 PM IST"
   },
   "GLOBAL:SILVER": {
-    "side": "BUY",
-    "entry": 42.47999954223633,
-    "sl": 43.02664229737522,
-    "t1": 42.792366830887126,
-    "t2": 43.02664229737522,
-    "t3": 43.26091776386332,
-    "t4": 43.573285052514116,
-    "t5": 43.96374416332761,
-    "is_carry": true,
-    "ts": 1798711122.9317899,
-    "last_alert_price": 43.31999969482422,
-    "last_price_alert_ts": 1798711122.9317899,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 18666,
-      "group": 16320
-    },
-    "entry_date": "31 Dec 2026",
-    "entry_time": "03:25 PM IST",
-    "t1_hit": true,
-    "t2_hit": true,
-    "t3_hit": true
+    "cooldown_until": 1798736185.5028508
   },
   "NSE:IRCTC": {
     "cooldown_until": 1798626427.865175
