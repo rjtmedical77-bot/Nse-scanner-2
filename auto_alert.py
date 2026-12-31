@@ -743,9 +743,15 @@ def update_position(positions, key, r, ffn, lot_size=0, is_banned=False, is_eod_
             ), base_mid, base_stamp
 
         if (price <= pos["sl"]) if side == "BUY" else (price >= pos["sl"]):
-            sl_label = "TRAILING SL HIT (PROFIT)" if pos.get("t2_hit") else ("COST-TO-COST EXIT" if pos.get("t1_hit") else "SL HIT")
+            t_done = [f"T{i}" for i in range(1, 6) if pos.get(f"t{i}_hit")]
+            done_line = f"\n✅ Already Hit: <b>{', '.join(t_done)}</b> (Partial Profit Booked)" if t_done else ""
+            sl_label = "TRAILING SL HIT (PROFIT)" if pos.get("t2_hit") else ("COST-TO-COST EXIT (T1 DONE)" if pos.get("t1_hit") else "SL HIT")
             positions[key] = {"cooldown_until": now_ts + SL_COOLDOWN_SEC}
-            return None, f"<blockquote>🛑 <b>{sl_label} — {r['name']}</b> ({pnl:+.2f}%)\n📍 Entry: <b>{ffn(entry)}</b> → Exit: <b>{ffn(price)}</b> (SL: {ffn(pos['sl'])})\n{pts_info}</blockquote>", base_mid, base_stamp
+            return None, (
+                f"<blockquote>🛑 <b>{sl_label} — {r['name']}</b> ({pnl:+.2f}%)\n"
+                f"📍 Entry: <b>{ffn(entry)}</b> → Exit: <b>{ffn(price)}</b> (SL: {ffn(pos['sl'])})\n"
+                f"{pts_info}{done_line}</blockquote>"
+            ), base_mid, base_stamp
 
         if r["side"] in ("BUY", "SELL") and r["side"] != side and r["score"] >= REVERSAL_MIN_SCORE:
             label = "CLOSE (PROFIT LOCK)" if pnl >= 0 else "EARLY EXIT (REVERSAL)"
