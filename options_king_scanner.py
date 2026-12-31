@@ -20,10 +20,10 @@ from diamond_filters import get_nifty_regime, check_diamond_rules
 warnings.filterwarnings("ignore")
 
 # ==============================================================================
-# DHAVAL OPTIONS LION KING — UNLIMITED PRO DIAMOND EDITION (NSE/BSE F&O + MCX ₹)
+# DHAVAL OPTIONS LION KING — MASTER WHALE EDITION (NSE/BSE F&O + MCX ₹)
 # MCX Options: GOLD, SILVER, CRUDEOIL, NATGAS, COPPER, ZINC (Verified Dec 2026)
 # Full Day Scan: NSE/BSE (9:15 AM - 3:45 PM) | MCX (9:00 AM - 11:55 PM IST)
-# No Daily Cap | No Hard Blocking | Pure Option Premium Buy / SL / T1-T4
+# No Daily Cap | Pure Option Premium Buy / SL / T1-T4 | Conviction Badges
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 OPTIONS_CHAT_ID = (
@@ -39,12 +39,13 @@ NSE_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 NSE_FO_LOTS_URL = "https://nsearchives.nseindia.com/content/fo/fo_mktlots.csv"
 ANGEL_SCRIP_MASTER_URL = "https://margincalculator.angelone.in/OpenAPI_File/files/OpenAPIScripMaster.json"
 
-MIN_LION_SCORE = 60
-MIN_ADX = 14.0
-MIN_RVOL = 0.50
+# Zero-miss balanced thresholds — quality is clearly shown via PLATINUM/DIAMOND/GOLD badge
+MIN_LION_SCORE = 55
+MIN_ADX = 12.0
+MIN_RVOL = 0.30
 MAX_DAILY_SIGNALS = None   # Unlimited!
 COOLDOWN_SEC = 1800        # 30-min cooldown per symbol after exit
-API_CALL_GAP = 1.8
+API_CALL_GAP = 1.6
 CHUNK_SIZE = 40
 CHUNK_SLEEP_SEC = 1.0
 ROTATE_BATCH_SIZE = 150
@@ -430,23 +431,23 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
     bull = (
         (20 if e9 > e21 else 0) + (15 if e21 > e50 else 0) + (15 if price > e200 else 0) +
         (10 if st_dir == 1 else 0) + (10 if price > vwap_val else 0) +
-        (15 if 46 <= cur_rsi <= 80 else 0) + (10 if cur_adx >= MIN_ADX else 0) +
+        (15 if 45 <= cur_rsi <= 82 else 0) + (10 if cur_adx >= MIN_ADX else 0) +
         (5 if rvol >= MIN_RVOL else 0)
     )
     bear = (
         (20 if e9 < e21 else 0) + (15 if e21 < e50 else 0) + (15 if price < e200 else 0) +
         (10 if st_dir == -1 else 0) + (10 if price < vwap_val else 0) +
-        (15 if 20 <= cur_rsi <= 54 else 0) + (10 if cur_adx >= MIN_ADX else 0) +
+        (15 if 18 <= cur_rsi <= 55 else 0) + (10 if cur_adx >= MIN_ADX else 0) +
         (5 if rvol >= MIN_RVOL else 0)
     )
 
     opt_type, score, bias = None, max(bull, bear), ""
-    if bull >= MIN_LION_SCORE and bull > bear + 8 and cur_adx >= MIN_ADX and rvol >= MIN_RVOL:
+    if bull >= MIN_LION_SCORE and bull > bear + 5 and cur_adx >= MIN_ADX and rvol >= MIN_RVOL:
         opt_type, score, bias = "CE", min(100, bull), "BULLISH RALLY"
         strike = math.floor(price / step) * step
         spot_risk = 1.5 * cur_atr
         htf_ok = price > e200
-    elif bear >= MIN_LION_SCORE and bear > bull + 8 and cur_adx >= MIN_ADX and rvol >= MIN_RVOL:
+    elif bear >= MIN_LION_SCORE and bear > bull + 5 and cur_adx >= MIN_ADX and rvol >= MIN_RVOL:
         opt_type, score, bias = "PE", min(100, bear), "BEARISH CRASH"
         strike = math.ceil(price / step) * step
         spot_risk = 1.5 * cur_atr
@@ -624,7 +625,7 @@ def main():
     regime = get_nifty_regime()
     print(f"[OPTIONS KING] Regime: {regime} | Daily Calls: {state['daily_count']} (UNLIMITED) | IST: {hhmm}", flush=True)
 
-    # 1) MCX FULL WINTER SESSION (9:00 AM - 11:55 PM IST) — All 6 Option-Enabled Commodities
+    # 1) MCX FULL WINTER SESSION (9:00 AM - 11:55 PM IST)
     mcx_scanned = 0
     if now_ist.weekday() < 5 and 900 <= hhmm <= 2350 and smart:
         for sym, spec in MCX_SPECS.items():
