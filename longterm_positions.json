@@ -129,7 +129,7 @@
     "entry_msg_id": 1554,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027365.708646,
-    "peak": 115.29000091552734
+    "peak": 115.58999633789062
   },
   "LT:AARTIDRUGS": {
     "active": true,
@@ -185,7 +185,7 @@
     "entry_msg_id": 1558,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027368.453964,
-    "peak": 1329.0999755859375
+    "peak": 1359.0
   },
   "LT:ACUTAAS": {
     "active": true,
@@ -214,8 +214,8 @@
     "entry_msg_id": 1560,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027369.6494052,
-    "last_52w_alert_price": 1574.0999755859375,
-    "peak": 1618.5999755859375
+    "last_52w_alert_price": 1660.5999755859375,
+    "peak": 1660.5999755859375
   },
   "LT:AEGISVOPAK": {
     "active": true,
@@ -316,7 +316,7 @@
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027374.330203,
     "last_52w_alert_price": 748.9000244140625,
-    "peak": 753.2000122070312
+    "peak": 756.2000122070312
   },
   "LT:AKUMS": {
     "active": true,
@@ -345,7 +345,7 @@
     "entry_msg_id": 1568,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027375.88211,
-    "peak": 1076.449951171875
+    "peak": 1095.699951171875
   },
   "LT:ALIVUS": {
     "active": true,
@@ -359,7 +359,7 @@
     "entry_msg_id": 1569,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027376.4650755,
-    "peak": 1555.0,
+    "peak": 1565.0,
     "last_52w_alert_price": 1555.0
   },
   "LT:AMAGI": {
@@ -374,7 +374,7 @@
     "entry_msg_id": 1570,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027377.1379209,
-    "peak": 593.4500122070312
+    "peak": 599.2999877929688
   },
   "LT:ANANDRATHI": {
     "active": true,
@@ -402,7 +402,7 @@
     "entry_msg_id": 1572,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027378.3899117,
-    "peak": 388.0
+    "peak": 388.79998779296875
   },
   "LT:ANTHEM": {
     "active": true,
@@ -445,7 +445,8 @@
     "entry_msg_id": 1575,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027380.2493894,
-    "peak": 9484.5
+    "peak": 9618.0,
+    "last_52w_alert_price": 9618.0
   },
   "LT:ARFIN": {
     "active": true,
@@ -515,7 +516,7 @@
     "entry_msg_id": 1580,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027383.381522,
-    "peak": 650.0999755859375
+    "peak": 650.3499755859375
   },
   "LT:ASAHIINDIA": {
     "active": true,
@@ -657,7 +658,7 @@
     "entry_msg_id": 1590,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027389.6810381,
-    "peak": 11678.0
+    "peak": 11823.0
   },
   "LT:BANCOINDIA": {
     "active": true,
@@ -845,7 +846,7 @@
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027398.33246,
     "last_52w_alert_price": 938.2999877929688,
-    "peak": 945.5999755859375
+    "peak": 954.3499755859375
   },
   "LT:CIPLA": {
     "active": true,
@@ -888,7 +889,7 @@
     "entry_msg_id": 1606,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027400.536872,
-    "peak": 2621.60009765625
+    "peak": 2637.39990234375
   },
   "LT:CPPLUS": {
     "active": true,
@@ -1048,7 +1049,7 @@
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027407.4147637,
     "last_52w_alert_price": 8404.0,
-    "peak": 8439.5
+    "peak": 8485.5
   },
   "LT:EMCURE": {
     "active": true,
@@ -1092,7 +1093,7 @@
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027409.246616,
     "last_52w_alert_price": 410.5,
-    "peak": 413.5
+    "peak": 417.0
   },
   "LT:FAZE3Q": {
     "active": true,
@@ -1218,7 +1219,7 @@
     "entry_msg_id": 1628,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027414.681849,
-    "peak": 3370.89990234375
+    "peak": 3377.0
   },
   "LT:GLAXO": {
     "active": true,
@@ -1232,7 +1233,7 @@
     "entry_msg_id": 1629,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027415.2835264,
-    "peak": 2895.300048828125
+    "peak": 2898.800048828125
   },
   "LT:GLENMARK": {
     "active": true,
@@ -1334,7 +1335,7 @@
     "entry_msg_id": 1636,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027419.5797768,
-    "peak": 1425.0
+    "peak": 1434.5
   },
   "LT:HIKAL": {
     "active": true,
@@ -1377,7 +1378,7 @@
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027422.0404716,
     "last_52w_alert_price": 576.3499755859375,
-    "peak": 576.3499755859375
+    "peak": 582.0
   },
   "LT:ICIL": {
     "active": true,
@@ -1391,7 +1392,7 @@
     "entry_msg_id": 1639,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027422.667205,
-    "peak": 683.4500122070312
+    "peak": 685.9500122070312
   },
   "LT:IGIL": {
     "active": true,
@@ -1434,7 +1435,8 @@
     "entry_msg_id": 1642,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027424.627922,
-    "peak": 911.0
+    "peak": 925.2999877929688,
+    "last_52w_alert_price": 925.2999877929688
   },
   "LT:INOXINDIA": {
     "active": true,
@@ -1462,7 +1464,7 @@
     "entry_msg_id": 1644,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027426.176384,
-    "peak": 199.8300018310547
+    "peak": 201.0500030517578
   },
   "LT:JASH": {
     "active": true,
@@ -1518,7 +1520,7 @@
     "entry_msg_id": 1648,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027428.5974336,
-    "peak": 313.75
+    "peak": 314.5
   },
   "LT:JUBLPHARMA": {
     "active": true,
@@ -1546,7 +1548,7 @@
     "entry_msg_id": 1650,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027429.8160472,
-    "peak": 1204.5,
+    "peak": 1229.800048828125,
     "last_52w_alert_price": 1204.5
   },
   "LT:KALYANKJIL": {
@@ -1576,7 +1578,7 @@
     "entry_msg_id": 1652,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027431.0485923,
-    "peak": 4467.39990234375
+    "peak": 4544.2001953125
   },
   "LT:KMEW": {
     "active": true,
@@ -1619,7 +1621,7 @@
     "entry_msg_id": 1655,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027433.1762145,
-    "peak": 516.75
+    "peak": 521.7000122070312
   },
   "LT:KPRMILL": {
     "active": true,
@@ -1722,7 +1724,7 @@
     "entry_msg_id": 1662,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027437.799695,
-    "peak": 1248.0
+    "peak": 1280.0
   },
   "LT:LTTS": {
     "active": true,
@@ -1742,7 +1744,7 @@
   "LT:LUMAXTECH": {
     "active": true,
     "entry": 2580.5,
-    "sl": 2295.547150504466,
+    "sl": 2580.5,
     "t1": 2865.452849495534,
     "t2": 3093.415129091961,
     "t3": 3378.3679785874947,
@@ -1751,8 +1753,9 @@
     "entry_msg_id": 1664,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027439.0374167,
-    "last_52w_alert_price": 2580.5,
-    "peak": 2750.199951171875
+    "last_52w_alert_price": 2879.89990234375,
+    "peak": 2879.89990234375,
+    "t1_hit": true
   },
   "LT:MACPOWER": {
     "active": true,
@@ -1809,7 +1812,7 @@
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027441.4704986,
     "last_52w_alert_price": 2840.0,
-    "peak": 2840.800048828125
+    "peak": 2846.5
   },
   "LT:MANOMAY": {
     "active": true,
@@ -1866,7 +1869,7 @@
     "entry_msg_id": 1672,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027444.2131503,
-    "peak": 198.2899932861328
+    "peak": 204.6999969482422
   },
   "LT:MCX": {
     "active": true,
@@ -1909,7 +1912,7 @@
     "entry_msg_id": 1675,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027445.996565,
-    "peak": 274.3500061035156,
+    "peak": 277.95001220703125,
     "last_52w_alert_price": 274.3500061035156
   },
   "LT:MENONBE": {
@@ -2024,8 +2027,8 @@
     "entry_msg_id": 1682,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027451.644529,
-    "last_52w_alert_price": 1306.9000244140625,
-    "peak": 1325.0
+    "last_52w_alert_price": 1352.0,
+    "peak": 1352.0
   },
   "LT:NAVINFLUOR": {
     "active": true,
@@ -2054,7 +2057,7 @@
     "entry_msg_id": 1684,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027453.0956407,
-    "peak": 209.1300048828125
+    "peak": 214.36000061035156
   },
   "LT:NGIL": {
     "active": true,
@@ -2097,7 +2100,7 @@
     "entry_msg_id": 1686,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027454.9615338,
-    "peak": 516.0999755859375
+    "peak": 525.6500244140625
   },
   "LT:NRL": {
     "active": true,
@@ -2111,7 +2114,7 @@
     "entry_msg_id": 1687,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027455.552459,
-    "peak": 207.1199951171875
+    "peak": 211.1300048828125
   },
   "LT:NYKAA": {
     "active": true,
@@ -2125,7 +2128,7 @@
     "entry_msg_id": 1688,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027456.155661,
-    "peak": 383.79998779296875,
+    "peak": 385.6000061035156,
     "last_52w_alert_price": 383.79998779296875
   },
   "LT:OBEROIRLTY": {
@@ -2196,7 +2199,7 @@
     "entry_msg_id": 1693,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027459.4036055,
-    "peak": 361.25
+    "peak": 362.8500061035156
   },
   "LT:PARAS": {
     "active": true,
@@ -2213,7 +2216,7 @@
     "peak": 1622.0
   },
   "LT:PATELRMART": {
-    "active": true,
+    "active": false,
     "entry": 245.97999572753906,
     "sl": 220.65753470368242,
     "t1": 271.3024567513957,
@@ -2308,7 +2311,7 @@
     "entry_msg_id": 1701,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027464.584094,
-    "peak": 2402.300048828125
+    "peak": 2414.5
   },
   "LT:PNB": {
     "active": true,
@@ -2436,7 +2439,7 @@
     "entry_msg_id": 1710,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027470.9229724,
-    "peak": 1731.4000244140625
+    "peak": 1750.699951171875
   },
   "LT:RBLBANK": {
     "active": true,
@@ -2479,7 +2482,7 @@
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027472.914854,
     "last_52w_alert_price": 912.5,
-    "peak": 913.1500244140625
+    "peak": 915.1500244140625
   },
   "LT:ROLEXRINGS": {
     "active": true,
@@ -2535,7 +2538,7 @@
     "entry_msg_id": 1717,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027475.4226835,
-    "peak": 1999.5999755859375
+    "peak": 2024.0999755859375
   },
   "LT:RUBICON": {
     "active": true,
@@ -2763,7 +2766,8 @@
     "entry_msg_id": 1732,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798027486.2096314,
-    "peak": 4726.7998046875
+    "peak": 4750.5,
+    "last_52w_alert_price": 4750.5
   },
   "LT:SIKKO": {
     "active": true,
@@ -2995,7 +2999,7 @@
     "entry_msg_id": null,
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798031592.6805353,
-    "peak": 17.329999923706055
+    "peak": 17.059999465942383
   },
   "LT:CIFL": {
     "active": true,
@@ -3041,7 +3045,7 @@
     "entry_date": "23 Dec 2026",
     "entry_ts": 1798031608.2112858,
     "last_52w_low_price": 85.2699966430664,
-    "peak": 85.2699966430664
+    "peak": 85.01000213623047
   },
   "LT:NTPCGREEN": {
     "active": true,
@@ -3313,7 +3317,7 @@
     "side": "BUY",
     "entry": 1480.699951171875,
     "sl": 1362.243955078125,
-    "peak": 1531.4000244140625,
+    "peak": 1545.4000244140625,
     "t1": 1599.155947265625,
     "t2": 1693.920744140625,
     "t3": 1812.376740234375,
@@ -3367,7 +3371,7 @@
     "side": "BUY",
     "entry": 1964.5999755859375,
     "sl": 1817.9292880700839,
-    "peak": 1964.5999755859375,
+    "peak": 1980.199951171875,
     "t1": 2111.270663101791,
     "t2": 2228.607213114474,
     "t3": 2375.2779006303276,
@@ -3379,5 +3383,77 @@
     },
     "entry_date": "30 Dec 2026",
     "entry_ts": 1798629968.6084702
+  },
+  "LT:DANGEE": {
+    "active": true,
+    "side": "SELL",
+    "entry": 2.5199999809265137,
+    "sl": 2.721599979400635,
+    "peak": 2.5199999809265137,
+    "t1": 2.318399982452392,
+    "t2": 2.157119983673095,
+    "t3": 1.9555199851989737,
+    "t4": 1.7135999870300278,
+    "t5": 1.4111999893188456,
+    "entry_msg_id": {
+      "personal": null,
+      "group": null
+    },
+    "entry_date": "31 Dec 2026",
+    "entry_ts": 1798717332.0003579
+  },
+  "LT:EIHOTEL": {
+    "active": true,
+    "side": "BUY",
+    "entry": 352.04998779296875,
+    "sl": 323.88598876953125,
+    "peak": 352.04998779296875,
+    "t1": 380.21398681640625,
+    "t2": 402.7451860351562,
+    "t3": 430.9091850585937,
+    "t4": 464.70598388671874,
+    "t5": 506.95198242187496,
+    "entry_msg_id": {
+      "personal": 18905,
+      "group": 16535
+    },
+    "entry_date": "31 Dec 2026",
+    "entry_ts": 1798717336.0436683
+  },
+  "LT:FINEORG": {
+    "active": true,
+    "side": "BUY",
+    "entry": 6966.0,
+    "sl": 6408.72,
+    "peak": 6966.0,
+    "t1": 7523.28,
+    "t2": 7969.103999999999,
+    "t3": 8526.383999999998,
+    "t4": 9195.119999999999,
+    "t5": 10031.039999999999,
+    "entry_msg_id": {
+      "personal": 18906,
+      "group": 16536
+    },
+    "entry_date": "31 Dec 2026",
+    "entry_ts": 1798717339.4659436
+  },
+  "LT:RKEC": {
+    "active": true,
+    "side": "SELL",
+    "entry": 18.65999984741211,
+    "sl": 20.15279983520508,
+    "peak": 18.65999984741211,
+    "t1": 17.16719985961914,
+    "t2": 15.972959869384763,
+    "t3": 14.480159881591792,
+    "t4": 12.688799896240226,
+    "t5": 10.44959991455077,
+    "entry_msg_id": {
+      "personal": null,
+      "group": null
+    },
+    "entry_date": "31 Dec 2026",
+    "entry_ts": 1798717369.5738358
   }
 }
