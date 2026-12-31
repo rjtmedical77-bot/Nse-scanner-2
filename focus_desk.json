@@ -1,9 +1,10 @@
 {
   "date": "2026-12-31",
-  "daily_count": 2,
+  "daily_count": 3,
   "daily_symbols": [
     "GLOBAL:BTC",
-    "GLOBAL:BNB"
+    "GLOBAL:BNB",
+    "GLOBAL:COPPER"
   ],
   "active": {
     "NSE:VEDL": {
@@ -55,6 +56,16 @@
       "htf_ok": true,
       "is_banned": false,
       "tp_stage": 0
+    },
+    "GLOBAL:COPPER": {
+      "cat": "GLOBAL",
+      "entry_ts": 1798678106.990554,
+      "entry_time": "06:18 AM IST",
+      "adx": 22.36,
+      "er": 0.33,
+      "htf_ok": true,
+      "is_banned": false,
+      "tp_stage": 0
     }
   },
   "msg_ids": {
@@ -62,7 +73,8 @@
     "NSE:CROMPTON": 12676,
     "NSE:POLYCAB": 12681,
     "GLOBAL:BTC": 14050,
-    "GLOBAL:BNB": 14053
+    "GLOBAL:BNB": 14053,
+    "GLOBAL:COPPER": 14065
   },
   "cooldowns": {
     "GLOBAL:ETH": 1798669261.25661,
