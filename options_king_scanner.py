@@ -20,9 +20,10 @@ from diamond_filters import get_nifty_regime, check_diamond_rules
 warnings.filterwarnings("ignore")
 
 # ==============================================================================
-# DHAVAL OPTIONS LION KING — UNLIMITED BEST-SETUP EDITION (NSE/BSE F&O + MCX ₹)
+# DHAVAL OPTIONS LION KING — UNLIMITED PRO DIAMOND EDITION (NSE/BSE F&O + MCX ₹)
 # Full Day Scan: NSE/BSE (9:15 AM - 3:45 PM) | MCX (9:00 AM - 11:55 PM IST)
-# No Daily Cap | Pure Option Premium Buy / SL / T1-T4
+# No Daily Cap | No Hard Blocking | Conviction Badges: PLATINUM / DIAMOND / GOLD
+# Pure Option Premium Buy / SL / T1-T4
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 OPTIONS_CHAT_ID = (
@@ -38,13 +39,13 @@ NSE_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 NSE_FO_LOTS_URL = "https://nsearchives.nseindia.com/content/fo/fo_mktlots.csv"
 ANGEL_SCRIP_MASTER_URL = "https://margincalculator.angelone.in/OpenAPI_File/files/OpenAPIScripMaster.json"
 
-# No daily cap — every valid best opportunity is captured!
-MIN_LION_SCORE = 70
-MIN_ADX = 18.0
-MIN_RVOL = 0.85
-MAX_DAILY_SIGNALS = None   # Unlimited! (Set an int if you ever want a cap)
-COOLDOWN_SEC = 1800        # 30-min cooldown per symbol after exit (prevents repeat spam)
-API_CALL_GAP = 2.0
+# Relaxed thresholds so NO good opportunity is missed — quality shown via badge!
+MIN_LION_SCORE = 60
+MIN_ADX = 14.0
+MIN_RVOL = 0.50
+MAX_DAILY_SIGNALS = None   # Unlimited!
+COOLDOWN_SEC = 1800        # 30-min cooldown per symbol after exit
+API_CALL_GAP = 1.8
 CHUNK_SIZE = 40
 CHUNK_SLEEP_SEC = 1.0
 ROTATE_BATCH_SIZE = 150
@@ -395,6 +396,14 @@ def send_tg(text, reply_to_msg_id=None):
     return None
 
 
+def _get_grade_badge(score, adx_val, rvol_val):
+    if score >= 85 and adx_val >= 25 and rvol_val >= 1.35:
+        return "💎 <b>PLATINUM A+</b>"
+    if score >= 75 and adx_val >= 20 and rvol_val >= 1.0:
+        return "🌙🔥 <b>DIAMOND PRO</b>"
+    return "⭐ <b>GOLD SETUP</b>"
+
+
 def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_label=""):
     if df is None or len(df) < 60:
         return None
@@ -419,23 +428,23 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
     bull = (
         (20 if e9 > e21 else 0) + (15 if e21 > e50 else 0) + (15 if price > e200 else 0) +
         (10 if st_dir == 1 else 0) + (10 if price > vwap_val else 0) +
-        (15 if 48 <= cur_rsi <= 78 else 0) + (10 if cur_adx >= MIN_ADX else 0) +
+        (15 if 46 <= cur_rsi <= 80 else 0) + (10 if cur_adx >= MIN_ADX else 0) +
         (5 if rvol >= MIN_RVOL else 0)
     )
     bear = (
         (20 if e9 < e21 else 0) + (15 if e21 < e50 else 0) + (15 if price < e200 else 0) +
         (10 if st_dir == -1 else 0) + (10 if price < vwap_val else 0) +
-        (15 if 22 <= cur_rsi <= 52 else 0) + (10 if cur_adx >= MIN_ADX else 0) +
+        (15 if 20 <= cur_rsi <= 54 else 0) + (10 if cur_adx >= MIN_ADX else 0) +
         (5 if rvol >= MIN_RVOL else 0)
     )
 
     opt_type, score, bias = None, max(bull, bear), ""
-    if bull >= MIN_LION_SCORE and bull > bear + 10 and cur_adx >= MIN_ADX and rvol >= MIN_RVOL:
+    if bull >= MIN_LION_SCORE and bull > bear + 8 and cur_adx >= MIN_ADX and rvol >= MIN_RVOL:
         opt_type, score, bias = "CE", min(100, bull), "BULLISH RALLY"
         strike = int(math.floor(price / step) * step)
         spot_risk = 1.5 * cur_atr
         htf_ok = price > e200
-    elif bear >= MIN_LION_SCORE and bear > bull + 10 and cur_adx >= MIN_ADX and rvol >= MIN_RVOL:
+    elif bear >= MIN_LION_SCORE and bear > bull + 8 and cur_adx >= MIN_ADX and rvol >= MIN_RVOL:
         opt_type, score, bias = "PE", min(100, bear), "BEARISH CRASH"
         strike = int(math.ceil(price / step) * step)
         spot_risk = 1.5 * cur_atr
@@ -446,7 +455,7 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
     exp_lbl, is_e4 = get_expiry_info(sym, category)
     if category == "MCX" and contract_label:
         exp_lbl = f"{contract_label} • {exp_lbl}"
-    is_carry = bool(htf_ok and cur_adx >= 26 and score >= 85 and not is_banned and not is_e4)
+    is_carry = bool(htf_ok and cur_adx >= 25 and score >= 82 and not is_banned and not is_e4)
 
     return {
         "sym": sym, "category": category, "opt_type": opt_type, "strike": strike,
@@ -529,7 +538,6 @@ def _process_signal(smart, state, positions, key, sym, cat, sig, is_eod_window, 
     if not sig or is_eod_window or positions.get(key, {}).get("cooldown_until", 0) > now_ts:
         return
     if MAX_DAILY_SIGNALS is not None and state.get("daily_count", 0) >= MAX_DAILY_SIGNALS:
-        print(f"[DAILY CAP] Max {MAX_DAILY_SIGNALS} calls reached today. Skipping {sym}.", flush=True)
         return
 
     ok_d, d_reason = check_diamond_rules(
@@ -545,6 +553,7 @@ def _process_signal(smart, state, positions, key, sym, cat, sig, is_eod_window, 
 
     label = f"{sym} {sig['strike']} {sig['opt_type']}"
     icon = "👑💎🟢" if sig["opt_type"] == "CE" else "👑💎🔴"
+    grade = _get_grade_badge(sig["score"], sig["adx"], sig["rvol"])
     mode_lbl = "🦁🔥 <b>STRONG HOLD / CARRY FORWARD</b>" if sig["is_carry"] else "⚡ <b>INTRADAY ONLY</b>"
     lot_txt = f" | 📦 Lot: <b>{sig['lot']}</b>" if sig["lot"] else ""
 
@@ -570,7 +579,7 @@ def _process_signal(smart, state, positions, key, sym, cat, sig, is_eod_window, 
 
     card = (
         f"<blockquote>"
-        f"{icon} <b>BUY {label}</b> ({cat})\n"
+        f"{icon} <b>BUY {label}</b> ({cat}) • {grade}\n"
         f"{mode_lbl}\n"
         f"🏆 Score: <b>{sig['score']}/100</b> | 📅 Exp: <b>{sig['exp_lbl']}</b>{lot_txt}\n\n"
         f"{price_block}\n"
