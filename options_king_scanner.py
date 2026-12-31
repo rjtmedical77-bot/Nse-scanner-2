@@ -16,14 +16,16 @@ from SmartApi import SmartConnect
 
 from contract_resolver import resolve_mcx_contract
 from diamond_filters import get_nifty_regime, check_diamond_rules
+from gamma_blast_radar import analyze_gamma_blast
 
 warnings.filterwarnings("ignore")
 
 # ==============================================================================
-# DHAVAL OPTIONS LION KING — MASTER WHALE EDITION (NSE/BSE F&O + MCX ₹)
+# DHAVAL OPTIONS LION KING — MASTER WHALE + GAMMA BLAST EDITION
 # MCX Options: GOLD, SILVER, CRUDEOIL, NATGAS, COPPER, ZINC (Verified Dec 2026)
 # Full Day Scan: NSE/BSE (9:15 AM - 3:45 PM) | MCX (9:00 AM - 11:55 PM IST)
 # No Daily Cap | Nearest Live ATM Strike | Pure Option Premium Buy / SL / T1-T4
+# Integrated with gamma_blast_radar.py (Delta, Gamma, Theta/hr & Live OI)
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 OPTIONS_CHAT_ID = (
@@ -39,7 +41,6 @@ NSE_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 NSE_FO_LOTS_URL = "https://nsearchives.nseindia.com/content/fo/fo_mktlots.csv"
 ANGEL_SCRIP_MASTER_URL = "https://margincalculator.angelone.in/OpenAPI_File/files/OpenAPIScripMaster.json"
 
-# Zero-miss balanced thresholds — quality is clearly shown via PLATINUM/DIAMOND/GOLD badge
 MIN_LION_SCORE = 55
 MIN_ADX = 12.0
 MIN_RVOL = 0.30
@@ -217,8 +218,15 @@ def find_option_contract(sym, strike, opt_type, category):
         return None
     # Sort by nearest valid expiry first, then closest available ATM strike!
     matches.sort(key=lambda x: (x[0], x[1]))
-    _, _, tradingsymbol, token, exch, matched_strike = matches[0]
-    return {"symbol": tradingsymbol, "token": token, "exch": exch, "strike": matched_strike}
+    exp_dt, _, tradingsymbol, token, exch, matched_strike = matches[0]
+    days_left = max(0.08, float((exp_dt - now_date).days))
+    return {
+        "symbol": tradingsymbol,
+        "token": token,
+        "exch": exch,
+        "strike": matched_strike,
+        "days_to_exp": days_left,
+    }
 
 
 def fetch_live_option_ltp(smart, opt_meta):
@@ -561,6 +569,21 @@ def _process_signal(smart, state, positions, key, sym, cat, sig, is_eod_window, 
 
     use_strike = opt_meta["strike"] if (opt_meta and opt_meta.get("strike")) else sig["strike"]
     strike_str = int(use_strike) if float(use_strike) == int(use_strike) else use_strike
+    days_to_exp = float(opt_meta["days_to_exp"]) if (opt_meta and opt_meta.get("days_to_exp")) else 1.0
+
+    # Gamma Blast Radar: Black-Scholes Greeks + Live Angel One OI
+    g_info = analyze_gamma_blast(
+        smart,
+        opt_meta["exch"] if opt_meta else ("MCX" if cat == "MCX" else "NFO"),
+        f"{sym}_{strike_str}",
+        opt_meta["token"] if (opt_meta and sig["opt_type"] == "CE") else "",
+        opt_meta["token"] if (opt_meta and sig["opt_type"] == "PE") else "",
+        sig["spot"],
+        float(use_strike),
+        sig["opt_type"],
+        days_to_exp=days_to_exp,
+    )
+
     label = f"{sym} {strike_str} {sig['opt_type']}"
     icon = "👑💎🟢" if sig["opt_type"] == "CE" else "👑💎🔴"
     grade = _get_grade_badge(sig["score"], sig["adx"], sig["rvol"])
@@ -592,7 +615,8 @@ def _process_signal(smart, state, positions, key, sym, cat, sig, is_eod_window, 
         f"{icon} <b>BUY {label}</b> ({cat}) • {grade}\n"
         f"{mode_lbl}\n"
         f"🏆 Score: <b>{sig['score']}/100</b> | 📅 Exp: <b>{sig['exp_lbl']}</b>{lot_txt}\n\n"
-        f"{price_block}\n"
+        f"{price_block}"
+        f"{g_info['summary_html']}\n"
         f"<i>(Ref Spot/Fut: ₹{sig['spot']:,.2f} | ADX: {sig['adx']:.1f} | RVOL: {sig['rvol']:.2f}x)</i>"
         f"</blockquote>"
     )
