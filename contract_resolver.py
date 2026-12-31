@@ -29,6 +29,8 @@ MCX_ALIASES = {
     "ALUMINIUM": "ALUMINIUM",
 }
 
+BFO_INDICES = {"SENSEX", "BANKEX"}
+
 
 def _parse_expiry(exp_str: str):
     if not exp_str:
@@ -56,6 +58,7 @@ def load_scrip_master(force: bool = False):
         "Accept-Encoding": "gzip, deflate",
         "Connection": "keep-alive",
     }
+    tmp_file = f"{CACHE_FILE}.tmp"
     for url in SCRIP_URLS:
         for attempt in range(3):
             try:
@@ -68,10 +71,16 @@ def load_scrip_master(force: bool = False):
                     raw = b"".join(chunks).decode("utf-8")
                     data = json.loads(raw)
                     if isinstance(data, list) and len(data) > 1000:
-                        with open(CACHE_FILE, "w", encoding="utf-8") as f:
+                        with open(tmp_file, "w", encoding="utf-8") as f:
                             json.dump(data, f)
+                        os.replace(tmp_file, CACHE_FILE)
                         return data
             except Exception:
+                if os.path.exists(tmp_file):
+                    try:
+                        os.remove(tmp_file)
+                    except Exception:
+                        pass
                 time.sleep(1.5 * (attempt + 1))
 
     if os.path.exists(CACHE_FILE):
@@ -136,13 +145,14 @@ def resolve_mcx_contract(commodity: str, month_hint: str = None, rollover_days: 
 
 def resolve_nfo_future(symbol_name: str, month_hint: str = None, rollover_days: int = 4):
     base = symbol_name.upper().strip()
+    target_exch = "BFO" if base in BFO_INDICES else "NFO"
     rows = load_scrip_master()
     today = datetime.now().date()
     cutoff = today + timedelta(days=rollover_days)
 
     candidates = []
     for r in rows:
-        if r.get("exch_seg") != "NFO":
+        if r.get("exch_seg") != target_exch:
             continue
         if r.get("name", "").upper() != base:
             continue
@@ -176,7 +186,7 @@ def resolve_nfo_future(symbol_name: str, month_hint: str = None, rollover_days: 
     exp_dt, r = chosen
     mon_tag = exp_dt.strftime("%b").upper()
     return {
-        "exchange": "NFO",
+        "exchange": target_exch,
         "symbol": r["symbol"],
         "token": str(r["token"]),
         "expiry": r.get("expiry", ""),
