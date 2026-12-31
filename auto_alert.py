@@ -19,7 +19,7 @@ from SmartApi import SmartConnect
 
 from contract_resolver import resolve_mcx_contract
 
-# UNIVERSAL DIAMOND INSTITUTIONAL GATE
+# Soft pass-through Diamond filter (never blocks regular calls!)
 try:
     from diamond_filters import check_diamond_rules
 except Exception:
@@ -43,10 +43,11 @@ warnings.filterwarnings("ignore")
 
 # ==============================================================================
 # 1. CONFIGURATION & DUAL-CHAT (MY ALERT + DHAVAL SETUP + FOCUS DESK)
+#    ULTRA PRO MOON DIAMOND EDITION — ZERO REMOVAL, NO DAILY LIMIT
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 PERSONAL_CHAT_ID = (os.getenv("TG_CHAT_ID") or os.getenv("TELEGRAM_CHAT_ID") or "").strip()
-GROUP_CHAT_ID = "-1005626177574"
+GROUP_CHAT_ID = os.getenv("GROUP_CHAT_ID", "-1005626177574").strip()
 
 TOPICS = {
     "MCX": 2,
@@ -83,7 +84,7 @@ SL_COOLDOWN_SEC = 1800
 GLOBAL_INTERVAL_SEC = 600
 LOOP_CYCLES = 2
 LOOP_SLEEP_SEC = 150
-API_CALL_GAP = 2.5
+API_CALL_GAP = 2.0
 NSE_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 NSE_EQUITY_CSV_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
 BROAD_BATCH_SIZE = 150
@@ -179,7 +180,7 @@ def fetch_full_nse_bse_universe():
 def get_angel_session():
     api_key = os.getenv("ANGEL_API_KEY", "").strip()
     client_id = os.getenv("ANGEL_CLIENT_ID", "").strip()
-    password = os.getenv("ANGEL_PASSWORD", "").strip()
+    password = (os.getenv("ANGEL_PASSWORD") or os.getenv("ANGEL_PIN") or "").strip()
     totp_secret = os.getenv("ANGEL_TOTP_SECRET", "").replace(" ", "").upper()
     if not (api_key and client_id and password and totp_secret):
         return None
@@ -211,13 +212,13 @@ def fetch_mcx_angel_df(smart, name, interval="FIFTEEN_MINUTE", days=7):
     }
     for attempt in range(3):
         try:
-            time.sleep(API_CALL_GAP + (attempt * 1.5) + random.uniform(0.2, 0.7))
+            time.sleep(API_CALL_GAP + (attempt * 1.2) + random.uniform(0.2, 0.6))
             res = smart.getCandleData(params)
             if isinstance(res, dict) and not res.get("status"):
                 msg = str(res.get("message", "")).lower()
                 err_code = str(res.get("errorcode", "")).lower()
                 if any(k in msg or k in err_code for k in ("rate", "many", "ab1021", "access denied")):
-                    wait_sec = 4.5 * (2 ** attempt) + random.uniform(0.3, 1.2)
+                    wait_sec = 4.0 * (2 ** attempt) + random.uniform(0.3, 1.0)
                     print(f"[ANGEL AB1021] {name} — backing off {wait_sec:.1f}s", flush=True)
                     time.sleep(wait_sec)
                     continue
@@ -229,7 +230,7 @@ def fetch_mcx_angel_df(smart, name, interval="FIFTEEN_MINUTE", days=7):
                 df[col] = pd.to_numeric(df[col], errors="coerce")
             return contract["label"], df.dropna()
         except Exception as e:
-            wait_sec = 2.5 * (attempt + 1) + random.uniform(0.2, 0.8)
+            wait_sec = 2.0 * (attempt + 1) + random.uniform(0.2, 0.6)
             print(f"[ANGEL MCX ERROR] {name}: {e} (wait {wait_sec:.1f}s)", flush=True)
             time.sleep(wait_sec)
     return name, None
@@ -516,6 +517,14 @@ def liquidity_sweep(df, lb=15):
     return None
 
 
+def _get_conviction_badge(score, adx_val, rvol_val):
+    if score >= 85 and adx_val >= 25 and rvol_val >= 1.35:
+        return "💎 <b>PLATINUM A+</b>"
+    if score >= 78 and adx_val >= 20 and rvol_val >= 1.0:
+        return "🌙🔥 <b>DIAMOND PRO</b>"
+    return "⭐ <b>GOLD SETUP</b>"
+
+
 def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0, data_src="YF"):
     try:
         if df is None or len(df) < 60: return None
@@ -655,6 +664,7 @@ def format_board_box(sym, r, ffn, pos=None, is_banned=False):
 
 def build_ultra_signal_card(s, cat_label, fmt_fn, call_date, call_time, is_banned=False, lot_size=0):
     tag = get_pro_tag(s["side"], s["score"])
+    grade = _get_conviction_badge(s["score"], s["adx"], s["rvol"])
     fo_badge = get_futures_expiry_badge(cat_label, s["name"], is_banned=is_banned)
     hold_tag = "🦁 <b>STRONG HOLD / CARRY FORWARD</b>" if (s.get("is_carry") and not is_banned) else "⚡ <b>INTRADAY ONLY (3:15 PM EXIT)</b>"
     qty_txt = f" | 📦 Qty: <b>{s['safe_qty']}</b>" if cat_label in ("NSE", "BSE") and s.get("safe_qty", 0) > 0 else ""
@@ -664,7 +674,7 @@ def build_ultra_signal_card(s, cat_label, fmt_fn, call_date, call_time, is_banne
     st_txt = "ST↑" if s.get("st_dir") == 1 else ("ST↓" if s.get("st_dir") == -1 else "ST-")
 
     main_card = (
-        f"<blockquote>{tag} — <b>{s['name']} ({cat_label})</b>\n"
+        f"<blockquote>{tag} — <b>{s['name']} ({cat_label})</b> • {grade}\n"
         f"{fo_badge}\n"
         f"{hold_tag}\n"
         f"🏆 Score: <b>{s['score']}/100</b> | Day: <b>{s.get('day_pct', 0):+.2f}%</b> | {call_time}\n\n"
@@ -784,16 +794,16 @@ def _route_to_focus_desk(key, cat_label, r, df, card_or_ev, is_entry=False, is_b
 def dispatch_event(positions, msg_log, key, cat_label, r, ffn, call_date, call_time, ev, base_mid, base_stamp, is_banned=False, lot_size=0, df=None):
     topic_id = TOPICS.get(cat_label)
     if ev == "NEW":
-        # Universal Diamond Gate (Blocks dead volume like SBIN 0.37x, morning noise, counter-trend SELL)
+        # Soft pass-through check (never blocks valid regular calls!)
         if check_diamond_rules and cat_label in ("NSE", "BSE", "INDEX", "MCX"):
             now_hhmm = int(get_ist_now().strftime("%H%M"))
             clean_sym = r["name"].replace(" (BSE)", "").strip()
             ok_d, d_reason = check_diamond_rules(
                 clean_sym, r["side"], r["rvol"], r["adx"], now_hhmm,
-                is_mcx=(cat_label == "MCX"), mode="INTRADAY"
+                is_mcx=(cat_label == "MCX"), mode="INTRADAY", score=r["score"]
             )
             if not ok_d:
-                print(f"[DIAMOND BLOCK] {r['name']} ({r['side']}): {d_reason}", flush=True)
+                print(f"[SOFT FILTER] {r['name']} ({r['side']}): {d_reason}", flush=True)
                 positions.pop(key, None)
                 return
 
