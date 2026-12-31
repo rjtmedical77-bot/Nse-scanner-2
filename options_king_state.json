@@ -1,85 +1,22 @@
 {
   "positions": {
     "MCX:COPPER": {
-      "status": "OPEN",
-      "category": "MCX",
-      "label": "COPPER 1230 CE",
-      "unit": "\u20b9",
-      "opt_type": "CE",
-      "entry": 1233.95,
-      "sl": 1220.9801900608059,
-      "t1": 1246.9198099391942,
-      "t2": 1255.566349898657,
-      "t3": 1264.21288985812,
-      "t4": 1275.4533918054217,
-      "is_carry": true,
-      "msg_id": 14730,
-      "stamp": "31 Dec 2026 \u2022 09:52 AM IST"
+      "cooldown_until": 1798713105.683861
     },
     "STOCK_OPT:POLYCAB": {
-      "status": "OPEN",
-      "category": "STOCK_OPT",
-      "label": "POLYCAB 7400 CE",
-      "unit": "\u20b9",
-      "opt_type": "CE",
-      "entry": 7440.0,
-      "sl": 7337.652466181015,
-      "t1": 7542.347533818985,
-      "t2": 7610.57922303164,
-      "t3": 7678.810912244297,
-      "t4": 7767.51210822075,
-      "is_carry": false,
-      "msg_id": 14740,
-      "stamp": "31 Dec 2026 \u2022 09:52 AM IST"
+      "cooldown_until": 1798713105.683861
     },
     "STOCK_OPT:SWIGGY": {
-      "status": "OPEN",
-      "category": "STOCK_OPT",
-      "label": "SWIGGY 200 PE",
-      "unit": "\u20b9",
-      "opt_type": "PE",
-      "entry": 195.85000610351562,
-      "sl": 198.781395894061,
-      "t1": 192.91861631297024,
-      "t2": 190.96435645260664,
-      "t3": 189.01009659224306,
-      "t4": 186.46955877377036,
-      "is_carry": false,
-      "msg_id": 14741,
-      "stamp": "31 Dec 2026 \u2022 09:52 AM IST"
+      "cooldown_until": 1798713105.683861
     },
     "STOCK_OPT:VOLTAS": {
-      "status": "OPEN",
-      "category": "STOCK_OPT",
-      "label": "VOLTAS 1080 PE",
-      "unit": "\u20b9",
-      "opt_type": "PE",
-      "entry": 1071.5,
-      "sl": 1086.3032097235443,
-      "t1": 1056.6967902764557,
-      "t2": 1046.827983794093,
-      "t3": 1036.95917731173,
-      "t4": 1024.1297288846583,
-      "is_carry": false,
-      "msg_id": 14743,
-      "stamp": "31 Dec 2026 \u2022 09:52 AM IST"
+      "cooldown_until": 1798713105.683861
     },
     "STOCK_OPT:ASHOKLEY": {
-      "status": "OPEN",
-      "category": "STOCK_OPT",
-      "label": "ASHOKLEY 134 PE",
-      "unit": "\u20b9",
-      "opt_type": "PE",
-      "entry": 132.38999938964844,
-      "sl": 133.4956195104866,
-      "t1": 131.28437926881028,
-      "t2": 130.54729918825154,
-      "t3": 129.81021910769277,
-      "t4": 128.8520150029664,
-      "is_carry": false,
-      "msg_id": 14938,
-      "stamp": "31 Dec 2026 \u2022 10:08 AM IST"
+      "cooldown_until": 1798713105.683861
     }
   },
-  "offset": 120
+  "offset": 0,
+  "daily_date": "2026-12-31",
+  "daily_count": 0
 }
