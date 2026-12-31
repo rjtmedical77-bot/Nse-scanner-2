@@ -74,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798723457.5907366,
+  "_meta_last_global_ts": 1798724060.0516977,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3563.60009765625,
@@ -185,7 +185,7 @@
   "GLOBAL:SOL": {
     "side": "BUY",
     "entry": 60.16,
-    "sl": 60.16,
+    "sl": 61.48163932357972,
     "t1": 61.48163932357972,
     "t2": 62.47286881626451,
     "t3": 63.4640983089493,
@@ -193,7 +193,7 @@
     "t5": 66.43778678700367,
     "is_carry": true,
     "ts": 1798669412.7359517,
-    "last_alert_price": 61.93,
+    "last_alert_price": 62.55,
     "last_price_alert_ts": 1798669412.7359517,
     "super_alerted": false,
     "entry_msg_id": {
@@ -202,7 +202,8 @@
     },
     "entry_date": "31 Dec 2026",
     "entry_time": "03:53 AM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "NSE:RELIANCE": {
     "cooldown_until": 1798626314.5382452
