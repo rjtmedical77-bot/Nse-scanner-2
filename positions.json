@@ -21,7 +21,25 @@
     "entry_time": "08:01 PM IST"
   },
   "MCX_ANGEL:COPPER": {
-    "cooldown_until": 1798729303.8540423
+    "side": "BUY",
+    "entry": 1209.5,
+    "sl": 1181.616837780912,
+    "t1": 1231.8065297752705,
+    "t2": 1248.5364271067233,
+    "t3": 1265.266324438176,
+    "t4": 1287.5728542134466,
+    "t5": 1315.4560164325346,
+    "is_carry": true,
+    "ts": 1798729473.2314608,
+    "last_alert_price": 1209.5,
+    "last_price_alert_ts": 1798729473.2314608,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 18959,
+      "group": 16569
+    },
+    "entry_date": "31 Dec 2026",
+    "entry_time": "08:34 PM IST"
   },
   "NSE:TCS": {
     "cooldown_until": 1798620949.2503583
@@ -56,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798728850.1801677,
+  "_meta_last_global_ts": 1798729474.855993,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3583.60009765625,
@@ -169,27 +187,7 @@
     "t1_hit": true
   },
   "GLOBAL:SOL": {
-    "side": "BUY",
-    "entry": 60.16,
-    "sl": 61.48163932357972,
-    "t1": 61.48163932357972,
-    "t2": 62.47286881626451,
-    "t3": 63.4640983089493,
-    "t4": 64.78573763252902,
-    "t5": 66.43778678700367,
-    "is_carry": true,
-    "ts": 1798669412.7359517,
-    "last_alert_price": 62.55,
-    "last_price_alert_ts": 1798669412.7359517,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 14054,
-      "group": 11923
-    },
-    "entry_date": "31 Dec 2026",
-    "entry_time": "03:53 AM IST",
-    "t1_hit": true,
-    "t2_hit": true
+    "cooldown_until": 1798731276.9671297
   },
   "NSE:RELIANCE": {
     "cooldown_until": 1798626314.5382452
