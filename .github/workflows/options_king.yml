@@ -3,7 +3,8 @@ name: Options King Scanner
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/15 3-17 * * 1-5"
+    # Mon-Fri every 15 mins (3:30 UTC - 18:00 UTC = 9:00 AM - 11:30 PM IST)
+    - cron: "*/15 3-18 * * 1-5"
 
 concurrency:
   group: ${{ github.workflow }}
@@ -15,7 +16,7 @@ permissions:
 jobs:
   options_scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
 
     steps:
       - name: Checkout repository
@@ -32,7 +33,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install --upgrade yfinance curl_cffi
-          pip install pandas numpy requests pyotp smartapi-python logzero websocket-client
+          pip install pandas numpy requests pyotp smartapi-python logzero websocket-client pycryptodome google-genai
 
       - name: Run options_king_scanner.py
         env:
@@ -40,6 +41,7 @@ jobs:
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           FOCUS_CHAT_ID: ${{ secrets.FOCUS_CHAT_ID }}
           OPTIONS_CHAT_ID: ${{ secrets.OPTIONS_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANGEL_API_KEY: ${{ secrets.ANGEL_API_KEY }}
           ANGEL_CLIENT_ID: ${{ secrets.ANGEL_CLIENT_ID }}
           ANGEL_PASSWORD: ${{ secrets.ANGEL_PASSWORD }}
