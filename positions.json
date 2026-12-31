@@ -1,24 +1,6 @@
 {
   "MCX_ANGEL:GOLD": {
-    "side": "SELL",
-    "entry": 122930.0,
-    "sl": 124159.8033249403,
-    "t1": 121946.15734004776,
-    "t2": 121208.27534508359,
-    "t3": 120470.39335011941,
-    "t4": 119486.55069016718,
-    "t5": 118256.74736522688,
-    "is_carry": true,
-    "ts": 1798649175.7657573,
-    "last_alert_price": 122930.0,
-    "last_price_alert_ts": 1798649175.7657573,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 14013,
-      "group": 11889
-    },
-    "entry_date": "30 Dec 2026",
-    "entry_time": "10:16 PM IST"
+    "cooldown_until": 1798727474.018369
   },
   "MCX_ANGEL:COPPER": {
     "side": "SELL",
