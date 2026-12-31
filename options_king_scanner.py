@@ -20,9 +20,9 @@ from diamond_filters import get_nifty_regime, check_diamond_rules
 warnings.filterwarnings("ignore")
 
 # ==============================================================================
-# DHAVAL OPTIONS LION KING — MASTER OPTION-PRICE EDITION (NSE F&O + MCX ₹)
-# Full Day Scan: NSE/Index (9:15-3:45 PM) + MCX Winter (9:00 AM - 11:55 PM IST)
-# Pure Option Premium Buy / SL / T1-T4 (Delta fallback when live LTP missing)
+# DHAVAL OPTIONS LION KING — UNLIMITED BEST-SETUP EDITION (NSE/BSE F&O + MCX ₹)
+# Full Day Scan: NSE/BSE (9:15 AM - 3:45 PM) | MCX (9:00 AM - 11:55 PM IST)
+# No Daily Cap | Pure Option Premium Buy / SL / T1-T4
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 OPTIONS_CHAT_ID = (
@@ -38,15 +38,16 @@ NSE_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 NSE_FO_LOTS_URL = "https://nsearchives.nseindia.com/content/fo/fo_mktlots.csv"
 ANGEL_SCRIP_MASTER_URL = "https://margincalculator.angelone.in/OpenAPI_File/files/OpenAPIScripMaster.json"
 
-MIN_LION_SCORE = 75
-MIN_ADX = 20.0
-MIN_RVOL = 1.05
-MAX_DAILY_SIGNALS = 15
-COOLDOWN_SEC = 1800
-API_CALL_GAP = 2.5
+# No daily cap — every valid best opportunity is captured!
+MIN_LION_SCORE = 70
+MIN_ADX = 18.0
+MIN_RVOL = 0.85
+MAX_DAILY_SIGNALS = None   # Unlimited! (Set an int if you ever want a cap)
+COOLDOWN_SEC = 1800        # 30-min cooldown per symbol after exit (prevents repeat spam)
+API_CALL_GAP = 2.0
 CHUNK_SIZE = 40
-CHUNK_SLEEP_SEC = 1.2
-ROTATE_BATCH_SIZE = 120
+CHUNK_SLEEP_SEC = 1.0
+ROTATE_BATCH_SIZE = 150
 
 ANGEL_MCX_MAP = {
     "GOLD": "GOLD",
@@ -218,7 +219,7 @@ def fetch_live_option_ltp(smart, opt_meta):
     if not (smart and opt_meta):
         return None
     try:
-        time.sleep(0.35)
+        time.sleep(0.30)
         res = smart.ltpData(opt_meta["exch"], opt_meta["symbol"], opt_meta["token"])
         if isinstance(res, dict) and res.get("status") and res.get("data"):
             ltp = float(res["data"].get("ltp", 0))
@@ -246,12 +247,12 @@ def fetch_mcx_angel_df(smart, name, interval="FIFTEEN_MINUTE", days=7):
     }
     for attempt in range(3):
         try:
-            time.sleep(API_CALL_GAP + (attempt * 1.5) + random.uniform(0.2, 0.7))
+            time.sleep(API_CALL_GAP + (attempt * 1.2) + random.uniform(0.2, 0.5))
             res = smart.getCandleData(params)
             if isinstance(res, dict) and not res.get("status"):
                 msg = str(res.get("message", "")).lower()
                 if any(k in msg for k in ("rate", "many", "ab1021", "access denied")):
-                    time.sleep(4.5 * (2 ** attempt) + random.uniform(0.3, 1.2))
+                    time.sleep(4.0 * (2 ** attempt) + random.uniform(0.3, 1.0))
                     continue
             rows = res.get("data") if isinstance(res, dict) else None
             if not rows:
@@ -261,7 +262,7 @@ def fetch_mcx_angel_df(smart, name, interval="FIFTEEN_MINUTE", days=7):
                 df[col] = pd.to_numeric(df[col], errors="coerce")
             return contract["label"], df.dropna()
         except Exception:
-            time.sleep(2.5 * (attempt + 1))
+            time.sleep(2.0 * (attempt + 1))
     return name, None
 
 
@@ -418,23 +419,23 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
     bull = (
         (20 if e9 > e21 else 0) + (15 if e21 > e50 else 0) + (15 if price > e200 else 0) +
         (10 if st_dir == 1 else 0) + (10 if price > vwap_val else 0) +
-        (15 if 50 <= cur_rsi <= 76 else 0) + (10 if cur_adx >= MIN_ADX else 0) +
+        (15 if 48 <= cur_rsi <= 78 else 0) + (10 if cur_adx >= MIN_ADX else 0) +
         (5 if rvol >= MIN_RVOL else 0)
     )
     bear = (
         (20 if e9 < e21 else 0) + (15 if e21 < e50 else 0) + (15 if price < e200 else 0) +
         (10 if st_dir == -1 else 0) + (10 if price < vwap_val else 0) +
-        (15 if 24 <= cur_rsi <= 50 else 0) + (10 if cur_adx >= MIN_ADX else 0) +
+        (15 if 22 <= cur_rsi <= 52 else 0) + (10 if cur_adx >= MIN_ADX else 0) +
         (5 if rvol >= MIN_RVOL else 0)
     )
 
     opt_type, score, bias = None, max(bull, bear), ""
-    if bull >= MIN_LION_SCORE and bull > bear + 12 and cur_adx >= MIN_ADX and rvol >= MIN_RVOL:
+    if bull >= MIN_LION_SCORE and bull > bear + 10 and cur_adx >= MIN_ADX and rvol >= MIN_RVOL:
         opt_type, score, bias = "CE", min(100, bull), "BULLISH RALLY"
         strike = int(math.floor(price / step) * step)
         spot_risk = 1.5 * cur_atr
         htf_ok = price > e200
-    elif bear >= MIN_LION_SCORE and bear > bull + 12 and cur_adx >= MIN_ADX and rvol >= MIN_RVOL:
+    elif bear >= MIN_LION_SCORE and bear > bull + 10 and cur_adx >= MIN_ADX and rvol >= MIN_RVOL:
         opt_type, score, bias = "PE", min(100, bear), "BEARISH CRASH"
         strike = int(math.ceil(price / step) * step)
         spot_risk = 1.5 * cur_atr
@@ -445,7 +446,7 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
     exp_lbl, is_e4 = get_expiry_info(sym, category)
     if category == "MCX" and contract_label:
         exp_lbl = f"{contract_label} • {exp_lbl}"
-    is_carry = bool(htf_ok and cur_adx >= 28 and score >= 88 and not is_banned and not is_e4)
+    is_carry = bool(htf_ok and cur_adx >= 26 and score >= 85 and not is_banned and not is_e4)
 
     return {
         "sym": sym, "category": category, "opt_type": opt_type, "strike": strike,
@@ -458,11 +459,10 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
 def _calc_option_levels(opt_entry, spot_risk=None):
     """Pure Option Premium SL & Targets (No spot/futures confusion!)."""
     if spot_risk and spot_risk > 0:
-        # ATM Delta ~0.50 approximation clamped safely between 12% and 28% of option premium
         raw_risk = spot_risk * 0.50
-        opt_risk = max(opt_entry * 0.12, min(opt_entry * 0.28, raw_risk))
+        opt_risk = max(opt_entry * 0.12, min(opt_entry * 0.25, raw_risk))
     else:
-        opt_risk = opt_entry * 0.20
+        opt_risk = opt_entry * 0.18
 
     sl = max(0.05, round(opt_entry - opt_risk, 2))
     t1 = round(opt_entry + 1.0 * opt_risk, 2)
@@ -528,7 +528,7 @@ def _process_signal(smart, state, positions, key, sym, cat, sig, is_eod_window, 
         return
     if not sig or is_eod_window or positions.get(key, {}).get("cooldown_until", 0) > now_ts:
         return
-    if state.get("daily_count", 0) >= MAX_DAILY_SIGNALS:
+    if MAX_DAILY_SIGNALS is not None and state.get("daily_count", 0) >= MAX_DAILY_SIGNALS:
         print(f"[DAILY CAP] Max {MAX_DAILY_SIGNALS} calls reached today. Skipping {sym}.", flush=True)
         return
 
@@ -537,7 +537,7 @@ def _process_signal(smart, state, positions, key, sym, cat, sig, is_eod_window, 
         is_mcx=(cat == "MCX"), mode="INTRADAY", score=sig["score"]
     )
     if not ok_d:
-        print(f"[DIAMOND BLOCK] {sym}: {d_reason}", flush=True)
+        print(f"[FILTER] {sym}: {d_reason}", flush=True)
         return
 
     opt_meta = find_option_contract(sym, sig["strike"], sig["opt_type"], cat)
@@ -564,8 +564,8 @@ def _process_signal(smart, state, positions, key, sym, cat, sig, is_eod_window, 
         sl = t1 = t2 = t3 = t4 = 0.0
         pos_entry = 0.0
         price_block = (
-            f"📍 <b>OPTION BUY:</b> <i>Live Option LTP not available right now — enter at broker CMP</i>\n"
-            f"🛑 <b>OPTION SL:</b> <b>-18%</b> | 🎯 <b>T1: +20%</b> | <b>T2: +35%</b> | <b>T3: +55%</b> | 🏆 <b>T4: +80%</b>\n"
+            f"📍 <b>OPTION BUY:</b> <i>Check broker chain CMP (ATM/1-ITM)</i>\n"
+            f"🛑 <b>OPTION SL:</b> <b>-18%</b> | 🎯 <b>T1: +18%</b> | <b>T2: +32%</b> | <b>T3: +50%</b> | 🏆 <b>T4: +72%</b>\n"
         )
 
     card = (
@@ -608,7 +608,7 @@ def main():
 
     smart = get_angel_session()
     regime = get_nifty_regime()
-    print(f"[OPTIONS KING] Regime: {regime} | Daily Calls: {state['daily_count']}/{MAX_DAILY_SIGNALS} | IST: {hhmm}", flush=True)
+    print(f"[OPTIONS KING] Regime: {regime} | Daily Calls: {state['daily_count']} (UNLIMITED) | IST: {hhmm}", flush=True)
 
     # 1) MCX FULL WINTER SESSION (9:00 AM - 11:55 PM IST)
     mcx_scanned = 0
@@ -621,7 +621,7 @@ def main():
             sig = analyze_lion_option(sym, m_df, spec["step"], spec["lot"], "MCX", contract_label=c_label)
             _process_signal(smart, state, positions, f"MCX:{sym}", sym, "MCX", sig, False, now_ts, stamp, hhmm)
 
-    # 2) NSE INDICES + FULL F&O STOCK OPTIONS (9:15 AM - 3:45 PM IST)
+    # 2) NSE INDICES (NIFTY/BANKNIFTY/SENSEX) + FULL F&O STOCK OPTIONS (9:15 AM - 3:45 PM IST)
     nse_scanned = 0
     if now_ist.weekday() < 5 and 915 <= hhmm <= 1545:
         fo_lots = fetch_all_fo_lots()
