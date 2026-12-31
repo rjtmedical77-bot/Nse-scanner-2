@@ -3,12 +3,11 @@ name: Options King Scanner
 on:
   workflow_dispatch:
   schedule:
-    # Mon-Fri dar 15 min e (UTC 3:45 AM thi 17:45 PM = IST 9:15 AM thi 11:15 PM)
     - cron: "*/15 3-17 * * 1-5"
 
 concurrency:
-  group: options-king-scanner
-  cancel-in-progress: false
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
