@@ -36,6 +36,7 @@ SHORT_MAP = {
     "axis": "AXISBANK.NS", "axisbank": "AXISBANK.NS",
     "ltf": "LTF.NS", "infy": "INFY.NS", "tcs": "TCS.NS",
     "hal": "HAL.NS", "bel": "BEL.NS", "sail": "SAIL.NS",
+    "eternal": "ETERNAL.NS", "zomato": "ETERNAL.NS",
 }
 
 SKIP_WORDS = {
@@ -100,19 +101,20 @@ def _format_tech_result(res: dict, source: str = "YFinance", live_ltp: float | N
     score = res.get("score", "N/A")
     setup = res.get("setup_type", "TREND")
     hma = res.get("hma55", res.get("ema50"))
+    adx_val = res.get("adx", "N/A")
+    rvol_val = res.get("rvol", "N/A")
     return (
         f"Source: {source}{ltp_str}\n"
         f"Symbol: {res['symbol']} | Signal: {res['signal']} ({score}/100 | {setup})\n"
         f"Price: {res['price']} ({res['day_chg_pct']:+}%){warn}\n"
         f"EMA21: {res['ema21']} | EMA50: {res['ema50']} | EMA200: {res['ema200']} | HMA55: {hma}\n"
-        f"RSI: {res['rsi']} | Supertrend: {res['supertrend']} | Vol Spike: {res['vol_spike']}\n"
+        f"RSI: {res['rsi']} | ADX: {adx_val} | RVOL: {rvol_val}x | Supertrend: {res['supertrend']} | Vol Spike: {res['vol_spike']}\n"
         f"52W High: {res['high_52w']} | 52W Low: {res['low_52w']}\n"
         f"SL: {res['sl']} | T1: {res['t1']} | T2: {res['t2']} | T3: {res['t3']} | T4: {res['t4']} | T5: {res['t5']}"
     )
 
 
 def get_quick_tech_summary(query: str) -> str:
-    # 1) Pehla Angel One SmartAPI live data try karo (jo credentials set hoy)
     if has_angel_creds():
         try:
             contract = find_contract(query)
@@ -128,7 +130,6 @@ def get_quick_tech_summary(query: str) -> str:
         except Exception as e:
             print(f"[ANGEL TECH FALLBACK] {e}", flush=True)
 
-    # 2) YFinance retry fallback
     clean_words = re.findall(r"[a-zA-Z]+", query.lower())
     ticker = None
     for w in clean_words:
