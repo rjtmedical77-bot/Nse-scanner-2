@@ -74,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798678103.3872488,
+  "_meta_last_global_ts": 1798678866.5111248,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3548.39990234375,
@@ -144,7 +144,7 @@
   "GLOBAL:BTC": {
     "side": "BUY",
     "entry": 49819.59,
-    "sl": 48085.517488324374,
+    "sl": 49819.59,
     "t1": 51206.848009340494,
     "t2": 52247.29151634587,
     "t3": 53287.73502335124,
@@ -152,7 +152,7 @@
     "t5": 56409.06554436736,
     "is_carry": true,
     "ts": 1798668805.130582,
-    "last_alert_price": 49819.59,
+    "last_alert_price": 51429.8,
     "last_price_alert_ts": 1798668805.130582,
     "super_alerted": true,
     "entry_msg_id": {
@@ -160,12 +160,13 @@
       "group": 11920
     },
     "entry_date": "31 Dec 2026",
-    "entry_time": "03:43 AM IST"
+    "entry_time": "03:43 AM IST",
+    "t1_hit": true
   },
   "GLOBAL:BNB": {
     "side": "BUY",
     "entry": 464.1,
-    "sl": 453.9248010206449,
+    "sl": 464.1,
     "t1": 472.24015918348414,
     "t2": 478.3452785710972,
     "t3": 484.45039795871025,
@@ -173,7 +174,7 @@
     "t5": 502.7657561215495,
     "is_carry": true,
     "ts": 1798669409.04895,
-    "last_alert_price": 464.1,
+    "last_alert_price": 474.2,
     "last_price_alert_ts": 1798669409.04895,
     "super_alerted": true,
     "entry_msg_id": {
@@ -181,12 +182,13 @@
       "group": 11922
     },
     "entry_date": "31 Dec 2026",
-    "entry_time": "03:53 AM IST"
+    "entry_time": "03:53 AM IST",
+    "t1_hit": true
   },
   "GLOBAL:SOL": {
     "side": "BUY",
     "entry": 60.16,
-    "sl": 58.50795084552534,
+    "sl": 60.16,
     "t1": 61.48163932357972,
     "t2": 62.47286881626451,
     "t3": 63.4640983089493,
@@ -194,7 +196,7 @@
     "t5": 66.43778678700367,
     "is_carry": true,
     "ts": 1798669412.7359517,
-    "last_alert_price": 60.16,
+    "last_alert_price": 61.93,
     "last_price_alert_ts": 1798669412.7359517,
     "super_alerted": false,
     "entry_msg_id": {
@@ -202,7 +204,8 @@
       "group": 11923
     },
     "entry_date": "31 Dec 2026",
-    "entry_time": "03:53 AM IST"
+    "entry_time": "03:53 AM IST",
+    "t1_hit": true
   },
   "NSE:RELIANCE": {
     "cooldown_until": 1798626314.5382452
@@ -385,7 +388,7 @@
   "GLOBAL:ETH": {
     "side": "BUY",
     "entry": 1590.14,
-    "sl": 1590.14,
+    "sl": 1621.067269510903,
     "t1": 1621.067269510903,
     "t2": 1644.2627216440803,
     "t3": 1667.4581737772576,
@@ -393,7 +396,7 @@
     "t5": 1737.0445301767893,
     "is_carry": true,
     "ts": 1798669407.2865741,
-    "last_alert_price": 1622.09,
+    "last_alert_price": 1649.04,
     "last_price_alert_ts": 1798669407.2865741,
     "super_alerted": true,
     "entry_msg_id": {
@@ -402,7 +405,8 @@
     },
     "entry_date": "31 Dec 2026",
     "entry_time": "03:53 AM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "MCX_ANGEL:SILVER": {
     "side": "SELL",
