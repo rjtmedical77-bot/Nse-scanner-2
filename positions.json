@@ -74,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798735762.2913976,
+  "_meta_last_global_ts": 1798736506.638879,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3583.60009765625,
@@ -119,7 +119,25 @@
     "t1_hit": true
   },
   "GLOBAL:NATGAS": {
-    "cooldown_until": 1798736186.795765
+    "side": "SELL",
+    "entry": 2.678999900817871,
+    "sl": 2.717554342572698,
+    "t1": 2.6481563474140097,
+    "t2": 2.6250236823611135,
+    "t3": 2.6018910173082173,
+    "t4": 2.571047463904356,
+    "t5": 2.532493022149529,
+    "is_carry": false,
+    "ts": 1798736511.1872125,
+    "last_alert_price": 2.678999900817871,
+    "last_price_alert_ts": 1798736511.1872125,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 19003,
+      "group": 16603
+    },
+    "entry_date": "31 Dec 2026",
+    "entry_time": "10:31 PM IST"
   },
   "GLOBAL:BTC": {
     "side": "SELL",
@@ -366,7 +384,25 @@
     "entry_time": "09:48 PM IST"
   },
   "GLOBAL:SILVER": {
-    "cooldown_until": 1798736185.5028508
+    "side": "BUY",
+    "entry": 42.595001220703125,
+    "sl": 42.09915733314012,
+    "t1": 42.99167633075353,
+    "t2": 43.289182663291335,
+    "t3": 43.586688995829135,
+    "t4": 43.98336410587954,
+    "t5": 44.47920799344254,
+    "is_carry": false,
+    "ts": 1798736509.9285667,
+    "last_alert_price": 42.595001220703125,
+    "last_price_alert_ts": 1798736509.9285667,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 19002,
+      "group": 16602
+    },
+    "entry_date": "31 Dec 2026",
+    "entry_time": "10:31 PM IST"
   },
   "NSE:IRCTC": {
     "cooldown_until": 1798626427.865175
@@ -895,5 +931,26 @@
     },
     "entry_date": "31 Dec 2026",
     "entry_time": "09:19 PM IST"
+  },
+  "MCX_ANGEL:ALUMINIUM": {
+    "side": "SELL",
+    "entry": 265.45,
+    "sl": 267.0592826077334,
+    "t1": 264.1625739138133,
+    "t2": 263.1970043491732,
+    "t3": 262.2314347845332,
+    "t4": 260.94400869834647,
+    "t5": 259.33472609061306,
+    "is_carry": true,
+    "ts": 1798736505.1190515,
+    "last_alert_price": 265.45,
+    "last_price_alert_ts": 1798736505.1190515,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 19001,
+      "group": 16601
+    },
+    "entry_date": "31 Dec 2026",
+    "entry_time": "10:31 PM IST"
   }
 }
