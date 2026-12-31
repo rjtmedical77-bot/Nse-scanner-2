@@ -63,7 +63,23 @@
       "is_carry": false,
       "msg_id": 14743,
       "stamp": "31 Dec 2026 \u2022 09:52 AM IST"
+    },
+    "STOCK_OPT:ASHOKLEY": {
+      "status": "OPEN",
+      "category": "STOCK_OPT",
+      "label": "ASHOKLEY 134 PE",
+      "unit": "\u20b9",
+      "opt_type": "PE",
+      "entry": 132.38999938964844,
+      "sl": 133.4956195104866,
+      "t1": 131.28437926881028,
+      "t2": 130.54729918825154,
+      "t3": 129.81021910769277,
+      "t4": 128.8520150029664,
+      "is_carry": false,
+      "msg_id": 14938,
+      "stamp": "31 Dec 2026 \u2022 10:08 AM IST"
     }
   },
-  "offset": 0
+  "offset": 120
 }
