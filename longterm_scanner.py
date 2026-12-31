@@ -18,17 +18,22 @@ try:
 except Exception:
     analyze_trade_setup = None
 
+# UNIVERSAL DIAMOND SEPA + VCP FILTER
+try:
+    from diamond_filters import check_minervini_sepa
+except Exception:
+    check_minervini_sepa = None
+
 warnings.filterwarnings("ignore")
 
 # ==============================================================================
 # 1. CONFIGURATION (FULL NSE + PENNY + SMALLCAP + LEADER | DUAL-CHAT + TOPIC 8)
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
-PERSONAL_CHAT_ID = (os.getenv("TG_CHAT_ID") or os.getenv("TELEGRAM_CHAT_ID") or "").strip()  # Original 'my alert'
+PERSONAL_CHAT_ID = (os.getenv("TG_CHAT_ID") or os.getenv("TELEGRAM_CHAT_ID") or "").strip()
 GROUP_CHAT_ID = "-1005626177574"    # DHAVAL SETUP Supergroup ID
 TOPIC_LONGTERM = 8                  # LONG TERM PENNY Topic ID
 
-# Per-chat safe pacing (Telegram 2026: ~1 msg/s private, 20 msg/min group)
 PERSONAL_MIN_GAP_SEC = 1.1
 GROUP_MIN_GAP_SEC = 3.1
 LAST_SENT_BY_CHAT = {}
@@ -47,10 +52,10 @@ CHUNK_SIZE = 25
 MIN_AVG_VOLUME = 50000
 
 # ULTRA PRO DIAMOND LOSS & PROFIT-LOCK GUARDS
-MAX_HARD_SL_PCT = 8.0               # Stops -20% drops like ONEPOINT
-BREAKEVEN_TRIGGER_PCT = 15.0        # Move SL to Cost after +15%
-TRAIL_TRIGGER_PCT = 25.0            # Start trailing SL from peak after +25%
-TRAIL_FROM_PEAK_PCT = 7.0           # Trail SL 7% below peak price
+MAX_HARD_SL_PCT = 8.0
+BREAKEVEN_TRIGGER_PCT = 15.0
+TRAIL_TRIGGER_PCT = 25.0
+TRAIL_FROM_PEAK_PCT = 7.0
 
 NSE_EQUITY_CSV_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
 WEB_HTTP = requests.Session()
@@ -66,7 +71,7 @@ PRIORITY_LEADERS = [
     "TRENT.NS", "HAL.NS", "BEL.NS", "DATAPATTNS.NS", "SUNPHARMA.NS",
     "DRREDDY.NS", "ADANIPORTS.NS", "ADANIENT.NS", "MARUTI.NS", "M&M.NS",
     "BAJFINANCE.NS", "NTPC.NS", "POWERGRID.NS", "COALINDIA.NS", "ONGC.NS",
-    "SIEMENS.NS", "ABB.NS", "CGPOWER.NS", "TVSMOTOR.NS", "ZOMATO.NS",
+    "SIEMENS.NS", "ABB.NS", "CGPOWER.NS", "TVSMOTOR.NS", "ETERNAL.NS",
     "IRCTC.NS", "DLF.NS", "HINDALCO.NS", "TATASTEEL.NS", "JSWSTEEL.NS",
     "RPOWER.NS", "HCC.NS", "RENUKA.NS", "BAJAJHIND.NS", "SUBEXLTD.NS",
     "UTKARSHBNK.NS", "IDEA.NS", "YESBANK.NS", "SUZLON.NS", "UCOBANK.NS",
@@ -90,8 +95,10 @@ def load_json(path, default):
 
 def save_json(path, data):
     try:
-        with open(path, "w", encoding="utf-8") as f:
+        tmp = f"{path}.tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2)
+        os.replace(tmp, path)
     except Exception:
         pass
 
@@ -146,7 +153,6 @@ def send_telegram(text, reply_to_msg_id=None):
 
     result_ids = {"personal": None, "group": None}
 
-    # 1. ORIGINAL 'my alert' PERSONAL CHAT
     if PERSONAL_CHAT_ID:
         result_ids["personal"] = _send_single_chat(
             url, PERSONAL_CHAT_ID, text,
@@ -154,7 +160,6 @@ def send_telegram(text, reply_to_msg_id=None):
             min_gap=PERSONAL_MIN_GAP_SEC, label="LT_PERSONAL",
         )
 
-    # 2. 'DHAVAL SETUP' GROUP -> TOPIC 8 (LONG TERM PENNY)
     if GROUP_CHAT_ID and GROUP_CHAT_ID != PERSONAL_CHAT_ID:
         result_ids["group"] = _send_single_chat(
             url, GROUP_CHAT_ID, text,
@@ -430,7 +435,6 @@ def analyze_longterm(sym, ticker, df, nifty_6m_ret=0.0, is_active_pos=False):
     if not tags:
         tags.append("TREND")
 
-    # HARD MAX STOP-LOSS CAP (-8%) TO PREVENT -20% DRAWDOWNS
     if best_side == "BUY":
         raw_sl = max(s200 * 0.94, price - 2.8 * cur_atr)
         hard_sl = price * (1.0 - MAX_HARD_SL_PCT / 100.0)
@@ -511,7 +515,6 @@ def process_longterm_ticker(lt_positions, r, call_date):
         days_held = int((time.time() - pos.get("entry_ts", time.time())) / 86400)
         hdr = f"↩️ <i>Long-Term {side} Base Call: {base_date} ({days_held} Days Held)</i>\n"
 
-        # Dynamic Peak Trailing Profit Lock + Hard -8% Stop
         if side == "BUY":
             peak = max(peak, price)
             if pnl >= BREAKEVEN_TRIGGER_PCT:
@@ -586,6 +589,12 @@ def process_longterm_ticker(lt_positions, r, call_date):
         return
 
     if r["signal"] in ("LONGTERM BUY", "LONGTERM SELL"):
+        if r["side"] == "BUY" and check_minervini_sepa:
+            ok_sepa, sepa_reason = check_minervini_sepa(r["ticker"])
+            if not ok_sepa:
+                print(f"[SEPA BLOCK] {r['sym']}: {sepa_reason}", flush=True)
+                return
+
         ai_note = get_ai_verdict(r["sym"], r)
         rg_note = ""
         if analyze_trade_setup is not None:
