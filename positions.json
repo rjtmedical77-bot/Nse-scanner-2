@@ -74,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798724060.0516977,
+  "_meta_last_global_ts": 1798724780.2429793,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3563.60009765625,
@@ -320,7 +320,7 @@
   "MCX_ANGEL:NATGAS": {
     "side": "SELL",
     "entry": 259.3,
-    "sl": 256.37309382746645,
+    "sl": 254.17791419806628,
     "t1": 256.37309382746645,
     "t2": 254.17791419806628,
     "t3": 251.9827345686661,
@@ -328,7 +328,7 @@
     "t5": 245.3971956804656,
     "is_carry": false,
     "ts": 1798645576.9228375,
-    "last_alert_price": 254.1,
+    "last_alert_price": 250.5,
     "last_price_alert_ts": 1798645576.9228375,
     "super_alerted": false,
     "entry_msg_id": {
@@ -338,7 +338,8 @@
     "entry_date": "30 Dec 2026",
     "entry_time": "09:15 PM IST",
     "t1_hit": true,
-    "t2_hit": true
+    "t2_hit": true,
+    "t3_hit": true
   },
   "NSE:JSWSTEEL": {
     "cooldown_until": 1798626395.0628533
@@ -372,7 +373,7 @@
   "MCX_ANGEL:SILVER": {
     "side": "BUY",
     "entry": 148840.0,
-    "sl": 148840.0,
+    "sl": 149618.57730148092,
     "t1": 149618.57730148092,
     "t2": 150202.51027759162,
     "t3": 150786.4432537023,
@@ -380,7 +381,7 @@
     "t5": 152538.2421820344,
     "is_carry": false,
     "ts": 1798712985.9497843,
-    "last_alert_price": 149700.0,
+    "last_alert_price": 150231.0,
     "last_price_alert_ts": 1798712985.9497843,
     "super_alerted": false,
     "entry_msg_id": {
@@ -389,7 +390,8 @@
     },
     "entry_date": "31 Dec 2026",
     "entry_time": "03:59 PM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "GLOBAL:SILVER": {
     "side": "BUY",
