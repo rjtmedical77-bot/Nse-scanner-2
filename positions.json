@@ -195,7 +195,7 @@
   "MCX_ANGEL:CRUDEOIL": {
     "side": "BUY",
     "entry": 7577.0,
-    "sl": 7491.756042554794,
+    "sl": 7577.0,
     "t1": 7645.1951659561655,
     "t2": 7696.341540423289,
     "t3": 7747.487914890413,
@@ -203,7 +203,7 @@
     "t5": 7900.927038291785,
     "is_carry": true,
     "ts": 1798712991.4654107,
-    "last_alert_price": 7577.0,
+    "last_alert_price": 7653.0,
     "last_price_alert_ts": 1798712991.4654107,
     "super_alerted": true,
     "entry_msg_id": {
@@ -211,7 +211,8 @@
       "group": 16501
     },
     "entry_date": "31 Dec 2026",
-    "entry_time": "03:59 PM IST"
+    "entry_time": "03:59 PM IST",
+    "t1_hit": true
   },
   "NSE:SUNPHARMA": {
     "cooldown_until": 1798626344.429481
