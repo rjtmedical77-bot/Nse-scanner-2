@@ -1,6 +1,7 @@
 import os
 import re
 import json
+import time
 from datetime import datetime, timedelta, timezone
 import requests
 import pandas as pd
@@ -41,6 +42,7 @@ INDEX_MAP = {
     "FINNIFTY": "FINNIFTY",
     "MIDCPNIFTY": "MIDCPNIFTY",
     "SENSEX": "SENSEX",
+    "BANKEX": "BANKEX",
 }
 
 
@@ -48,11 +50,15 @@ def _get_client_code() -> str:
     return (os.getenv("ANGEL_CLIENT_CODE") or os.getenv("ANGEL_CLIENT_ID") or "").strip()
 
 
+def _get_pin() -> str:
+    return (os.getenv("ANGEL_PIN") or os.getenv("ANGEL_PASSWORD") or "").strip()
+
+
 def has_angel_creds() -> bool:
     return bool(
         os.getenv("ANGEL_API_KEY", "").strip()
         and _get_client_code()
-        and os.getenv("ANGEL_PIN", "").strip()
+        and _get_pin()
         and os.getenv("ANGEL_TOTP_SECRET", "").strip()
     )
 
@@ -72,7 +78,7 @@ def get_client(force_relogin: bool = False):
 
         api_key = os.getenv("ANGEL_API_KEY").strip()
         client_code = _get_client_code()
-        pin = os.getenv("ANGEL_PIN").strip()
+        pin = _get_pin()
         totp_secret = os.getenv("ANGEL_TOTP_SECRET").strip().replace(" ", "")
 
         totp = pyotp.TOTP(totp_secret).now()
@@ -112,7 +118,6 @@ def load_scrip_master() -> pd.DataFrame:
                             for chunk in r.iter_content(chunk_size=1024 * 256):
                                 if chunk:
                                     f.write(chunk)
-                        # Verify valid JSON before replacing cache
                         with open(tmp_file, "r", encoding="utf-8") as f:
                             raw = json.load(f)
                         os.replace(tmp_file, SCRIP_CACHE_FILE)
@@ -163,7 +168,7 @@ def find_contract(query_text: str):
     nums = [p for p in parts if p.replace(".", "").isdigit()]
     strike = nums[0] if nums else None
 
-    # 1) OPTIONS: NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, STOCK OPTIONS, MCX OPTIONS
+    # 1) OPTIONS: NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY, SENSEX, STOCK OPTIONS, MCX OPTIONS
     if opt_type and strike:
         base = parts[0]
         if base == "BANK" and len(parts) > 1 and parts[1] == "NIFTY":
@@ -202,18 +207,19 @@ def find_contract(query_text: str):
                     "name": f"MCX {row['symbol']}",
                 }
 
-    # 3) INDEX / STOCK FUTURES ("nifty fut", "ltf fut dec", "reliance fut")
+    # 3) INDEX / STOCK FUTURES ("nifty fut", "sensex fut", "reliance fut")
     if any(k in parts for k in ("FUT", "FUTURE", "FUTURES")):
         skip = {
-            "FUT", "FUTURE", "FUTURES", "NSE", "NFO",
+            "FUT", "FUTURE", "FUTURES", "NSE", "NFO", "BFO",
             "JAN", "FEB", "MAR", "APR", "MAY", "JUN",
             "JUL", "AUG", "SEP", "OCT", "NOV", "DEC",
             "HOLD", "CLOSE", "KE", "KRU",
         }
         base = next((p for p in parts if p not in skip), parts[0])
         base = INDEX_MAP.get(base, base)
+        target_exch = "BFO" if base in ("SENSEX", "BANKEX") else "NFO"
         sub = df[
-            (df["exch_seg"] == "NFO")
+            (df["exch_seg"] == target_exch)
             & (df["name"] == base)
             & (df["instrumenttype"].isin(["FUTIDX", "FUTSTK"]))
         ]
@@ -222,7 +228,7 @@ def find_contract(query_text: str):
             return {
                 "symbol": row["symbol"],
                 "token": str(row["token"]),
-                "exch_seg": "NFO",
+                "exch_seg": target_exch,
                 "name": f"FUT {row['symbol']}",
             }
 
@@ -258,7 +264,7 @@ def get_candles(exch_seg: str, token: str, interval: str = "FIFTEEN_MINUTE", day
     api = get_client()
     if api is None:
         return None
-    for attempt in range(2):
+    for attempt in range(3):
         try:
             now = datetime.now(IST)
             frm = now - timedelta(days=days)
@@ -270,12 +276,18 @@ def get_candles(exch_seg: str, token: str, interval: str = "FIFTEEN_MINUTE", day
                 "todate": now.strftime("%Y-%m-%d %H:%M"),
             }
             res = api.getCandleData(params)
-            if not res or not res.get("status") or not res.get("data"):
+            if isinstance(res, dict) and not res.get("status"):
+                msg = str(res.get("message", "")).lower()
+                if any(k in msg for k in ("rate", "many", "ab1021", "access denied")):
+                    time.sleep(2.5 * (attempt + 1))
+                    continue
                 if attempt == 0:
                     api = get_client(force_relogin=True)
                     if api is None:
                         return None
                     continue
+                return None
+            if not res or not res.get("data"):
                 return None
             df = pd.DataFrame(res["data"], columns=["DateTime", "Open", "High", "Low", "Close", "Volume"])
             df["DateTime"] = pd.to_datetime(df["DateTime"])
@@ -284,9 +296,11 @@ def get_candles(exch_seg: str, token: str, interval: str = "FIFTEEN_MINUTE", day
                 df[col] = pd.to_numeric(df[col], errors="coerce")
             return df.dropna()
         except Exception as e:
-            print(f"[ANGEL] getCandleData error (try {attempt+1}): {e}", flush=True)
+            print(f"[ANGEL] getCandleData error (try {attempt + 1}): {e}", flush=True)
             if attempt == 0:
                 api = get_client(force_relogin=True)
                 if api is None:
                     return None
+            else:
+                time.sleep(1.5 * (attempt + 1))
     return None
