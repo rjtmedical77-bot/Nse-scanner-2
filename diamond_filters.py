@@ -46,10 +46,6 @@ def get_nifty_regime():
 
 
 def check_vcp_tightness(df_d):
-    """
-    Minervini VCP (Volatility Contraction Pattern) Check:
-    Checks whether recent 10-day ATR is contracting vs 30-day ATR.
-    """
     if df_d is None or len(df_d) < 40:
         return True, "VCP N/A"
     atr10 = float(_atr(df_d, 10).iloc[-1])
@@ -63,13 +59,6 @@ def check_vcp_tightness(df_d):
 
 
 def check_minervini_sepa(ticker):
-    """
-    Mark Minervini 8-Point SEPA Trend Template (for Long-Term & Swing BUY):
-    - Price > 50, 150, 200 SMA
-    - 50 SMA > 150 SMA > 200 SMA
-    - 200 SMA rising vs 21 trading days ago (~1 month)
-    - Within 25% of 52W High & >= 30% above 52W Low
-    """
     try:
         df = yf.download(ticker, period="14mo", interval="1d", progress=False, auto_adjust=True)
         if df is None or len(df) < 225:
@@ -101,39 +90,40 @@ def check_minervini_sepa(ticker):
         return False, f"SEPA check error: {e}"
 
 
-def check_diamond_rules(symbol, direction, rvol, adx, hhmm_ist, is_mcx=False, mode="INTRADAY"):
+def check_diamond_rules(symbol, direction, rvol, adx, hhmm_ist, is_mcx=False, mode="INTRADAY", score=80):
     """
-    Universal Institutional Diamond Gate for ALL scanners:
-    1. Hard RVOL >= 1.35x & ADX >= 25.0 (Blocks dead-volume traps like SBIN 0.37x)
-    2. First 30-min VWAP noise block (9:15-9:45 AM IST)
-    3. Late intraday entry block after 3:15 PM IST (SEBI/NSE Dec 7, 2026 CAS & broker MIS cut-off)
-    4. Nifty 50 Market Regime filter (No counter-trend SELL in BULL market)
-    5. News/Tariff Gap Trap shield (+/- 3.5%)
-    6. Minervini SEPA + VCP check for SWING/LONGTERM BUY
+    Balanced Pro-Active Diamond Gate (5-15 Quality Calls/Day):
+    1. RVOL >= 1.05x & ADX >= 20.0 (Still blocks dead volume like SBIN 0.37x!)
+    2. First 15-min opening noise block (9:15-9:30 AM IST)
+    3. Late intraday entry cutoff at 3:15 PM IST
+    4. Smart Nifty Regime Filter (In CHOP, only high-conviction Score >= 82 pass)
+    5. News/Tariff Gap Trap shield (+/- 4.0%)
     """
     is_buy = str(direction).upper() in ("BUY", "CE", "LONG")
     hhmm = int(hhmm_ist)
 
-    # 1. Hard Volume & Trend Gate
-    if float(rvol) < 1.35:
-        return False, f"Dead Volume RVOL {rvol:.2f}x (<1.35x)"
-    if float(adx) < 25.0:
-        return False, f"Choppy ADX {adx:.1f} (<25.0)"
+    # 1. Dead Volume & Flat Chop Gate
+    if float(rvol) < 1.05:
+        return False, f"Dead Volume RVOL {rvol:.2f}x (<1.05x)"
+    if float(adx) < 20.0:
+        return False, f"Flat ADX {adx:.1f} (<20.0)"
 
-    # 2. NSE Opening 30-min Noise & 3:15 PM Intraday Cutoff
+    # 2. NSE Opening 15-min Noise & 3:15 PM Cutoff
     if not is_mcx and mode == "INTRADAY":
-        if hhmm < 945:
-            return False, "Opening 30-min VWAP noise (<9:45 AM IST)"
+        if hhmm < 930:
+            return False, "Opening 15-min noise (<9:30 AM IST)"
         if hhmm >= 1515:
-            return False, "Past 3:15 PM IST intraday entry cutoff (CAS/MIS safety)"
+            return False, "Past 3:15 PM IST intraday entry cutoff"
 
-    # 3. NSE Market Regime Filter
+    # 3. Smart NSE Market Regime Filter
     if not is_mcx:
         regime = get_nifty_regime()
-        if is_buy and regime != "BULL":
-            return False, f"NIFTY Regime is {regime} (BUY/CE Blocked)"
-        if not is_buy and regime != "BEAR":
-            return False, f"NIFTY Regime is {regime} (SELL/PE Blocked)"
+        if regime == "CHOP" and int(score) < 82:
+            return False, f"NIFTY CHOP (Needs Score >=82, got {score})"
+        if is_buy and regime == "BEAR" and int(score) < 88:
+            return False, f"NIFTY BEAR (Counter-trend BUY/CE Blocked)"
+        if not is_buy and regime == "BULL" and int(score) < 88:
+            return False, f"NIFTY BULL (Counter-trend SELL/PE Blocked)"
 
         tkr = f"{symbol}.NS" if not str(symbol).startswith("^") else str(symbol)
 
@@ -146,14 +136,14 @@ def check_diamond_rules(symbol, direction, rvol, adx, hhmm_ist, is_mcx=False, mo
                 prev_c = float(df_d["Close"].iloc[-2])
                 today_o = float(df_d["Open"].iloc[-1])
                 gap = ((today_o - prev_c) / prev_c * 100.0) if prev_c > 0 else 0.0
-                if not is_buy and gap >= 3.5:
+                if not is_buy and gap >= 4.0:
                     return False, f"Gap-Up +{gap:.1f}% News Trap (SELL Blocked)"
-                if is_buy and gap <= -3.5:
+                if is_buy and gap <= -4.0:
                     return False, f"Gap-Down {gap:.1f}% News Trap (BUY Blocked)"
         except Exception:
             pass
 
-        # 5. Minervini SEPA + VCP for Swing / Long-Term BUY
+        # 5. Minervini SEPA for Swing / Long-Term BUY
         if is_buy and mode in ("SWING", "LONGTERM"):
             ok_sepa, reason_sepa = check_minervini_sepa(tkr)
             if not ok_sepa:
