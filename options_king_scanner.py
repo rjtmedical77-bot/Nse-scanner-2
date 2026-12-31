@@ -15,11 +15,12 @@ import yfinance as yf
 from SmartApi import SmartConnect
 
 from contract_resolver import resolve_mcx_contract
+from diamond_filters import get_nifty_regime, check_diamond_rules
 
 warnings.filterwarnings("ignore")
 
 # ==============================================================================
-# DHAVAL OPTIONS LION KING — LIVE OPTION LTP (NFO/BFO/MCX) + 225+ F&O + INDICES
+# DHAVAL OPTIONS LION KING — DIAMOND MASTER EDITION (FULL 225+ F&O + MCX ₹)
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 OPTIONS_CHAT_ID = (
@@ -35,9 +36,10 @@ NSE_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 NSE_FO_LOTS_URL = "https://nsearchives.nseindia.com/content/fo/fo_mktlots.csv"
 ANGEL_SCRIP_MASTER_URL = "https://margincalculator.angelone.in/OpenAPI_File/files/OpenAPIScripMaster.json"
 
-MIN_LION_SCORE = 80
-MIN_ADX = 24.0
-MIN_RVOL = 1.25
+MIN_LION_SCORE = 82
+MIN_ADX = 25.0
+MIN_RVOL = 1.35
+MAX_DAILY_SIGNALS = 3
 COOLDOWN_SEC = 1800
 API_CALL_GAP = 2.5
 CHUNK_SIZE = 40
@@ -81,7 +83,6 @@ FALLBACK_FO_LOTS = {
 
 HTTP = requests.Session()
 HTTP.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"})
-
 _SCRIP_MASTER_CACHE = None
 
 
@@ -108,6 +109,40 @@ def auto_strike_step(price):
     return 2
 
 
+def ema(s, n): return s.ewm(span=n, adjust=False).mean()
+def rsi(s, n=14):
+    d = s.diff()
+    g = d.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean()
+    l = (-d.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
+    return 100 - (100 / (1 + g / l.replace(0, np.nan)))
+def atr(df, n=14):
+    h, l, c = df["High"], df["Low"], df["Close"]
+    return pd.concat([h - l, (h - c.shift(1)).abs(), (l - c.shift(1)).abs()], axis=1).max(axis=1).ewm(alpha=1 / n, adjust=False).mean()
+def adx(df, n=14):
+    h, l, c = df["High"], df["Low"], df["Close"]
+    up, dn = h.diff(), -l.diff()
+    pdm, mdm = np.where((up > dn) & (up > 0), up, 0.0), np.where((dn > up) & (dn > 0), dn, 0.0)
+    trs = atr(df, n).replace(0, np.nan)
+    pdi = 100 * pd.Series(pdm, index=df.index).ewm(alpha=1 / n, adjust=False).mean() / trs
+    mdi = 100 * pd.Series(mdm, index=df.index).ewm(alpha=1 / n, adjust=False).mean() / trs
+    return (100 * (pdi - mdi).abs() / (pdi + mdi).replace(0, np.nan)).ewm(alpha=1 / n, adjust=False).mean()
+
+
+def calc_supertrend_dir(df, length=25, mult=3.5):
+    if len(df) < length + 5: return 0
+    hl2 = (df["High"] + df["Low"]) / 2.0
+    st_atr = atr(df, length)
+    up, dn, close = (hl2 - mult * st_atr).values, (hl2 + mult * st_atr).values, df["Close"].values
+    f_up, f_dn, tr = float(up[length]), float(dn[length]), 1
+    for i in range(length + 1, len(df)):
+        c_prev, c_cur, u_i, d_i = float(close[i - 1]), float(close[i]), float(up[i]), float(dn[i])
+        f_up = u_i if (u_i > f_up or c_prev < f_up) else f_up
+        f_dn = d_i if (d_i < f_dn or c_prev > f_dn) else f_dn
+        if tr == 1 and c_cur < f_up: tr = -1
+        elif tr == -1 and c_cur > f_dn: tr = 1
+    return tr
+
+
 def get_angel_session():
     api_key = os.getenv("ANGEL_API_KEY", "").strip()
     client_id = os.getenv("ANGEL_CLIENT_ID", "").strip()
@@ -126,7 +161,6 @@ def get_angel_session():
 
 
 def load_option_scrip_master():
-    """Downloads Angel One Scrip Master once per run for NFO/BFO/MCX option tokens."""
     global _SCRIP_MASTER_CACHE
     if _SCRIP_MASTER_CACHE is not None:
         return _SCRIP_MASTER_CACHE
@@ -140,7 +174,6 @@ def load_option_scrip_master():
                 and x.get("instrumenttype") in ("OPTSTK", "OPTIDX", "OPTFUT")
             ]
             _SCRIP_MASTER_CACHE = opts
-            print(f"[SCRIP MASTER] Loaded {len(opts)} option contracts.", flush=True)
             return opts
     except Exception as e:
         print(f"[SCRIP MASTER WARN] {e}", flush=True)
@@ -149,44 +182,31 @@ def load_option_scrip_master():
 
 
 def fetch_live_option_ltp(smart, sym, strike, opt_type, category):
-    """Fetches exact live Option Premium (₹) from Angel One ltpData()."""
     if not smart:
         return None, ""
     master = load_option_scrip_master()
     if not master:
         return None, ""
-
     target_name = ANGEL_MCX_MAP.get(sym.upper(), sym.upper()) if category == "MCX" else sym.upper()
     exch = "MCX" if category == "MCX" else ("BFO" if sym.upper() == "SENSEX" else "NFO")
     now_date = get_ist_now().date()
-
     matches = []
     for item in master:
-        if item.get("exch_seg") != exch:
-            continue
-        if str(item.get("name", "")).upper() != target_name:
+        if item.get("exch_seg") != exch or str(item.get("name", "")).upper() != target_name:
             continue
         tsym = str(item.get("symbol", "")).upper()
         if not tsym.endswith(opt_type.upper()):
             continue
         try:
             st_val = float(item.get("strike", 0)) / 100.0
+            exp_dt = datetime.strptime(str(item.get("expiry", "")).strip(), "%d%b%Y").date()
         except Exception:
             continue
-        if abs(st_val - float(strike)) > 0.5:
+        if abs(st_val - float(strike)) > 0.5 or exp_dt < now_date:
             continue
-        exp_raw = str(item.get("expiry", "")).strip()
-        try:
-            exp_dt = datetime.strptime(exp_raw, "%d%b%Y").date()
-        except Exception:
-            continue
-        if exp_dt < now_date:
-            continue
-        # E-4 safety for stock options: prefer next month if <= 5 days left
         if category == "STOCK_OPT" and (exp_dt - now_date).days <= 5:
             continue
         matches.append((exp_dt, tsym, str(item.get("token", ""))))
-
     if not matches:
         return None, ""
     matches.sort(key=lambda x: x[0])
@@ -198,8 +218,8 @@ def fetch_live_option_ltp(smart, sym, strike, opt_type, category):
             ltp = float(res["data"].get("ltp", 0))
             if ltp > 0:
                 return ltp, tradingsymbol
-    except Exception as e:
-        print(f"[LTP WARN] {tradingsymbol}: {e}", flush=True)
+    except Exception:
+        pass
     return None, tradingsymbol
 
 
@@ -207,9 +227,7 @@ def fetch_mcx_angel_df(smart, name, interval="FIFTEEN_MINUTE", days=7):
     if not smart:
         return name, None
     base = ANGEL_MCX_MAP.get(name.upper())
-    if not base:
-        return name, None
-    contract = resolve_mcx_contract(base)
+    contract = resolve_mcx_contract(base) if base else None
     if not contract:
         return name, None
     now_ist = get_ist_now().replace(tzinfo=None)
@@ -293,13 +311,16 @@ def get_expiry_info(sym, category):
         exp = _next_weekday(now, 3)
         return f"{exp.strftime('%d %b %Y')} (Thu Weekly)", False
     exp = _last_weekday_of_month(now.year, now.month, 1)
+    # Handle Tue 26 Jan 2027 holiday -> Mon 25 Jan 2027
+    if exp.month == 1 and exp.day == 26 and exp.year == 2027:
+        exp = exp - timedelta(days=1)
     days_left = (exp.date() - now.date()).days
     is_e4 = (days_left <= 5) and (category == "STOCK_OPT")
     if days_left <= 5:
         nm, ny = (1, now.year + 1) if now.month == 12 else (now.month + 1, now.year)
         exp = _last_weekday_of_month(ny, nm, 1)
         return f"{exp.strftime('%d %b %Y')} (Next Month • E-4 Safe)", is_e4
-    return f"{exp.strftime('%d %b %Y')} (Monthly Tue)", False
+    return f"{exp.strftime('%d %b %Y')} (Monthly)", False
 
 
 def load_state():
@@ -309,7 +330,7 @@ def load_state():
                 return json.load(f)
         except Exception:
             pass
-    return {"positions": {}, "offset": 0}
+    return {"positions": {}, "offset": 0, "daily_date": "", "daily_count": 0}
 
 
 def save_state(state):
@@ -320,40 +341,6 @@ def save_state(state):
         os.replace(tmp, STATE_FILE)
     except Exception:
         pass
-
-
-def ema(s, n): return s.ewm(span=n, adjust=False).mean()
-def rsi(s, n=14):
-    d = s.diff()
-    g = d.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean()
-    l = (-d.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
-    return 100 - (100 / (1 + g / l.replace(0, np.nan)))
-def atr(df, n=14):
-    h, l, c = df["High"], df["Low"], df["Close"]
-    return pd.concat([h - l, (h - c.shift(1)).abs(), (l - c.shift(1)).abs()], axis=1).max(axis=1).ewm(alpha=1 / n, adjust=False).mean()
-def adx(df, n=14):
-    h, l, c = df["High"], df["Low"], df["Close"]
-    up, dn = h.diff(), -l.diff()
-    pdm, mdm = np.where((up > dn) & (up > 0), up, 0.0), np.where((dn > up) & (dn > 0), dn, 0.0)
-    trs = atr(df, n).replace(0, np.nan)
-    pdi = 100 * pd.Series(pdm, index=df.index).ewm(alpha=1 / n, adjust=False).mean() / trs
-    mdi = 100 * pd.Series(mdm, index=df.index).ewm(alpha=1 / n, adjust=False).mean() / trs
-    return (100 * (pdi - mdi).abs() / (pdi + mdi).replace(0, np.nan)).ewm(alpha=1 / n, adjust=False).mean()
-
-
-def calc_supertrend_dir(df, length=25, mult=3.5):
-    if len(df) < length + 5: return 0
-    hl2 = (df["High"] + df["Low"]) / 2.0
-    st_atr = atr(df, length)
-    up, dn, close = (hl2 - mult * st_atr).values, (hl2 + mult * st_atr).values, df["Close"].values
-    f_up, f_dn, tr = float(up[length]), float(dn[length]), 1
-    for i in range(length + 1, len(df)):
-        c_prev, c_cur, u_i, d_i = float(close[i - 1]), float(close[i]), float(up[i]), float(dn[i])
-        f_up = u_i if (u_i > f_up or c_prev < f_up) else f_up
-        f_dn = d_i if (d_i < f_dn or c_prev > f_dn) else f_dn
-        if tr == 1 and c_cur < f_up: tr = -1
-        elif tr == -1 and c_cur > f_dn: tr = 1
-    return tr
 
 
 def chunked_download(tickers, period="10d", interval="15m"):
@@ -391,10 +378,7 @@ def send_tg(text, reply_to_msg_id=None):
         "disable_web_page_preview": True,
     }
     if reply_to_msg_id:
-        payload["reply_parameters"] = {
-            "message_id": int(reply_to_msg_id),
-            "allow_sending_without_reply": True,
-        }
+        payload["reply_parameters"] = {"message_id": int(reply_to_msg_id), "allow_sending_without_reply": True}
     try:
         r = HTTP.post(f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage", json=payload, timeout=15)
         time.sleep(1.5)
@@ -458,7 +442,7 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
     exp_lbl, is_e4 = get_expiry_info(sym, category)
     if category == "MCX" and contract_label:
         exp_lbl = f"{contract_label} • {exp_lbl}"
-    is_carry = bool(htf_ok and cur_adx >= 26 and score >= 85 and not is_banned and not is_e4)
+    is_carry = bool(htf_ok and cur_adx >= 28 and score >= 88 and not is_banned and not is_e4)
 
     return {
         "sym": sym, "category": category, "opt_type": opt_type, "strike": strike,
@@ -468,7 +452,7 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
     }
 
 
-def manage_position(positions, key, cur_price, cur_sig, is_eod_window, now_ts):
+def manage_position(positions, key, cur_price, is_eod_window, now_ts):
     pos = positions.get(key)
     if not pos or pos.get("cooldown_until", 0) > now_ts or pos.get("status") != "OPEN":
         return
@@ -484,30 +468,13 @@ def manage_position(positions, key, cur_price, cur_sig, is_eod_window, now_ts):
 
     if is_eod_window and pos["category"] in ("INDEX", "STOCK_OPT") and not is_carry:
         positions[key] = {"cooldown_until": now_ts + COOLDOWN_SEC}
-        reply(
-            f"<blockquote>⏰ <b>3:15 PM EOD AUTO-CLOSE — {label}</b> ({pnl_pct:+.2f}% Spot)\n"
-            f"📍 Entry: <b>{unit}{entry:,.2f}</b> → Now/Close: <b>{unit}{cur_price:,.2f}</b>\n"
-            f"<i>Intraday option closed safely to reduce overnight gap/theta decay.</i></blockquote>"
-        )
+        reply(f"<blockquote>⏰ <b>3:15 PM EOD AUTO-CLOSE — {label}</b> ({pnl_pct:+.2f}% Spot)\n📍 Entry: <b>{unit}{entry:,.2f}</b> → Now: <b>{unit}{cur_price:,.2f}</b></blockquote>")
         return
 
     if (cur_price <= sl) if opt_type == "CE" else (cur_price >= sl):
         sl_lbl = "TRAILING SL HIT (PROFIT)" if pos.get("t2_hit") else ("COST-TO-COST EXIT" if pos.get("t1_hit") else "SL HIT")
         positions[key] = {"cooldown_until": now_ts + COOLDOWN_SEC}
-        reply(
-            f"<blockquote>🛑 <b>{sl_lbl} — {label}</b> ({pnl_pct:+.2f}% Spot)\n"
-            f"📍 Entry: <b>{unit}{entry:,.2f}</b> → Exit: <b>{unit}{cur_price:,.2f}</b> (SL: {unit}{sl:,.2f})</blockquote>"
-        )
-        return
-
-    if cur_sig and cur_sig["opt_type"] != opt_type and cur_sig["score"] >= 85:
-        lbl = "CLOSE (PROFIT LOCK)" if pnl_pct >= 0 else "EARLY EXIT (REVERSAL)"
-        positions[key] = {"cooldown_until": now_ts + COOLDOWN_SEC}
-        reply(
-            f"<blockquote>🛡️ <b>{lbl} — {label}</b> ({pnl_pct:+.2f}% Spot)\n"
-            f"📍 Entry: <b>{unit}{entry:,.2f}</b> → Exit: <b>{unit}{cur_price:,.2f}</b>\n"
-            f"Rev Score: <b>{cur_sig['score']}/100</b></blockquote>"
-        )
+        reply(f"<blockquote>🛑 <b>{sl_lbl} — {label}</b> ({pnl_pct:+.2f}% Spot)\n📍 Entry: <b>{unit}{entry:,.2f}</b> → Exit: <b>{unit}{cur_price:,.2f}</b> (SL: {unit}{sl:,.2f})</blockquote>")
         return
 
     for i in range(1, 5):
@@ -517,58 +484,70 @@ def manage_position(positions, key, cur_price, cur_sig, is_eod_window, now_ts):
             pos[f"t{i}_hit"] = True
             if i == 1:
                 pos["sl"] = entry
-                reply(f"<blockquote>🎯🔥 <b>T1 HIT — {label}</b> ({pnl_pct:+.2f}% Spot)\n📍 Entry: <b>{unit}{entry:,.2f}</b> → T1: <b>{unit}{tv:,.2f}</b> (Now: <b>{unit}{cur_price:,.2f}</b>)\nAction: <b>Book 25%</b> | 🛡️ Trail SL → <b>Cost ({unit}{entry:,.2f})</b></blockquote>")
+                reply(f"<blockquote>🎯🔥 <b>T1 HIT — {label}</b> ({pnl_pct:+.2f}% Spot)\n📍 Entry: <b>{unit}{entry:,.2f}</b> → T1: <b>{unit}{tv:,.2f}</b> | Trail SL → <b>Cost</b></blockquote>")
             elif i == 2:
                 pos["sl"] = pos["t1"]
-                reply(f"<blockquote>💰🔥 <b>T2 HIT — {label}</b> ({pnl_pct:+.2f}% Spot)\n📍 Entry: <b>{unit}{entry:,.2f}</b> → T2: <b>{unit}{tv:,.2f}</b> (Now: <b>{unit}{cur_price:,.2f}</b>)\nAction: <b>Book 50%</b> | 🛡️ Trail SL → <b>T1 ({unit}{pos['t1']:,.2f})</b></blockquote>")
+                reply(f"<blockquote>💰🔥 <b>T2 HIT — {label}</b> ({pnl_pct:+.2f}% Spot)\n📍 Entry: <b>{unit}{entry:,.2f}</b> → T2: <b>{unit}{tv:,.2f}</b> | Trail SL → <b>T1</b></blockquote>")
             elif i == 3:
                 pos["sl"] = pos["t2"]
-                reply(f"<blockquote>🚀🔥 <b>T3 HIT — {label}</b> ({pnl_pct:+.2f}% Spot)\n📍 Entry: <b>{unit}{entry:,.2f}</b> → T3: <b>{unit}{tv:,.2f}</b> (Now: <b>{unit}{cur_price:,.2f}</b>)\nAction: <b>Book 75%</b> | 🛡️ Trail SL → <b>T2 ({unit}{pos['t2']:,.2f})</b></blockquote>")
+                reply(f"<blockquote>🚀🔥 <b>T3 HIT — {label}</b> ({pnl_pct:+.2f}% Spot)\n📍 Entry: <b>{unit}{entry:,.2f}</b> → T3: <b>{unit}{tv:,.2f}</b> | Trail SL → <b>T2</b></blockquote>")
             elif i == 4:
                 positions[key] = {"cooldown_until": now_ts + COOLDOWN_SEC}
-                reply(f"<blockquote>🏆🔥 <b>T4 FULL HIT — {label}</b> ({pnl_pct:+.2f}% Spot)\n📍 Entry: <b>{unit}{entry:,.2f}</b> → T4: <b>{unit}{tv:,.2f}</b> (Exit: <b>{unit}{cur_price:,.2f}</b>)\nAction: <b>FULL CLOSE</b></blockquote>")
+                reply(f"<blockquote>🏆🔥 <b>T4 FULL HIT — {label}</b> ({pnl_pct:+.2f}% Spot)\n📍 Entry: <b>{unit}{entry:,.2f}</b> → Exit: <b>{unit}{cur_price:,.2f}</b> | FULL CLOSE</blockquote>")
                 return
 
 
-def _process_signal(smart, positions, key, sym, cat, cur_price, sig, is_eod_window, now_ts, stamp, unit="₹"):
+def _process_signal(smart, state, positions, key, sym, cat, cur_price, sig, is_eod_window, now_ts, stamp, hhmm, unit="₹"):
     if positions.get(key, {}).get("status") == "OPEN":
-        manage_position(positions, key, cur_price, sig, is_eod_window, now_ts)
+        manage_position(positions, key, cur_price, is_eod_window, now_ts)
         return
-    if sig and not is_eod_window and positions.get(key, {}).get("cooldown_until", 0) <= now_ts:
-        # Fetch live Option Premium (LTP) from Angel One!
-        opt_ltp, opt_tsym = fetch_live_option_ltp(smart, sym, sig["strike"], sig["opt_type"], cat)
-        if opt_ltp:
-            lot_cost = opt_ltp * sig["lot"] if sig["lot"] else 0
-            ltp_line = f"💵 <b>Option Premium (LTP): ₹{opt_ltp:,.2f}</b>" + (f" | 1 Lot: <b>₹{lot_cost:,.0f}</b>" if lot_cost else "") + f"\n"
-            if opt_tsym:
-                ltp_line += f"🧾 Contract: <code>{opt_tsym}</code>\n"
-        else:
-            ltp_line = "💵 <b>Option Premium:</b> <i>Check broker chain (ATM/1-ITM)</i>\n"
+    if not sig or is_eod_window or positions.get(key, {}).get("cooldown_until", 0) > now_ts:
+        return
+    if state.get("daily_count", 0) >= MAX_DAILY_SIGNALS:
+        print(f"[DAILY CAP] Max {MAX_DAILY_SIGNALS} calls reached today. Skipping {sym}.", flush=True)
+        return
 
-        label = f"{sym} {sig['strike']} {sig['opt_type']}"
-        icon = "👑🦁🟢" if sig["opt_type"] == "CE" else "👑🦁🔴"
-        mode_lbl = "🦁🔥 <b>STRONG HOLD / CARRY FORWARD</b>" if sig["is_carry"] else "⚡ <b>INTRADAY ONLY (3:15 PM EXIT)</b>"
-        card = (
-            f"<blockquote>"
-            f"{icon} <b>BUY {label}</b> ({cat})\n"
-            f"{mode_lbl}\n"
-            f"🏆 Score: <b>{sig['score']}/100</b> | 📅 Exp: <b>{sig['exp_lbl']}</b> | 📦 Lot: <b>{sig['lot']}</b>\n"
-            f"{ltp_line}"
-            f"🔥 {sig['bias']} | ADX: <b>{sig['adx']:.1f}</b> | RVOL: <b>{sig['rvol']:.2f}x</b>\n\n"
-            f"📍 Futures/Spot Entry: <b>{unit}{sig['spot']:,.2f}</b>\n"
-            f"🛑 SL: <b>{unit}{sig['sl']:,.2f}</b>\n"
-            f"🎯 T1: <b>{unit}{sig['t1']:,.2f}</b> | T2: <b>{unit}{sig['t2']:,.2f}</b>\n"
-            f"🚀 T3: <b>{unit}{sig['t3']:,.2f}</b> | 🏆 T4: <b>{unit}{sig['t4']:,.2f}</b>"
-            f"</blockquote>"
-        )
-        mid = send_tg(card)
-        positions[key] = {
-            "status": "OPEN", "category": cat, "label": label, "unit": unit,
-            "opt_type": sig["opt_type"], "entry": sig["spot"], "sl": sig["sl"],
-            "t1": sig["t1"], "t2": sig["t2"], "t3": sig["t3"], "t4": sig["t4"],
-            "is_carry": sig["is_carry"], "msg_id": mid, "stamp": stamp,
-        }
-        print(f"[LION SENT] {label} | LTP: {opt_ltp} | Score {sig['score']}", flush=True)
+    ok_d, d_reason = check_diamond_rules(
+        sym, sig["opt_type"], sig["rvol"], sig["adx"], hhmm, is_mcx=(cat == "MCX"), mode="INTRADAY"
+    )
+    if not ok_d:
+        print(f"[DIAMOND BLOCK] {sym}: {d_reason}", flush=True)
+        return
+
+    opt_ltp, opt_tsym = fetch_live_option_ltp(smart, sym, sig["strike"], sig["opt_type"], cat)
+    if opt_ltp:
+        lot_cost = opt_ltp * sig["lot"] if sig["lot"] else 0
+        ltp_line = f"💵 <b>Option Premium (LTP): ₹{opt_ltp:,.2f}</b>" + (f" | 1 Lot: <b>₹{lot_cost:,.0f}</b>" if lot_cost else "") + "\n"
+        if opt_tsym:
+            ltp_line += f"🧾 Contract: <code>{opt_tsym}</code>\n"
+    else:
+        ltp_line = "💵 <b>Option Premium:</b> <i>Check broker chain (ATM/1-ITM)</i>\n"
+
+    label = f"{sym} {sig['strike']} {sig['opt_type']}"
+    icon = "👑💎🟢" if sig["opt_type"] == "CE" else "👑💎🔴"
+    mode_lbl = "🦁🔥 <b>STRONG HOLD / CARRY FORWARD</b>" if sig["is_carry"] else "⚡ <b>INTRADAY ONLY (3:15 PM EXIT)</b>"
+    card = (
+        f"<blockquote>"
+        f"{icon} <b>BUY {label}</b> ({cat})\n"
+        f"{mode_lbl}\n"
+        f"🏆 Score: <b>{sig['score']}/100</b> | 📅 Exp: <b>{sig['exp_lbl']}</b> | 📦 Lot: <b>{sig['lot']}</b>\n"
+        f"{ltp_line}"
+        f"🔥 {sig['bias']} | ADX: <b>{sig['adx']:.1f}</b> | RVOL: <b>{sig['rvol']:.2f}x</b>\n\n"
+        f"📍 Futures/Spot Entry: <b>{unit}{sig['spot']:,.2f}</b>\n"
+        f"🛑 SL: <b>{unit}{sig['sl']:,.2f}</b>\n"
+        f"🎯 T1: <b>{unit}{sig['t1']:,.2f}</b> | T2: <b>{unit}{sig['t2']:,.2f}</b>\n"
+        f"🚀 T3: <b>{unit}{sig['t3']:,.2f}</b> | 🏆 T4: <b>{unit}{sig['t4']:,.2f}</b>"
+        f"</blockquote>"
+    )
+    mid = send_tg(card)
+    state["daily_count"] = int(state.get("daily_count", 0)) + 1
+    positions[key] = {
+        "status": "OPEN", "category": cat, "label": label, "unit": unit,
+        "opt_type": sig["opt_type"], "entry": sig["spot"], "sl": sig["sl"],
+        "t1": sig["t1"], "t2": sig["t2"], "t3": sig["t3"], "t4": sig["t4"],
+        "is_carry": sig["is_carry"], "msg_id": mid, "stamp": stamp,
+    }
+    print(f"[DIAMOND SENT #{state['daily_count']}] {label} | LTP: {opt_ltp} | Score {sig['score']}", flush=True)
 
 
 def main():
@@ -576,16 +555,21 @@ def main():
     hhmm = now_ist.hour * 100 + now_ist.minute
     is_eod_window = (1515 <= hhmm <= 1535)
     now_ts = time.time()
+    today_str = now_ist.strftime("%Y-%m-%d")
     stamp = now_ist.strftime("%d %b %Y • %I:%M %p IST")
 
     state = load_state()
+    if state.get("daily_date") != today_str:
+        state["daily_date"] = today_str
+        state["daily_count"] = 0
     positions = state.setdefault("positions", {})
     offset = int(state.get("offset", 0))
     ban_set = get_fo_ban_set()
 
     smart = get_angel_session()
+    regime = get_nifty_regime()
+    print(f"[DIAMOND REGIME] NIFTY 50: {regime} | Daily Calls: {state['daily_count']}/{MAX_DAILY_SIGNALS}", flush=True)
 
-    # 1. INDIAN MCX (₹) LIVE VIA ANGEL ONE (Mon-Fri 9:00 AM - 11:30 PM IST)
     mcx_scanned = 0
     if now_ist.weekday() < 5 and 900 <= hhmm <= 2330 and smart:
         for sym, spec in MCX_SPECS.items():
@@ -595,9 +579,8 @@ def main():
             mcx_scanned += 1
             cur_price = float(m_df["Close"].iloc[-1])
             sig = analyze_lion_option(sym, m_df, spec["step"], spec["lot"], "MCX", contract_label=c_label)
-            _process_signal(smart, positions, f"MCX:{sym}", sym, "MCX", cur_price, sig, False, now_ts, stamp, unit="₹")
+            _process_signal(smart, state, positions, f"MCX:{sym}", sym, "MCX", cur_price, sig, False, now_ts, stamp, hhmm, unit="₹")
 
-    # 2. NSE/BSE INDICES & 225+ F&O STOCKS (Mon-Fri 9:15 AM - 3:35 PM IST)
     nse_scanned = 0
     if now_ist.weekday() < 5 and 915 <= hhmm <= 1535:
         fo_lots = fetch_all_fo_lots()
@@ -621,9 +604,9 @@ def main():
             cur_price = float(df["Close"].iloc[-1])
             step = fixed_step if fixed_step else auto_strike_step(cur_price)
             sig = analyze_lion_option(sym, df, step, lot, cat, is_banned=(sym in ban_set))
-            _process_signal(smart, positions, f"{cat}:{sym}", sym, cat, cur_price, sig, is_eod_window, now_ts, stamp, unit="₹")
+            _process_signal(smart, state, positions, f"{cat}:{sym}", sym, cat, cur_price, sig, is_eod_window, now_ts, stamp, hhmm, unit="₹")
 
-    print(f"[OPTIONS LION KING] Done — MCX(₹): {mcx_scanned}/5 | NSE/IDX: {nse_scanned}", flush=True)
+    print(f"[DIAMOND LION] Done — Regime: {regime} | MCX(₹): {mcx_scanned}/5 | NSE/IDX: {nse_scanned}", flush=True)
     save_state(state)
 
 
