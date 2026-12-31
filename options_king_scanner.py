@@ -23,7 +23,7 @@ warnings.filterwarnings("ignore")
 # DHAVAL OPTIONS LION KING — MASTER WHALE EDITION (NSE/BSE F&O + MCX ₹)
 # MCX Options: GOLD, SILVER, CRUDEOIL, NATGAS, COPPER, ZINC (Verified Dec 2026)
 # Full Day Scan: NSE/BSE (9:15 AM - 3:45 PM) | MCX (9:00 AM - 11:55 PM IST)
-# No Daily Cap | Pure Option Premium Buy / SL / T1-T4 | Conviction Badges
+# No Daily Cap | Nearest Live ATM Strike | Pure Option Premium Buy / SL / T1-T4
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 OPTIONS_CHAT_ID = (
@@ -207,16 +207,18 @@ def find_option_contract(sym, strike, opt_type, category):
             exp_dt = datetime.strptime(str(item.get("expiry", "")).strip(), "%d%b%Y").date()
         except Exception:
             continue
-        if abs(st_val - float(strike)) > 0.5 or exp_dt < now_date:
+        if exp_dt < now_date:
             continue
         if category == "STOCK_OPT" and (exp_dt - now_date).days <= 5:
             continue
-        matches.append((exp_dt, tsym, str(item.get("token", "")), exch))
+        strike_diff = abs(st_val - float(strike))
+        matches.append((exp_dt, strike_diff, tsym, str(item.get("token", "")), exch, st_val))
     if not matches:
         return None
-    matches.sort(key=lambda x: x[0])
-    _, tradingsymbol, token, exch = matches[0]
-    return {"symbol": tradingsymbol, "token": token, "exch": exch}
+    # Sort by nearest valid expiry first, then closest available ATM strike!
+    matches.sort(key=lambda x: (x[0], x[1]))
+    _, _, tradingsymbol, token, exch, matched_strike = matches[0]
+    return {"symbol": tradingsymbol, "token": token, "exch": exch, "strike": matched_strike}
 
 
 def fetch_live_option_ltp(smart, opt_meta):
@@ -557,7 +559,9 @@ def _process_signal(smart, state, positions, key, sym, cat, sig, is_eod_window, 
     opt_meta = find_option_contract(sym, sig["strike"], sig["opt_type"], cat)
     opt_ltp = fetch_live_option_ltp(smart, opt_meta) if opt_meta else None
 
-    label = f"{sym} {sig['strike']} {sig['opt_type']}"
+    use_strike = opt_meta["strike"] if (opt_meta and opt_meta.get("strike")) else sig["strike"]
+    strike_str = int(use_strike) if float(use_strike) == int(use_strike) else use_strike
+    label = f"{sym} {strike_str} {sig['opt_type']}"
     icon = "👑💎🟢" if sig["opt_type"] == "CE" else "👑💎🔴"
     grade = _get_grade_badge(sig["score"], sig["adx"], sig["rvol"])
     mode_lbl = "🦁🔥 <b>STRONG HOLD / CARRY FORWARD</b>" if sig["is_carry"] else "⚡ <b>INTRADAY ONLY</b>"
