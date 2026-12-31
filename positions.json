@@ -74,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798732917.0023642,
+  "_meta_last_global_ts": 1798733662.754791,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3583.60009765625,
@@ -284,7 +284,25 @@
     "cooldown_until": 1798626420.6653013
   },
   "MCX_ANGEL:NATGAS": {
-    "cooldown_until": 1798733471.1214845
+    "side": "SELL",
+    "entry": 252.4,
+    "sl": 256.3829900455892,
+    "t1": 249.21360796352863,
+    "t2": 246.8238139361751,
+    "t3": 244.43401990882157,
+    "t4": 241.2476278723502,
+    "t5": 237.26463782676097,
+    "is_carry": false,
+    "ts": 1798733647.8279746,
+    "last_alert_price": 252.4,
+    "last_price_alert_ts": 1798733647.8279746,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 18985,
+      "group": 16590
+    },
+    "entry_date": "31 Dec 2026",
+    "entry_time": "09:43 PM IST"
   },
   "NSE:JSWSTEEL": {
     "cooldown_until": 1798626395.0628533
