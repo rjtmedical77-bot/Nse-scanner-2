@@ -58,16 +58,6 @@
       "is_banned": false,
       "tp_stage": 0
     },
-    "GLOBAL:COPPER": {
-      "cat": "GLOBAL",
-      "entry_ts": 1798678106.990554,
-      "entry_time": "06:18 AM IST",
-      "adx": 22.36,
-      "er": 0.33,
-      "htf_ok": true,
-      "is_banned": false,
-      "tp_stage": 0
-    },
     "GLOBAL:CRUDEOIL": {
       "cat": "GLOBAL",
       "entry_ts": 1798682303.053953,
@@ -76,7 +66,7 @@
       "er": 0.576,
       "htf_ok": false,
       "is_banned": false,
-      "tp_stage": 0
+      "tp_stage": 2
     }
   },
   "msg_ids": {
@@ -85,7 +75,6 @@
     "NSE:POLYCAB": 12681,
     "GLOBAL:BTC": 14050,
     "GLOBAL:BNB": 14053,
-    "GLOBAL:COPPER": 14065,
     "GLOBAL:CRUDEOIL": 14075
   },
   "cooldowns": {
@@ -96,11 +85,11 @@
     "MCX_ANGEL:SILVER": 1798638841.271128,
     "MCX_ANGEL:GOLD": 1798641840.836401,
     "GLOBAL:SILVER": 1798641862.436148,
-    "GLOBAL:COPPER": 1798644692.74868
+    "GLOBAL:COPPER": 1798689371.516419
   },
   "stats": {
-    "wins": 10,
+    "wins": 11,
     "losses": 0,
-    "total_exits": 10
+    "total_exits": 11
   }
 }
