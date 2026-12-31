@@ -21,9 +21,9 @@ warnings.filterwarnings("ignore")
 
 # ==============================================================================
 # DHAVAL OPTIONS LION KING — UNLIMITED PRO DIAMOND EDITION (NSE/BSE F&O + MCX ₹)
+# MCX Options: GOLD, SILVER, CRUDEOIL, NATGAS, COPPER, ZINC (Verified Dec 2026)
 # Full Day Scan: NSE/BSE (9:15 AM - 3:45 PM) | MCX (9:00 AM - 11:55 PM IST)
-# No Daily Cap | No Hard Blocking | Conviction Badges: PLATINUM / DIAMOND / GOLD
-# Pure Option Premium Buy / SL / T1-T4
+# No Daily Cap | No Hard Blocking | Pure Option Premium Buy / SL / T1-T4
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 OPTIONS_CHAT_ID = (
@@ -39,7 +39,6 @@ NSE_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 NSE_FO_LOTS_URL = "https://nsearchives.nseindia.com/content/fo/fo_mktlots.csv"
 ANGEL_SCRIP_MASTER_URL = "https://margincalculator.angelone.in/OpenAPI_File/files/OpenAPIScripMaster.json"
 
-# Relaxed thresholds so NO good opportunity is missed — quality shown via badge!
 MIN_LION_SCORE = 60
 MIN_ADX = 14.0
 MIN_RVOL = 0.50
@@ -50,12 +49,14 @@ CHUNK_SIZE = 40
 CHUNK_SLEEP_SEC = 1.0
 ROTATE_BATCH_SIZE = 150
 
+# Verified MCX Option-enabled contracts (Dec 31, 2026)
 ANGEL_MCX_MAP = {
     "GOLD": "GOLD",
     "SILVER": "SILVER",
     "CRUDEOIL": "CRUDEOIL",
     "NATGAS": "NATURALGAS",
     "COPPER": "COPPER",
+    "ZINC": "ZINC",
 }
 
 MCX_SPECS = {
@@ -64,6 +65,7 @@ MCX_SPECS = {
     "CRUDEOIL": {"step": 50, "lot": 100, "note": "MCX Opt (ITM devolves to FUT)"},
     "NATGAS": {"step": 5, "lot": 1250, "note": "MCX Opt (ITM devolves to FUT)"},
     "COPPER": {"step": 5, "lot": 2500, "note": "MCX Opt (ITM devolves to FUT)"},
+    "ZINC": {"step": 2.5, "lot": 5000, "note": "MCX Opt (ITM devolves to FUT)"},
 }
 
 INDEX_SPECS = {
@@ -76,7 +78,7 @@ FALLBACK_FO_LOTS = {
     "ADANIENT": 309, "ADANIPORTS": 475, "RELIANCE": 250, "HDFCBANK": 750,
     "ICICIBANK": 700, "SBIN": 750, "TCS": 250, "INFY": 500, "AXISBANK": 625,
     "BHARTIARTL": 475, "BAJFINANCE": 750, "HAL": 150, "BEL": 1425, "TRENT": 100,
-    "DIXON": 50, "KALYANKJIL": 1175, "BSE": 200, "CDSL": 475, "MCX": 200,
+    "DIXON": 50, "KALYANKJIL": 1175, "BSE": 200, "CDSL": 475, "MCX": 225,
     "TATASTEEL": 5500, "HINDALCO": 1400, "DLF": 950, "LT": 150,
     "SUNPHARMA": 350, "DRREDDY": 625, "MARUTI": 50, "M&M": 200,
     "KOTAKBANK": 400, "ITC": 1975, "NTPC": 1600, "POWERGRID": 1800,
@@ -441,16 +443,19 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
     opt_type, score, bias = None, max(bull, bear), ""
     if bull >= MIN_LION_SCORE and bull > bear + 8 and cur_adx >= MIN_ADX and rvol >= MIN_RVOL:
         opt_type, score, bias = "CE", min(100, bull), "BULLISH RALLY"
-        strike = int(math.floor(price / step) * step)
+        strike = math.floor(price / step) * step
         spot_risk = 1.5 * cur_atr
         htf_ok = price > e200
     elif bear >= MIN_LION_SCORE and bear > bull + 8 and cur_adx >= MIN_ADX and rvol >= MIN_RVOL:
         opt_type, score, bias = "PE", min(100, bear), "BEARISH CRASH"
-        strike = int(math.ceil(price / step) * step)
+        strike = math.ceil(price / step) * step
         spot_risk = 1.5 * cur_atr
         htf_ok = price < e200
     else:
         return None
+
+    if isinstance(step, int) or step == int(step):
+        strike = int(strike)
 
     exp_lbl, is_e4 = get_expiry_info(sym, category)
     if category == "MCX" and contract_label:
@@ -619,7 +624,7 @@ def main():
     regime = get_nifty_regime()
     print(f"[OPTIONS KING] Regime: {regime} | Daily Calls: {state['daily_count']} (UNLIMITED) | IST: {hhmm}", flush=True)
 
-    # 1) MCX FULL WINTER SESSION (9:00 AM - 11:55 PM IST)
+    # 1) MCX FULL WINTER SESSION (9:00 AM - 11:55 PM IST) — All 6 Option-Enabled Commodities
     mcx_scanned = 0
     if now_ist.weekday() < 5 and 900 <= hhmm <= 2350 and smart:
         for sym, spec in MCX_SPECS.items():
@@ -656,7 +661,7 @@ def main():
             sig = analyze_lion_option(sym, df, step, lot, cat, is_banned=(sym in ban_set))
             _process_signal(smart, state, positions, f"{cat}:{sym}", sym, cat, sig, is_eod_window, now_ts, stamp, hhmm)
 
-    print(f"[OPTIONS KING DONE] Regime: {regime} | MCX: {mcx_scanned}/5 | NSE/IDX: {nse_scanned}", flush=True)
+    print(f"[OPTIONS KING DONE] Regime: {regime} | MCX: {mcx_scanned}/6 | NSE/IDX: {nse_scanned}", flush=True)
     save_state(state)
 
 
