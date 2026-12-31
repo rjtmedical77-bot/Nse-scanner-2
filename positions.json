@@ -74,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798729474.855993,
+  "_meta_last_global_ts": 1798730175.2856572,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3583.60009765625,
@@ -99,7 +99,7 @@
   "GLOBAL:CRUDEOIL": {
     "side": "BUY",
     "entry": 80.55000305175781,
-    "sl": 79.84516584916167,
+    "sl": 80.55000305175781,
     "t1": 81.11387281383472,
     "t2": 81.5367751353924,
     "t3": 81.95967745695009,
@@ -107,7 +107,7 @@
     "t5": 83.22838442162313,
     "is_carry": true,
     "ts": 1798713024.7143826,
-    "last_alert_price": 80.55000305175781,
+    "last_alert_price": 81.2699966430664,
     "last_price_alert_ts": 1798713024.7143826,
     "super_alerted": true,
     "entry_msg_id": {
@@ -115,7 +115,8 @@
       "group": 16503
     },
     "entry_date": "31 Dec 2026",
-    "entry_time": "03:59 PM IST"
+    "entry_time": "03:59 PM IST",
+    "t1_hit": true
   },
   "GLOBAL:NATGAS": {
     "side": "SELL",
@@ -331,7 +332,25 @@
     "cooldown_until": 1798626395.0628533
   },
   "GLOBAL:COPPER": {
-    "cooldown_until": 1798689367.9409647
+    "side": "BUY",
+    "entry": 6.0929999351501465,
+    "sl": 5.882810909650156,
+    "t1": 6.261151155550139,
+    "t2": 6.3872645708501326,
+    "t3": 6.513377986150127,
+    "t4": 6.6815292065501195,
+    "t5": 6.89171823205011,
+    "is_carry": true,
+    "ts": 1798730182.6647217,
+    "last_alert_price": 6.0929999351501465,
+    "last_price_alert_ts": 1798730182.6647217,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 18967,
+      "group": 16575
+    },
+    "entry_date": "31 Dec 2026",
+    "entry_time": "08:45 PM IST"
   },
   "GLOBAL:ETH": {
     "side": "BUY",
@@ -384,7 +403,7 @@
   "GLOBAL:SILVER": {
     "side": "BUY",
     "entry": 42.47999954223633,
-    "sl": 42.47999954223633,
+    "sl": 43.02664229737522,
     "t1": 42.792366830887126,
     "t2": 43.02664229737522,
     "t3": 43.26091776386332,
@@ -392,7 +411,7 @@
     "t5": 43.96374416332761,
     "is_carry": true,
     "ts": 1798711122.9317899,
-    "last_alert_price": 42.814998626708984,
+    "last_alert_price": 43.31999969482422,
     "last_price_alert_ts": 1798711122.9317899,
     "super_alerted": true,
     "entry_msg_id": {
@@ -401,7 +420,9 @@
     },
     "entry_date": "31 Dec 2026",
     "entry_time": "03:25 PM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true,
+    "t3_hit": true
   },
   "NSE:IRCTC": {
     "cooldown_until": 1798626427.865175
