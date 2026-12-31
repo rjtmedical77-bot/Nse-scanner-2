@@ -311,7 +311,7 @@
   "NSE:ABB": {
     "cooldown_until": 1798621041.5982885
   },
-  "_meta_last_summary_ts": 1798730785.669503,
+  "_meta_last_summary_ts": 1798731867.279299,
   "NSE:SBIN": {
     "cooldown_until": 1798626322.4182703
   },
@@ -322,29 +322,7 @@
     "cooldown_until": 1798626420.6653013
   },
   "MCX_ANGEL:NATGAS": {
-    "side": "SELL",
-    "entry": 259.3,
-    "sl": 251.9827345686661,
-    "t1": 256.37309382746645,
-    "t2": 254.17791419806628,
-    "t3": 251.9827345686661,
-    "t4": 249.05582839613254,
-    "t5": 245.3971956804656,
-    "is_carry": false,
-    "ts": 1798645576.9228375,
-    "last_alert_price": 249.0,
-    "last_price_alert_ts": 1798645576.9228375,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 13999,
-      "group": 11875
-    },
-    "entry_date": "30 Dec 2026",
-    "entry_time": "09:15 PM IST",
-    "t1_hit": true,
-    "t2_hit": true,
-    "t3_hit": true,
-    "t4_hit": true
+    "cooldown_until": 1798733471.1214845
   },
   "NSE:JSWSTEEL": {
     "cooldown_until": 1798626395.0628533
@@ -906,5 +884,47 @@
   "BSE:GLENMARK": {
     "cooldown_until": 1798626504.0045393
   },
-  "_meta_last_movers_ts": 1798711113.024425
+  "_meta_last_movers_ts": 1798711113.024425,
+  "MCX_ANGEL:ZINC": {
+    "side": "BUY",
+    "entry": 369.2,
+    "sl": 365.95180189356506,
+    "t1": 371.7985584851479,
+    "t2": 373.7474773490089,
+    "t3": 375.69639621286984,
+    "t4": 378.29495469801776,
+    "t5": 381.5431528044527,
+    "is_carry": false,
+    "ts": 1798731679.295628,
+    "last_alert_price": 369.2,
+    "last_price_alert_ts": 1798731679.295628,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 18972,
+      "group": 16580
+    },
+    "entry_date": "31 Dec 2026",
+    "entry_time": "09:10 PM IST"
+  },
+  "MCX_ANGEL:LEAD": {
+    "side": "BUY",
+    "entry": 193.35,
+    "sl": 192.86770861661032,
+    "t1": 193.73583310671174,
+    "t2": 194.02520793674555,
+    "t3": 194.31458276677935,
+    "t4": 194.7004158734911,
+    "t5": 195.18270725688078,
+    "is_carry": false,
+    "ts": 1798731683.8229249,
+    "last_alert_price": 193.35,
+    "last_price_alert_ts": 1798731683.8229249,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 18973,
+      "group": 16581
+    },
+    "entry_date": "31 Dec 2026",
+    "entry_time": "09:10 PM IST"
+  }
 }
