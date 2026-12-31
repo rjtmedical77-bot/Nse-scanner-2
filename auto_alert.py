@@ -19,6 +19,12 @@ from SmartApi import SmartConnect
 
 from contract_resolver import resolve_mcx_contract
 
+# UNIVERSAL DIAMOND INSTITUTIONAL GATE
+try:
+    from diamond_filters import check_diamond_rules
+except Exception:
+    check_diamond_rules = None
+
 # ==============================================================================
 # ADDITIVE WORLD-CLASS FOCUS DESK ROUTER (TOP 5-8 ONLY — ZERO REMOVAL FROM MAIN BOT)
 # ==============================================================================
@@ -98,7 +104,7 @@ NEWS_CACHE = {}
 # 2. UNIVERSAL WATCHLISTS: CORE F&O + HIGH-BETA MOVERS + BSE (.BO) LEADERS
 # ==============================================================================
 INDIAN_INDICES = {"NIFTY": "^NSEI", "BANKNIFTY": "^NSEBANK", "SENSEX": "^BSESN"}
-INDEX_LOT_SIZES = {"NIFTY": 65, "BANKNIFTY": 30, "SENSEX": 20}
+INDEX_LOT_SIZES = {"NIFTY": 65, "BANKNIFTY": 30, "SENSEX": 25}
 
 CORE_NSE_STOCKS = [
     "RELIANCE.NS", "TCS.NS", "HDFCBANK.NS", "ICICIBANK.NS", "INFY.NS",
@@ -618,6 +624,8 @@ def get_futures_expiry_badge(cat_label, ticker_name, is_banned=False):
     now = get_ist_now()
     wd = 3 if (cat_label == "BSE" or clean_sym == "SENSEX") else 1
     exp_dt = _get_last_weekday_of_month(now.year, now.month, wd)
+    if exp_dt.year == 2027 and exp_dt.month == 1 and exp_dt.day == 26:
+        exp_dt = exp_dt - timedelta(days=1)
     if now.date() > exp_dt.date():
         nm, ny = (1, now.year + 1) if now.month == 12 else (now.month + 1, now.year)
         exp_dt = _get_last_weekday_of_month(ny, nm, wd)
@@ -686,7 +694,6 @@ def update_position(positions, key, r, ffn, lot_size=0, is_banned=False, is_eod_
         pts_info = f"{pts:+.2f} pts" + (f" | Est 1 Lot: <b>₹{pts * lot_size:,.0f}</b>" if (lot_size and pts > 0) else "")
         base_mid, base_stamp = pos.get("entry_msg_id"), f"{pos.get('entry_date', '')} • {pos.get('entry_time', '')}".strip(" •")
 
-        # LION KING RULE: 3:15 PM IST auto-close ONLY for Intraday positions; Strong Hold stays open!
         if is_eod_window and key.startswith(("NSE:", "BSE:", "IDX:")) and not pos.get("is_carry", False):
             positions[key] = {"cooldown_until": now_ts + SL_COOLDOWN_SEC}
             return None, (
@@ -696,7 +703,7 @@ def update_position(positions, key, r, ffn, lot_size=0, is_banned=False, is_eod_
             ), base_mid, base_stamp
 
         if (price <= pos["sl"]) if side == "BUY" else (price >= pos["sl"]):
-            sl_label = "COST-TO-COST EXIT" if pos.get("t1_hit") else "SL HIT"
+            sl_label = "TRAILING SL HIT (PROFIT)" if pos.get("t2_hit") else ("COST-TO-COST EXIT" if pos.get("t1_hit") else "SL HIT")
             positions[key] = {"cooldown_until": now_ts + SL_COOLDOWN_SEC}
             return None, f"<blockquote>🛑 <b>{sl_label} — {r['name']}</b> ({pnl:+.2f}%)\n📍 Entry: <b>{ffn(entry)}</b> → Exit: <b>{ffn(price)}</b> (SL: {ffn(pos['sl'])})\n{pts_info}</blockquote>", base_mid, base_stamp
 
@@ -768,7 +775,7 @@ def _route_to_focus_desk(key, cat_label, r, df, card_or_ev, is_entry=False, is_b
                     if hv: extra_hold = f"\n🧭 <b>Trend Verdict:</b> {hv}"
                     break
             _send_single_chat(url, FOCUS_CHAT_ID, card_or_ev + extra_hold, reply_id=f_state.get("msg_ids", {}).get(key), min_gap=3.1, label="FOCUS_DESK")
-            if any(w in card_or_ev for w in ("SL HIT", "COST-TO-COST", "FULL CLOSE", "T5 FULL HIT", "EARLY EXIT", "CLOSE (PROFIT LOCK)", "EOD AUTO-CLOSE")):
+            if any(w in card_or_ev for w in ("SL HIT", "COST-TO-COST", "TRAILING SL HIT", "FULL CLOSE", "T5 FULL HIT", "EARLY EXIT", "CLOSE (PROFIT LOCK)", "EOD AUTO-CLOSE")):
                 record_focus_exit(key, 0.0, f_state)
     except Exception:
         pass
@@ -777,6 +784,19 @@ def _route_to_focus_desk(key, cat_label, r, df, card_or_ev, is_entry=False, is_b
 def dispatch_event(positions, msg_log, key, cat_label, r, ffn, call_date, call_time, ev, base_mid, base_stamp, is_banned=False, lot_size=0, df=None):
     topic_id = TOPICS.get(cat_label)
     if ev == "NEW":
+        # Universal Diamond Gate (Blocks dead volume like SBIN 0.37x, morning noise, counter-trend SELL)
+        if check_diamond_rules and cat_label in ("NSE", "BSE", "INDEX", "MCX"):
+            now_hhmm = int(get_ist_now().strftime("%H%M"))
+            clean_sym = r["name"].replace(" (BSE)", "").strip()
+            ok_d, d_reason = check_diamond_rules(
+                clean_sym, r["side"], r["rvol"], r["adx"], now_hhmm,
+                is_mcx=(cat_label == "MCX"), mode="INTRADAY"
+            )
+            if not ok_d:
+                print(f"[DIAMOND BLOCK] {r['name']} ({r['side']}): {d_reason}", flush=True)
+                positions.pop(key, None)
+                return
+
         card_txt = build_ultra_signal_card(r, cat_label, ffn, call_date, call_time, is_banned=is_banned, lot_size=lot_size)
         mids = send_telegram(card_txt, msg_log=msg_log, permanent=True, topic_id=topic_id)
         if key in positions and isinstance(positions[key], dict):
