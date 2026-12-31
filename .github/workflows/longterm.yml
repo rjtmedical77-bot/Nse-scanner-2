@@ -10,8 +10,8 @@ on:
     - cron: "45 12 * * 1-5"
 
 concurrency:
-  group: longterm-scanner
-  cancel-in-progress: false
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -19,7 +19,7 @@ permissions:
 jobs:
   longterm_scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
@@ -37,20 +37,25 @@ jobs:
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
           pip install --upgrade yfinance curl_cffi
-          pip install pandas numpy requests
+          pip install pandas numpy requests google-genai
 
       - name: Run longterm_scanner.py
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           FOCUS_CHAT_ID: ${{ secrets.FOCUS_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANGEL_API_KEY: ${{ secrets.ANGEL_API_KEY }}
+          ANGEL_CLIENT_ID: ${{ secrets.ANGEL_CLIENT_ID }}
+          ANGEL_PASSWORD: ${{ secrets.ANGEL_PASSWORD }}
+          ANGEL_TOTP_SECRET: ${{ secrets.ANGEL_TOTP_SECRET }}
         run: python longterm_scanner.py
 
       - name: Commit updated longterm state
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A *.json || true
+          git add -A longterm_positions.json || true
           if ! git diff --cached --quiet; then
             git commit -m "chore: update longterm scanner state [skip ci]"
             git pull --rebase --autostash origin main || true
