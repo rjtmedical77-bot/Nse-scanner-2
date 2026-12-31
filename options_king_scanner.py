@@ -20,7 +20,7 @@ from diamond_filters import get_nifty_regime, check_diamond_rules
 warnings.filterwarnings("ignore")
 
 # ==============================================================================
-# DHAVAL OPTIONS LION KING — DIAMOND MASTER EDITION (FULL 225+ F&O + MCX ₹)
+# DHAVAL OPTIONS LION KING — PRO-ACTIVE DIAMOND EDITION (5-15 CALLS / DAY)
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 OPTIONS_CHAT_ID = (
@@ -36,10 +36,11 @@ NSE_BAN_URL = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
 NSE_FO_LOTS_URL = "https://nsearchives.nseindia.com/content/fo/fo_mktlots.csv"
 ANGEL_SCRIP_MASTER_URL = "https://margincalculator.angelone.in/OpenAPI_File/files/OpenAPIScripMaster.json"
 
-MIN_LION_SCORE = 82
-MIN_ADX = 25.0
-MIN_RVOL = 1.35
-MAX_DAILY_SIGNALS = 3
+# Tuned for 5-15 Best Quality Calls Per Day (Across Index, NSE F&O & MCX)
+MIN_LION_SCORE = 75
+MIN_ADX = 20.0
+MIN_RVOL = 1.05
+MAX_DAILY_SIGNALS = 15
 COOLDOWN_SEC = 1800
 API_CALL_GAP = 2.5
 CHUNK_SIZE = 40
@@ -68,7 +69,6 @@ INDEX_SPECS = {
     "SENSEX": {"ticker": "^BSESN", "step": 100, "lot": 25},
 }
 
-# Verified Jan 2027 F&O Lot Sizes (fallback when live NSE CSV is unreachable)
 FALLBACK_FO_LOTS = {
     "ADANIENT": 309, "ADANIPORTS": 475, "RELIANCE": 250, "HDFCBANK": 750,
     "ICICIBANK": 700, "SBIN": 750, "TCS": 250, "INFY": 500, "AXISBANK": 625,
@@ -312,7 +312,6 @@ def get_expiry_info(sym, category):
         exp = _next_weekday(now, 3)
         return f"{exp.strftime('%d %b %Y')} (Thu Weekly)", False
     exp = _last_weekday_of_month(now.year, now.month, 1)
-    # Handle Tue 26 Jan 2027 holiday -> Mon 25 Jan 2027
     if exp.month == 1 and exp.day == 26 and exp.year == 2027:
         exp = exp - timedelta(days=1)
     days_left = (exp.date() - now.date()).days
@@ -414,24 +413,24 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
     bull = (
         (20 if e9 > e21 else 0) + (15 if e21 > e50 else 0) + (15 if price > e200 else 0) +
         (10 if st_dir == 1 else 0) + (10 if price > vwap_val else 0) +
-        (15 if 53 <= cur_rsi <= 74 else 0) + (10 if cur_adx >= MIN_ADX else 0) +
+        (15 if 50 <= cur_rsi <= 76 else 0) + (10 if cur_adx >= MIN_ADX else 0) +
         (5 if rvol >= MIN_RVOL else 0)
     )
     bear = (
         (20 if e9 < e21 else 0) + (15 if e21 < e50 else 0) + (15 if price < e200 else 0) +
         (10 if st_dir == -1 else 0) + (10 if price < vwap_val else 0) +
-        (15 if 26 <= cur_rsi <= 47 else 0) + (10 if cur_adx >= MIN_ADX else 0) +
+        (15 if 24 <= cur_rsi <= 50 else 0) + (10 if cur_adx >= MIN_ADX else 0) +
         (5 if rvol >= MIN_RVOL else 0)
     )
 
     opt_type, score, bias = None, max(bull, bear), ""
-    if bull >= MIN_LION_SCORE and bull > bear + 15 and cur_adx >= MIN_ADX and rvol >= MIN_RVOL:
+    if bull >= MIN_LION_SCORE and bull > bear + 12 and cur_adx >= MIN_ADX and rvol >= MIN_RVOL:
         opt_type, score, bias = "CE", min(100, bull), "BULLISH RALLY"
         strike = int(math.floor(price / step) * step)
         sl = price - 1.5 * cur_atr
         t1, t2, t3, t4 = price + 1.5 * cur_atr, price + 2.5 * cur_atr, price + 3.5 * cur_atr, price + 4.8 * cur_atr
         htf_ok = price > e200
-    elif bear >= MIN_LION_SCORE and bear > bull + 15 and cur_adx >= MIN_ADX and rvol >= MIN_RVOL:
+    elif bear >= MIN_LION_SCORE and bear > bull + 12 and cur_adx >= MIN_ADX and rvol >= MIN_RVOL:
         opt_type, score, bias = "PE", min(100, bear), "BEARISH CRASH"
         strike = int(math.ceil(price / step) * step)
         sl = price + 1.5 * cur_atr
@@ -509,7 +508,8 @@ def _process_signal(smart, state, positions, key, sym, cat, cur_price, sig, is_e
         return
 
     ok_d, d_reason = check_diamond_rules(
-        sym, sig["opt_type"], sig["rvol"], sig["adx"], hhmm, is_mcx=(cat == "MCX"), mode="INTRADAY"
+        sym, sig["opt_type"], sig["rvol"], sig["adx"], hhmm,
+        is_mcx=(cat == "MCX"), mode="INTRADAY", score=sig["score"]
     )
     if not ok_d:
         print(f"[DIAMOND BLOCK] {sym}: {d_reason}", flush=True)
