@@ -74,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798756264.8448265,
+  "_meta_last_global_ts": 1798757007.3588448,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3583.60009765625,
@@ -161,25 +161,7 @@
     "entry_time": "10:08 PM IST"
   },
   "GLOBAL:BNB": {
-    "side": "SELL",
-    "entry": 462.1,
-    "sl": 475.6618799753417,
-    "t1": 451.25049601972665,
-    "t2": 443.11336803452167,
-    "t3": 434.97624004931663,
-    "t4": 424.12673606904326,
-    "t5": 410.56485609370156,
-    "is_carry": true,
-    "ts": 1798734394.5356684,
-    "last_alert_price": 462.1,
-    "last_price_alert_ts": 1798734394.5356684,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 18993,
-      "group": 16596
-    },
-    "entry_date": "31 Dec 2026",
-    "entry_time": "09:55 PM IST"
+    "cooldown_until": 1798758811.3186376
   },
   "GLOBAL:SOL": {
     "cooldown_until": 1798757467.4951477
