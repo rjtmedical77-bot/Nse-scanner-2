@@ -12,13 +12,11 @@ import pandas as pd
 import yfinance as yf
 import requests
 
-# ADDITIVE ULTRA PRO AI RISK GUARD (SAFE — NEVER CRASHES MAIN BOT)
 try:
     from ai_brain import analyze_trade_setup
 except Exception:
     analyze_trade_setup = None
 
-# UNIVERSAL DIAMOND SEPA + VCP FILTER
 try:
     from diamond_filters import check_minervini_sepa
 except Exception:
@@ -31,15 +29,15 @@ warnings.filterwarnings("ignore")
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 PERSONAL_CHAT_ID = (os.getenv("TG_CHAT_ID") or os.getenv("TELEGRAM_CHAT_ID") or "").strip()
-GROUP_CHAT_ID = "-1005626177574"    # DHAVAL SETUP Supergroup ID
-TOPIC_LONGTERM = 8                  # LONG TERM PENNY Topic ID
+GROUP_CHAT_ID = os.getenv("GROUP_CHAT_ID", "-1005626177574").strip()
+TOPIC_LONGTERM = 8
 
 PERSONAL_MIN_GAP_SEC = 1.1
 GROUP_MIN_GAP_SEC = 3.1
 LAST_SENT_BY_CHAT = {}
 
 GEMINI_API_KEY = (os.getenv("GEMINI_API_KEY") or "").strip()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
 
 LT_POSITIONS_FILE = "longterm_positions.json"
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -47,11 +45,10 @@ IST = timezone(timedelta(hours=5, minutes=30))
 CAPITAL_INR = 100000.0
 LT_RISK_PCT = 2.0
 MAX_LIVE_UNIVERSE = 2200
-MIN_STRONG_SCORE = 90
+MIN_STRONG_SCORE = 88
 CHUNK_SIZE = 25
 MIN_AVG_VOLUME = 50000
 
-# ULTRA PRO DIAMOND LOSS & PROFIT-LOCK GUARDS
 MAX_HARD_SL_PCT = 8.0
 BREAKEVEN_TRIGGER_PCT = 15.0
 TRAIL_TRIGGER_PCT = 25.0
@@ -60,7 +57,7 @@ TRAIL_FROM_PEAK_PCT = 7.0
 NSE_EQUITY_CSV_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
 WEB_HTTP = requests.Session()
 WEB_HTTP.headers.update({
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
     "Accept": "text/csv,application/json,*/*",
     "Referer": "https://www.nseindia.com/",
 })
@@ -104,8 +101,7 @@ def save_json(path, data):
 
 
 def _send_single_chat(url, chat_id, text, reply_id=None, topic_id=None, min_gap=1.1, label="TG"):
-    last_ts = LAST_SENT_BY_CHAT.get(chat_id, 0.0)
-    elapsed = time.time() - last_ts
+    elapsed = time.time() - LAST_SENT_BY_CHAT.get(chat_id, 0.0)
     if elapsed < min_gap:
         time.sleep(min_gap - elapsed)
 
@@ -131,42 +127,26 @@ def _send_single_chat(url, chat_id, text, reply_id=None, topic_id=None, min_gap=
                 return r.json().get("result", {}).get("message_id")
             elif r.status_code == 429:
                 wait = r.json().get("parameters", {}).get("retry_after", 3)
-                print(f"[{label} 429] Waiting {wait}s...", flush=True)
                 time.sleep(wait + 1)
             else:
-                print(f"[{label} ERROR {r.status_code}] {r.text[:160]}", flush=True)
                 return None
-        except Exception as e:
-            print(f"[{label} EXC] {e}", flush=True)
+        except Exception:
             time.sleep(1.5)
     return None
 
 
 def send_telegram(text, reply_to_msg_id=None):
     if not TG_TOKEN:
-        print(text, flush=True)
         return {"personal": None, "group": None}
-
     url = f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage"
     p_reply = reply_to_msg_id.get("personal") if isinstance(reply_to_msg_id, dict) else reply_to_msg_id
     g_reply = reply_to_msg_id.get("group") if isinstance(reply_to_msg_id, dict) else None
-
     result_ids = {"personal": None, "group": None}
 
     if PERSONAL_CHAT_ID:
-        result_ids["personal"] = _send_single_chat(
-            url, PERSONAL_CHAT_ID, text,
-            reply_id=p_reply, topic_id=None,
-            min_gap=PERSONAL_MIN_GAP_SEC, label="LT_PERSONAL",
-        )
-
+        result_ids["personal"] = _send_single_chat(url, PERSONAL_CHAT_ID, text, reply_id=p_reply, min_gap=PERSONAL_MIN_GAP_SEC, label="LT_PERSONAL")
     if GROUP_CHAT_ID and GROUP_CHAT_ID != PERSONAL_CHAT_ID:
-        result_ids["group"] = _send_single_chat(
-            url, GROUP_CHAT_ID, text,
-            reply_id=g_reply, topic_id=TOPIC_LONGTERM,
-            min_gap=GROUP_MIN_GAP_SEC, label="LT_GROUP",
-        )
-
+        result_ids["group"] = _send_single_chat(url, GROUP_CHAT_ID, text, reply_id=g_reply, topic_id=TOPIC_LONGTERM, min_gap=GROUP_MIN_GAP_SEC, label="LT_GROUP")
     return result_ids
 
 
@@ -186,18 +166,16 @@ def get_ai_verdict(sym, r):
     f = r["fund"]
     side_txt = "BUY" if r["side"] == "BUY" else "SELL / EXIT"
     prompt = (
-        f"You are an Indian equity analyst. In 2 concise lines (simple English), "
+        f"You are an Indian equity analyst. In 2 concise lines, "
         f"give 1 key reason and 1 risk for a long-term {side_txt} on {sym} (NSE). "
         f"Sector: {f['sector']}, MCap: {f['mcap_str']}, PE: {f['pe']}, ROE: {f['roe']}, "
         f"Debt/Eq: {f['de']}, RevGrowth: {f['rev_growth']}, 6M Return: {r['stock_6m_ret']:.1f}% vs Nifty {r['nifty_6m_ret']:.1f}%."
     )
     try:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={GEMINI_API_KEY}"
-        payload = {"contents": [{"parts": [{"text": prompt}]}]}
-        res = WEB_HTTP.post(url, json=payload, timeout=12)
+        res = WEB_HTTP.post(url, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=12)
         if res.status_code == 200:
-            data = res.json()
-            txt = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+            txt = res.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
             return html.escape(txt[:260])
     except Exception:
         pass
@@ -208,11 +186,8 @@ def fetch_live_nse_universe(lt_positions):
     universe = []
     for key, pos in lt_positions.items():
         if isinstance(pos, dict) and pos.get("active", False) and key.startswith("LT:"):
-            sym = key.replace("LT:", "")
-            universe.append(f"{sym}.NS")
-
+            universe.append(f"{key.replace('LT:', '')}.NS")
     universe.extend(PRIORITY_LEADERS)
-
     try:
         r = WEB_HTTP.get(NSE_EQUITY_CSV_URL, timeout=15)
         if r.status_code == 200 and "SYMBOL" in r.text[:200]:
@@ -221,11 +196,9 @@ def fetch_live_nse_universe(lt_positions):
             if "SYMBOL" in df_eq.columns and "SERIES" in df_eq.columns:
                 eq_only = df_eq[df_eq["SERIES"].astype(str).str.strip() == "EQ"]
                 live_syms = [f"{str(s).strip()}.NS" for s in eq_only["SYMBOL"].dropna().tolist() if str(s).strip()]
-                print(f"[UNIVERSE] Loaded {len(live_syms)} live EQ stocks from NSE official CSV!", flush=True)
                 universe.extend(live_syms)
-    except Exception as e:
-        print(f"[UNIVERSE WARN] NSE CSV fallback to priority list: {e}", flush=True)
-
+    except Exception:
+        pass
     return list(dict.fromkeys(universe))[:MAX_LIVE_UNIVERSE]
 
 
@@ -256,12 +229,9 @@ def fetch_fundamentals(ticker, side="BUY"):
             if out["roe"] is not None:
                 fscore += 15 if out["roe"] >= 15 else (8 if out["roe"] >= 10 else 0)
             if out["de"] is not None:
-                if out["de"] <= 0.5:
-                    fscore += 10
-                elif out["de"] <= 1.2:
-                    fscore += 5
-                elif out["de"] > 2.0:
-                    fscore -= 10
+                if out["de"] <= 0.5: fscore += 10
+                elif out["de"] <= 1.2: fscore += 5
+                elif out["de"] > 2.0: fscore -= 10
             if out["rev_growth"] is not None:
                 fscore += 10 if out["rev_growth"] >= 12 else (5 if out["rev_growth"] > 0 else 0)
             if out["pe"] is not None and 5 <= out["pe"] <= 55:
@@ -283,21 +253,15 @@ def fetch_fundamentals(ticker, side="BUY"):
     return out
 
 
-def sma(s, n):
-    return s.rolling(n).mean()
-
-
+def sma(s, n): return s.rolling(n).mean()
 def rsi(s, n=14):
     d = s.diff()
     g = d.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean()
     l = (-d.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
     return 100 - (100 / (1 + g / l.replace(0, np.nan)))
-
-
 def atr(df, n=14):
     h, l, c = df["High"], df["Low"], df["Close"]
-    tr = pd.concat([h - l, (h - c.shift(1)).abs(), (l - c.shift(1)).abs()], axis=1).max(axis=1)
-    return tr.ewm(alpha=1 / n, adjust=False).mean()
+    return pd.concat([h - l, (h - c.shift(1)).abs(), (l - c.shift(1)).abs()], axis=1).max(axis=1).ewm(alpha=1 / n, adjust=False).mean()
 
 
 def batch_download_daily(tickers, period="2y"):
@@ -305,60 +269,43 @@ def batch_download_daily(tickers, period="2y"):
     for i in range(0, len(tickers), CHUNK_SIZE):
         chunk = tickers[i:i + CHUNK_SIZE]
         try:
-            raw = yf.download(
-                tickers=chunk, period=period, interval="1d",
-                group_by="ticker", threads=False, progress=False, auto_adjust=True,
-            )
+            raw = yf.download(tickers=chunk, period=period, interval="1d", group_by="ticker", threads=False, progress=False, auto_adjust=True)
             if raw is None or raw.empty:
                 time.sleep(1.0)
                 continue
             if len(chunk) == 1:
-                if isinstance(raw.columns, pd.MultiIndex):
-                    df = raw[chunk[0]].dropna() if chunk[0] in raw.columns.get_level_values(0) else raw.droplevel(0, axis=1).dropna()
-                else:
-                    df = raw.dropna()
-                if not df.empty:
-                    result[chunk[0]] = df
+                df = (raw[chunk[0]] if (isinstance(raw.columns, pd.MultiIndex) and chunk[0] in raw.columns.get_level_values(0)) else (raw.droplevel(0, axis=1) if isinstance(raw.columns, pd.MultiIndex) else raw)).dropna()
+                if not df.empty: result[chunk[0]] = df
             else:
                 lvl0 = raw.columns.get_level_values(0)
                 for t in chunk:
                     if t in lvl0:
                         df = raw[t].dropna()
-                        if not df.empty:
-                            result[t] = df
-        except Exception as e:
-            print(f"[LT DOWNLOAD ERROR] {e}", flush=True)
+                        if not df.empty: result[t] = df
+        except Exception:
             time.sleep(2.0)
         time.sleep(0.5)
     return result
 
 
 def get_stock_tier(price):
-    if price <= 50.0:
-        return "PENNY"
-    if price <= 250.0:
-        return "SMALLCAP"
+    if price <= 50.0: return "PENNY"
+    if price <= 250.0: return "SMALLCAP"
     return "LEADER"
 
 
 def analyze_longterm(sym, ticker, df, nifty_6m_ret=0.0, is_active_pos=False):
-    if df is None or len(df) < 225:
-        return None
-    if isinstance(df.columns, pd.MultiIndex):
-        df = df.droplevel(0, axis=1)
-    if "Close" not in df.columns:
-        return None
+    if df is None or len(df) < 225: return None
+    if isinstance(df.columns, pd.MultiIndex): df = df.droplevel(0, axis=1)
+    if "Close" not in df.columns: return None
 
     close, vol = df["Close"], df["Volume"]
-    s50 = float(sma(close, 50).iloc[-1])
-    s150 = float(sma(close, 150).iloc[-1])
+    s50, s150 = float(sma(close, 50).iloc[-1]), float(sma(close, 150).iloc[-1])
     s200_series = sma(close, 200)
     s200 = float(s200_series.iloc[-1])
     s200_prev = float(s200_series.iloc[-22]) if len(s200_series) > 22 else s200
 
-    cur_rsi = float(rsi(close, 14).iloc[-1])
-    cur_atr = float(atr(df, 14).iloc[-1])
-    price = float(close.iloc[-1])
+    cur_rsi, cur_atr, price = float(rsi(close, 14).iloc[-1]), float(atr(df, 14).iloc[-1]), float(close.iloc[-1])
     high_52w = float(df["High"].iloc[-252:].max()) if len(df) >= 252 else float(df["High"].max())
     low_52w = float(df["Low"].iloc[-252:].min()) if len(df) >= 252 else float(df["Low"].min())
     avg_vol = float(vol.iloc[-21:-1].mean()) if len(vol) > 21 else float(vol.mean())
@@ -369,14 +316,12 @@ def analyze_longterm(sym, ticker, df, nifty_6m_ret=0.0, is_active_pos=False):
         return None
 
     stock_6m_ret = ((price / float(close.iloc[-126])) - 1.0) * 100.0 if len(close) > 126 else 0.0
-
     ma_stack_bull = (price > s50 > s150 > s200)
     s200_rising = (s200 > s200_prev)
     above_52w_low = ((price / low_52w) >= 1.30) if low_52w > 0 else False
     near_52w_high = (price >= high_52w * 0.75)
     at_52w_breakout = (price >= high_52w * 0.98)
     outperforms_nifty = (stock_6m_ret > nifty_6m_ret)
-
     bull_tech = (20 if ma_stack_bull else 0) + (10 if s200_rising else 0) + (10 if above_52w_low else 0) + (10 if near_52w_high else 0) + (10 if outperforms_nifty else 0)
 
     ma_stack_bear = (price < s50 < s150 < s200)
@@ -385,12 +330,10 @@ def analyze_longterm(sym, ticker, df, nifty_6m_ret=0.0, is_active_pos=False):
     near_52w_low = (price <= low_52w * 1.25) if low_52w > 0 else False
     at_52w_breakdown = (price <= low_52w * 1.02) if low_52w > 0 else False
     underperforms_nifty = (stock_6m_ret < nifty_6m_ret)
-
     bear_tech = (20 if ma_stack_bear else 0) + (10 if s200_falling else 0) + (10 if below_52w_high else 0) + (10 if near_52w_low else 0) + (10 if underperforms_nifty else 0)
 
     best_side = "BUY" if bull_tech >= bear_tech else "SELL"
     best_tech = max(bull_tech, bear_tech)
-
     if not is_active_pos and best_tech < 50:
         return None
 
@@ -413,27 +356,17 @@ def analyze_longterm(sym, ticker, df, nifty_6m_ret=0.0, is_active_pos=False):
 
     tags = []
     if best_side == "BUY":
-        if at_52w_breakout:
-            tags.append("52W HIGH BREAKOUT")
-        if ma_stack_bull and s200_rising:
-            tags.append("MINERVINI STAGE-2")
-        if dip_bounce:
-            tags.append("DIP SUPPORT")
-        if outperforms_nifty:
-            tags.append("RS > NIFTY")
+        if at_52w_breakout: tags.append("52W HIGH BREAKOUT")
+        if ma_stack_bull and s200_rising: tags.append("MINERVINI STAGE-2")
+        if dip_bounce: tags.append("DIP SUPPORT")
+        if outperforms_nifty: tags.append("RS > NIFTY")
     else:
-        if at_52w_breakdown:
-            tags.append("52W LOW BREAKDOWN")
-        if ma_stack_bear and s200_falling:
-            tags.append("STAGE-4 SELL")
-        if rally_reject:
-            tags.append("RALLY REJECTION")
-        if underperforms_nifty:
-            tags.append("RS < NIFTY")
-    if rvol >= 1.5:
-        tags.append(f"VOL {rvol:.1f}x")
-    if not tags:
-        tags.append("TREND")
+        if at_52w_breakdown: tags.append("52W LOW BREAKDOWN")
+        if ma_stack_bear and s200_falling: tags.append("STAGE-4 SELL")
+        if rally_reject: tags.append("RALLY REJECTION")
+        if underperforms_nifty: tags.append("RS < NIFTY")
+    if rvol >= 1.5: tags.append(f"VOL {rvol:.1f}x")
+    if not tags: tags.append("TREND")
 
     if best_side == "BUY":
         raw_sl = max(s200 * 0.94, price - 2.8 * cur_atr)
@@ -449,7 +382,6 @@ def analyze_longterm(sym, ticker, df, nifty_6m_ret=0.0, is_active_pos=False):
         t1, t2, t3, t4, t5 = max(0.05, price - 1.0*risk), max(0.05, price - 1.8*risk), max(0.05, price - 2.8*risk), max(0.05, price - 4.0*risk), max(0.05, price - 5.5*risk)
 
     safe_qty = max(1, math.floor((CAPITAL_INR * (LT_RISK_PCT / 100.0)) / max(risk, 0.01)))
-
     return {
         "sym": sym, "ticker": ticker, "price": price, "side": best_side, "score": total_score,
         "signal": signal, "tags": tags, "tier": tier,
@@ -462,7 +394,7 @@ def analyze_longterm(sym, ticker, df, nifty_6m_ret=0.0, is_active_pos=False):
     }
 
 
-def build_lt_base_card(r, call_date, ai_note="", rg_note=""):
+def build_lt_base_card(r, call_date, ai_note="", rg_note="", sepa_note=""):
     f = r["fund"]
     tier = r["tier"]
     if r["side"] == "BUY":
@@ -478,11 +410,12 @@ def build_lt_base_card(r, call_date, ai_note="", rg_note=""):
     biz_txt = html.escape(f["summary"]) if f["summary"] else f"{html.escape(f['sector'])} — {html.escape(f['industry'])}"
     ai_block = f"\n• 🤖 <b>AI Note ({GEMINI_MODEL}):</b> <i>{ai_note}</i>" if ai_note else ""
     rg_block = f"\n• {rg_note}" if rg_note else ""
+    sepa_line = f" | {sepa_note}" if sepa_note else ""
 
     return (
         f"<blockquote>"
         f"{cat} — <b>{r['sym']}</b>\n"
-        f"🏆 Score: <b>{r['score']}/100</b> ({f['fund_verdict']}) | Setup: <b>{setup}</b>\n"
+        f"🏆 Score: <b>{r['score']}/100</b> ({f['fund_verdict']}{sepa_line}) | Setup: <b>{setup}</b>\n"
         f"📅 Base Call: <b>{call_date}</b> (Max SL Cap: -{MAX_HARD_SL_PCT:.0f}%)\n"
         f"📍 Entry: <b>{fmt_inr(r['price'])}</b> | 🛡️ SL: <b>{fmt_inr(r['sl'])}</b> | Qty: <b>{r['safe_qty']}</b>\n"
         f"🎯 T1: {fmt_inr(r['t1'])} | T2: {fmt_inr(r['t2'])} | T3: {fmt_inr(r['t3'])}\n"
@@ -506,37 +439,29 @@ def process_longterm_ticker(lt_positions, r, call_date):
     price = r["price"]
 
     if pos and pos.get("active", False):
-        side = pos.get("side", "BUY")
-        entry = float(pos["entry"])
-        peak = float(pos.get("peak", entry))
+        side, entry, peak = pos.get("side", "BUY"), float(pos["entry"]), float(pos.get("peak", pos["entry"]))
         pnl = ((price - entry) / entry * 100.0) if side == "BUY" else ((entry - price) / entry * 100.0)
-        base_mid = pos.get("entry_msg_id")
-        base_date = pos.get("entry_date", "")
+        base_mid, base_date = pos.get("entry_msg_id"), pos.get("entry_date", "")
         days_held = int((time.time() - pos.get("entry_ts", time.time())) / 86400)
         hdr = f"↩️ <i>Long-Term {side} Base Call: {base_date} ({days_held} Days Held)</i>\n"
 
         if side == "BUY":
             peak = max(peak, price)
-            if pnl >= BREAKEVEN_TRIGGER_PCT:
-                pos["sl"] = max(float(pos["sl"]), entry)
-            if pnl >= TRAIL_TRIGGER_PCT:
-                pos["sl"] = max(float(pos["sl"]), peak * (1.0 - TRAIL_FROM_PEAK_PCT / 100.0))
+            if pnl >= BREAKEVEN_TRIGGER_PCT: pos["sl"] = max(float(pos["sl"]), entry)
+            if pnl >= TRAIL_TRIGGER_PCT: pos["sl"] = max(float(pos["sl"]), peak * (1.0 - TRAIL_FROM_PEAK_PCT / 100.0))
             pos["peak"] = peak
             sl_hit = price <= float(pos["sl"])
         else:
             peak = min(peak, price)
-            if pnl >= BREAKEVEN_TRIGGER_PCT:
-                pos["sl"] = min(float(pos["sl"]), entry)
-            if pnl >= TRAIL_TRIGGER_PCT:
-                pos["sl"] = min(float(pos["sl"]), peak * (1.0 + TRAIL_FROM_PEAK_PCT / 100.0))
+            if pnl >= BREAKEVEN_TRIGGER_PCT: pos["sl"] = min(float(pos["sl"]), entry)
+            if pnl >= TRAIL_TRIGGER_PCT: pos["sl"] = min(float(pos["sl"]), peak * (1.0 + TRAIL_FROM_PEAK_PCT / 100.0))
             pos["peak"] = peak
             sl_hit = price >= float(pos["sl"])
 
         if sl_hit:
             send_telegram(
                 f"{hdr}<blockquote>🛑 <b>LONG-TERM EXIT ({side}) — {r['sym']}</b> ({pnl:+.2f}%)\n"
-                f"Entry: {fmt_inr(entry)} → Exit: <b>{fmt_inr(price)}</b> (SL: {fmt_inr(pos['sl'])})\n"
-                f"Action: <b>Exit / Book Remaining Profit</b></blockquote>",
+                f"Entry: {fmt_inr(entry)} → Exit: <b>{fmt_inr(price)}</b> (SL: {fmt_inr(pos['sl'])})</blockquote>",
                 reply_to_msg_id=base_mid,
             )
             pos["active"] = False
@@ -544,56 +469,29 @@ def process_longterm_ticker(lt_positions, r, call_date):
 
         if side == "BUY" and r["at_52w_breakout"] and price > pos.get("last_52w_alert_price", 0) * 1.03:
             pos["last_52w_alert_price"] = price
-            send_telegram(
-                f"{hdr}<blockquote>🌟🚀 <b>NEW 52-WEEK HIGH — {r['sym']}</b> ({pnl:+.2f}%)\n"
-                f"Entry: {fmt_inr(entry)} → Now: <b>{fmt_inr(price)}</b> | Hold strong trend!</blockquote>",
-                reply_to_msg_id=base_mid,
-            )
+            send_telegram(f"{hdr}<blockquote>🌟🚀 <b>NEW 52-WEEK HIGH — {r['sym']}</b> ({pnl:+.2f}%)\nEntry: {fmt_inr(entry)} → Now: <b>{fmt_inr(price)}</b></blockquote>", reply_to_msg_id=base_mid)
         elif side == "SELL" and r["at_52w_breakdown"] and (pos.get("last_52w_low_price", 0) == 0 or price < pos.get("last_52w_low_price", 0) * 0.97):
             pos["last_52w_low_price"] = price
-            send_telegram(
-                f"{hdr}<blockquote>⚠️🔻 <b>NEW 52-WEEK LOW — {r['sym']}</b> ({pnl:+.2f}%)\n"
-                f"Entry: {fmt_inr(entry)} → Now: <b>{fmt_inr(price)}</b> | Weak trend continues!</blockquote>",
-                reply_to_msg_id=base_mid,
-            )
+            send_telegram(f"{hdr}<blockquote>⚠️🔻 <b>NEW 52-WEEK LOW — {r['sym']}</b> ({pnl:+.2f}%)\nEntry: {fmt_inr(entry)} → Now: <b>{fmt_inr(price)}</b></blockquote>", reply_to_msg_id=base_mid)
 
         for i in range(1, 6):
-            if pos.get(f"t{i}_hit", False):
-                continue
+            if pos.get(f"t{i}_hit", False): continue
             tv = pos.get(f"t{i}", 0)
-            reached = (price >= tv) if side == "BUY" else (price <= tv)
-            if reached:
+            if (price >= tv) if side == "BUY" else (price <= tv):
                 pos[f"t{i}_hit"] = True
-                if i == 1:
-                    pos["sl"] = entry
-                    action = f"Book 20% | Trail SL → Cost ({fmt_inr(entry)})"
-                elif i == 2:
-                    pos["sl"] = pos["t1"]
-                    action = f"Book 40% | Trail SL → T1 ({fmt_inr(pos['t1'])})"
-                elif i == 3:
-                    pos["sl"] = pos["t2"]
-                    action = f"Book 60% | Trail SL → T2 ({fmt_inr(pos['t2'])})"
-                elif i == 4:
-                    pos["sl"] = pos["t3"]
-                    action = f"Book 80% | Trail SL → T3 ({fmt_inr(pos['t3'])})"
-                else:
-                    action = "🏆 FULL BOOK (100%) — Move Complete!"
-                    pos["active"] = False
-                send_telegram(
-                    f"{hdr}<blockquote>🎯🔥 <b>LONG-TERM T{i} HIT ({side}) — {r['sym']}</b> ({pnl:+.2f}%)\n"
-                    f"Entry: {fmt_inr(entry)} → Now: <b>{fmt_inr(price)}</b>\n"
-                    f"Action: <b>{action}</b></blockquote>",
-                    reply_to_msg_id=base_mid,
-                )
+                if i == 1: pos["sl"] = entry; action = f"Book 20% | Trail SL → Cost ({fmt_inr(entry)})"
+                elif i == 2: pos["sl"] = pos["t1"]; action = f"Book 40% | Trail SL → T1 ({fmt_inr(pos['t1'])})"
+                elif i == 3: pos["sl"] = pos["t2"]; action = f"Book 60% | Trail SL → T2 ({fmt_inr(pos['t2'])})"
+                elif i == 4: pos["sl"] = pos["t3"]; action = f"Book 80% | Trail SL → T3 ({fmt_inr(pos['t3'])})"
+                else: action = "🏆 FULL BOOK (100%)"; pos["active"] = False
+                send_telegram(f"{hdr}<blockquote>🎯🔥 <b>LONG-TERM T{i} HIT ({side}) — {r['sym']}</b> ({pnl:+.2f}%)\nEntry: {fmt_inr(entry)} → Now: <b>{fmt_inr(price)}</b>\nAction: <b>{action}</b></blockquote>", reply_to_msg_id=base_mid)
                 break
         return
 
     if r["signal"] in ("LONGTERM BUY", "LONGTERM SELL"):
+        sepa_note = ""
         if r["side"] == "BUY" and check_minervini_sepa:
-            ok_sepa, sepa_reason = check_minervini_sepa(r["ticker"])
-            if not ok_sepa:
-                print(f"[SEPA BLOCK] {r['sym']}: {sepa_reason}", flush=True)
-                return
+            _, sepa_note = check_minervini_sepa(r["ticker"])
 
         ai_note = get_ai_verdict(r["sym"], r)
         rg_note = ""
@@ -608,7 +506,7 @@ def process_longterm_ticker(lt_positions, r, call_date):
                     rg_note = html.escape(raw_rg.replace("*", "").replace("`", "").strip())
             except Exception:
                 pass
-        mids = send_telegram(build_lt_base_card(r, call_date, ai_note=ai_note, rg_note=rg_note))
+        mids = send_telegram(build_lt_base_card(r, call_date, ai_note=ai_note, rg_note=rg_note, sepa_note=sepa_note))
         lt_positions[key] = {
             "active": True, "side": r["side"], "entry": price, "sl": r["sl"], "peak": price,
             "t1": r["t1"], "t2": r["t2"], "t3": r["t3"], "t4": r["t4"], "t5": r["t5"],
@@ -619,7 +517,6 @@ def process_longterm_ticker(lt_positions, r, call_date):
 def main():
     lt_positions = load_json(LT_POSITIONS_FILE, {})
     call_date = get_ist_now().strftime("%d %b %Y")
-
     nifty_6m_ret = 0.0
     n_df = batch_download_daily(["^NSEI"], period="1y").get("^NSEI")
     if n_df is not None and isinstance(n_df.columns, pd.MultiIndex):
@@ -628,24 +525,16 @@ def main():
         nifty_6m_ret = ((float(n_df["Close"].iloc[-1]) / float(n_df["Close"].iloc[-126])) - 1.0) * 100.0
 
     universe = fetch_live_nse_universe(lt_positions)
-    print(f"[LONGTERM] Scanning FULL {len(universe)} LIVE NSE stocks → Personal + Topic {TOPIC_LONGTERM}...", flush=True)
     data = batch_download_daily(universe, period="2y")
-
-    sent_count = 0
     for t in universe:
         sym = t.replace(".NS", "")
         is_active = bool(lt_positions.get(f"LT:{sym}", {}).get("active", False))
         r = analyze_longterm(sym, t, data.get(t), nifty_6m_ret=nifty_6m_ret, is_active_pos=is_active)
-        if not r:
-            continue
-        if is_active:
+        if not r: continue
+        if is_active or r["signal"] in ("LONGTERM BUY", "LONGTERM SELL"):
             process_longterm_ticker(lt_positions, r, call_date)
-        elif r["signal"] in ("LONGTERM BUY", "LONGTERM SELL"):
-            process_longterm_ticker(lt_positions, r, call_date)
-            sent_count += 1
 
     save_json(LT_POSITIONS_FILE, lt_positions)
-    print(f"[LONGTERM] Complete! New >=90 signals sent to Dual-Chat: {sent_count}", flush=True)
 
 
 if __name__ == "__main__":
