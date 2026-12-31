@@ -148,7 +148,7 @@ def get_expiry_and_compliance_note(cat_label, is_banned=False):
             return "SENSEX Weekly Expiry Day (Thu): Manage volatility & trail SL at T1."
         return "Standard NSE session (Intraday Exit 3:15 PM IST): Follow 1% Van Tharp risk."
     if cat_label == "MCX":
-        return "MCX Session (9:00 AM–11:55 PM IST): Respect lot-size margin & watch US data volatility."
+        return "MCX Winter Session (9:00 AM–11:55 PM IST): Respect lot-size margin & watch US data volatility."
     if cat_label in ("GLOBAL", "CRYPTO"):
         return "24x7 Global/Crypto feed: Use strict stop-loss; watch DXY & BTC correlation."
     return "Follow disciplined risk management (1% max risk per trade)."
