@@ -74,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798735151.4916656,
+  "_meta_last_global_ts": 1798735762.2913976,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3583.60009765625,
@@ -188,26 +188,7 @@
     "cooldown_until": 1798626314.5382452
   },
   "MCX_ANGEL:CRUDEOIL": {
-    "side": "BUY",
-    "entry": 7577.0,
-    "sl": 7577.0,
-    "t1": 7645.1951659561655,
-    "t2": 7696.341540423289,
-    "t3": 7747.487914890413,
-    "t4": 7815.683080846578,
-    "t5": 7900.927038291785,
-    "is_carry": true,
-    "ts": 1798712991.4654107,
-    "last_alert_price": 7653.0,
-    "last_price_alert_ts": 1798712991.4654107,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 18864,
-      "group": 16501
-    },
-    "entry_date": "31 Dec 2026",
-    "entry_time": "03:59 PM IST",
-    "t1_hit": true
+    "cooldown_until": 1798737543.3765945
   },
   "NSE:SUNPHARMA": {
     "cooldown_until": 1798626344.429481

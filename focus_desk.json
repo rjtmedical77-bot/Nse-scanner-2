@@ -11,16 +11,6 @@
     "GLOBAL:BTC"
   ],
   "active": {
-    "MCX_ANGEL:CRUDEOIL": {
-      "cat": "MCX",
-      "entry_ts": 1798712993.119038,
-      "entry_time": "03:59 PM IST",
-      "adx": 49.89,
-      "er": 0.511,
-      "htf_ok": true,
-      "is_banned": false,
-      "tp_stage": 0
-    },
     "GLOBAL:CRUDEOIL": {
       "cat": "GLOBAL",
       "entry_ts": 1798713027.077686,
@@ -63,7 +53,6 @@
     }
   },
   "msg_ids": {
-    "MCX_ANGEL:CRUDEOIL": 18865,
     "GLOBAL:CRUDEOIL": 18869,
     "GLOBAL:ETH": 18992,
     "GLOBAL:BNB": 18994,
@@ -71,11 +60,12 @@
   },
   "cooldowns": {
     "MCX_ANGEL:COPPER": 1798729305.574266,
-    "GLOBAL:NATGAS": 1798736190.973739
+    "GLOBAL:NATGAS": 1798736190.973739,
+    "MCX_ANGEL:CRUDEOIL": 1798737545.322599
   },
   "stats": {
-    "wins": 2,
+    "wins": 3,
     "losses": 0,
-    "total_exits": 2
+    "total_exits": 3
   }
 }
