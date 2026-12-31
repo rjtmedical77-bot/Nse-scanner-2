@@ -522,9 +522,14 @@ def manage_option_position(smart, positions, key, is_eod_window, now_ts):
         return
 
     if cur_opt_ltp <= sl:
-        sl_lbl = "TRAILING SL HIT (PROFIT)" if pos.get("t2_hit") else ("COST-TO-COST EXIT" if pos.get("t1_hit") else "OPTION SL HIT")
+        t_done = [f"T{i}" for i in range(1, 5) if pos.get(f"t{i}_hit")]
+        done_line = f"\n✅ Already Hit: <b>{', '.join(t_done)}</b> (Partial Profit Booked)" if t_done else ""
+        sl_lbl = "TRAILING SL HIT (PROFIT)" if pos.get("t2_hit") else ("COST-TO-COST EXIT (T1 DONE)" if pos.get("t1_hit") else "OPTION SL HIT")
         positions[key] = {"cooldown_until": now_ts + COOLDOWN_SEC}
-        reply(f"<blockquote>🛑 <b>{sl_lbl} — {label}</b> ({pnl_pct:+.1f}% Option)\n📍 Buy: <b>₹{entry:,.2f}</b> → Exit: <b>₹{cur_opt_ltp:,.2f}</b> (SL: ₹{sl:,.2f})</blockquote>")
+        reply(
+            f"<blockquote>🛑 <b>{sl_lbl} — {label}</b> ({pnl_pct:+.1f}% Option)\n"
+            f"📍 Buy: <b>₹{entry:,.2f}</b> → Exit: <b>₹{cur_opt_ltp:,.2f}</b> (SL: ₹{sl:,.2f}){done_line}</blockquote>"
+        )
         return
 
     for i in range(1, 5):
