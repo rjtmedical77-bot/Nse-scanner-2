@@ -1,12 +1,10 @@
-name: Swing FUT & Cash Scanner
+name: NSE Auto Alert Scanner
 
 on:
   workflow_dispatch:
   schedule:
-    # Mon-Fri 9:45 AM IST (Post Opening Noise) = 4:15 AM UTC
-    - cron: "15 4 * * 1-5"
-    # Mon-Fri 3:50 PM IST (Post 3:45 PM F&O & 3:30-3:40 PM CAS Close) = 10:20 AM UTC
-    - cron: "20 10 * * 1-5"
+    # Mon-Fri every 15 mins (3:30 UTC - 18:00 UTC = 9:00 AM - 11:30 PM IST)
+    - cron: "*/15 3-18 * * 1-5"
 
 concurrency:
   group: ${{ github.workflow }}
@@ -16,7 +14,7 @@ permissions:
   contents: write
 
 jobs:
-  swing_scan:
+  scan:
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -34,10 +32,11 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
           pip install --upgrade yfinance curl_cffi
-          pip install pandas numpy requests pyotp smartapi-python logzero websocket-client google-genai
+          pip install smartapi-python pyotp logzero websocket-client pycryptodome pandas numpy requests google-genai
 
-      - name: Run swing_fut_scanner.py
+      - name: Run auto_alert.py (2000+ NSE Funnel + F&O Top Movers + Focus Desk)
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
@@ -47,15 +46,16 @@ jobs:
           ANGEL_CLIENT_ID: ${{ secrets.ANGEL_CLIENT_ID }}
           ANGEL_PASSWORD: ${{ secrets.ANGEL_PASSWORD }}
           ANGEL_TOTP_SECRET: ${{ secrets.ANGEL_TOTP_SECRET }}
-        run: python swing_fut_scanner.py
+        run: python auto_alert.py
 
-      - name: Commit swing state
+      - name: Commit updated state (positions, message log & focus desk)
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A swing_fut_state.json || true
+          git add -A positions.json message_log.json || true
+          if [ -f focus_desk.json ]; then git add -A focus_desk.json || true; fi
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update swing fut state [skip ci]"
+            git commit -m "chore: update scanner state [skip ci]"
             git pull --rebase --autostash origin main || true
             git push origin main || true
           fi
