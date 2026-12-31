@@ -2,10 +2,13 @@ name: NSE Auto Alert Scanner
 
 on:
   workflow_dispatch:
+  schedule:
+    # Mon-Fri every 15 mins (3:30 UTC - 18:00 UTC = 9:00 AM - 11:30 PM IST)
+    - cron: "*/15 3-18 * * 1-5"
 
 concurrency:
-  group: nse-auto-alert
-  cancel-in-progress: false
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -31,13 +34,14 @@ jobs:
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
           pip install --upgrade yfinance curl_cffi
-          pip install smartapi-python pyotp logzero websocket-client pycryptodome pandas numpy requests
+          pip install smartapi-python pyotp logzero websocket-client pycryptodome pandas numpy requests google-genai
 
       - name: Run auto_alert.py (2000+ NSE Funnel + F&O Top Movers + Focus Desk)
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           FOCUS_CHAT_ID: ${{ secrets.FOCUS_CHAT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANGEL_API_KEY: ${{ secrets.ANGEL_API_KEY }}
           ANGEL_CLIENT_ID: ${{ secrets.ANGEL_CLIENT_ID }}
           ANGEL_PASSWORD: ${{ secrets.ANGEL_PASSWORD }}
@@ -48,8 +52,8 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add positions.json message_log.json
-          if [ -f focus_desk.json ]; then git add focus_desk.json; fi
+          git add -A positions.json message_log.json || true
+          if [ -f focus_desk.json ]; then git add -A focus_desk.json || true; fi
           if ! git diff --cached --quiet; then
             git commit -m "chore: update scanner state [skip ci]"
             git pull --rebase --autostash origin main || true
