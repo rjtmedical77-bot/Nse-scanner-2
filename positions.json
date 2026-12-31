@@ -74,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798684999.7848475,
+  "_meta_last_global_ts": 1798685608.0104043,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3548.39990234375,
@@ -329,7 +329,7 @@
   "NSE:ABB": {
     "cooldown_until": 1798621041.5982885
   },
-  "_meta_last_summary_ts": 1798684419.2677197,
+  "_meta_last_summary_ts": 1798685457.2179165,
   "NSE:SBIN": {
     "cooldown_until": 1798626322.4182703
   },
