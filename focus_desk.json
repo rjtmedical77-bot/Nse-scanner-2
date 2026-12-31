@@ -1,10 +1,11 @@
 {
   "date": "2026-12-31",
-  "daily_count": 3,
+  "daily_count": 4,
   "daily_symbols": [
     "GLOBAL:BTC",
     "GLOBAL:BNB",
-    "GLOBAL:COPPER"
+    "GLOBAL:COPPER",
+    "GLOBAL:CRUDEOIL"
   ],
   "active": {
     "NSE:VEDL": {
@@ -66,6 +67,16 @@
       "htf_ok": true,
       "is_banned": false,
       "tp_stage": 0
+    },
+    "GLOBAL:CRUDEOIL": {
+      "cat": "GLOBAL",
+      "entry_ts": 1798682303.053953,
+      "entry_time": "07:28 AM IST",
+      "adx": 26.13,
+      "er": 0.576,
+      "htf_ok": false,
+      "is_banned": false,
+      "tp_stage": 0
     }
   },
   "msg_ids": {
@@ -74,7 +85,8 @@
     "NSE:POLYCAB": 12681,
     "GLOBAL:BTC": 14050,
     "GLOBAL:BNB": 14053,
-    "GLOBAL:COPPER": 14065
+    "GLOBAL:COPPER": 14065,
+    "GLOBAL:CRUDEOIL": 14075
   },
   "cooldowns": {
     "GLOBAL:ETH": 1798669261.25661,

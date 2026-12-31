@@ -74,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798681571.4565737,
+  "_meta_last_global_ts": 1798682298.4569433,
   "GLOBAL:GOLD": {
     "side": "SELL",
     "entry": 3548.39990234375,
@@ -98,7 +98,25 @@
     "t1_hit": true
   },
   "GLOBAL:CRUDEOIL": {
-    "cooldown_until": 1798682024.5553503
+    "side": "BUY",
+    "entry": 77.73999786376953,
+    "sl": 77.08807059582358,
+    "t1": 78.2615396781263,
+    "t2": 78.65269603889386,
+    "t3": 79.04385239966143,
+    "t4": 79.5653942140182,
+    "t5": 80.21732148196415,
+    "is_carry": false,
+    "ts": 1798682301.0101635,
+    "last_alert_price": 77.73999786376953,
+    "last_price_alert_ts": 1798682301.0101635,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 14074,
+      "group": 11940
+    },
+    "entry_date": "31 Dec 2026",
+    "entry_time": "07:28 AM IST"
   },
   "GLOBAL:NATGAS": {
     "side": "BUY",
