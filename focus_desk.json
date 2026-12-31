@@ -18,16 +18,6 @@
       "is_banned": false,
       "tp_stage": 0
     },
-    "MCX_ANGEL:COPPER": {
-      "cat": "MCX",
-      "entry_ts": 1798713023.427498,
-      "entry_time": "04:00 PM IST",
-      "adx": 39.04,
-      "er": 0.433,
-      "htf_ok": false,
-      "is_banned": false,
-      "tp_stage": 0
-    },
     "GLOBAL:CRUDEOIL": {
       "cat": "GLOBAL",
       "entry_ts": 1798713027.077686,
@@ -51,14 +41,15 @@
   },
   "msg_ids": {
     "MCX_ANGEL:CRUDEOIL": 18865,
-    "MCX_ANGEL:COPPER": 18867,
     "GLOBAL:CRUDEOIL": 18869,
     "GLOBAL:NATGAS": 18871
   },
-  "cooldowns": {},
+  "cooldowns": {
+    "MCX_ANGEL:COPPER": 1798729305.574266
+  },
   "stats": {
-    "wins": 0,
+    "wins": 1,
     "losses": 0,
-    "total_exits": 0
+    "total_exits": 1
   }
 }
