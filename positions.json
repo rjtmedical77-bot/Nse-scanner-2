@@ -306,7 +306,7 @@
   "NSE:ABB": {
     "cooldown_until": 1798621041.5982885
   },
-  "_meta_last_summary_ts": 1798721358.942275,
+  "_meta_last_summary_ts": 1798722374.199217,
   "NSE:SBIN": {
     "cooldown_until": 1798626322.4182703
   },
@@ -319,7 +319,7 @@
   "MCX_ANGEL:NATGAS": {
     "side": "SELL",
     "entry": 259.3,
-    "sl": 259.3,
+    "sl": 256.37309382746645,
     "t1": 256.37309382746645,
     "t2": 254.17791419806628,
     "t3": 251.9827345686661,
@@ -327,7 +327,7 @@
     "t5": 245.3971956804656,
     "is_carry": false,
     "ts": 1798645576.9228375,
-    "last_alert_price": 255.2,
+    "last_alert_price": 254.1,
     "last_price_alert_ts": 1798645576.9228375,
     "super_alerted": false,
     "entry_msg_id": {
@@ -336,7 +336,8 @@
     },
     "entry_date": "30 Dec 2026",
     "entry_time": "09:15 PM IST",
-    "t1_hit": true
+    "t1_hit": true,
+    "t2_hit": true
   },
   "NSE:JSWSTEEL": {
     "cooldown_until": 1798626395.0628533
