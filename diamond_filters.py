@@ -11,6 +11,14 @@ def _sma(s, n):
     return s.rolling(window=n).mean()
 
 
+def _atr(df, n=14):
+    h, l, c = df["High"], df["Low"], df["Close"]
+    tr = pd.concat(
+        [h - l, (h - c.shift(1)).abs(), (l - c.shift(1)).abs()], axis=1
+    ).max(axis=1)
+    return tr.ewm(alpha=1 / n, adjust=False).mean()
+
+
 def get_nifty_regime():
     """
     O'Neil / Institutional Regime Filter:
@@ -37,12 +45,29 @@ def get_nifty_regime():
     return "CHOP"
 
 
+def check_vcp_tightness(df_d):
+    """
+    Minervini VCP (Volatility Contraction Pattern) Check:
+    Checks whether recent 10-day ATR is contracting vs 30-day ATR.
+    """
+    if df_d is None or len(df_d) < 40:
+        return True, "VCP N/A"
+    atr10 = float(_atr(df_d, 10).iloc[-1])
+    atr30 = float(_atr(df_d, 30).iloc[-1])
+    if atr30 > 0:
+        ratio = atr10 / atr30
+        if ratio <= 0.90:
+            return True, f"VCP Tight ({ratio:.2f}x)"
+        return True, f"ATR Ratio {ratio:.2f}x"
+    return True, "VCP N/A"
+
+
 def check_minervini_sepa(ticker):
     """
     Mark Minervini 8-Point SEPA Trend Template (for Long-Term & Swing BUY):
     - Price > 50, 150, 200 SMA
     - 50 SMA > 150 SMA > 200 SMA
-    - 200 SMA rising vs 20 trading days ago
+    - 200 SMA rising vs 21 trading days ago (~1 month)
     - Within 25% of 52W High & >= 30% above 52W Low
     """
     try:
@@ -70,21 +95,24 @@ def check_minervini_sepa(ticker):
         for ok, reason in checks:
             if not ok:
                 return False, reason
-        return True, "SEPA 8/8 PASS"
+        _, vcp_note = check_vcp_tightness(df)
+        return True, f"SEPA PASS | {vcp_note}"
     except Exception as e:
         return False, f"SEPA check error: {e}"
 
 
 def check_diamond_rules(symbol, direction, rvol, adx, hhmm_ist, is_mcx=False, mode="INTRADAY"):
     """
-    Universal Diamond Gate for ALL scanners (Auto Alert, Options King, Swing, LongTerm):
-    1. Hard RVOL & ADX gate (Fixes SBIN RVOL 0.37x bug!)
+    Universal Institutional Diamond Gate for ALL scanners:
+    1. Hard RVOL >= 1.35x & ADX >= 25.0 (Blocks dead-volume traps like SBIN 0.37x)
     2. First 30-min VWAP noise block (9:15-9:45 AM IST)
-    3. Nifty 50 Market Regime filter (No counter-trend SELL in BULL market)
-    4. News/Tariff Gap Trap shield (+/- 3.5%)
-    5. Minervini SEPA check for SWING/LONGTERM BUY
+    3. Late intraday entry block after 3:15 PM IST (SEBI/NSE Dec 7, 2026 CAS & broker MIS cut-off)
+    4. Nifty 50 Market Regime filter (No counter-trend SELL in BULL market)
+    5. News/Tariff Gap Trap shield (+/- 3.5%)
+    6. Minervini SEPA + VCP check for SWING/LONGTERM BUY
     """
-    is_buy = direction.upper() in ("BUY", "CE", "LONG")
+    is_buy = str(direction).upper() in ("BUY", "CE", "LONG")
+    hhmm = int(hhmm_ist)
 
     # 1. Hard Volume & Trend Gate
     if float(rvol) < 1.35:
@@ -92,9 +120,12 @@ def check_diamond_rules(symbol, direction, rvol, adx, hhmm_ist, is_mcx=False, mo
     if float(adx) < 25.0:
         return False, f"Choppy ADX {adx:.1f} (<25.0)"
 
-    # 2. NSE Opening 30-min Noise Block (VWAP unreliable before 9:45 AM)
-    if not is_mcx and mode == "INTRADAY" and hhmm_ist < 945:
-        return False, "Opening 30-min VWAP noise (<9:45 AM IST)"
+    # 2. NSE Opening 30-min Noise & 3:15 PM Intraday Cutoff
+    if not is_mcx and mode == "INTRADAY":
+        if hhmm < 945:
+            return False, "Opening 30-min VWAP noise (<9:45 AM IST)"
+        if hhmm >= 1515:
+            return False, "Past 3:15 PM IST intraday entry cutoff (CAS/MIS safety)"
 
     # 3. NSE Market Regime Filter
     if not is_mcx:
@@ -104,7 +135,7 @@ def check_diamond_rules(symbol, direction, rvol, adx, hhmm_ist, is_mcx=False, mo
         if not is_buy and regime != "BEAR":
             return False, f"NIFTY Regime is {regime} (SELL/PE Blocked)"
 
-        tkr = f"{symbol}.NS" if not symbol.startswith("^") else symbol
+        tkr = f"{symbol}.NS" if not str(symbol).startswith("^") else str(symbol)
 
         # 4. News / Tariff Gap Trap Shield
         try:
@@ -122,7 +153,7 @@ def check_diamond_rules(symbol, direction, rvol, adx, hhmm_ist, is_mcx=False, mo
         except Exception:
             pass
 
-        # 5. Minervini SEPA for Swing / Long-Term BUY
+        # 5. Minervini SEPA + VCP for Swing / Long-Term BUY
         if is_buy and mode in ("SWING", "LONGTERM"):
             ok_sepa, reason_sepa = check_minervini_sepa(tkr)
             if not ok_sepa:
