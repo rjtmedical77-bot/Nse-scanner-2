@@ -5,7 +5,7 @@ from datetime import datetime, timezone, timedelta
 
 # ==============================================================================
 # DHAVAL FOCUS 5-8 — ULTRA-PRO DIAMOND PLATINUM INSTITUTIONAL ENGINE (2026)
-# Dual Chop Gate (ER + Choppiness Index 14) | Time-Normalized RVOL | Atomic JSON
+# Dual Chop Gate (ER + Choppiness Index 14) | Hard RVOL >= 1.35x | Atomic JSON
 # ==============================================================================
 FOCUS_CHAT_ID = os.getenv("FOCUS_CHAT_ID", "-5318639368").strip()
 FOCUS_STATE_FILE = "focus_desk.json"
@@ -14,18 +14,18 @@ IST = timezone(timedelta(hours=5, minutes=30))
 CAPITAL_INR = 100000.0
 RISK_PCT = 1.0
 
-MIN_FOCUS_SCORE = 75
-MIN_ER_NORMAL = 0.22
+MIN_FOCUS_SCORE = 78
+MIN_ER_NORMAL = 0.25
 MAX_CHOP_INDEX = 61.8
-MIN_RVOL_SOFT = 0.55
+MIN_RVOL_SOFT = 1.35
 MIN_RR_RATIO = 1.80
 
-MAX_DAILY_TRADES = 10
-MAX_ACTIVE_TRADES = 8
+MAX_DAILY_TRADES = 8
+MAX_ACTIVE_TRADES = 6
 COOLDOWN_SEC = 1800
 
 OPENING_TRAP_START = 915
-OPENING_TRAP_END = 925
+OPENING_TRAP_END = 945
 
 
 def _get_ist_now():
@@ -134,7 +134,7 @@ def calc_van_tharp_qty(entry_price, stop_loss, capital=CAPITAL_INR, risk_pct=RIS
 
 
 def get_conviction_grade(score, er_val, rvol_val, rr_val, chop_val=50.0):
-    if score >= 85 and er_val >= 0.30 and chop_val <= 45.0 and rvol_val >= 1.10 and rr_val >= 2.0:
+    if score >= 85 and er_val >= 0.30 and chop_val <= 45.0 and rvol_val >= 1.50 and rr_val >= 2.0:
         return "💎 PLATINUM (A+ INSTITUTIONAL)"
     if score >= 80 and er_val >= 0.25 and chop_val <= 55.0:
         return "🔥 DIAMOND (HIGH CONVICTION)"
@@ -146,9 +146,11 @@ def get_expiry_and_compliance_note(cat_label, is_banned=False):
     if is_banned:
         return "⚠️ F&O BAN Active: Fresh F&O positions restricted — prefer CASH equity only."
     if cat_label in ("NSE", "INDEX"):
+        if now.weekday() == 1:
+            return "NIFTY Weekly/Monthly Expiry Day (Tue): Manage theta decay & strict SL."
         if now.weekday() == 3:
-            return "Weekly/Monthly Expiry Day: Manage theta decay; keep strict SL & trail at T1."
-        return "Standard NSE session: Follow 1% Van Tharp risk & trail SL to cost at T1."
+            return "SENSEX Weekly Expiry Day (Thu): Manage volatility & trail SL at T1."
+        return "Standard NSE session (Intraday Exit 3:15 PM IST): Follow 1% Van Tharp risk."
     if cat_label == "MCX":
         return "MCX Session (9:00 AM–11:55 PM IST): Respect lot-size margin & watch US data volatility."
     if cat_label in ("GLOBAL", "CRYPTO"):
@@ -174,7 +176,7 @@ def can_enter_focus(key, cat_label, score, er_val, rvol_val, rr_val, is_banned, 
     hhmm = now_ist.hour * 100 + now_ist.minute
 
     if cat_label in ("NSE", "INDEX") and OPENING_TRAP_START <= hhmm <= OPENING_TRAP_END:
-        return False, "Opening trap filter (9:15-9:25 AM IST)"
+        return False, "Opening VWAP noise block (9:15-9:45 AM IST)"
     if state.get("active", {}).get(key):
         return False, "Already active in Focus Desk"
     if state.get("cooldowns", {}).get(key, 0) > now_ts:
@@ -194,8 +196,7 @@ def can_enter_focus(key, cat_label, score, er_val, rvol_val, rr_val, is_banned, 
     if chop_val > MAX_CHOP_INDEX:
         return False, f"High CHOP {chop_val:.1f} > {MAX_CHOP_INDEX} (consolidation)"
     if norm_rvol < MIN_RVOL_SOFT:
-        if not (score >= 85 and er_val >= 0.35 and chop_val <= 45.0):
-            return False, f"Low Norm-RVOL {norm_rvol:.2f}x < {MIN_RVOL_SOFT}x"
+        return False, f"Low Norm-RVOL {norm_rvol:.2f}x < {MIN_RVOL_SOFT}x"
     if rr_val < MIN_RR_RATIO:
         return False, f"R:R {rr_val:.2f} < {MIN_RR_RATIO}"
 
