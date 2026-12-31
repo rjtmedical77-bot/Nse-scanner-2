@@ -43,7 +43,7 @@ warnings.filterwarnings("ignore")
 
 # ==============================================================================
 # 1. CONFIGURATION & DUAL-CHAT (MY ALERT + DHAVAL SETUP + FOCUS DESK)
-#    ULTRA PRO MOON DIAMOND EDITION — ZERO REMOVAL, NO DAILY LIMIT
+#    ULTRA PRO MOON DIAMOND EDITION — ALL SEGMENTS, NO DAILY LIMIT
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 PERSONAL_CHAT_ID = (os.getenv("TG_CHAT_ID") or os.getenv("TELEGRAM_CHAT_ID") or "").strip()
@@ -102,7 +102,7 @@ WEB_HTTP.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64
 NEWS_CACHE = {}
 
 # ==============================================================================
-# 2. UNIVERSAL WATCHLISTS: CORE F&O + HIGH-BETA MOVERS + BSE (.BO) LEADERS
+# 2. UNIVERSAL WATCHLISTS: FULL NSE + BSE (.BO) + INDICES + ALL 8 MCX + CRYPTO
 # ==============================================================================
 INDIAN_INDICES = {"NIFTY": "^NSEI", "BANKNIFTY": "^NSEBANK", "SENSEX": "^BSESN"}
 INDEX_LOT_SIZES = {"NIFTY": 65, "BANKNIFTY": 30, "SENSEX": 25}
@@ -135,9 +135,36 @@ CORE_BSE_STOCKS = [
     "RECLTD.BO", "CROMPTON.BO", "DIVISLAB.BO", "KALYANKJIL.BO", "GLENMARK.BO",
 ]
 
-COMMODITIES = {"GOLD": "GC=F", "SILVER": "SI=F", "CRUDEOIL": "CL=F", "NATGAS": "NG=F", "COPPER": "HG=F"}
-ANGEL_MCX_MAP = {"GOLD": "GOLD", "SILVER": "SILVER", "CRUDEOIL": "CRUDEOIL", "NATGAS": "NATURALGAS", "COPPER": "COPPER"}
-MCX_LOT_SIZES = {"GOLD": 100, "SILVER": 30, "CRUDEOIL": 100, "NATGAS": 1250, "COPPER": 2500}
+COMMODITIES = {
+    "GOLD": "GC=F",
+    "SILVER": "SI=F",
+    "CRUDEOIL": "CL=F",
+    "NATGAS": "NG=F",
+    "COPPER": "HG=F",
+    "ZINC": "ZNC=F",
+    "LEAD": "PB=F",
+    "ALUMINIUM": "ALI=F",
+}
+ANGEL_MCX_MAP = {
+    "GOLD": "GOLD",
+    "SILVER": "SILVER",
+    "CRUDEOIL": "CRUDEOIL",
+    "NATGAS": "NATURALGAS",
+    "COPPER": "COPPER",
+    "ZINC": "ZINC",
+    "LEAD": "LEAD",
+    "ALUMINIUM": "ALUMINIUM",
+}
+MCX_LOT_SIZES = {
+    "GOLD": 100,
+    "SILVER": 30,
+    "CRUDEOIL": 100,
+    "NATGAS": 1250,
+    "COPPER": 2500,
+    "ZINC": 5000,
+    "LEAD": 5000,
+    "ALUMINIUM": 5000,
+}
 CRYPTO_MARKETS = {"BTC": "BTC-USD", "ETH": "ETH-USD", "BNB": "BNB-USD", "SOL": "SOL-USD"}
 
 NEWS_QUERY_MAP = {
@@ -146,6 +173,9 @@ NEWS_QUERY_MAP = {
     "CRUDEOIL": "crude oil price WTI OR Brent",
     "NATGAS": "natural gas price futures",
     "COPPER": "copper price futures LME OR COMEX",
+    "ZINC": "zinc price futures MCX OR LME",
+    "LEAD": "lead price futures MCX OR LME",
+    "ALUMINIUM": "aluminium price futures MCX OR LME",
     "BTC": "bitcoin BTC price crypto",
     "ETH": "ethereum ETH price crypto",
     "BNB": "binance coin BNB crypto",
@@ -794,7 +824,6 @@ def _route_to_focus_desk(key, cat_label, r, df, card_or_ev, is_entry=False, is_b
 def dispatch_event(positions, msg_log, key, cat_label, r, ffn, call_date, call_time, ev, base_mid, base_stamp, is_banned=False, lot_size=0, df=None):
     topic_id = TOPICS.get(cat_label)
     if ev == "NEW":
-        # Soft pass-through check (never blocks valid regular calls!)
         if check_diamond_rules and cat_label in ("NSE", "BSE", "INDEX", "MCX"):
             now_hhmm = int(get_ist_now().strftime("%H%M"))
             clean_sym = r["name"].replace(" (BSE)", "").strip()
