@@ -3,7 +3,8 @@ name: Options King Scanner
 on:
   workflow_dispatch:
   schedule:
-    # Mon-Fri every 15 mins (3:30 UTC - 18:00 UTC = 9:00 AM - 11:30 PM IST)
+    # Mon-Fri every 15 mins: 03:30 UTC - 18:45 UTC (9:00 AM - 12:15 AM IST)
+    # Covers Full NSE F&O (9:15-3:45 PM) + Full MCX Winter Session (9:00 AM - 11:55 PM IST)
     - cron: "*/15 3-18 * * 1-5"
 
 concurrency:
