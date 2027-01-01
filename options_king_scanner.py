@@ -21,11 +21,10 @@ from gamma_blast_radar import analyze_gamma_blast
 warnings.filterwarnings("ignore")
 
 # ==============================================================================
-# DHAVAL OPTIONS LION KING — MASTER WHALE + GAMMA BLAST EDITION
-# MCX Options: GOLD, SILVER, CRUDEOIL, NATGAS, COPPER, ZINC (Verified Dec 2026)
+# DHAVAL OPTIONS LION KING — MASTER CHAKRAVARTI + GAMMA BLAST + CANDLE EDITION
+# MCX Options: GOLD, SILVER, CRUDEOIL, NATGAS, COPPER, ZINC (Verified Jan 2027)
 # Full Day Scan: NSE/BSE (9:15 AM - 3:45 PM) | MCX (9:00 AM - 11:55 PM IST)
 # No Daily Cap | Nearest Live ATM Strike | Pure Option Premium Buy / SL / T1-T4
-# Integrated with gamma_blast_radar.py (Delta, Gamma, Theta/hr & Live OI)
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 OPTIONS_CHAT_ID = (
@@ -44,14 +43,13 @@ ANGEL_SCRIP_MASTER_URL = "https://margincalculator.angelone.in/OpenAPI_File/file
 MIN_LION_SCORE = 55
 MIN_ADX = 12.0
 MIN_RVOL = 0.30
-MAX_DAILY_SIGNALS = None   # Unlimited!
-COOLDOWN_SEC = 1800        # 30-min cooldown per symbol after exit
+MAX_DAILY_SIGNALS = None
+COOLDOWN_SEC = 1800
 API_CALL_GAP = 1.6
 CHUNK_SIZE = 40
 CHUNK_SLEEP_SEC = 1.0
 ROTATE_BATCH_SIZE = 150
 
-# Verified MCX Option-enabled contracts (Dec 31, 2026)
 ANGEL_MCX_MAP = {
     "GOLD": "GOLD",
     "SILVER": "SILVER",
@@ -151,6 +149,27 @@ def calc_supertrend_dir(df, length=25, mult=3.5):
     return tr
 
 
+def detect_candle_pattern(df):
+    if df is None or len(df) < 3:
+        return None
+    prev, last = df.iloc[-2], df.iloc[-1]
+    o1, h1, l1, c1 = float(prev["Open"]), float(prev["High"]), float(prev["Low"]), float(prev["Close"])
+    o2, h2, l2, c2 = float(last["Open"]), float(last["High"]), float(last["Low"]), float(last["Close"])
+    body2 = abs(c2 - o2)
+    rng2 = max(h2 - l2, 1e-6)
+    upper_wick = h2 - max(o2, c2)
+    lower_wick = min(o2, c2) - l2
+    if c1 < o1 and c2 > o2 and c2 >= o1 and o2 <= c1:
+        return "BULL_ENGULF"
+    if c1 > o1 and c2 < o2 and c2 <= o1 and o2 >= c1:
+        return "BEAR_ENGULF"
+    if lower_wick >= 2.0 * body2 and upper_wick <= 0.30 * rng2:
+        return "BULL_PIN"
+    if upper_wick >= 2.0 * body2 and lower_wick <= 0.30 * rng2:
+        return "BEAR_PIN"
+    return None
+
+
 def get_angel_session():
     api_key = os.getenv("ANGEL_API_KEY", "").strip()
     client_id = os.getenv("ANGEL_CLIENT_ID", "").strip()
@@ -216,7 +235,6 @@ def find_option_contract(sym, strike, opt_type, category):
         matches.append((exp_dt, strike_diff, tsym, str(item.get("token", "")), exch, st_val))
     if not matches:
         return None
-    # Sort by nearest valid expiry first, then closest available ATM strike!
     matches.sort(key=lambda x: (x[0], x[1]))
     exp_dt, _, tradingsymbol, token, exch, matched_strike = matches[0]
     days_left = max(0.08, float((exp_dt - now_date).days))
@@ -431,6 +449,7 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
     cur_adx = float(adx(df, 14).iloc[-1])
     cur_atr = float(atr(df, 14).iloc[-1])
     st_dir = calc_supertrend_dir(df, 25, 3.5)
+    candle = detect_candle_pattern(df)
 
     tp = (df["High"] + df["Low"] + df["Close"]) / 3.0
     v = vol.replace(0, np.nan)
@@ -450,6 +469,11 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
         (15 if 18 <= cur_rsi <= 55 else 0) + (10 if cur_adx >= MIN_ADX else 0) +
         (5 if rvol >= MIN_RVOL else 0)
     )
+
+    if candle in ("BULL_ENGULF", "BULL_PIN"):
+        bull += 10
+    elif candle in ("BEAR_ENGULF", "BEAR_PIN"):
+        bear += 10
 
     opt_type, score, bias = None, max(bull, bear), ""
     if bull >= MIN_LION_SCORE and bull > bear + 5 and cur_adx >= MIN_ADX and rvol >= MIN_RVOL:
@@ -477,12 +501,11 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
         "sym": sym, "category": category, "opt_type": opt_type, "strike": strike,
         "score": score, "bias": bias, "spot": price, "spot_risk": spot_risk,
         "adx": cur_adx, "rsi": cur_rsi, "rvol": rvol, "lot": lot,
-        "exp_lbl": exp_lbl, "is_carry": is_carry,
+        "exp_lbl": exp_lbl, "is_carry": is_carry, "candle": candle,
     }
 
 
 def _calc_option_levels(opt_entry, spot_risk=None):
-    """Pure Option Premium SL & Targets (No spot/futures confusion!)."""
     if spot_risk and spot_risk > 0:
         raw_risk = spot_risk * 0.50
         opt_risk = max(opt_entry * 0.12, min(opt_entry * 0.25, raw_risk))
@@ -576,7 +599,6 @@ def _process_signal(smart, state, positions, key, sym, cat, sig, is_eod_window, 
     strike_str = int(use_strike) if float(use_strike) == int(use_strike) else use_strike
     days_to_exp = float(opt_meta["days_to_exp"]) if (opt_meta and opt_meta.get("days_to_exp")) else 1.0
 
-    # Gamma Blast Radar: Black-Scholes Greeks + Live Angel One OI
     g_info = analyze_gamma_blast(
         smart,
         opt_meta["exch"] if opt_meta else ("MCX" if cat == "MCX" else "NFO"),
@@ -594,6 +616,7 @@ def _process_signal(smart, state, positions, key, sym, cat, sig, is_eod_window, 
     grade = _get_grade_badge(sig["score"], sig["adx"], sig["rvol"])
     mode_lbl = "🦁🔥 <b>STRONG HOLD / CARRY FORWARD</b>" if sig["is_carry"] else "⚡ <b>INTRADAY ONLY</b>"
     lot_txt = f" | 📦 Lot: <b>{sig['lot']}</b>" if sig["lot"] else ""
+    candle_line = f" | 🕯️ <b>{sig['candle']}</b>" if sig.get("candle") else ""
 
     if opt_ltp and opt_ltp > 0:
         sl, t1, t2, t3, t4 = _calc_option_levels(opt_ltp, spot_risk=sig["spot_risk"])
@@ -619,7 +642,7 @@ def _process_signal(smart, state, positions, key, sym, cat, sig, is_eod_window, 
         f"<blockquote>"
         f"{icon} <b>BUY {label}</b> ({cat}) • {grade}\n"
         f"{mode_lbl}\n"
-        f"🏆 Score: <b>{sig['score']}/100</b> | 📅 Exp: <b>{sig['exp_lbl']}</b>{lot_txt}\n\n"
+        f"🏆 Score: <b>{sig['score']}/100</b>{candle_line} | 📅 Exp: <b>{sig['exp_lbl']}</b>{lot_txt}\n\n"
         f"{price_block}"
         f"{g_info['summary_html']}\n"
         f"<i>(Ref Spot/Fut: ₹{sig['spot']:,.2f} | ADX: {sig['adx']:.1f} | RVOL: {sig['rvol']:.2f}x)</i>"
@@ -658,7 +681,6 @@ def main():
     regime = get_nifty_regime()
     print(f"[OPTIONS KING] Regime: {regime} | Daily Calls: {state['daily_count']} (UNLIMITED) | IST: {hhmm}", flush=True)
 
-    # 1) MCX FULL WINTER SESSION (9:00 AM - 11:55 PM IST)
     mcx_scanned = 0
     if now_ist.weekday() < 5 and 900 <= hhmm <= 2350 and smart:
         for sym, spec in MCX_SPECS.items():
@@ -669,7 +691,6 @@ def main():
             sig = analyze_lion_option(sym, m_df, spec["step"], spec["lot"], "MCX", contract_label=c_label)
             _process_signal(smart, state, positions, f"MCX:{sym}", sym, "MCX", sig, False, now_ts, stamp, hhmm)
 
-    # 2) NSE INDICES (NIFTY/BANKNIFTY/SENSEX) + FULL F&O STOCK OPTIONS (9:15 AM - 3:45 PM IST)
     nse_scanned = 0
     if now_ist.weekday() < 5 and 915 <= hhmm <= 1545:
         fo_lots = fetch_all_fo_lots()
