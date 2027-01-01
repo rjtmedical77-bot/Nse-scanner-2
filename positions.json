@@ -74,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798808796.5112646,
+  "_meta_last_global_ts": 1798809561.9226844,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3583.60009765625,
@@ -161,25 +161,7 @@
     "entry_time": "05:06 PM IST"
   },
   "GLOBAL:BNB": {
-    "side": "SELL",
-    "entry": 463.1,
-    "sl": 465.3555733045056,
-    "t1": 461.2955413563956,
-    "t2": 459.94219737369224,
-    "t3": 458.5888533909889,
-    "t4": 456.78439474738445,
-    "t5": 454.5288214428789,
-    "is_carry": false,
-    "ts": 1798805978.4845169,
-    "last_alert_price": 463.1,
-    "last_price_alert_ts": 1798805978.4845169,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 22841,
-      "group": 19439
-    },
-    "entry_date": "01 Jan 2027",
-    "entry_time": "05:48 PM IST"
+    "cooldown_until": 1798811366.3048365
   },
   "GLOBAL:SOL": {
     "side": "BUY",
@@ -283,7 +265,7 @@
   "NSE:ABB": {
     "cooldown_until": 1798621041.5982885
   },
-  "_meta_last_summary_ts": 1798808359.6343715,
+  "_meta_last_summary_ts": 1798809382.4697237,
   "NSE:SBIN": {
     "cooldown_until": 1798626322.4182703
   },
