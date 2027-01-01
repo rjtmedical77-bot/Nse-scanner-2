@@ -74,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798801611.4419093,
+  "_meta_last_global_ts": 1798802809.9122503,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3583.60009765625,
@@ -229,7 +229,7 @@
   "NSE:ABB": {
     "cooldown_until": 1798621041.5982885
   },
-  "_meta_last_summary_ts": 1798801625.7083795,
+  "_meta_last_summary_ts": 1798802815.1702158,
   "NSE:SBIN": {
     "cooldown_until": 1798626322.4182703
   },
@@ -240,25 +240,7 @@
     "cooldown_until": 1798626420.6653013
   },
   "MCX_ANGEL:NATGAS": {
-    "side": "SELL",
-    "entry": 252.4,
-    "sl": 256.3829900455892,
-    "t1": 249.21360796352863,
-    "t2": 246.8238139361751,
-    "t3": 244.43401990882157,
-    "t4": 241.2476278723502,
-    "t5": 237.26463782676097,
-    "is_carry": false,
-    "ts": 1798733647.8279746,
-    "last_alert_price": 252.4,
-    "last_price_alert_ts": 1798733647.8279746,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 18985,
-      "group": 16590
-    },
-    "entry_date": "31 Dec 2026",
-    "entry_time": "09:43 PM IST"
+    "cooldown_until": 1798804570.0533352
   },
   "NSE:JSWSTEEL": {
     "cooldown_until": 1798626395.0628533
