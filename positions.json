@@ -74,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798808174.8275309,
+  "_meta_last_global_ts": 1798808796.5112646,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3583.60009765625,
@@ -381,7 +381,25 @@
     "entry_time": "09:48 PM IST"
   },
   "GLOBAL:SILVER": {
-    "cooldown_until": 1798808495.158452
+    "side": "SELL",
+    "entry": 42.540000915527344,
+    "sl": 42.8274274240936,
+    "t1": 42.31005970867434,
+    "t2": 42.13760380353459,
+    "t3": 41.96514789839483,
+    "t4": 41.735206691541826,
+    "t5": 41.44778018297557,
+    "is_carry": false,
+    "ts": 1798808799.449434,
+    "last_alert_price": 42.540000915527344,
+    "last_price_alert_ts": 1798808799.449434,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 22866,
+      "group": 19448
+    },
+    "entry_date": "01 Jan 2027",
+    "entry_time": "06:35 PM IST"
   },
   "NSE:IRCTC": {
     "cooldown_until": 1798626427.865175
