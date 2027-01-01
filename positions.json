@@ -74,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798765706.090761,
+  "_meta_last_global_ts": 1798766313.9443069,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3583.60009765625,
@@ -182,7 +182,25 @@
     "entry_time": "05:08 AM IST"
   },
   "GLOBAL:SOL": {
-    "cooldown_until": 1798762711.0216267
+    "side": "SELL",
+    "entry": 59.69,
+    "sl": 60.19240432570676,
+    "t1": 59.288076539434584,
+    "t2": 58.98663394401053,
+    "t3": 58.68519134858647,
+    "t4": 58.28326788802106,
+    "t5": 57.780863562314295,
+    "is_carry": false,
+    "ts": 1798766321.0805333,
+    "last_alert_price": 59.69,
+    "last_price_alert_ts": 1798766321.0805333,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 19056,
+      "group": 16632
+    },
+    "entry_date": "01 Jan 2027",
+    "entry_time": "06:48 AM IST"
   },
   "NSE:RELIANCE": {
     "cooldown_until": 1798626314.5382452
@@ -321,25 +339,7 @@
     "entry_time": "08:45 PM IST"
   },
   "GLOBAL:ETH": {
-    "side": "BUY",
-    "entry": 1608.33,
-    "sl": 1582.682443502378,
-    "t1": 1628.8480451980975,
-    "t2": 1644.2365790966708,
-    "t3": 1659.6251129952439,
-    "t4": 1680.1431581933414,
-    "t5": 1705.7907146909633,
-    "is_carry": true,
-    "ts": 1798757754.4511452,
-    "last_alert_price": 1608.33,
-    "last_price_alert_ts": 1798757754.4511452,
-    "super_alerted": false,
-    "entry_msg_id": {
-      "personal": 19047,
-      "group": 16625
-    },
-    "entry_date": "01 Jan 2027",
-    "entry_time": "04:25 AM IST"
+    "cooldown_until": 1798768117.9561503
   },
   "MCX_ANGEL:SILVER": {
     "side": "BUY",
