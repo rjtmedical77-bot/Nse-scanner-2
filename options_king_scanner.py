@@ -16,12 +16,19 @@ from SmartApi import SmartConnect
 
 from contract_resolver import resolve_mcx_contract
 from diamond_filters import get_nifty_regime, check_diamond_rules
-from gamma_blast_radar import analyze_gamma_blast
+
+# SAFE CRASH-PROOF IMPORT: If gamma_blast_radar.py is missing, bot keeps running!
+try:
+    from gamma_blast_radar import analyze_gamma_blast
+except Exception as _ge:
+    print(f"[GAMMA RADAR OPTIONAL WARN] {_ge}", flush=True)
+    def analyze_gamma_blast(smart, exchange, symbol_key, ce_token, pe_token, spot, strike, opt_type, days_to_exp=1.0):
+        return {"summary_html": ""}
 
 warnings.filterwarnings("ignore")
 
 # ==============================================================================
-# DHAVAL OPTIONS LION KING — MASTER CHAKRAVARTI + ICT FVG + GAMMA BLAST
+# DHAVAL OPTIONS LION KING — MASTER CHAKRAVARTI + FVG RETEST + INSIDE BAR
 # MCX Options: GOLD, SILVER, CRUDEOIL, NATGAS, COPPER, ZINC (Verified Jan 2027)
 # Full Day Scan: NSE/BSE (9:15 AM - 3:45 PM) | MCX (9:00 AM - 11:55 PM IST)
 # No Daily Cap | Nearest Live ATM Strike | Pure Option Premium Buy / SL / T1-T4
@@ -170,9 +177,28 @@ def detect_candle_pattern(df):
     return None
 
 
+def detect_inside_bar(df):
+    if df is None or len(df) < 3:
+        return False
+    prev, last = df.iloc[-2], df.iloc[-1]
+    return bool(float(last["High"]) < float(prev["High"]) and float(last["Low"]) > float(prev["Low"]))
+
+
 def detect_ict_fvg_displacement(df, cur_atr):
-    if df is None or len(df) < 5 or cur_atr <= 0:
+    if df is None or len(df) < 6 or cur_atr <= 0:
         return None
+    p1, p2, p3, cur = df.iloc[-4], df.iloc[-3], df.iloc[-2], df.iloc[-1]
+    p_mid_body = abs(float(p2["Close"]) - float(p2["Open"]))
+    if p_mid_body >= (1.1 * cur_atr):
+        if float(p1["High"]) < float(p3["Low"]) and float(p2["Close"]) > float(p2["Open"]):
+            gap_lo, gap_hi = float(p1["High"]), float(p3["Low"])
+            if float(cur["Low"]) <= gap_hi and float(cur["Close"]) >= gap_lo:
+                return "BULL_FVG_RETEST"
+        if float(p1["Low"]) > float(p3["High"]) and float(p2["Close"]) < float(p2["Open"]):
+            gap_lo, gap_hi = float(p3["High"]), float(p1["Low"])
+            if float(cur["High"]) >= gap_lo and float(cur["Close"]) <= gap_hi:
+                return "BEAR_FVG_RETEST"
+
     c1, c2, c3 = df.iloc[-3], df.iloc[-2], df.iloc[-1]
     mid_body = abs(float(c2["Close"]) - float(c2["Open"]))
     if mid_body < (1.2 * cur_atr):
@@ -471,6 +497,7 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
     st_dir = calc_supertrend_dir(df, 25, 3.5)
     candle = detect_candle_pattern(df)
     fvg = detect_ict_fvg_displacement(df, cur_atr)
+    is_ib = detect_inside_bar(df)
     in_kz = is_institutional_killzone(int(get_ist_now().strftime("%H%M")), is_mcx_or_global=(category == "MCX"))
 
     tp = (df["High"] + df["Low"] + df["Close"]) / 3.0
@@ -496,10 +523,17 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
         bull += 10
     elif candle in ("BEAR_ENGULF", "BEAR_PIN"):
         bear += 10
-    if fvg == "BULL_FVG":
+    if fvg == "BULL_FVG_RETEST":
+        bull += 12
+    elif fvg == "BEAR_FVG_RETEST":
+        bear += 12
+    elif fvg == "BULL_FVG":
         bull += 10
     elif fvg == "BEAR_FVG":
         bear += 10
+    if is_ib:
+        if bull > bear: bull += 6
+        elif bear > bull: bear += 6
     if in_kz:
         if bull > bear: bull += 5
         elif bear > bull: bear += 5
@@ -531,7 +565,7 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
         "score": score, "bias": bias, "spot": price, "spot_risk": spot_risk,
         "adx": cur_adx, "rsi": cur_rsi, "rvol": rvol, "lot": lot,
         "exp_lbl": exp_lbl, "is_carry": is_carry, "candle": candle,
-        "fvg": fvg, "in_kz": in_kz,
+        "fvg": fvg, "is_ib": is_ib, "in_kz": in_kz,
     }
 
 
@@ -649,6 +683,7 @@ def _process_signal(smart, state, positions, key, sym, cat, sig, is_eod_window, 
 
     extra_tags = []
     if sig.get("fvg"): extra_tags.append(sig["fvg"])
+    if sig.get("is_ib"): extra_tags.append("INSIDE_BAR")
     if sig.get("in_kz"): extra_tags.append("KZ-PRIME")
     if sig.get("candle"): extra_tags.append(sig["candle"])
     extra_line = f" | ⚡ <b>{' • '.join(extra_tags)}</b>" if extra_tags else ""
@@ -679,7 +714,7 @@ def _process_signal(smart, state, positions, key, sym, cat, sig, is_eod_window, 
         f"{mode_lbl}\n"
         f"🏆 Score: <b>{sig['score']}/100</b>{extra_line} | 📅 Exp: <b>{sig['exp_lbl']}</b>{lot_txt}\n\n"
         f"{price_block}"
-        f"{g_info['summary_html']}\n"
+        f"{g_info.get('summary_html', '')}\n"
         f"<i>(Ref Spot/Fut: ₹{sig['spot']:,.2f} | ADX: {sig['adx']:.1f} | RVOL: {sig['rvol']:.2f}x)</i>"
         f"</blockquote>"
     )
