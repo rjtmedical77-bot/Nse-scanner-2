@@ -74,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798839214.511168,
+  "_meta_last_global_ts": 1798839952.312343,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3583.60009765625,
@@ -142,7 +142,7 @@
   "GLOBAL:BTC": {
     "side": "SELL",
     "entry": 49025.96,
-    "sl": 48506.69329859681,
+    "sl": 48117.243272544416,
     "t1": 48506.69329859681,
     "t2": 48117.243272544416,
     "t3": 47727.79324649202,
@@ -150,7 +150,7 @@
     "t5": 46559.443168334845,
     "is_carry": true,
     "ts": 1798815703.256792,
-    "last_alert_price": 48026.4,
+    "last_alert_price": 47677.07,
     "last_price_alert_ts": 1798815703.256792,
     "super_alerted": true,
     "entry_msg_id": {
@@ -160,7 +160,8 @@
     "entry_date": "01 Jan 2027",
     "entry_time": "08:31 PM IST",
     "t1_hit": true,
-    "t2_hit": true
+    "t2_hit": true,
+    "t3_hit": true
   },
   "GLOBAL:BNB": {
     "side": "SELL",
@@ -188,7 +189,25 @@
     "t4_hit": true
   },
   "GLOBAL:SOL": {
-    "cooldown_until": 1798839524.8595498
+    "side": "SELL",
+    "entry": 59.23,
+    "sl": 61.00851610116919,
+    "t1": 57.80718711906464,
+    "t2": 56.740077458363125,
+    "t3": 55.672967797661606,
+    "t4": 54.25015491672625,
+    "t5": 52.47163881555706,
+    "is_carry": true,
+    "ts": 1798839957.1422932,
+    "last_alert_price": 59.23,
+    "last_price_alert_ts": 1798839957.1422932,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 22946,
+      "group": 19500
+    },
+    "entry_date": "02 Jan 2027",
+    "entry_time": "03:15 AM IST"
   },
   "NSE:RELIANCE": {
     "cooldown_until": 1798626314.5382452
