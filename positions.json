@@ -74,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798837102.5053394,
+  "_meta_last_global_ts": 1798837717.1421068,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3583.60009765625,
@@ -142,7 +142,7 @@
   "GLOBAL:BTC": {
     "side": "SELL",
     "entry": 49025.96,
-    "sl": 49675.04337675399,
+    "sl": 49025.96,
     "t1": 48506.69329859681,
     "t2": 48117.243272544416,
     "t3": 47727.79324649202,
@@ -150,7 +150,7 @@
     "t5": 46559.443168334845,
     "is_carry": true,
     "ts": 1798815703.256792,
-    "last_alert_price": 49025.96,
+    "last_alert_price": 48453.24,
     "last_price_alert_ts": 1798815703.256792,
     "super_alerted": true,
     "entry_msg_id": {
@@ -158,12 +158,13 @@
       "group": 19462
     },
     "entry_date": "01 Jan 2027",
-    "entry_time": "08:31 PM IST"
+    "entry_time": "08:31 PM IST",
+    "t1_hit": true
   },
   "GLOBAL:BNB": {
     "side": "SELL",
     "entry": 462.4,
-    "sl": 464.9946979380885,
+    "sl": 462.4,
     "t1": 460.32424164952914,
     "t2": 458.76742288667606,
     "t3": 457.2106041238229,
@@ -171,7 +172,7 @@
     "t5": 452.54014783526355,
     "is_carry": false,
     "ts": 1798837108.0373056,
-    "last_alert_price": 462.4,
+    "last_alert_price": 459.4,
     "last_price_alert_ts": 1798837108.0373056,
     "super_alerted": true,
     "entry_msg_id": {
@@ -179,28 +180,11 @@
       "group": 19491
     },
     "entry_date": "02 Jan 2027",
-    "entry_time": "02:28 AM IST"
+    "entry_time": "02:28 AM IST",
+    "t1_hit": true
   },
   "GLOBAL:SOL": {
-    "side": "BUY",
-    "entry": 60.97,
-    "sl": 59.927080005943736,
-    "t1": 61.80433599524501,
-    "t2": 62.43008799167877,
-    "t3": 63.055839988112524,
-    "t4": 63.89017598335754,
-    "t5": 64.9330959774138,
-    "is_carry": false,
-    "ts": 1798820773.342475,
-    "last_alert_price": 60.97,
-    "last_price_alert_ts": 1798820773.342475,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 22895,
-      "group": 19471
-    },
-    "entry_date": "01 Jan 2027",
-    "entry_time": "09:55 PM IST"
+    "cooldown_until": 1798839524.8595498
   },
   "NSE:RELIANCE": {
     "cooldown_until": 1798626314.5382452
