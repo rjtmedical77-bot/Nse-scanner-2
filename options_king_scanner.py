@@ -28,10 +28,11 @@ except Exception as _ge:
 warnings.filterwarnings("ignore")
 
 # ==============================================================================
-# DHAVAL OPTIONS LION KING — MASTER CHAKRAVARTI + FVG RETEST + INSIDE BAR
+# DHAVAL OPTIONS LION KING — MASTER CHAKRAVARTI + INDEX FIX + FVG RETEST
 # MCX Options: GOLD, SILVER, CRUDEOIL, NATGAS, COPPER, ZINC (Verified Jan 2027)
 # Full Day Scan: NSE/BSE (9:15 AM - 3:45 PM) | MCX (9:00 AM - 11:55 PM IST)
 # No Daily Cap | Nearest Live ATM Strike | Pure Option Premium Buy / SL / T1-T4
+# FIXES: Separate Index Download + Zero-Volume RVOL Fallback for Indices
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 OPTIONS_CHAT_ID = (
@@ -503,8 +504,14 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
     tp = (df["High"] + df["Low"] + df["Close"]) / 3.0
     v = vol.replace(0, np.nan)
     vwap_val = float((tp * v).iloc[-24:].sum() / v.iloc[-24:].sum()) if v.iloc[-24:].sum() > 0 else price
+
+    # FIX A: Zero-volume fallback for INDICES (^NSEI, ^NSEBANK, ^BSESN)
     avg_vol = float(vol.iloc[-21:-1].mean()) if len(vol) > 21 else float(vol.mean())
-    rvol = (float(vol.iloc[-1]) / avg_vol) if avg_vol > 0 else 1.0
+    last_vol = float(vol.iloc[-1])
+    if category == "INDEX" and (avg_vol <= 0 or last_vol <= 0):
+        rvol = 1.0
+    else:
+        rvol = (last_vol / avg_vol) if avg_vol > 0 else 1.0
 
     bull = (
         (20 if e9 > e21 else 0) + (15 if e21 > e50 else 0) + (15 if price > e200 else 0) +
@@ -763,20 +770,27 @@ def main():
 
     nse_scanned = 0
     if now_ist.weekday() < 5 and 915 <= hhmm <= 1545:
+        # FIX B: Download INDICES separately so yfinance never drops them
+        idx_items = [(sym, spec["ticker"], spec["step"], spec["lot"], "INDEX") for sym, spec in INDEX_SPECS.items()]
+        idx_map = chunked_download([x[1] for x in idx_items], period="10d", interval="15m")
+
         fo_lots = fetch_all_fo_lots()
         all_fo_syms = sorted(fo_lots.keys())
         active_stock_syms = [k.split(":", 1)[1] for k, v in positions.items() if k.startswith("STOCK_OPT:") and v.get("status") == "OPEN"]
         rot_slice = all_fo_syms[offset:offset + ROTATE_BATCH_SIZE]
         state["offset"] = 0 if (offset + ROTATE_BATCH_SIZE >= len(all_fo_syms)) else (offset + ROTATE_BATCH_SIZE)
 
-        scan_items = [(sym, spec["ticker"], spec["step"], spec["lot"], "INDEX") for sym, spec in INDEX_SPECS.items()]
+        stk_items = []
         for sym in list(dict.fromkeys(active_stock_syms + rot_slice)):
             if sym in ban_set and sym not in active_stock_syms:
                 continue
-            scan_items.append((sym, f"{sym}.NS", None, fo_lots.get(sym, 0), "STOCK_OPT"))
+            stk_items.append((sym, f"{sym}.NS", None, fo_lots.get(sym, 0), "STOCK_OPT"))
 
-        df_map = chunked_download([x[1] for x in scan_items], period="10d", interval="15m")
+        stk_map = chunked_download([x[1] for x in stk_items], period="10d", interval="15m")
+        df_map = {**idx_map, **stk_map}
+        scan_items = idx_items + stk_items
         nse_scanned = len(df_map)
+
         for sym, ticker, fixed_step, lot, cat in scan_items:
             df = df_map.get(ticker)
             if df is None or len(df) < 60:
