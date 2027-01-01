@@ -74,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798817193.6115277,
+  "_meta_last_global_ts": 1798817958.222715,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3583.60009765625,
@@ -182,25 +182,7 @@
     "entry_time": "08:43 PM IST"
   },
   "GLOBAL:SOL": {
-    "side": "BUY",
-    "entry": 60.82,
-    "sl": 60.35515516520756,
-    "t1": 61.19187586783395,
-    "t2": 61.47078276870941,
-    "t3": 61.749689669584875,
-    "t4": 62.121565537418824,
-    "t5": 62.58641037221126,
-    "is_carry": true,
-    "ts": 1798803430.1117966,
-    "last_alert_price": 60.82,
-    "last_price_alert_ts": 1798803430.1117966,
-    "super_alerted": true,
-    "entry_msg_id": {
-      "personal": 22811,
-      "group": 19413
-    },
-    "entry_date": "01 Jan 2027",
-    "entry_time": "05:06 PM IST"
+    "cooldown_until": 1798819761.914027
   },
   "NSE:RELIANCE": {
     "cooldown_until": 1798626314.5382452
@@ -283,7 +265,7 @@
   "NSE:ABB": {
     "cooldown_until": 1798621041.5982885
   },
-  "_meta_last_summary_ts": 1798816756.9726374,
+  "_meta_last_summary_ts": 1798817779.1939454,
   "NSE:SBIN": {
     "cooldown_until": 1798626322.4182703
   },

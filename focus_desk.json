@@ -19,16 +19,6 @@
       "is_banned": false,
       "tp_stage": 0
     },
-    "GLOBAL:SOL": {
-      "cat": "GLOBAL",
-      "entry_ts": 1798803433.253965,
-      "entry_time": "05:07 PM IST",
-      "adx": 33.12,
-      "er": 0.396,
-      "htf_ok": true,
-      "is_banned": false,
-      "tp_stage": 0
-    },
     "MCX_ANGEL:NATGAS": {
       "cat": "MCX",
       "entry_ts": 1798804574.680223,
@@ -52,7 +42,6 @@
   },
   "msg_ids": {
     "GLOBAL:CRUDEOIL": 18869,
-    "GLOBAL:SOL": 22812,
     "MCX_ANGEL:NATGAS": 22821,
     "GLOBAL:BTC": 22885
   },
@@ -62,11 +51,12 @@
     "MCX_ANGEL:CRUDEOIL": 1798737545.322599,
     "GLOBAL:ETH": 1798815569.48848,
     "GLOBAL:BNB": 1798816282.241814,
-    "GLOBAL:BTC": 1798759554.32619
+    "GLOBAL:BTC": 1798759554.32619,
+    "GLOBAL:SOL": 1798819763.746101
   },
   "stats": {
-    "wins": 9,
+    "wins": 10,
     "losses": 0,
-    "total_exits": 9
+    "total_exits": 10
   }
 }
