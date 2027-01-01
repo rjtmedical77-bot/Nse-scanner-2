@@ -39,7 +39,7 @@ warnings.filterwarnings("ignore")
 
 # ==============================================================================
 # 1. CONFIGURATION & DUAL-CHAT (MY ALERT + DHAVAL SETUP + FOCUS DESK)
-#    MASTER CHAKRAVARTI PRO — SMC (BOS + FIB_GOLDEN) + FVG RETEST + INSIDE BAR
+#    MASTER CHAKRAVARTI ULTRA — POC + EQH/EQL + DONCHIAN + IBS + CORR GUARD
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 PERSONAL_CHAT_ID = (os.getenv("TG_CHAT_ID") or os.getenv("TELEGRAM_CHAT_ID") or "").strip()
@@ -53,6 +53,12 @@ TOPICS = {
     "GLOBAL": 6,
     "CRYPTO": 6,
     "LONGTERM": 8,
+}
+
+CORR_GROUPS = {
+    "INDEX": ("NIFTY", "BANKNIFTY", "SENSEX"),
+    "BULLION": ("GOLD", "SILVER"),
+    "CRYPTO": ("BTC", "ETH", "BNB", "SOL"),
 }
 
 PERSONAL_MIN_GAP_SEC = 1.1
@@ -590,35 +596,77 @@ def detect_ict_fvg_displacement(df, cur_atr):
     return None
 
 
-def detect_smc_pro_checklist(df, side):
+def detect_ultra_quant_confluences(df, side):
     """
-    SMC Pro Checklist:
-    1) BOS_UP / BOS_DN (Breaks recent 10-bar swing high/low)
-    2) FIB_GOLDEN (Price in 0.38 - 0.65 retracement of last 20 bars)
+    10000% Ultra Confluence Engine:
+    1) BOS_UP / BOS_DN (Break of Structure)
+    2) FIB_GOLDEN (0.38 - 0.65 Fibonacci Retracement)
+    3) POC_RETEST (Volume Profile Point of Control Retest ±0.25%)
+    4) EQH_POOL / EQL_POOL (Equal Highs / Lows Liquidity Rejection)
+    5) DONCHIAN_BO (20-bar High/Low Breakout)
+    6) IBS_BULL / IBS_BEAR (Internal Bar Strength Mean Reversion)
     """
-    if df is None or len(df) < 22 or side not in ("BUY", "SELL"):
+    if df is None or len(df) < 26 or side not in ("BUY", "SELL"):
         return []
     tags = []
-    cur_close = float(df["Close"].iloc[-1])
+    cur = df.iloc[-1]
+    cur_close, cur_high, cur_low = float(cur["Close"]), float(cur["High"]), float(cur["Low"])
+
+    # 1) BOS / CHoCH
     prev_swing_h = float(df["High"].iloc[-12:-2].max())
     prev_swing_l = float(df["Low"].iloc[-12:-2].min())
-
     if side == "BUY" and cur_close > prev_swing_h:
         tags.append("BOS_UP")
     elif side == "SELL" and cur_close < prev_swing_l:
         tags.append("BOS_DN")
 
-    hi20 = float(df["High"].iloc[-20:].max())
-    lo20 = float(df["Low"].iloc[-20:].min())
-    rng = max(hi20 - lo20, 1e-6)
-    if side == "BUY":
-        retrace = (hi20 - cur_close) / rng
-        if 0.38 <= retrace <= 0.65:
-            tags.append("FIB_GOLDEN")
-    else:
-        retrace = (cur_close - lo20) / rng
-        if 0.38 <= retrace <= 0.65:
-            tags.append("FIB_GOLDEN")
+    # 2) Fibonacci Golden Pocket (0.38 - 0.65)
+    win20 = df.iloc[-20:]
+    hi20, lo20 = float(win20["High"].max()), float(win20["Low"].min())
+    rng20 = max(hi20 - lo20, 1e-6)
+    retrace = ((hi20 - cur_close) / rng20) if side == "BUY" else ((cur_close - lo20) / rng20)
+    if 0.38 <= retrace <= 0.65:
+        tags.append("FIB_GOLDEN")
+
+    # 3) Volume Profile POC (Point of Control) Retest
+    try:
+        sub = df.iloc[-25:-1]
+        vols = sub["Volume"].values
+        if np.nansum(vols) > 0:
+            prices = ((sub["High"] + sub["Low"] + sub["Close"]) / 3.0).values
+            hist, edges = np.histogram(prices, bins=10, weights=vols)
+            max_idx = int(np.argmax(hist))
+            poc_price = 0.5 * (edges[max_idx] + edges[max_idx + 1])
+            if poc_price > 0 and abs(cur_close - poc_price) / poc_price <= 0.0025:
+                tags.append("POC_RETEST")
+    except Exception:
+        pass
+
+    # 4) Equal Highs / Equal Lows (EQH / EQL) Liquidity Pool
+    highs = df["High"].iloc[-21:-1].values
+    lows = df["Low"].iloc[-21:-1].values
+    h_top = np.sort(highs)[-3:]
+    l_bot = np.sort(lows)[:3]
+    if side == "SELL" and h_top[-1] > 0 and (h_top[-1] - h_top[0]) / h_top[-1] <= 0.0020 and cur_high >= h_top[0]:
+        tags.append("EQH_POOL")
+    if side == "BUY" and l_bot[0] > 0 and (l_bot[-1] - l_bot[0]) / l_bot[0] <= 0.0020 and cur_low <= l_bot[-1]:
+        tags.append("EQL_POOL")
+
+    # 5) Donchian 20-bar Breakout
+    prev20_hi = float(df["High"].iloc[-21:-1].max())
+    prev20_lo = float(df["Low"].iloc[-21:-1].min())
+    if side == "BUY" and cur_close >= prev20_hi:
+        tags.append("DONCHIAN_BO")
+    elif side == "SELL" and cur_close <= prev20_lo:
+        tags.append("DONCHIAN_BO")
+
+    # 6) Internal Bar Strength (IBS)
+    bar_rng = max(cur_high - cur_low, 1e-6)
+    ibs = (cur_close - cur_low) / bar_rng
+    if side == "BUY" and ibs <= 0.20:
+        tags.append("IBS_BULL")
+    elif side == "SELL" and ibs >= 0.80:
+        tags.append("IBS_BEAR")
 
     return tags
 
@@ -629,6 +677,20 @@ def is_institutional_killzone(hhmm, is_mcx_or_global=False):
     return (930 <= hhmm <= 1115) or (1400 <= hhmm <= 1515)
 
 
+def check_correlated_exposure(positions, sym, side):
+    clean = sym.upper().split()[0]
+    for grp, members in CORR_GROUPS.items():
+        if clean not in members:
+            continue
+        for k, v in positions.items():
+            if not isinstance(v, dict) or v.get("side") != side:
+                continue
+            other = k.split(":", 1)[-1].upper()
+            if other != clean and other in members:
+                return f"{grp} ({other})"
+    return None
+
+
 def _get_conviction_badge(score, adx_val, rvol_val):
     if score >= 85 and adx_val >= 25 and rvol_val >= 1.35:
         return "💎 <b>PLATINUM A+</b>"
@@ -637,7 +699,7 @@ def _get_conviction_badge(score, adx_val, rvol_val):
     return "⭐ <b>GOLD SETUP</b>"
 
 
-def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0, data_src="YF", is_mcx_or_global=False):
+def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0, data_src="YF", is_mcx_or_global=False, is_index=False):
     try:
         if df is None or len(df) < 60: return None
         if isinstance(df.columns, pd.MultiIndex): df = df.droplevel(0, axis=1)
@@ -654,8 +716,14 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0, data_src="YF", is_m
         tp = (df["High"] + df["Low"] + df["Close"]) / 3.0
         v = vol.replace(0, np.nan)
         vwap_val = float((tp * v).iloc[-24:].sum() / v.iloc[-24:].sum()) if v.iloc[-24:].sum() > 0 else price
+
         avg_vol = float(vol.iloc[-21:-1].mean()) if len(vol) > 21 else float(vol.mean())
-        rvol = (float(vol.iloc[-1]) / avg_vol) if avg_vol > 0 else 1.0
+        last_vol = float(vol.iloc[-1])
+        if is_index and (avg_vol <= 0 or last_vol <= 0):
+            rvol = 1.0
+        else:
+            rvol = (last_vol / avg_vol) if avg_vol > 0 else 1.0
+
         sqz, is_vcp, sweep = ttm_squeeze(df), detect_vcp(a14, vol, rvol), liquidity_sweep(df)
         candle = detect_candle_pattern(df)
         fvg = detect_ict_fvg_displacement(df, cur_atr)
@@ -705,12 +773,12 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0, data_src="YF", is_m
             if bull >= min_score and bull > bear + 12: side, score = "BUY", min(100, bull)
             elif bear >= min_score and bear > bull + 12: side, score = "SELL", min(100, bear)
 
-        smc_tags = detect_smc_pro_checklist(df, side) if side else []
-        if smc_tags:
-            score = min(100, score + (6 * len(smc_tags)))
+        ultra_tags = detect_ultra_quant_confluences(df, side) if side else []
+        if ultra_tags:
+            score = min(100, score + (5 * len(ultra_tags)))
 
         tags = []
-        tags.extend(smc_tags)
+        tags.extend(ultra_tags)
         if fvg: tags.append(fvg)
         if is_ib: tags.append("INSIDE_BAR")
         if in_kz: tags.append("KZ-PRIME")
@@ -799,7 +867,7 @@ def format_board_box(sym, r, ffn, pos=None, is_banned=False):
     return f"<blockquote>{get_pro_tag(r['side'], r['score'], r.get('is_extended', False))} • <b>{sym}</b>{ban_badge} {ffn(r['price'])} (<b>{r['score']}/100</b> | {setup_short} | {vwap_tag} {st_tag})</blockquote>"
 
 
-def build_ultra_signal_card(s, cat_label, fmt_fn, call_date, call_time, is_banned=False, lot_size=0, vix_num=14.0, dxy_chg=0.0):
+def build_ultra_signal_card(s, cat_label, fmt_fn, call_date, call_time, is_banned=False, lot_size=0, vix_num=14.0, dxy_chg=0.0, corr_warn=""):
     tag = get_pro_tag(s["side"], s["score"])
     grade = _get_conviction_badge(s["score"], s["adx"], s["rvol"])
     fo_badge = get_futures_expiry_badge(cat_label, s["name"], is_banned=is_banned)
@@ -818,12 +886,15 @@ def build_ultra_signal_card(s, cat_label, fmt_fn, call_date, call_time, is_banne
         elif s["side"] == "SELL" and dxy_chg <= -0.35:
             risk_warn += f"\n⚠️ <b>DXY TAILWIND FOR BULLS ({dxy_chg:+.2f}%) — Strict SL on SELL</b>"
 
+    if corr_warn:
+        risk_warn += f"\n⚠️ <b>CORRELATED TRADE: Same bet open in {corr_warn}</b>"
+
     qty_txt = f" | 📦 Qty: <b>{qty_use}</b>" if cat_label in ("NSE", "BSE") and qty_use > 0 else ""
     lot_txt = f" | 📦 Lot: <b>{lot_size}</b>" if lot_size and lot_size > 0 else ""
     news_line = format_news_badge(get_latest_news_title(s["ticker"], s["name"]))
     vwap_side = "↑VWAP" if s["price"] >= s["vwap"] else "↓VWAP"
     st_txt = "ST↑" if s.get("st_dir") == 1 else ("ST↓" if s.get("st_dir") == -1 else "ST-")
-    setup_str = " • ".join(s.get("tags", [])[:4])
+    setup_str = " • ".join(s.get("tags", [])[:5])
 
     main_card = (
         f"<blockquote>{tag} — <b>{s['name']} ({cat_label})</b> • {grade}\n"
@@ -965,7 +1036,8 @@ def dispatch_event(positions, msg_log, key, cat_label, r, ffn, call_date, call_t
                 positions.pop(key, None)
                 return
 
-        card_txt = build_ultra_signal_card(r, cat_label, ffn, call_date, call_time, is_banned=is_banned, lot_size=lot_size, vix_num=vix_num, dxy_chg=dxy_chg)
+        corr_warn = check_correlated_exposure(positions, r["name"], r["side"]) or ""
+        card_txt = build_ultra_signal_card(r, cat_label, ffn, call_date, call_time, is_banned=is_banned, lot_size=lot_size, vix_num=vix_num, dxy_chg=dxy_chg, corr_warn=corr_warn)
         mids = send_telegram(card_txt, msg_log=msg_log, permanent=True, topic_id=topic_id)
         if key in positions and isinstance(positions[key], dict):
             positions[key]["entry_msg_id"] = mids
@@ -1004,7 +1076,7 @@ def run_scan(smart, positions, msg_log, broad_universe):
             idx_data = batch_download(list(INDIAN_INDICES.values()), period="10d", interval="15m")
             for sym, ticker in INDIAN_INDICES.items():
                 i_df = idx_data.get(ticker)
-                r = analyze_df(sym, ticker, i_df, data_src="YF", is_mcx_or_global=False)
+                r = analyze_df(sym, ticker, i_df, data_src="YF", is_mcx_or_global=False, is_index=True)
                 if not r: continue
                 lot_sz = INDEX_LOT_SIZES.get(sym.upper(), 0)
                 pos, ev, base_mid, base_stamp = update_position(positions, f"IDX:{sym}", r, fmt_inr, lot_size=lot_sz, is_eod_window=is_eod_window)
