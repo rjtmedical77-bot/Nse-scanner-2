@@ -28,11 +28,9 @@ except Exception as _ge:
 warnings.filterwarnings("ignore")
 
 # ==============================================================================
-# DHAVAL OPTIONS LION KING — MASTER CHAKRAVARTI + SMC (BOS + FIB_GOLDEN)
-# MCX Options: GOLD, SILVER, CRUDEOIL, NATGAS, COPPER, ZINC (Verified Jan 2027)
-# Full Day Scan: NSE/BSE (9:15 AM - 3:45 PM) | MCX (9:00 AM - 11:55 PM IST)
-# No Daily Cap | Nearest Live ATM Strike | Pure Option Premium Buy / SL / T1-T4
-# FIXES: Separate Index Download + Zero-Volume RVOL Fallback for Indices
+# DHAVAL OPTIONS LION KING — MASTER CHAKRAVARTI ULTRA
+# POC_RETEST + EQH/EQL + DONCHIAN_BO + IBS + BOS + FIB_GOLDEN + FVG_RETEST
+# Separate Index Download + Zero-Volume RVOL Fallback + Correlation Guard
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 OPTIONS_CHAT_ID = (
@@ -41,6 +39,11 @@ OPTIONS_CHAT_ID = (
     or os.getenv("TG_CHAT_ID")
     or ""
 ).strip()
+
+CORR_GROUPS = {
+    "INDEX": ("NIFTY", "BANKNIFTY", "SENSEX"),
+    "BULLION": ("GOLD", "SILVER"),
+}
 
 STATE_FILE = "options_king_state.json"
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -211,30 +214,62 @@ def detect_ict_fvg_displacement(df, cur_atr):
     return None
 
 
-def detect_smc_pro_checklist(df, side):
-    if df is None or len(df) < 22 or side not in ("BUY", "SELL"):
+def detect_ultra_quant_confluences(df, side):
+    if df is None or len(df) < 26 or side not in ("BUY", "SELL"):
         return []
     tags = []
-    cur_close = float(df["Close"].iloc[-1])
+    cur = df.iloc[-1]
+    cur_close, cur_high, cur_low = float(cur["Close"]), float(cur["High"]), float(cur["Low"])
+
     prev_swing_h = float(df["High"].iloc[-12:-2].max())
     prev_swing_l = float(df["Low"].iloc[-12:-2].min())
-
     if side == "BUY" and cur_close > prev_swing_h:
         tags.append("BOS_UP")
     elif side == "SELL" and cur_close < prev_swing_l:
         tags.append("BOS_DN")
 
-    hi20 = float(df["High"].iloc[-20:].max())
-    lo20 = float(df["Low"].iloc[-20:].min())
-    rng = max(hi20 - lo20, 1e-6)
-    if side == "BUY":
-        retrace = (hi20 - cur_close) / rng
-        if 0.38 <= retrace <= 0.65:
-            tags.append("FIB_GOLDEN")
-    else:
-        retrace = (cur_close - lo20) / rng
-        if 0.38 <= retrace <= 0.65:
-            tags.append("FIB_GOLDEN")
+    win20 = df.iloc[-20:]
+    hi20, lo20 = float(win20["High"].max()), float(win20["Low"].min())
+    rng20 = max(hi20 - lo20, 1e-6)
+    retrace = ((hi20 - cur_close) / rng20) if side == "BUY" else ((cur_close - lo20) / rng20)
+    if 0.38 <= retrace <= 0.65:
+        tags.append("FIB_GOLDEN")
+
+    try:
+        sub = df.iloc[-25:-1]
+        vols = sub["Volume"].values
+        if np.nansum(vols) > 0:
+            prices = ((sub["High"] + sub["Low"] + sub["Close"]) / 3.0).values
+            hist, edges = np.histogram(prices, bins=10, weights=vols)
+            max_idx = int(np.argmax(hist))
+            poc_price = 0.5 * (edges[max_idx] + edges[max_idx + 1])
+            if poc_price > 0 and abs(cur_close - poc_price) / poc_price <= 0.0025:
+                tags.append("POC_RETEST")
+    except Exception:
+        pass
+
+    highs = df["High"].iloc[-21:-1].values
+    lows = df["Low"].iloc[-21:-1].values
+    h_top = np.sort(highs)[-3:]
+    l_bot = np.sort(lows)[:3]
+    if side == "SELL" and h_top[-1] > 0 and (h_top[-1] - h_top[0]) / h_top[-1] <= 0.0020 and cur_high >= h_top[0]:
+        tags.append("EQH_POOL")
+    if side == "BUY" and l_bot[0] > 0 and (l_bot[-1] - l_bot[0]) / l_bot[0] <= 0.0020 and cur_low <= l_bot[-1]:
+        tags.append("EQL_POOL")
+
+    prev20_hi = float(df["High"].iloc[-21:-1].max())
+    prev20_lo = float(df["Low"].iloc[-21:-1].min())
+    if side == "BUY" and cur_close >= prev20_hi:
+        tags.append("DONCHIAN_BO")
+    elif side == "SELL" and cur_close <= prev20_lo:
+        tags.append("DONCHIAN_BO")
+
+    bar_rng = max(cur_high - cur_low, 1e-6)
+    ibs = (cur_close - cur_low) / bar_rng
+    if side == "BUY" and ibs <= 0.20:
+        tags.append("IBS_BULL")
+    elif side == "SELL" and ibs >= 0.80:
+        tags.append("IBS_BEAR")
 
     return tags
 
@@ -243,6 +278,20 @@ def is_institutional_killzone(hhmm, is_mcx_or_global=False):
     if is_mcx_or_global:
         return (1330 <= hhmm <= 1530) or (1800 <= hhmm <= 2130)
     return (930 <= hhmm <= 1115) or (1400 <= hhmm <= 1515)
+
+
+def check_corr_option(positions, sym, opt_type):
+    clean = sym.upper().split()[0]
+    for grp, members in CORR_GROUPS.items():
+        if clean not in members:
+            continue
+        for k, v in positions.items():
+            if not isinstance(v, dict) or v.get("status") != "OPEN" or v.get("opt_type") != opt_type:
+                continue
+            other = k.split(":", 1)[-1].upper()
+            if other != clean and other in members:
+                return f"{grp} ({other})"
+    return None
 
 
 def get_angel_session():
@@ -533,7 +582,6 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
     v = vol.replace(0, np.nan)
     vwap_val = float((tp * v).iloc[-24:].sum() / v.iloc[-24:].sum()) if v.iloc[-24:].sum() > 0 else price
 
-    # FIX A: Zero-volume fallback for INDICES (^NSEI, ^NSEBANK, ^BSESN)
     avg_vol = float(vol.iloc[-21:-1].mean()) if len(vol) > 21 else float(vol.mean())
     last_vol = float(vol.iloc[-1])
     if category == "INDEX" and (avg_vol <= 0 or last_vol <= 0):
@@ -579,18 +627,18 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
         strike = math.floor(price / step) * step
         spot_risk = 1.5 * cur_atr
         htf_ok = price > e200
-        smc_tags = detect_smc_pro_checklist(df, "BUY")
+        ultra_tags = detect_ultra_quant_confluences(df, "BUY")
     elif bear >= MIN_LION_SCORE and bear > bull + 5 and cur_adx >= MIN_ADX and rvol >= MIN_RVOL:
         opt_type, score, bias = "PE", min(100, bear), "BEARISH CRASH"
         strike = math.ceil(price / step) * step
         spot_risk = 1.5 * cur_atr
         htf_ok = price < e200
-        smc_tags = detect_smc_pro_checklist(df, "SELL")
+        ultra_tags = detect_ultra_quant_confluences(df, "SELL")
     else:
         return None
 
-    if smc_tags:
-        score = min(100, score + (6 * len(smc_tags)))
+    if ultra_tags:
+        score = min(100, score + (5 * len(ultra_tags)))
 
     if isinstance(step, int) or step == int(step):
         strike = int(strike)
@@ -605,7 +653,7 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
         "score": score, "bias": bias, "spot": price, "spot_risk": spot_risk,
         "adx": cur_adx, "rsi": cur_rsi, "rvol": rvol, "lot": lot,
         "exp_lbl": exp_lbl, "is_carry": is_carry, "candle": candle,
-        "fvg": fvg, "is_ib": is_ib, "in_kz": in_kz, "smc_tags": smc_tags,
+        "fvg": fvg, "is_ib": is_ib, "in_kz": in_kz, "ultra_tags": ultra_tags,
     }
 
 
@@ -721,12 +769,15 @@ def _process_signal(smart, state, positions, key, sym, cat, sig, is_eod_window, 
     mode_lbl = "🦁🔥 <b>STRONG HOLD / CARRY FORWARD</b>" if sig["is_carry"] else "⚡ <b>INTRADAY ONLY</b>"
     lot_txt = f" | 📦 Lot: <b>{sig['lot']}</b>" if sig["lot"] else ""
 
-    extra_tags = list(sig.get("smc_tags", []))
+    corr_warn = check_corr_option(positions, sym, sig["opt_type"])
+    corr_line = f"\n⚠️ <b>CORRELATED TRADE: Same bet open in {corr_warn}</b>" if corr_warn else ""
+
+    extra_tags = list(sig.get("ultra_tags", []))
     if sig.get("fvg"): extra_tags.append(sig["fvg"])
     if sig.get("is_ib"): extra_tags.append("INSIDE_BAR")
     if sig.get("in_kz"): extra_tags.append("KZ-PRIME")
     if sig.get("candle"): extra_tags.append(sig["candle"])
-    extra_line = f" | ⚡ <b>{' • '.join(extra_tags[:4])}</b>" if extra_tags else ""
+    extra_line = f" | ⚡ <b>{' • '.join(extra_tags[:5])}</b>" if extra_tags else ""
 
     if opt_ltp and opt_ltp > 0:
         sl, t1, t2, t3, t4 = _calc_option_levels(opt_ltp, spot_risk=sig["spot_risk"])
@@ -751,7 +802,7 @@ def _process_signal(smart, state, positions, key, sym, cat, sig, is_eod_window, 
     card = (
         f"<blockquote>"
         f"{icon} <b>BUY {label}</b> ({cat}) • {grade}\n"
-        f"{mode_lbl}\n"
+        f"{mode_lbl}{corr_line}\n"
         f"🏆 Score: <b>{sig['score']}/100</b>{extra_line} | 📅 Exp: <b>{sig['exp_lbl']}</b>{lot_txt}\n\n"
         f"{price_block}"
         f"{g_info.get('summary_html', '')}\n"
@@ -803,7 +854,6 @@ def main():
 
     nse_scanned = 0
     if now_ist.weekday() < 5 and 915 <= hhmm <= 1545:
-        # FIX B: Download INDICES separately so yfinance never drops them
         idx_items = [(sym, spec["ticker"], spec["step"], spec["lot"], "INDEX") for sym, spec in INDEX_SPECS.items()]
         idx_map = chunked_download([x[1] for x in idx_items], period="10d", interval="15m")
 
