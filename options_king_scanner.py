@@ -21,7 +21,7 @@ from gamma_blast_radar import analyze_gamma_blast
 warnings.filterwarnings("ignore")
 
 # ==============================================================================
-# DHAVAL OPTIONS LION KING — MASTER CHAKRAVARTI + GAMMA BLAST + CANDLE EDITION
+# DHAVAL OPTIONS LION KING — MASTER CHAKRAVARTI + ICT FVG + GAMMA BLAST
 # MCX Options: GOLD, SILVER, CRUDEOIL, NATGAS, COPPER, ZINC (Verified Jan 2027)
 # Full Day Scan: NSE/BSE (9:15 AM - 3:45 PM) | MCX (9:00 AM - 11:55 PM IST)
 # No Daily Cap | Nearest Live ATM Strike | Pure Option Premium Buy / SL / T1-T4
@@ -168,6 +168,26 @@ def detect_candle_pattern(df):
     if upper_wick >= 2.0 * body2 and lower_wick <= 0.30 * rng2:
         return "BEAR_PIN"
     return None
+
+
+def detect_ict_fvg_displacement(df, cur_atr):
+    if df is None or len(df) < 5 or cur_atr <= 0:
+        return None
+    c1, c2, c3 = df.iloc[-3], df.iloc[-2], df.iloc[-1]
+    mid_body = abs(float(c2["Close"]) - float(c2["Open"]))
+    if mid_body < (1.2 * cur_atr):
+        return None
+    if float(c1["High"]) < float(c3["Low"]) and float(c2["Close"]) > float(c2["Open"]):
+        return "BULL_FVG"
+    if float(c1["Low"]) > float(c3["High"]) and float(c2["Close"]) < float(c2["Open"]):
+        return "BEAR_FVG"
+    return None
+
+
+def is_institutional_killzone(hhmm, is_mcx_or_global=False):
+    if is_mcx_or_global:
+        return (1330 <= hhmm <= 1530) or (1800 <= hhmm <= 2130)
+    return (930 <= hhmm <= 1115) or (1400 <= hhmm <= 1515)
 
 
 def get_angel_session():
@@ -450,6 +470,8 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
     cur_atr = float(atr(df, 14).iloc[-1])
     st_dir = calc_supertrend_dir(df, 25, 3.5)
     candle = detect_candle_pattern(df)
+    fvg = detect_ict_fvg_displacement(df, cur_atr)
+    in_kz = is_institutional_killzone(int(get_ist_now().strftime("%H%M")), is_mcx_or_global=(category == "MCX"))
 
     tp = (df["High"] + df["Low"] + df["Close"]) / 3.0
     v = vol.replace(0, np.nan)
@@ -474,6 +496,13 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
         bull += 10
     elif candle in ("BEAR_ENGULF", "BEAR_PIN"):
         bear += 10
+    if fvg == "BULL_FVG":
+        bull += 10
+    elif fvg == "BEAR_FVG":
+        bear += 10
+    if in_kz:
+        if bull > bear: bull += 5
+        elif bear > bull: bear += 5
 
     opt_type, score, bias = None, max(bull, bear), ""
     if bull >= MIN_LION_SCORE and bull > bear + 5 and cur_adx >= MIN_ADX and rvol >= MIN_RVOL:
@@ -502,6 +531,7 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
         "score": score, "bias": bias, "spot": price, "spot_risk": spot_risk,
         "adx": cur_adx, "rsi": cur_rsi, "rvol": rvol, "lot": lot,
         "exp_lbl": exp_lbl, "is_carry": is_carry, "candle": candle,
+        "fvg": fvg, "in_kz": in_kz,
     }
 
 
@@ -616,7 +646,12 @@ def _process_signal(smart, state, positions, key, sym, cat, sig, is_eod_window, 
     grade = _get_grade_badge(sig["score"], sig["adx"], sig["rvol"])
     mode_lbl = "🦁🔥 <b>STRONG HOLD / CARRY FORWARD</b>" if sig["is_carry"] else "⚡ <b>INTRADAY ONLY</b>"
     lot_txt = f" | 📦 Lot: <b>{sig['lot']}</b>" if sig["lot"] else ""
-    candle_line = f" | 🕯️ <b>{sig['candle']}</b>" if sig.get("candle") else ""
+
+    extra_tags = []
+    if sig.get("fvg"): extra_tags.append(sig["fvg"])
+    if sig.get("in_kz"): extra_tags.append("KZ-PRIME")
+    if sig.get("candle"): extra_tags.append(sig["candle"])
+    extra_line = f" | ⚡ <b>{' • '.join(extra_tags)}</b>" if extra_tags else ""
 
     if opt_ltp and opt_ltp > 0:
         sl, t1, t2, t3, t4 = _calc_option_levels(opt_ltp, spot_risk=sig["spot_risk"])
@@ -642,7 +677,7 @@ def _process_signal(smart, state, positions, key, sym, cat, sig, is_eod_window, 
         f"<blockquote>"
         f"{icon} <b>BUY {label}</b> ({cat}) • {grade}\n"
         f"{mode_lbl}\n"
-        f"🏆 Score: <b>{sig['score']}/100</b>{candle_line} | 📅 Exp: <b>{sig['exp_lbl']}</b>{lot_txt}\n\n"
+        f"🏆 Score: <b>{sig['score']}/100</b>{extra_line} | 📅 Exp: <b>{sig['exp_lbl']}</b>{lot_txt}\n\n"
         f"{price_block}"
         f"{g_info['summary_html']}\n"
         f"<i>(Ref Spot/Fut: ₹{sig['spot']:,.2f} | ADX: {sig['adx']:.1f} | RVOL: {sig['rvol']:.2f}x)</i>"
