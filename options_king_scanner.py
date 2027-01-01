@@ -28,7 +28,7 @@ except Exception as _ge:
 warnings.filterwarnings("ignore")
 
 # ==============================================================================
-# DHAVAL OPTIONS LION KING — MASTER CHAKRAVARTI + INDEX FIX + FVG RETEST
+# DHAVAL OPTIONS LION KING — MASTER CHAKRAVARTI + SMC (BOS + FIB_GOLDEN)
 # MCX Options: GOLD, SILVER, CRUDEOIL, NATGAS, COPPER, ZINC (Verified Jan 2027)
 # Full Day Scan: NSE/BSE (9:15 AM - 3:45 PM) | MCX (9:00 AM - 11:55 PM IST)
 # No Daily Cap | Nearest Live ATM Strike | Pure Option Premium Buy / SL / T1-T4
@@ -209,6 +209,34 @@ def detect_ict_fvg_displacement(df, cur_atr):
     if float(c1["Low"]) > float(c3["High"]) and float(c2["Close"]) < float(c2["Open"]):
         return "BEAR_FVG"
     return None
+
+
+def detect_smc_pro_checklist(df, side):
+    if df is None or len(df) < 22 or side not in ("BUY", "SELL"):
+        return []
+    tags = []
+    cur_close = float(df["Close"].iloc[-1])
+    prev_swing_h = float(df["High"].iloc[-12:-2].max())
+    prev_swing_l = float(df["Low"].iloc[-12:-2].min())
+
+    if side == "BUY" and cur_close > prev_swing_h:
+        tags.append("BOS_UP")
+    elif side == "SELL" and cur_close < prev_swing_l:
+        tags.append("BOS_DN")
+
+    hi20 = float(df["High"].iloc[-20:].max())
+    lo20 = float(df["Low"].iloc[-20:].min())
+    rng = max(hi20 - lo20, 1e-6)
+    if side == "BUY":
+        retrace = (hi20 - cur_close) / rng
+        if 0.38 <= retrace <= 0.65:
+            tags.append("FIB_GOLDEN")
+    else:
+        retrace = (cur_close - lo20) / rng
+        if 0.38 <= retrace <= 0.65:
+            tags.append("FIB_GOLDEN")
+
+    return tags
 
 
 def is_institutional_killzone(hhmm, is_mcx_or_global=False):
@@ -551,13 +579,18 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
         strike = math.floor(price / step) * step
         spot_risk = 1.5 * cur_atr
         htf_ok = price > e200
+        smc_tags = detect_smc_pro_checklist(df, "BUY")
     elif bear >= MIN_LION_SCORE and bear > bull + 5 and cur_adx >= MIN_ADX and rvol >= MIN_RVOL:
         opt_type, score, bias = "PE", min(100, bear), "BEARISH CRASH"
         strike = math.ceil(price / step) * step
         spot_risk = 1.5 * cur_atr
         htf_ok = price < e200
+        smc_tags = detect_smc_pro_checklist(df, "SELL")
     else:
         return None
+
+    if smc_tags:
+        score = min(100, score + (6 * len(smc_tags)))
 
     if isinstance(step, int) or step == int(step):
         strike = int(strike)
@@ -572,7 +605,7 @@ def analyze_lion_option(sym, df, step, lot, category, is_banned=False, contract_
         "score": score, "bias": bias, "spot": price, "spot_risk": spot_risk,
         "adx": cur_adx, "rsi": cur_rsi, "rvol": rvol, "lot": lot,
         "exp_lbl": exp_lbl, "is_carry": is_carry, "candle": candle,
-        "fvg": fvg, "is_ib": is_ib, "in_kz": in_kz,
+        "fvg": fvg, "is_ib": is_ib, "in_kz": in_kz, "smc_tags": smc_tags,
     }
 
 
@@ -688,12 +721,12 @@ def _process_signal(smart, state, positions, key, sym, cat, sig, is_eod_window, 
     mode_lbl = "🦁🔥 <b>STRONG HOLD / CARRY FORWARD</b>" if sig["is_carry"] else "⚡ <b>INTRADAY ONLY</b>"
     lot_txt = f" | 📦 Lot: <b>{sig['lot']}</b>" if sig["lot"] else ""
 
-    extra_tags = []
+    extra_tags = list(sig.get("smc_tags", []))
     if sig.get("fvg"): extra_tags.append(sig["fvg"])
     if sig.get("is_ib"): extra_tags.append("INSIDE_BAR")
     if sig.get("in_kz"): extra_tags.append("KZ-PRIME")
     if sig.get("candle"): extra_tags.append(sig["candle"])
-    extra_line = f" | ⚡ <b>{' • '.join(extra_tags)}</b>" if extra_tags else ""
+    extra_line = f" | ⚡ <b>{' • '.join(extra_tags[:4])}</b>" if extra_tags else ""
 
     if opt_ltp and opt_ltp > 0:
         sl, t1, t2, t3, t4 = _calc_option_levels(opt_ltp, spot_risk=sig["spot_risk"])
