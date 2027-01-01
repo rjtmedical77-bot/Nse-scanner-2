@@ -1,7 +1,9 @@
 {
   "date": "2027-01-02",
-  "daily_count": 0,
-  "daily_symbols": [],
+  "daily_count": 1,
+  "daily_symbols": [
+    "GLOBAL:ETH"
+  ],
   "active": {
     "GLOBAL:CRUDEOIL": {
       "cat": "GLOBAL",
@@ -32,12 +34,23 @@
       "htf_ok": true,
       "is_banned": false,
       "tp_stage": 2
+    },
+    "GLOBAL:ETH": {
+      "cat": "GLOBAL",
+      "entry_ts": 1798839219.974208,
+      "entry_time": "03:03 AM IST",
+      "adx": 28.32,
+      "er": 0.503,
+      "htf_ok": true,
+      "is_banned": false,
+      "tp_stage": 0
     }
   },
   "msg_ids": {
     "GLOBAL:CRUDEOIL": 18869,
     "MCX_ANGEL:NATGAS": 22821,
-    "GLOBAL:BTC": 22885
+    "GLOBAL:BTC": 22885,
+    "GLOBAL:ETH": 22942
   },
   "cooldowns": {
     "MCX_ANGEL:COPPER": 1798729305.574266,
