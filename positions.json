@@ -276,7 +276,25 @@
     "cooldown_until": 1798626420.6653013
   },
   "MCX_ANGEL:NATGAS": {
-    "cooldown_until": 1798804570.0533352
+    "side": "BUY",
+    "entry": 254.7,
+    "sl": 252.2700380804546,
+    "t1": 256.6439695356363,
+    "t2": 258.1019466873635,
+    "t3": 259.55992383909074,
+    "t4": 261.50389337472706,
+    "t5": 263.9338552942724,
+    "is_carry": false,
+    "ts": 1798804572.8813078,
+    "last_alert_price": 254.7,
+    "last_price_alert_ts": 1798804572.8813078,
+    "super_alerted": false,
+    "entry_msg_id": {
+      "personal": 22820,
+      "group": 19419
+    },
+    "entry_date": "01 Jan 2027",
+    "entry_time": "05:25 PM IST"
   },
   "NSE:JSWSTEEL": {
     "cooldown_until": 1798626395.0628533
