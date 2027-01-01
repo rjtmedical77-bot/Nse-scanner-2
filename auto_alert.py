@@ -19,15 +19,11 @@ from SmartApi import SmartConnect
 
 from contract_resolver import resolve_mcx_contract
 
-# Soft pass-through Diamond filter (never blocks regular calls!)
 try:
     from diamond_filters import check_diamond_rules
 except Exception:
     check_diamond_rules = None
 
-# ==============================================================================
-# ADDITIVE WORLD-CLASS FOCUS DESK ROUTER (TOP 5-8 ONLY — ZERO REMOVAL FROM MAIN BOT)
-# ==============================================================================
 try:
     from focus_engine import (
         FOCUS_CHAT_ID, load_focus_state, save_focus_state,
@@ -43,7 +39,7 @@ warnings.filterwarnings("ignore")
 
 # ==============================================================================
 # 1. CONFIGURATION & DUAL-CHAT (MY ALERT + DHAVAL SETUP + FOCUS DESK)
-#    ULTRA PRO MOON DIAMOND EDITION — ALL SEGMENTS, NO DAILY LIMIT
+#    MASTER CHAKRAVARTI EDITION — DXY GUARD + VIX SIZING + CANDLES + ALL 8 MCX
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 PERSONAL_CHAT_ID = (os.getenv("TG_CHAT_ID") or os.getenv("TELEGRAM_CHAT_ID") or "").strip()
@@ -101,9 +97,6 @@ WEB_HTTP = requests.Session()
 WEB_HTTP.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"})
 NEWS_CACHE = {}
 
-# ==============================================================================
-# 2. UNIVERSAL WATCHLISTS: FULL NSE + BSE (.BO) + INDICES + ALL 8 MCX + CRYPTO
-# ==============================================================================
 INDIAN_INDICES = {"NIFTY": "^NSEI", "BANKNIFTY": "^NSEBANK", "SENSEX": "^BSESN"}
 INDEX_LOT_SIZES = {"NIFTY": 65, "BANKNIFTY": 30, "SENSEX": 25}
 
@@ -156,14 +149,8 @@ ANGEL_MCX_MAP = {
     "ALUMINIUM": "ALUMINIUM",
 }
 MCX_LOT_SIZES = {
-    "GOLD": 100,
-    "SILVER": 30,
-    "CRUDEOIL": 100,
-    "NATGAS": 1250,
-    "COPPER": 2500,
-    "ZINC": 5000,
-    "LEAD": 5000,
-    "ALUMINIUM": 5000,
+    "GOLD": 100, "SILVER": 30, "CRUDEOIL": 100, "NATGAS": 1250,
+    "COPPER": 2500, "ZINC": 5000, "LEAD": 5000, "ALUMINIUM": 5000,
 }
 CRYPTO_MARKETS = {"BTC": "BTC-USD", "ETH": "ETH-USD", "BNB": "BNB-USD", "SOL": "SOL-USD"}
 
@@ -188,9 +175,6 @@ BULLISH_NEWS_WORDS = ("surge", "rally", "jump", "soar", "record high", "gain", "
 BEARISH_NEWS_WORDS = ("crash", "fall", "drop", "plunge", "slump", "loss", "miss", "downgrade", "bearish", "ban", "sanction", "war", "hack", "rate hike", "outflow", "selloff")
 
 
-# ==============================================================================
-# 3. LIVE FULL NSE (2000+) + BSE (.BO) UNIVERSE LOADER + ANGEL ONE + BINANCE
-# ==============================================================================
 def fetch_full_nse_bse_universe():
     nse_tickers = []
     try:
@@ -249,7 +233,6 @@ def fetch_mcx_angel_df(smart, name, interval="FIFTEEN_MINUTE", days=7):
                 err_code = str(res.get("errorcode", "")).lower()
                 if any(k in msg or k in err_code for k in ("rate", "many", "ab1021", "access denied")):
                     wait_sec = 4.0 * (2 ** attempt) + random.uniform(0.3, 1.0)
-                    print(f"[ANGEL AB1021] {name} — backing off {wait_sec:.1f}s", flush=True)
                     time.sleep(wait_sec)
                     continue
             rows = res.get("data") if isinstance(res, dict) else None
@@ -259,10 +242,8 @@ def fetch_mcx_angel_df(smart, name, interval="FIFTEEN_MINUTE", days=7):
             for col in ["Open", "High", "Low", "Close", "Volume"]:
                 df[col] = pd.to_numeric(df[col], errors="coerce")
             return contract["label"], df.dropna()
-        except Exception as e:
-            wait_sec = 2.0 * (attempt + 1) + random.uniform(0.2, 0.6)
-            print(f"[ANGEL MCX ERROR] {name}: {e} (wait {wait_sec:.1f}s)", flush=True)
-            time.sleep(wait_sec)
+        except Exception:
+            time.sleep(2.0 * (attempt + 1) + random.uniform(0.2, 0.6))
     return name, None
 
 
@@ -452,17 +433,25 @@ def send_telegram(text, msg_log=None, permanent=False, reply_to_msg_id=None, top
 
 
 def get_macro_data():
-    vix_val, dxy_val, usdinr_rate, fg_txt = "-", "-", 85.00, "-"
+    vix_num, vix_val, dxy_chg, dxy_val, usdinr_rate, fg_txt = 14.0, "-", 0.0, "-", 85.00, "-"
     m = batch_download(["^INDIAVIX", "DX-Y.NYB", "INR=X"], period="5d", interval="1d")
-    if "^INDIAVIX" in m: vix_val = f"{float(m['^INDIAVIX']['Close'].iloc[-1]):.1f}"
-    if "DX-Y.NYB" in m: dxy_val = f"{float(m['DX-Y.NYB']['Close'].iloc[-1]):.2f}"
-    if "INR=X" in m: usdinr_rate = float(m["INR=X"]["Close"].iloc[-1])
+    if "^INDIAVIX" in m and len(m["^INDIAVIX"]) >= 1:
+        vix_num = float(m["^INDIAVIX"]["Close"].iloc[-1])
+        vix_val = f"{vix_num:.1f}"
+    if "DX-Y.NYB" in m and len(m["DX-Y.NYB"]) >= 1:
+        d_close = m["DX-Y.NYB"]["Close"]
+        d_now = float(d_close.iloc[-1])
+        d_prev = float(d_close.iloc[-2]) if len(d_close) >= 2 else d_now
+        dxy_chg = ((d_now - d_prev) / d_prev * 100.0) if d_prev > 0 else 0.0
+        dxy_val = f"{d_now:.2f} ({dxy_chg:+.2f}%)"
+    if "INR=X" in m and len(m["INR=X"]) >= 1:
+        usdinr_rate = float(m["INR=X"]["Close"].iloc[-1])
     try:
         fg = WEB_HTTP.get("https://api.alternative.me/fng/?limit=1", timeout=8).json()
         if fg.get("data"): fg_txt = f"{fg['data'][0]['value']} ({fg['data'][0]['value_classification']})"
     except Exception:
         pass
-    return vix_val, dxy_val, usdinr_rate, fg_txt
+    return vix_num, vix_val, dxy_chg, dxy_val, usdinr_rate, fg_txt
 
 
 def get_latest_news_title(ticker, display_name=""):
@@ -547,6 +536,27 @@ def liquidity_sweep(df, lb=15):
     return None
 
 
+def detect_candle_pattern(df):
+    if df is None or len(df) < 3:
+        return None
+    prev, last = df.iloc[-2], df.iloc[-1]
+    o1, h1, l1, c1 = float(prev["Open"]), float(prev["High"]), float(prev["Low"]), float(prev["Close"])
+    o2, h2, l2, c2 = float(last["Open"]), float(last["High"]), float(last["Low"]), float(last["Close"])
+    body2 = abs(c2 - o2)
+    rng2 = max(h2 - l2, 1e-6)
+    upper_wick = h2 - max(o2, c2)
+    lower_wick = min(o2, c2) - l2
+    if c1 < o1 and c2 > o2 and c2 >= o1 and o2 <= c1:
+        return "BULL_ENGULF"
+    if c1 > o1 and c2 < o2 and c2 <= o1 and o2 >= c1:
+        return "BEAR_ENGULF"
+    if lower_wick >= 2.0 * body2 and upper_wick <= 0.30 * rng2:
+        return "BULL_PIN"
+    if upper_wick >= 2.0 * body2 and lower_wick <= 0.30 * rng2:
+        return "BEAR_PIN"
+    return None
+
+
 def _get_conviction_badge(score, adx_val, rvol_val):
     if score >= 85 and adx_val >= 25 and rvol_val >= 1.35:
         return "💎 <b>PLATINUM A+</b>"
@@ -575,6 +585,7 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0, data_src="YF"):
         avg_vol = float(vol.iloc[-21:-1].mean()) if len(vol) > 21 else float(vol.mean())
         rvol = (float(vol.iloc[-1]) / avg_vol) if avg_vol > 0 else 1.0
         sqz, is_vcp, sweep = ttm_squeeze(df), detect_vcp(a14, vol, rvol), liquidity_sweep(df)
+        candle = detect_candle_pattern(df)
         roc_10 = ((price / float(close.iloc[-11])) - 1) * 100 if len(close) > 11 else 0.0
         dist50_pct = (abs(price - ce50) / ce50 * 100.0) if ce50 > 0 else 0.0
         is_extended = dist50_pct > MAX_EXT_50EMA_PCT
@@ -597,6 +608,8 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0, data_src="YF"):
             bear += 10 if price < float(df["Open"].iloc[-1]) else 0
         if sweep == "BULL_SWEEP": bull += 15
         elif sweep == "BEAR_SWEEP": bear += 15
+        if candle in ("BULL_ENGULF", "BULL_PIN"): bull += 10
+        elif candle in ("BEAR_ENGULF", "BEAR_PIN"): bear += 10
         if is_vcp:
             bull += 5 if ce9 > ce21 else 0
             bear += 5 if ce9 <= ce21 else 0
@@ -613,6 +626,7 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0, data_src="YF"):
         if is_vcp: tags.append("VCP")
         if sqz: tags.append("SQZ")
         if sweep: tags.append("SWEEP")
+        if candle: tags.append(candle)
         if is_dip_buy and side == "BUY": tags.append("DIP")
         if rvol >= 1.8: tags.append(f"RVOL {rvol:.1f}x")
         if abs(roc_10) >= 1.5: tags.append("MOMENTUM")
@@ -692,22 +706,40 @@ def format_board_box(sym, r, ffn, pos=None, is_banned=False):
     return f"<blockquote>{get_pro_tag(r['side'], r['score'], r.get('is_extended', False))} • <b>{sym}</b>{ban_badge} {ffn(r['price'])} (<b>{r['score']}/100</b> | {setup_short} | {vwap_tag} {st_tag})</blockquote>"
 
 
-def build_ultra_signal_card(s, cat_label, fmt_fn, call_date, call_time, is_banned=False, lot_size=0):
+def build_ultra_signal_card(s, cat_label, fmt_fn, call_date, call_time, is_banned=False, lot_size=0, vix_num=14.0, dxy_chg=0.0):
     tag = get_pro_tag(s["side"], s["score"])
     grade = _get_conviction_badge(s["score"], s["adx"], s["rvol"])
     fo_badge = get_futures_expiry_badge(cat_label, s["name"], is_banned=is_banned)
     hold_tag = "🦁 <b>STRONG HOLD / CARRY FORWARD</b>" if (s.get("is_carry") and not is_banned) else "⚡ <b>INTRADAY ONLY (3:15 PM EXIT)</b>"
-    qty_txt = f" | 📦 Qty: <b>{s['safe_qty']}</b>" if cat_label in ("NSE", "BSE") and s.get("safe_qty", 0) > 0 else ""
+
+    # VIX Dynamic Half-Qty Shield (India VIX >= 18)
+    qty_use = s.get("safe_qty", 0)
+    risk_warn = ""
+    if cat_label in ("NSE", "BSE", "INDEX") and vix_num >= 18.0:
+        qty_use = max(1, qty_use // 2) if qty_use else 0
+        risk_warn += f"\n⚠️ <b>HIGH VIX ({vix_num:.1f}) — Use HALF Qty (0.5% Risk)</b>"
+
+    # DXY Headwind Guard for Global/Crypto/Gold/Silver/Crude
+    sym_u = s["name"].upper().split()[0]
+    if sym_u in ("GOLD", "SILVER", "CRUDEOIL", "BTC", "ETH", "BNB", "SOL"):
+        if s["side"] == "BUY" and dxy_chg >= 0.35:
+            risk_warn += f"\n⚠️ <b>DXY HEADWIND ({dxy_chg:+.2f}%) — Strict SL on BUY</b>"
+        elif s["side"] == "SELL" and dxy_chg <= -0.35:
+            risk_warn += f"\n⚠️ <b>DXY TAILWIND FOR BULLS ({dxy_chg:+.2f}%) — Strict SL on SELL</b>"
+
+    qty_txt = f" | 📦 Qty: <b>{qty_use}</b>" if cat_label in ("NSE", "BSE") and qty_use > 0 else ""
     lot_txt = f" | 📦 Lot: <b>{lot_size}</b>" if lot_size and lot_size > 0 else ""
     news_line = format_news_badge(get_latest_news_title(s["ticker"], s["name"]))
     vwap_side = "↑VWAP" if s["price"] >= s["vwap"] else "↓VWAP"
     st_txt = "ST↑" if s.get("st_dir") == 1 else ("ST↓" if s.get("st_dir") == -1 else "ST-")
+    setup_str = " • ".join(s.get("tags", [])[:3])
 
     main_card = (
         f"<blockquote>{tag} — <b>{s['name']} ({cat_label})</b> • {grade}\n"
         f"{fo_badge}\n"
         f"{hold_tag}\n"
-        f"🏆 Score: <b>{s['score']}/100</b> | Day: <b>{s.get('day_pct', 0):+.2f}%</b> | {call_time}\n\n"
+        f"🏆 Score: <b>{s['score']}/100</b> | Day: <b>{s.get('day_pct', 0):+.2f}%</b> | {call_time}\n"
+        f"📌 Setup: <b>{setup_str}</b>{risk_warn}\n\n"
         f"📍 Entry: <b>{fmt_fn(s['price'])}</b>\n"
         f"🛑 SL: <b>{fmt_fn(s['sl'])}</b>{qty_txt}{lot_txt}\n\n"
         f"🎯 T1: <b>{fmt_fn(s['t1'])}</b> | T2: <b>{fmt_fn(s['t2'])}</b> | T3: <b>{fmt_fn(s['t3'])}</b>\n"
@@ -827,7 +859,7 @@ def _route_to_focus_desk(key, cat_label, r, df, card_or_ev, is_entry=False, is_b
         pass
 
 
-def dispatch_event(positions, msg_log, key, cat_label, r, ffn, call_date, call_time, ev, base_mid, base_stamp, is_banned=False, lot_size=0, df=None):
+def dispatch_event(positions, msg_log, key, cat_label, r, ffn, call_date, call_time, ev, base_mid, base_stamp, is_banned=False, lot_size=0, df=None, vix_num=14.0, dxy_chg=0.0):
     topic_id = TOPICS.get(cat_label)
     if ev == "NEW":
         if check_diamond_rules and cat_label in ("NSE", "BSE", "INDEX", "MCX"):
@@ -842,7 +874,7 @@ def dispatch_event(positions, msg_log, key, cat_label, r, ffn, call_date, call_t
                 positions.pop(key, None)
                 return
 
-        card_txt = build_ultra_signal_card(r, cat_label, ffn, call_date, call_time, is_banned=is_banned, lot_size=lot_size)
+        card_txt = build_ultra_signal_card(r, cat_label, ffn, call_date, call_time, is_banned=is_banned, lot_size=lot_size, vix_num=vix_num, dxy_chg=dxy_chg)
         mids = send_telegram(card_txt, msg_log=msg_log, permanent=True, topic_id=topic_id)
         if key in positions and isinstance(positions[key], dict):
             positions[key]["entry_msg_id"] = mids
@@ -862,7 +894,7 @@ def run_scan(smart, positions, msg_log, broad_universe):
     is_eod_window = (1515 <= hhmm <= 1535)
     time_str, call_date = now_ist.strftime("%I:%M %p IST"), now_ist.strftime("%d %b %Y")
     open_cats, ban_set = get_open_categories(now_ist), get_nse_fo_ban_set()
-    vix_val, dxy_val, usdinr_rate, fg_txt = get_macro_data()
+    vix_num, vix_val, dxy_chg, dxy_val, usdinr_rate, fg_txt = get_macro_data()
     send_summary = (not EVENT_ONLY_MODE) or ((time.time() - positions.get("_meta_last_summary_ts", 0)) >= SUMMARY_INTERVAL_SEC)
 
     if "MCX" in open_cats or "NSE" in open_cats:
@@ -874,7 +906,7 @@ def run_scan(smart, positions, msg_log, broad_universe):
                 if not r: continue
                 lot_sz = MCX_LOT_SIZES.get(name.upper(), 0)
                 pos, ev, base_mid, base_stamp = update_position(positions, f"MCX_ANGEL:{name}", r, fmt_inr, lot_size=lot_sz)
-                dispatch_event(positions, msg_log, f"MCX_ANGEL:{name}", "MCX", r, fmt_inr, call_date, time_str, ev, base_mid, base_stamp, lot_size=lot_sz, df=a_df)
+                dispatch_event(positions, msg_log, f"MCX_ANGEL:{name}", "MCX", r, fmt_inr, call_date, time_str, ev, base_mid, base_stamp, lot_size=lot_sz, df=a_df, vix_num=vix_num, dxy_chg=dxy_chg)
                 in_boxes.append(format_board_box(r["name"], r, fmt_inr, pos=pos))
 
         if "INDIAN_INDICES" in open_cats:
@@ -885,7 +917,7 @@ def run_scan(smart, positions, msg_log, broad_universe):
                 if not r: continue
                 lot_sz = INDEX_LOT_SIZES.get(sym.upper(), 0)
                 pos, ev, base_mid, base_stamp = update_position(positions, f"IDX:{sym}", r, fmt_inr, lot_size=lot_sz, is_eod_window=is_eod_window)
-                dispatch_event(positions, msg_log, f"IDX:{sym}", "INDEX", r, fmt_inr, call_date, time_str, ev, base_mid, base_stamp, lot_size=lot_sz, df=i_df)
+                dispatch_event(positions, msg_log, f"IDX:{sym}", "INDEX", r, fmt_inr, call_date, time_str, ev, base_mid, base_stamp, lot_size=lot_sz, df=i_df, vix_num=vix_num, dxy_chg=dxy_chg)
                 nse_boxes.append(format_board_box(sym, r, fmt_inr, pos=pos))
 
         if "NSE" in open_cats:
@@ -904,7 +936,7 @@ def run_scan(smart, positions, msg_log, broad_universe):
                 is_banned = sym in ban_set
                 key = f"{exch_label}:{sym}"
                 pos, ev, base_mid, base_stamp = update_position(positions, key, r, fmt_inr, is_banned=is_banned, is_eod_window=is_eod_window)
-                dispatch_event(positions, msg_log, key, exch_label, r, fmt_inr, call_date, time_str, ev, base_mid, base_stamp, is_banned=is_banned, df=n_df)
+                dispatch_event(positions, msg_log, key, exch_label, r, fmt_inr, call_date, time_str, ev, base_mid, base_stamp, is_banned=is_banned, df=n_df, vix_num=vix_num, dxy_chg=dxy_chg)
                 if abs(r.get("day_pct", 0.0)) >= 1.2 and r["score"] >= 65:
                     nse_movers.append(r)
                 if pos or r["side"]:
@@ -939,7 +971,7 @@ def run_scan(smart, positions, msg_log, broad_universe):
             if not r: continue
             ffn = lambda v, s=name: fmt_global(s, v)
             pos, ev, base_mid, base_stamp = update_position(positions, f"GLOBAL:{name}", r, ffn)
-            dispatch_event(positions, msg_log, f"GLOBAL:{name}", "GLOBAL", r, ffn, call_date, time_str, ev, base_mid, base_stamp, df=use_df)
+            dispatch_event(positions, msg_log, f"GLOBAL:{name}", "GLOBAL", r, ffn, call_date, time_str, ev, base_mid, base_stamp, df=use_df, vix_num=vix_num, dxy_chg=dxy_chg)
             g_boxes.append(format_board_box(name, r, ffn, pos=pos))
         if send_summary and g_boxes:
             send_telegram("\n\n".join([f"🌐 <b>GLOBAL & CRYPTO SUMMARY ($) • {time_str}</b>\n💲 DXY: <b>{dxy_val}</b> | 🧭 Crypto F&G: <b>{fg_txt}</b>", *g_boxes]), msg_log=msg_log, permanent=False, topic_id=TOPICS["GLOBAL"])
