@@ -1,13 +1,7 @@
 {
-  "date": "2027-01-01",
-  "daily_count": 6,
-  "daily_symbols": [
-    "GLOBAL:ETH",
-    "GLOBAL:SOL",
-    "MCX_ANGEL:NATGAS",
-    "GLOBAL:BNB",
-    "GLOBAL:BTC"
-  ],
+  "date": "2027-01-02",
+  "daily_count": 0,
+  "daily_symbols": [],
   "active": {
     "GLOBAL:CRUDEOIL": {
       "cat": "GLOBAL",
@@ -37,7 +31,7 @@
       "er": 0.343,
       "htf_ok": true,
       "is_banned": false,
-      "tp_stage": 0
+      "tp_stage": 2
     }
   },
   "msg_ids": {
