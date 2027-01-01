@@ -39,7 +39,7 @@ warnings.filterwarnings("ignore")
 
 # ==============================================================================
 # 1. CONFIGURATION & DUAL-CHAT (MY ALERT + DHAVAL SETUP + FOCUS DESK)
-#    MASTER CHAKRAVARTI EDITION — DXY GUARD + VIX SIZING + CANDLES + ALL 8 MCX
+#    MASTER CHAKRAVARTI EDITION — ICT FVG + KILLZONE + DXY/VIX + CANDLES + 8 MCX
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 PERSONAL_CHAT_ID = (os.getenv("TG_CHAT_ID") or os.getenv("TELEGRAM_CHAT_ID") or "").strip()
@@ -557,6 +557,32 @@ def detect_candle_pattern(df):
     return None
 
 
+def detect_ict_fvg_displacement(df, cur_atr):
+    """
+    ICT Institutional 3-Candle Fair Value Gap (FVG) + Displacement Body Check:
+    - Bullish FVG: Candle[-3].High < Candle[-1].Low AND middle candle body >= 1.2 * ATR
+    - Bearish FVG: Candle[-3].Low > Candle[-1].High AND middle candle body >= 1.2 * ATR
+    """
+    if df is None or len(df) < 5 or cur_atr <= 0:
+        return None
+    c1, c2, c3 = df.iloc[-3], df.iloc[-2], df.iloc[-1]
+    mid_body = abs(float(c2["Close"]) - float(c2["Open"]))
+    if mid_body < (1.2 * cur_atr):
+        return None
+    if float(c1["High"]) < float(c3["Low"]) and float(c2["Close"]) > float(c2["Open"]):
+        return "BULL_FVG"
+    if float(c1["Low"]) > float(c3["High"]) and float(c2["Close"]) < float(c2["Open"]):
+        return "BEAR_FVG"
+    return None
+
+
+def is_institutional_killzone(hhmm, is_mcx_or_global=False):
+    """High-liquidity Institutional Killzones in IST."""
+    if is_mcx_or_global:
+        return (1330 <= hhmm <= 1530) or (1800 <= hhmm <= 2130)
+    return (930 <= hhmm <= 1115) or (1400 <= hhmm <= 1515)
+
+
 def _get_conviction_badge(score, adx_val, rvol_val):
     if score >= 85 and adx_val >= 25 and rvol_val >= 1.35:
         return "💎 <b>PLATINUM A+</b>"
@@ -565,7 +591,7 @@ def _get_conviction_badge(score, adx_val, rvol_val):
     return "⭐ <b>GOLD SETUP</b>"
 
 
-def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0, data_src="YF"):
+def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0, data_src="YF", is_mcx_or_global=False):
     try:
         if df is None or len(df) < 60: return None
         if isinstance(df.columns, pd.MultiIndex): df = df.droplevel(0, axis=1)
@@ -586,6 +612,8 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0, data_src="YF"):
         rvol = (float(vol.iloc[-1]) / avg_vol) if avg_vol > 0 else 1.0
         sqz, is_vcp, sweep = ttm_squeeze(df), detect_vcp(a14, vol, rvol), liquidity_sweep(df)
         candle = detect_candle_pattern(df)
+        fvg = detect_ict_fvg_displacement(df, cur_atr)
+        in_kz = is_institutional_killzone(int(get_ist_now().strftime("%H%M")), is_mcx_or_global=is_mcx_or_global)
         roc_10 = ((price / float(close.iloc[-11])) - 1) * 100 if len(close) > 11 else 0.0
         dist50_pct = (abs(price - ce50) / ce50 * 100.0) if ce50 > 0 else 0.0
         is_extended = dist50_pct > MAX_EXT_50EMA_PCT
@@ -610,6 +638,11 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0, data_src="YF"):
         elif sweep == "BEAR_SWEEP": bear += 15
         if candle in ("BULL_ENGULF", "BULL_PIN"): bull += 10
         elif candle in ("BEAR_ENGULF", "BEAR_PIN"): bear += 10
+        if fvg == "BULL_FVG": bull += 10
+        elif fvg == "BEAR_FVG": bear += 10
+        if in_kz:
+            if bull > bear: bull += 5
+            elif bear > bull: bear += 5
         if is_vcp:
             bull += 5 if ce9 > ce21 else 0
             bear += 5 if ce9 <= ce21 else 0
@@ -621,12 +654,14 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0, data_src="YF"):
             elif bear >= min_score and bear > bull + 12: side, score = "SELL", min(100, bear)
 
         tags = []
+        if fvg: tags.append(fvg)
+        if in_kz: tags.append("KZ-PRIME")
+        if sweep: tags.append("SWEEP")
+        if candle: tags.append(candle)
         if st_dir == 1 and side == "BUY": tags.append("ST-UP")
         elif st_dir == -1 and side == "SELL": tags.append("ST-DN")
         if is_vcp: tags.append("VCP")
         if sqz: tags.append("SQZ")
-        if sweep: tags.append("SWEEP")
-        if candle: tags.append(candle)
         if is_dip_buy and side == "BUY": tags.append("DIP")
         if rvol >= 1.8: tags.append(f"RVOL {rvol:.1f}x")
         if abs(roc_10) >= 1.5: tags.append("MOMENTUM")
@@ -712,14 +747,12 @@ def build_ultra_signal_card(s, cat_label, fmt_fn, call_date, call_time, is_banne
     fo_badge = get_futures_expiry_badge(cat_label, s["name"], is_banned=is_banned)
     hold_tag = "🦁 <b>STRONG HOLD / CARRY FORWARD</b>" if (s.get("is_carry") and not is_banned) else "⚡ <b>INTRADAY ONLY (3:15 PM EXIT)</b>"
 
-    # VIX Dynamic Half-Qty Shield (India VIX >= 18)
     qty_use = s.get("safe_qty", 0)
     risk_warn = ""
     if cat_label in ("NSE", "BSE", "INDEX") and vix_num >= 18.0:
         qty_use = max(1, qty_use // 2) if qty_use else 0
         risk_warn += f"\n⚠️ <b>HIGH VIX ({vix_num:.1f}) — Use HALF Qty (0.5% Risk)</b>"
 
-    # DXY Headwind Guard for Global/Crypto/Gold/Silver/Crude
     sym_u = s["name"].upper().split()[0]
     if sym_u in ("GOLD", "SILVER", "CRUDEOIL", "BTC", "ETH", "BNB", "SOL"):
         if s["side"] == "BUY" and dxy_chg >= 0.35:
@@ -732,7 +765,7 @@ def build_ultra_signal_card(s, cat_label, fmt_fn, call_date, call_time, is_banne
     news_line = format_news_badge(get_latest_news_title(s["ticker"], s["name"]))
     vwap_side = "↑VWAP" if s["price"] >= s["vwap"] else "↓VWAP"
     st_txt = "ST↑" if s.get("st_dir") == 1 else ("ST↓" if s.get("st_dir") == -1 else "ST-")
-    setup_str = " • ".join(s.get("tags", [])[:3])
+    setup_str = " • ".join(s.get("tags", [])[:4])
 
     main_card = (
         f"<blockquote>{tag} — <b>{s['name']} ({cat_label})</b> • {grade}\n"
@@ -902,7 +935,7 @@ def run_scan(smart, positions, msg_log, broad_universe):
         for name, ticker in COMMODITIES.items():
             label, a_df = fetch_mcx_angel_df(smart, name)
             if a_df is not None and len(a_df) >= 60:
-                r = analyze_df(label, ticker, a_df, data_src="ANGEL")
+                r = analyze_df(label, ticker, a_df, data_src="ANGEL", is_mcx_or_global=True)
                 if not r: continue
                 lot_sz = MCX_LOT_SIZES.get(name.upper(), 0)
                 pos, ev, base_mid, base_stamp = update_position(positions, f"MCX_ANGEL:{name}", r, fmt_inr, lot_size=lot_sz)
@@ -913,7 +946,7 @@ def run_scan(smart, positions, msg_log, broad_universe):
             idx_data = batch_download(list(INDIAN_INDICES.values()), period="10d", interval="15m")
             for sym, ticker in INDIAN_INDICES.items():
                 i_df = idx_data.get(ticker)
-                r = analyze_df(sym, ticker, i_df, data_src="YF")
+                r = analyze_df(sym, ticker, i_df, data_src="YF", is_mcx_or_global=False)
                 if not r: continue
                 lot_sz = INDEX_LOT_SIZES.get(sym.upper(), 0)
                 pos, ev, base_mid, base_stamp = update_position(positions, f"IDX:{sym}", r, fmt_inr, lot_size=lot_sz, is_eod_window=is_eod_window)
@@ -931,7 +964,7 @@ def run_scan(smart, positions, msg_log, broad_universe):
                 is_bse = ticker.endswith(".BO")
                 exch_label, sym = ("BSE" if is_bse else "NSE"), ticker.replace(".NS", "").replace(".BO", "")
                 n_df = nse_data.get(ticker)
-                r = analyze_df(f"{sym} (BSE)" if is_bse else sym, ticker, n_df, data_src="YF")
+                r = analyze_df(f"{sym} (BSE)" if is_bse else sym, ticker, n_df, data_src="YF", is_mcx_or_global=False)
                 if not r: continue
                 is_banned = sym in ban_set
                 key = f"{exch_label}:{sym}"
@@ -967,7 +1000,7 @@ def run_scan(smart, positions, msg_log, broad_universe):
         for name, ticker in {**COMMODITIES, **CRYPTO_MARKETS}.items():
             b_df = fetch_binance_crypto_df(name) if name in BINANCE_SYMBOL_MAP else None
             use_df = b_df if b_df is not None else g_data.get(ticker)
-            r = analyze_df(name, ticker, use_df, data_src="BINANCE" if b_df is not None else "YF")
+            r = analyze_df(name, ticker, use_df, data_src="BINANCE" if b_df is not None else "YF", is_mcx_or_global=True)
             if not r: continue
             ffn = lambda v, s=name: fmt_global(s, v)
             pos, ev, base_mid, base_stamp = update_position(positions, f"GLOBAL:{name}", r, ffn)
