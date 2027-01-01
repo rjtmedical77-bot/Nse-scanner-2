@@ -39,7 +39,7 @@ warnings.filterwarnings("ignore")
 
 # ==============================================================================
 # 1. CONFIGURATION & DUAL-CHAT (MY ALERT + DHAVAL SETUP + FOCUS DESK)
-#    MASTER CHAKRAVARTI EDITION — ICT FVG + KILLZONE + DXY/VIX + CANDLES + 8 MCX
+#    MASTER CHAKRAVARTI PRO — SMC (BOS + FIB_GOLDEN) + FVG RETEST + INSIDE BAR
 # ==============================================================================
 TG_TOKEN = (os.getenv("TG_TOKEN") or os.getenv("TELEGRAM_TOKEN") or "").strip()
 PERSONAL_CHAT_ID = (os.getenv("TG_CHAT_ID") or os.getenv("TELEGRAM_CHAT_ID") or "").strip()
@@ -557,14 +557,28 @@ def detect_candle_pattern(df):
     return None
 
 
+def detect_inside_bar(df):
+    if df is None or len(df) < 3:
+        return False
+    prev, last = df.iloc[-2], df.iloc[-1]
+    return bool(float(last["High"]) < float(prev["High"]) and float(last["Low"]) > float(prev["Low"]))
+
+
 def detect_ict_fvg_displacement(df, cur_atr):
-    """
-    ICT Institutional 3-Candle Fair Value Gap (FVG) + Displacement Body Check:
-    - Bullish FVG: Candle[-3].High < Candle[-1].Low AND middle candle body >= 1.2 * ATR
-    - Bearish FVG: Candle[-3].Low > Candle[-1].High AND middle candle body >= 1.2 * ATR
-    """
-    if df is None or len(df) < 5 or cur_atr <= 0:
+    if df is None or len(df) < 6 or cur_atr <= 0:
         return None
+    p1, p2, p3, cur = df.iloc[-4], df.iloc[-3], df.iloc[-2], df.iloc[-1]
+    p_mid_body = abs(float(p2["Close"]) - float(p2["Open"]))
+    if p_mid_body >= (1.1 * cur_atr):
+        if float(p1["High"]) < float(p3["Low"]) and float(p2["Close"]) > float(p2["Open"]):
+            gap_lo, gap_hi = float(p1["High"]), float(p3["Low"])
+            if float(cur["Low"]) <= gap_hi and float(cur["Close"]) >= gap_lo:
+                return "BULL_FVG_RETEST"
+        if float(p1["Low"]) > float(p3["High"]) and float(p2["Close"]) < float(p2["Open"]):
+            gap_lo, gap_hi = float(p3["High"]), float(p1["Low"])
+            if float(cur["High"]) >= gap_lo and float(cur["Close"]) <= gap_hi:
+                return "BEAR_FVG_RETEST"
+
     c1, c2, c3 = df.iloc[-3], df.iloc[-2], df.iloc[-1]
     mid_body = abs(float(c2["Close"]) - float(c2["Open"]))
     if mid_body < (1.2 * cur_atr):
@@ -576,8 +590,40 @@ def detect_ict_fvg_displacement(df, cur_atr):
     return None
 
 
+def detect_smc_pro_checklist(df, side):
+    """
+    SMC Pro Checklist:
+    1) BOS_UP / BOS_DN (Breaks recent 10-bar swing high/low)
+    2) FIB_GOLDEN (Price in 0.38 - 0.65 retracement of last 20 bars)
+    """
+    if df is None or len(df) < 22 or side not in ("BUY", "SELL"):
+        return []
+    tags = []
+    cur_close = float(df["Close"].iloc[-1])
+    prev_swing_h = float(df["High"].iloc[-12:-2].max())
+    prev_swing_l = float(df["Low"].iloc[-12:-2].min())
+
+    if side == "BUY" and cur_close > prev_swing_h:
+        tags.append("BOS_UP")
+    elif side == "SELL" and cur_close < prev_swing_l:
+        tags.append("BOS_DN")
+
+    hi20 = float(df["High"].iloc[-20:].max())
+    lo20 = float(df["Low"].iloc[-20:].min())
+    rng = max(hi20 - lo20, 1e-6)
+    if side == "BUY":
+        retrace = (hi20 - cur_close) / rng
+        if 0.38 <= retrace <= 0.65:
+            tags.append("FIB_GOLDEN")
+    else:
+        retrace = (cur_close - lo20) / rng
+        if 0.38 <= retrace <= 0.65:
+            tags.append("FIB_GOLDEN")
+
+    return tags
+
+
 def is_institutional_killzone(hhmm, is_mcx_or_global=False):
-    """High-liquidity Institutional Killzones in IST."""
     if is_mcx_or_global:
         return (1330 <= hhmm <= 1530) or (1800 <= hhmm <= 2130)
     return (930 <= hhmm <= 1115) or (1400 <= hhmm <= 1515)
@@ -613,6 +659,7 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0, data_src="YF", is_m
         sqz, is_vcp, sweep = ttm_squeeze(df), detect_vcp(a14, vol, rvol), liquidity_sweep(df)
         candle = detect_candle_pattern(df)
         fvg = detect_ict_fvg_displacement(df, cur_atr)
+        is_ib = detect_inside_bar(df)
         in_kz = is_institutional_killzone(int(get_ist_now().strftime("%H%M")), is_mcx_or_global=is_mcx_or_global)
         roc_10 = ((price / float(close.iloc[-11])) - 1) * 100 if len(close) > 11 else 0.0
         dist50_pct = (abs(price - ce50) / ce50 * 100.0) if ce50 > 0 else 0.0
@@ -638,8 +685,13 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0, data_src="YF", is_m
         elif sweep == "BEAR_SWEEP": bear += 15
         if candle in ("BULL_ENGULF", "BULL_PIN"): bull += 10
         elif candle in ("BEAR_ENGULF", "BEAR_PIN"): bear += 10
-        if fvg == "BULL_FVG": bull += 10
+        if fvg == "BULL_FVG_RETEST": bull += 12
+        elif fvg == "BEAR_FVG_RETEST": bear += 12
+        elif fvg == "BULL_FVG": bull += 10
         elif fvg == "BEAR_FVG": bear += 10
+        if is_ib:
+            if bull > bear: bull += 6
+            elif bear > bull: bear += 6
         if in_kz:
             if bull > bear: bull += 5
             elif bear > bull: bear += 5
@@ -653,8 +705,14 @@ def analyze_df(name, ticker, df, min_score=70, atr_mult=2.0, data_src="YF", is_m
             if bull >= min_score and bull > bear + 12: side, score = "BUY", min(100, bull)
             elif bear >= min_score and bear > bull + 12: side, score = "SELL", min(100, bear)
 
+        smc_tags = detect_smc_pro_checklist(df, side) if side else []
+        if smc_tags:
+            score = min(100, score + (6 * len(smc_tags)))
+
         tags = []
+        tags.extend(smc_tags)
         if fvg: tags.append(fvg)
+        if is_ib: tags.append("INSIDE_BAR")
         if in_kz: tags.append("KZ-PRIME")
         if sweep: tags.append("SWEEP")
         if candle: tags.append(candle)
