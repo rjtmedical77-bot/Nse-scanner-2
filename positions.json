@@ -74,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798802809.9122503,
+  "_meta_last_global_ts": 1798803420.7915192,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3583.60009765625,
@@ -140,13 +140,49 @@
     "entry_time": "10:31 PM IST"
   },
   "GLOBAL:BTC": {
-    "cooldown_until": 1798803414.5803168
+    "side": "BUY",
+    "entry": 49535.17,
+    "sl": 49347.6967241859,
+    "t1": 49685.14862065128,
+    "t2": 49797.632586139734,
+    "t3": 49910.11655162819,
+    "t4": 50060.09517227947,
+    "t5": 50247.56844809357,
+    "is_carry": true,
+    "ts": 1798803424.4553611,
+    "last_alert_price": 49535.17,
+    "last_price_alert_ts": 1798803424.4553611,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 22808,
+      "group": 19411
+    },
+    "entry_date": "01 Jan 2027",
+    "entry_time": "05:06 PM IST"
   },
   "GLOBAL:BNB": {
     "cooldown_until": 1798775602.945221
   },
   "GLOBAL:SOL": {
-    "cooldown_until": 1798803419.1831238
+    "side": "BUY",
+    "entry": 60.82,
+    "sl": 60.35515516520756,
+    "t1": 61.19187586783395,
+    "t2": 61.47078276870941,
+    "t3": 61.749689669584875,
+    "t4": 62.121565537418824,
+    "t5": 62.58641037221126,
+    "is_carry": true,
+    "ts": 1798803430.1117966,
+    "last_alert_price": 60.82,
+    "last_price_alert_ts": 1798803430.1117966,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 22811,
+      "group": 19413
+    },
+    "entry_date": "01 Jan 2027",
+    "entry_time": "05:06 PM IST"
   },
   "NSE:RELIANCE": {
     "cooldown_until": 1798626314.5382452
@@ -267,7 +303,25 @@
     "entry_time": "08:45 PM IST"
   },
   "GLOBAL:ETH": {
-    "cooldown_until": 1798803415.6133235
+    "side": "BUY",
+    "entry": 1615.4,
+    "sl": 1606.8219968882527,
+    "t1": 1622.262402489398,
+    "t2": 1627.4092043564465,
+    "t3": 1632.556006223495,
+    "t4": 1639.4184087128929,
+    "t5": 1647.9964118246403,
+    "is_carry": true,
+    "ts": 1798803426.197925,
+    "last_alert_price": 1615.4,
+    "last_price_alert_ts": 1798803426.197925,
+    "super_alerted": true,
+    "entry_msg_id": {
+      "personal": 22809,
+      "group": 19412
+    },
+    "entry_date": "01 Jan 2027",
+    "entry_time": "05:06 PM IST"
   },
   "MCX_ANGEL:SILVER": {
     "side": "BUY",

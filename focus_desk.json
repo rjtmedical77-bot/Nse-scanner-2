@@ -1,8 +1,9 @@
 {
   "date": "2027-01-01",
-  "daily_count": 1,
+  "daily_count": 3,
   "daily_symbols": [
-    "GLOBAL:ETH"
+    "GLOBAL:ETH",
+    "GLOBAL:SOL"
   ],
   "active": {
     "GLOBAL:CRUDEOIL": {
@@ -14,10 +15,32 @@
       "htf_ok": true,
       "is_banned": false,
       "tp_stage": 0
+    },
+    "GLOBAL:ETH": {
+      "cat": "GLOBAL",
+      "entry_ts": 1798803429.836098,
+      "entry_time": "05:07 PM IST",
+      "adx": 38.43,
+      "er": 0.329,
+      "htf_ok": true,
+      "is_banned": false,
+      "tp_stage": 0
+    },
+    "GLOBAL:SOL": {
+      "cat": "GLOBAL",
+      "entry_ts": 1798803433.253965,
+      "entry_time": "05:07 PM IST",
+      "adx": 33.12,
+      "er": 0.396,
+      "htf_ok": true,
+      "is_banned": false,
+      "tp_stage": 0
     }
   },
   "msg_ids": {
-    "GLOBAL:CRUDEOIL": 18869
+    "GLOBAL:CRUDEOIL": 18869,
+    "GLOBAL:ETH": 22810,
+    "GLOBAL:SOL": 22812
   },
   "cooldowns": {
     "MCX_ANGEL:COPPER": 1798729305.574266,
