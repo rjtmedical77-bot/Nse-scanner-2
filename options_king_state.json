@@ -1,7 +1,26 @@
 {
   "positions": {
     "MCX:COPPER": {
-      "cooldown_until": 1798713105.683861
+      "status": "OPEN",
+      "category": "MCX",
+      "label": "COPPER 1210 CE",
+      "opt_type": "CE",
+      "opt_meta": {
+        "symbol": "COPPER21JAN271210CE",
+        "token": "591746",
+        "exch": "MCX",
+        "strike": 1210.0,
+        "days_to_exp": 20.0
+      },
+      "entry": 26.74,
+      "sl": 23.53,
+      "t1": 29.95,
+      "t2": 32.52,
+      "t3": 35.72,
+      "t4": 39.58,
+      "is_carry": true,
+      "msg_id": 22756,
+      "stamp": "01 Jan 2027 \u2022 03:51 PM IST"
     },
     "STOCK_OPT:POLYCAB": {
       "cooldown_until": 1798713105.683861
@@ -71,9 +90,31 @@
       "is_carry": false,
       "msg_id": 19011,
       "stamp": "31 Dec 2026 \u2022 11:34 PM IST"
+    },
+    "MCX:ZINC": {
+      "status": "OPEN",
+      "category": "MCX",
+      "label": "ZINC 365 CE",
+      "opt_type": "CE",
+      "opt_meta": {
+        "symbol": "ZINC21JAN27365CE",
+        "token": "587258",
+        "exch": "MCX",
+        "strike": 365.0,
+        "days_to_exp": 20.0
+      },
+      "entry": 9.07,
+      "sl": 7.98,
+      "t1": 10.16,
+      "t2": 11.03,
+      "t3": 12.12,
+      "t4": 13.42,
+      "is_carry": false,
+      "msg_id": 22757,
+      "stamp": "01 Jan 2027 \u2022 03:51 PM IST"
     }
   },
   "offset": 0,
   "daily_date": "2027-01-01",
-  "daily_count": 0
+  "daily_count": 2
 }
