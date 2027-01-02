@@ -74,7 +74,7 @@
   "NSE:LTF": {
     "cooldown_until": 1798621113.6856377
   },
-  "_meta_last_global_ts": 1798867255.7604666,
+  "_meta_last_global_ts": 1798867856.0499947,
   "GLOBAL:GOLD": {
     "side": "BUY",
     "entry": 3583.60009765625,
@@ -288,7 +288,7 @@
   "NSE:ABB": {
     "cooldown_until": 1798621041.5982885
   },
-  "_meta_last_summary_ts": 1798867102.1277966,
+  "_meta_last_summary_ts": 1798868011.909451,
   "NSE:SBIN": {
     "cooldown_until": 1798626322.4182703
   },
@@ -346,7 +346,7 @@
   "GLOBAL:ETH": {
     "side": "SELL",
     "entry": 1568.69,
-    "sl": 1618.9838455307338,
+    "sl": 1568.69,
     "t1": 1528.454923575413,
     "t2": 1498.2786162569728,
     "t3": 1468.1023089385326,
@@ -354,7 +354,7 @@
     "t5": 1377.573386983212,
     "is_carry": true,
     "ts": 1798839218.073892,
-    "last_alert_price": 1568.69,
+    "last_alert_price": 1523.51,
     "last_price_alert_ts": 1798839218.073892,
     "super_alerted": true,
     "entry_msg_id": {
@@ -362,7 +362,8 @@
       "group": 19497
     },
     "entry_date": "02 Jan 2027",
-    "entry_time": "03:03 AM IST"
+    "entry_time": "03:03 AM IST",
+    "t1_hit": true
   },
   "MCX_ANGEL:SILVER": {
     "side": "BUY",
